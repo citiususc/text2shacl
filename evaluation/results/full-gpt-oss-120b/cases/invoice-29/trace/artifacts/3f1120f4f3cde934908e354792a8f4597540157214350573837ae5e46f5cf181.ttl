@@ -1,0 +1,16 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role a <https://purl.org/edifact/ontology#SupplierRole> .
+  FILTER (
+    NOT EXISTS { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln } ||
+    EXISTS {
+      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .
+      FILTER ( datatype(?gln) != <http://www.w3.org/2001/XMLSchema#integer> || STRLEN(STR(?gln)) != 13 )
+    } ||
+    EXISTS {
+      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln1 .
+      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln2 .
+      FILTER ( ?gln1 != ?gln2 )
+    }
+  )
+}

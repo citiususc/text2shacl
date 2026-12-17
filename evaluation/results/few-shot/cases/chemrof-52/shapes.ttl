@@ -1,0 +1,51 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PhysicochemicalEntityShape a sh:NodeShape ;
+    rdfs:label "PhysicochemicalEntity" ;
+    rdfs:comment "A discrete chemical structure, material structure, or subatomic particle type" ;
+    sh:property shape:PhysicochemicalEntityIdPropertyShape ;
+    sh:targetClass chemrof:PhysicochemicalEntity .
+
+shape:PhysicochemicalEntityIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionClassifiedByPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+

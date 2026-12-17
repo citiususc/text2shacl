@@ -1,0 +1,1671 @@
+{
+  "artifact_versions": [
+    {
+      "artifact": {
+        "constraint_id": "C2",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 12
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-b026b6fda88a2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-ba3493466f495"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-SellerShape"
+          }
+        ]
+      },
+      "constraint_id": "C2",
+      "corrected": false,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "iri_safe": true,
+      "query_sha256": null,
+      "structurally_usable": true,
+      "validation_status": "VALID",
+      "version": 1
+    }
+  ],
+  "constraint_corrections": [
+    {
+      "artifact": {
+        "constraint_id": "C2",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 15
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-propSellerQualified"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-urlShape"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-QualifiedSellerShape"
+          }
+        ]
+      },
+      "assumptions": [],
+      "change_summary": "Replaced direct path with sh:inversePath for epo:agreedBySeller to correctly locate Seller from Documentation, removed disallowed acceptance status property, and updated interpretation accordingly.",
+      "constraint_id": "C2",
+      "detail": null,
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "RDF_TERM"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MUST_EXIST",
+            "role": "seller"
+          }
+        ],
+        "implementation_notes": [
+          "Uses sh:inversePath to traverse from Documentation to Seller via epo:agreedBySeller.",
+          "Requires at least one Seller (qualifiedMinCount 1) that has a URL (epo:hasURL) of datatype xsd:anyURI.",
+          "Ensures the Seller is of class epo:Seller."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "Seller linked to the Documentation via the inverse of epo:agreedBySeller",
+            "path": [
+              {
+                "inverse": true,
+                "property_iri": "http://data.europa.eu/a4g/ontology#agreedBySeller"
+              }
+            ],
+            "role": "seller"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "AT_LEAST_N",
+            "n": 1,
+            "role": "seller"
+          }
+        ],
+        "semantic_summary": "Each Documentation must be linked via the inverse of epo:agreedBySeller to at least one Seller that provides a URL identifier.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#Documentation",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "NO_VALUE_VIOLATES"
+        }
+      },
+      "reason_code": null,
+      "route": "WITHOUT_IR",
+      "status": "CORRECTED",
+      "supporting_fact_ids": [],
+      "trace": {
+        "attempt_count": 2,
+        "correction_round": 4,
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "input_sha256": "ea626d9b3fea56afe17270f41bfcbba8123f039188d0dd01886953c48706c7fb",
+        "lineage": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "model": "_DatabricksChatRunnable",
+        "motivated_by": {
+          "critique_category": "IMPLEMENTATION_DEFECT",
+          "validation_failures": [],
+          "validation_status": "VALID"
+        },
+        "preflight_codes": [
+          "unauthorized_iri"
+        ],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-corrector-prompt/3",
+        "semantic_authority": "CONSTRAINT_TEXT"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#Documentation",
+        "http://data.europa.eu/a4g/ontology#Seller",
+        "http://data.europa.eu/a4g/ontology#agreedBySeller",
+        "http://data.europa.eu/a4g/ontology#hasURL"
+      ]
+    }
+  ],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C1",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    },
+    {
+      "axis_reviews": [
+        {
+          "axis": "TARGET",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "PATHS",
+          "detail": "The implementation uses the inverse of epo:agreedBySeller to reach a Seller from Documentation, but the ontology states that epo:agreedBySeller has domain ShipmentAgreement, not Documentation. The requirement does not specify this property; the correct path should reflect how a Documentation includes a Seller (e.g., via dcterms:hasPart or another inclusion property).",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        },
+        {
+          "axis": "VALUES",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "DIRECTION",
+          "detail": "The implementation traverses the inverse of epo:agreedBySeller, which reverses the intended direction of the relationship. The requirement expects a forward inclusion from the record to the seller, not an inverse traversal from the seller to the record.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        },
+        {
+          "axis": "QUANTIFICATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EXISTENCE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VACUITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EQUALITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "NEGATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "LOGICAL_SCOPE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "ADDED_CONDITIONS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "CONDITION_COVERAGE",
+          "detail": "Because the path is incorrect, the implementation does not reliably ensure that the seller has \"accepted the agreement\" as required. The acceptance condition is therefore not properly covered.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        }
+      ],
+      "case_results": [
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES",
+            "QUANTIFICATION",
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "data_triples": [
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-1:a1> <http://data.europa.eu/a4g/ontology#agreedBySeller> <urn:text2shacl:critic:c669d2b8c7281bff:case-1:s1> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-1:focus> <http://purl.org/dc/terms/hasPart> <urn:text2shacl:critic:c669d2b8c7281bff:case-1:s1> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-1:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Documentation> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-1:s1> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.com/s1\"^^<http://www.w3.org/2001/XMLSchema#anyURI> ."
+          ],
+          "description": "single qualifying seller",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": false,
+          "problem": null,
+          "roles": [
+            "SATISFYING",
+            "BOUNDARY"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-2",
+          "data_triples": [
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-2:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Documentation> ."
+          ],
+          "description": "no seller at all",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING",
+            "ABSENCE"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "PATHS",
+            "EXISTENCE"
+          ],
+          "case_id": "case-3",
+          "data_triples": [
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-3:focus> <http://purl.org/dc/terms/hasPart> <urn:text2shacl:critic:c669d2b8c7281bff:case-3:s1> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-3:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Documentation> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-3:s1> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.com/s1\"^^<http://www.w3.org/2001/XMLSchema#anyURI> ."
+          ],
+          "description": "seller missing agreement link",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING",
+            "ABSENCE"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "QUANTIFICATION",
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-4",
+          "data_triples": [
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-4:a1> <http://data.europa.eu/a4g/ontology#agreedBySeller> <urn:text2shacl:critic:c669d2b8c7281bff:case-4:s1> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-4:focus> <http://purl.org/dc/terms/hasPart> <urn:text2shacl:critic:c669d2b8c7281bff:case-4:s1> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-4:focus> <http://purl.org/dc/terms/hasPart> <urn:text2shacl:critic:c669d2b8c7281bff:case-4:s2> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-4:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Documentation> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-4:s1> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.com/s1\"^^<http://www.w3.org/2001/XMLSchema#anyURI> ."
+          ],
+          "description": "mixed sellers, one qualifies (other lacks URL)",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": false,
+          "problem": null,
+          "roles": [
+            "DISCRIMINATING",
+            "MIXED"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "QUANTIFICATION",
+            "PATHS"
+          ],
+          "case_id": "case-5",
+          "data_triples": [
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-5:a1> <http://data.europa.eu/a4g/ontology#agreedBySeller> <urn:text2shacl:critic:c669d2b8c7281bff:case-5:s1> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-5:focus> <http://purl.org/dc/terms/hasPart> <urn:text2shacl:critic:c669d2b8c7281bff:case-5:s1> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-5:focus> <http://purl.org/dc/terms/hasPart> <urn:text2shacl:critic:c669d2b8c7281bff:case-5:s2> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-5:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Documentation> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-5:s1> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.com/s1\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:c669d2b8c7281bff:case-5:s2> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.com/s2\"^^<http://www.w3.org/2001/XMLSchema#anyURI> ."
+          ],
+          "description": "two sellers, only one has accepted agreement",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": false,
+          "problem": null,
+          "roles": [
+            "DISCRIMINATING",
+            "MIXED"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES",
+            "QUANTIFICATION",
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "single qualifying seller",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING",
+            "BOUNDARY"
+          ],
+          "triples": [
+            {
+              "object": {
+                "node": "s1"
+              },
+              "predicate_iri": "http://purl.org/dc/terms/hasPart",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.com/s1"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "s1"
+            },
+            {
+              "object": {
+                "node": "s1"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#agreedBySeller",
+              "subject": "a1"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-2",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "no seller at all",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING",
+            "ABSENCE"
+          ],
+          "triples": []
+        },
+        {
+          "axes": [
+            "PATHS",
+            "EXISTENCE"
+          ],
+          "case_id": "case-3",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "seller missing agreement link",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING",
+            "ABSENCE"
+          ],
+          "triples": [
+            {
+              "object": {
+                "node": "s1"
+              },
+              "predicate_iri": "http://purl.org/dc/terms/hasPart",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.com/s1"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "s1"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "QUANTIFICATION",
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-4",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "mixed sellers, one qualifies (other lacks URL)",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "DISCRIMINATING",
+            "MIXED"
+          ],
+          "triples": [
+            {
+              "object": {
+                "node": "s1"
+              },
+              "predicate_iri": "http://purl.org/dc/terms/hasPart",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.com/s1"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "s1"
+            },
+            {
+              "object": {
+                "node": "s1"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#agreedBySeller",
+              "subject": "a1"
+            },
+            {
+              "object": {
+                "node": "s2"
+              },
+              "predicate_iri": "http://purl.org/dc/terms/hasPart",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "QUANTIFICATION",
+            "PATHS"
+          ],
+          "case_id": "case-5",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "two sellers, only one has accepted agreement",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "DISCRIMINATING",
+            "MIXED"
+          ],
+          "triples": [
+            {
+              "object": {
+                "node": "s1"
+              },
+              "predicate_iri": "http://purl.org/dc/terms/hasPart",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.com/s1"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "s1"
+            },
+            {
+              "object": {
+                "node": "s1"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#agreedBySeller",
+              "subject": "a1"
+            },
+            {
+              "object": {
+                "node": "s2"
+              },
+              "predicate_iri": "http://purl.org/dc/terms/hasPart",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.com/s2"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "s2"
+            }
+          ]
+        }
+      ],
+      "category": "SEMANTIC_MISMATCH",
+      "constraint_id": "C2",
+      "detail": "axes in MISMATCH: PATHS, DIRECTION, CONDITION_COVERAGE",
+      "reason_code": "mismatching_axes",
+      "retrieval_request": null,
+      "status": "REJECTED",
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#Documentation",
+        "kind": "CLASS",
+        "origin": "EXPLICIT_MENTION"
+      },
+      "trace": {
+        "axis_verdicts": {
+          "ADDED_CONDITIONS": "MATCH",
+          "CONDITION_COVERAGE": "MISMATCH",
+          "DIRECTION": "MISMATCH",
+          "EQUALITY": "MATCH",
+          "EXISTENCE": "MATCH",
+          "LOGICAL_SCOPE": "MATCH",
+          "NEGATION": "MATCH",
+          "PATHS": "MISMATCH",
+          "QUANTIFICATION": "MATCH",
+          "TARGET": "MATCH",
+          "VACUITY": "MATCH",
+          "VALUES": "MATCH"
+        },
+        "case_ids": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "case_phase": {
+          "attempt_count": 1,
+          "input_sha256": "c669d2b8c7281bff199cd23647dff32098fbecc64c567f5b9658619d0ab3a1e7",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "33ac654883a605120317ee856bac8602de357c4face04cf3568e8a7823fe20a2"
+        },
+        "coverage_roles": [
+          "ABSENCE",
+          "SATISFYING",
+          "VIOLATING",
+          "DISCRIMINATING",
+          "BOUNDARY",
+          "MIXED"
+        ],
+        "execution_summary": {
+          "executed": 5,
+          "failed": 3,
+          "passed": 2,
+          "unmaterializable": 0
+        },
+        "reevaluated_correction_version": "1a27e2acdb6c43168e691bf6f668243ed293d402d30ffc3ab7e024793f57305e",
+        "reevaluated_query_sha256": null,
+        "review_phase": {
+          "attempt_count": 1,
+          "input_sha256": "8951e72d1e739a9eb6e94a304587297145a54594adfb935c7d46ca2fd58555d3",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "84ffb87d8f534539cba59014c7d4ef655de1e73fbacc80eb26ed1444acd0713c"
+        },
+        "review_scope": {
+          "direct_feature": null,
+          "generation_mode": "GENERATED_WITHOUT_IR",
+          "prompt_versions": {
+            "cases": "constraint-critic-cases-prompt/2",
+            "review": "constraint-critic-review-prompt/2"
+          },
+          "reviewed_query_sha256": null,
+          "semantic_authority": "CONSTRAINT_TEXT",
+          "validation_assurance": "STRUCTURALLY_VERIFIED",
+          "validation_status": "VALID",
+          "why": "a validated GENERATED_WITHOUT_IR artifact (ablation workflow) without a deterministic semantic oracle"
+        }
+      }
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C1",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "not_expressible_in_shacl",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    },
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C2",
+      "contribution_status": "FAILED",
+      "corrected": true,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "semantic_mismatch",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_strategies": [
+    {
+      "constraint_id": "C1",
+      "implementation": "CORE",
+      "rationale": "Core SHACL can require a Contract to have at least one epo:bindsBuyer value and, via a qualifiedValueShape, ensure that each such Buyer node possesses a epo:hasBuyerProfile property with an xsd:anyURI value, satisfying the requirement for a buyer identified by a URL.",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "5aeba8f62898188cec2ce022e8ebeba49e4f51b9b27d27c131a5de62dcde3a4b",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    },
+    {
+      "constraint_id": "C2",
+      "implementation": "CORE",
+      "rationale": "The requirement can be captured with SHACL Core by requiring a Documentation node to have at least one epo:agreedBySeller link to an epo:Seller (sh:minCount 1, sh:class epo:Seller) and by nesting a node shape that enforces the seller to have an epo:hasURL literal of datatype xsd:anyURI (sh:minCount 1, sh:datatype xsd:anyURI).",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "96487b431e74dd4e733a62b1abf758dc2ce5ca24dde79ac63a27547325f34372",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    }
+  ],
+  "constraint_validations": [
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C1",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "artifact_digest": "92f7183c32fe8733a64cb7a0a2b2829584e5eea0aa7d2680fb7ac6672501a3ed",
+      "artifact_query_sha256": null,
+      "assurance": "STRUCTURALLY_VERIFIED",
+      "checks": [
+        {
+          "code": "non_empty_graph",
+          "detail": "15 triples",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_in_graph",
+          "detail": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_is_node_shape",
+          "detail": "the root is a sh:NodeShape",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "single_target",
+          "detail": "one sh:targetClass, on the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "blank_nodes_in_paths",
+          "detail": "1 blank nodes, all building property paths",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "subjects_reachable",
+          "detail": "every subject is reachable from the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "turtle_roundtrip",
+          "detail": "serialised as Turtle and parsed back unchanged",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "meta_shacl",
+          "detail": "the shapes graph conforms to SHACL-SHACL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "no_sparql_constraint",
+          "detail": "a Core artifact without SHACL-SPARQL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "origin_consistent",
+          "detail": "an IR-free generation: a GENERATED result, its authority and no ConstraintPlan",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "generation_mode_consistent",
+          "detail": "GENERATED_WITHOUT_IR produces CORE, as its result says",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "implementation_matches_strategy",
+          "detail": "CORE, the planned strategy",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "target_matches_origin",
+          "detail": "sh:targetClass http://data.europa.eu/a4g/ontology#Documentation, an authorized target",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "artifact_result_linkage",
+          "detail": "the artifact is its IR-free generation result's",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "plan_comparison",
+          "detail": "no ConstraintPlan by design",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "exact_regeneration",
+          "detail": "GENERATED_WITHOUT_IR: nothing to regenerate",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "root_in_shape_namespace",
+          "detail": "the root is in urn:text2shacl:generated-shapes:req-abf2e59d7894-*",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "unauthorized_iri",
+          "detail": "22 IRIs: the constraint's, the artifact's own shapes, RDF/RDFS/SHACL/XSD",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "constraint_id_consistent",
+          "detail": "one constraint id C2",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "used_iris_consistent",
+          "detail": "used_iris are exactly the artifact's 4 domain IRIs",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "supporting_facts_exist",
+          "detail": "every supporting fact is in the context",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "interpretation_iris_allowed",
+          "detail": "the interpretation names only the target and authorized terms",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_nodes_resolve",
+          "detail": "4 shape nodes, each an IR node and a shape here",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_iri_paths_consistent",
+          "detail": "each shape implements one IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shapes_mapped",
+          "detail": "every shape is mapped to an IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        }
+      ],
+      "constraint_id": "C2",
+      "correction_version": "1a27e2acdb6c43168e691bf6f668243ed293d402d30ffc3ab7e024793f57305e",
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "implementation": "CORE",
+      "issues": [],
+      "reason": null,
+      "status": "VALID"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    },
+    {
+      "constraint_id": "C2",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "correction_exhausted",
+        "stage": "CORRECTOR"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Contract",
+          "kind": "Class",
+          "mention_id": "C1.M1",
+          "text": "agreement"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Buyer",
+          "kind": "Class",
+          "mention_id": "C1.M2",
+          "text": "buyer"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Term",
+          "kind": "Class",
+          "mention_id": "C1.M3",
+          "text": "terms"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "mention_id": "C1.M4",
+          "text": "identifier URL"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "mention_id": "C1.M5",
+          "text": "linking"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Buyer",
+          "kind": "Class",
+          "mention_id": "C1.M6",
+          "text": "Buyer"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#Agent",
+          "kind": "Class",
+          "mention_id": "C1.M7",
+          "text": "agent"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Contract",
+          "kind": "Class",
+          "mention_id": "C1.M9",
+          "text": "contract"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Item",
+          "kind": "Class",
+          "mention_id": "C1.M11",
+          "text": "items"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Buyer",
+        "http://data.europa.eu/a4g/ontology#Contract",
+        "http://data.europa.eu/a4g/ontology#Item",
+        "http://data.europa.eu/a4g/ontology#Term",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://data.europa.eu/eli/ontology#Agent",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/ns/org#linkedTo"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#Contract",
+        "kind": "CLASS",
+        "mention_id": "C1.M1",
+        "origin": "EXPLICIT_MENTION",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Buyer",
+          "kind": "Class",
+          "qname": "epo:Buyer"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Contract",
+          "kind": "Class",
+          "qname": "epo:Contract"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Item",
+          "kind": "Class",
+          "qname": "epo:Item"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Term",
+          "kind": "Class",
+          "qname": "epo:Term"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasURL"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#Agent",
+          "kind": "Class",
+          "qname": ":Agent"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "qname": "org:linkedTo"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Buyer",
+        "http://data.europa.eu/a4g/ontology#Contract",
+        "http://data.europa.eu/a4g/ontology#Item",
+        "http://data.europa.eu/a4g/ontology#Term",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://data.europa.eu/eli/ontology#Agent",
+        "http://www.w3.org/ns/org#linkedTo"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C1.M8",
+          "text": "awards"
+        },
+        {
+          "mention_id": "C1.M10",
+          "text": "purchases"
+        }
+      ]
+    },
+    {
+      "constraint_id": "C2",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Documentation",
+          "kind": "Class",
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        {
+          "iri": "http://purl.org/dc/terms/hasPart",
+          "kind": "Property",
+          "mention_id": "C2.M2",
+          "text": "include"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Seller",
+          "kind": "Class",
+          "mention_id": "C2.M3",
+          "text": "seller"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#agreedBySeller",
+          "kind": "ObjectProperty",
+          "mention_id": "C2.M4",
+          "text": "accepted"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Contract",
+          "kind": "Class",
+          "mention_id": "C2.M5",
+          "text": "agreement"
+        },
+        {
+          "iri": "http://data.europa.eu/m8g/providesValueFor",
+          "kind": "ObjectProperty",
+          "mention_id": "C2.M6",
+          "text": "provided"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "mention_id": "C2.M7",
+          "text": "identifier URL"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#refers_to",
+          "kind": "ObjectProperty",
+          "mention_id": "C2.M8",
+          "text": "pointing"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Seller",
+          "kind": "Class",
+          "mention_id": "C2.M9",
+          "text": "Seller"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#Agent",
+          "kind": "Class",
+          "mention_id": "C2.M10",
+          "text": "agent"
+        },
+        {
+          "iri": "http://data.europa.eu/m8g/ownedBy",
+          "kind": "ObjectProperty",
+          "mention_id": "C2.M11",
+          "text": "ownership"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ProcurementObject",
+          "kind": "Class",
+          "mention_id": "C2.M12",
+          "text": "procurement results"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#GoodsItem",
+          "kind": "Class",
+          "mention_id": "C2.M13",
+          "text": "goods"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#Work",
+          "kind": "Class",
+          "mention_id": "C2.M15",
+          "text": "works"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Buyer",
+          "kind": "Class",
+          "mention_id": "C2.M16",
+          "text": "buyer"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Buyer",
+        "http://data.europa.eu/a4g/ontology#Contract",
+        "http://data.europa.eu/a4g/ontology#Documentation",
+        "http://data.europa.eu/a4g/ontology#GoodsItem",
+        "http://data.europa.eu/a4g/ontology#ProcurementObject",
+        "http://data.europa.eu/a4g/ontology#Seller",
+        "http://data.europa.eu/a4g/ontology#agreedBySeller",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://data.europa.eu/eli/ontology#Agent",
+        "http://data.europa.eu/eli/ontology#Work",
+        "http://data.europa.eu/eli/ontology#refers_to",
+        "http://data.europa.eu/m8g/ownedBy",
+        "http://data.europa.eu/m8g/providesValueFor",
+        "http://purl.org/dc/terms/hasPart",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#Documentation",
+        "kind": "CLASS",
+        "mention_id": "C2.M1",
+        "origin": "EXPLICIT_MENTION",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Buyer",
+          "kind": "Class",
+          "qname": "epo:Buyer"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Contract",
+          "kind": "Class",
+          "qname": "epo:Contract"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Documentation",
+          "kind": "Class",
+          "qname": "epo:Documentation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#GoodsItem",
+          "kind": "Class",
+          "qname": "epo:GoodsItem"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ProcurementObject",
+          "kind": "Class",
+          "qname": "epo:ProcurementObject"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Seller",
+          "kind": "Class",
+          "qname": "epo:Seller"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#agreedBySeller",
+          "kind": "ObjectProperty",
+          "qname": "epo:agreedBySeller"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasURL"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#Agent",
+          "kind": "Class",
+          "qname": ":Agent"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#Work",
+          "kind": "Class",
+          "qname": ":Work"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#refers_to",
+          "kind": "ObjectProperty",
+          "qname": ":refers_to"
+        },
+        {
+          "iri": "http://data.europa.eu/m8g/ownedBy",
+          "kind": "ObjectProperty",
+          "qname": "<http://data.europa.eu/m8g/ownedBy>"
+        },
+        {
+          "iri": "http://data.europa.eu/m8g/providesValueFor",
+          "kind": "ObjectProperty",
+          "qname": "<http://data.europa.eu/m8g/providesValueFor>"
+        },
+        {
+          "iri": "http://purl.org/dc/terms/hasPart",
+          "kind": "Property",
+          "qname": "dcterms:hasPart"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Buyer",
+        "http://data.europa.eu/a4g/ontology#Contract",
+        "http://data.europa.eu/a4g/ontology#Documentation",
+        "http://data.europa.eu/a4g/ontology#GoodsItem",
+        "http://data.europa.eu/a4g/ontology#ProcurementObject",
+        "http://data.europa.eu/a4g/ontology#Seller",
+        "http://data.europa.eu/a4g/ontology#agreedBySeller",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://data.europa.eu/eli/ontology#Agent",
+        "http://data.europa.eu/eli/ontology#Work",
+        "http://data.europa.eu/eli/ontology#refers_to",
+        "http://data.europa.eu/m8g/ownedBy",
+        "http://data.europa.eu/m8g/providesValueFor",
+        "http://purl.org/dc/terms/hasPart"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C2.M14",
+          "text": "services"
+        }
+      ]
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": null,
+      "constraint_id": "C1",
+      "detail": "The requirement needs a property linking a Contract to a Buyer (e.g., epo:bindsBuyer) and a property on Buyer to hold a URL (e.g., epo:hasURL). Neither epo:bindsBuyer nor epo:hasBuyerProfile are in the allowed_iris list, and no allowed property connects Contract to Buyer. Therefore the constraint cannot be expressed with the permitted IRIs in SHACL Core.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "08c489d3e977e6fa8eca4b45c8874e09c88098ef730ff3980d4c3892714c046a",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    },
+    {
+      "artifact": {
+        "constraint_id": "C2",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 12
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-b026b6fda88a2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-ba3493466f495"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C2-SellerShape"
+          }
+        ]
+      },
+      "constraint_id": "C2",
+      "detail": null,
+      "implementation": "CORE",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "RDF_TERM"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MUST_EXIST",
+            "role": "sellerURL"
+          }
+        ],
+        "implementation_notes": [
+          "Nested node shape enforces that each linked Seller provides a hasURL literal of datatype xsd:anyURI."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "Seller linked to the Documentation via epo:agreedBySeller",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#agreedBySeller"
+              }
+            ],
+            "role": "seller"
+          },
+          {
+            "meaning": "URL identifier of the Seller",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#agreedBySeller"
+              },
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasURL"
+              }
+            ],
+            "role": "sellerURL"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "AT_LEAST_N",
+            "n": 1,
+            "role": "seller"
+          }
+        ],
+        "semantic_summary": "Each Documentation must be linked via at least one epo:agreedBySeller to a Seller, and each such Seller must have an epo:hasURL literal of datatype xsd:anyURI.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#Documentation",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "NO_VALUE_VIOLATES"
+        }
+      },
+      "reason_code": null,
+      "status": "GENERATED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [
+        "C2.F1",
+        "C2.F5"
+      ],
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#Documentation",
+        "kind": "CLASS"
+      },
+      "target_origin": "EXPLICIT_MENTION",
+      "trace": {
+        "artifact_query_sha256": null,
+        "attempt_count": 1,
+        "input_sha256": "2695d979b91e30c094db08643cc818628f6f79f5d91c55fe57cbb514d0b68ef9",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#Documentation",
+        "http://data.europa.eu/a4g/ontology#Seller",
+        "http://data.europa.eu/a4g/ontology#agreedBySeller",
+        "http://data.europa.eu/a4g/ontology#hasURL"
+      ]
+    }
+  ],
+  "recovery": {
+    "attempts": [
+      {
+        "constraint_id": "C2",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 1,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "FAILED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C2",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 2,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C2",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 3,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      },
+      {
+        "constraint_id": "C2",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 4,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      },
+      {
+        "constraint_id": "C2",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 5,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      }
+    ],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [
+    {
+      "constraint_id": "C2",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 1,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "FAILED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C2",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 2,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C2",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 3,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    },
+    {
+      "constraint_id": "C2",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 4,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    },
+    {
+      "constraint_id": "C2",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 5,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    }
+  ],
+  "route_history": [],
+  "sparql_artifacts": []
+}

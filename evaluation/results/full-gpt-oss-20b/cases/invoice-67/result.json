@@ -1,0 +1,276 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"entry\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining details for an Invoice record, it is mandatory to provide exactly one entry for the total additions and deductions."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If this information is omitted, the system will flag an error indicating that the segment containing the sums of the additions and deductions is missing."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-67",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:1d194ee738de05768f1aec64"
+      ],
+      "comment": "The shape does not enforce \"entry\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:1d194ee738de05768f1aec64"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:1d194ee738de05768f1aec64",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShape",
+          "text": "shape:InvoiceDetailsShape a sh:NodeShape ;\n    sh:property shape:InvoiceDetailsHasTotalAdditionsAndDeductionsPropertyShape ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "e872e052e25708619a29312563a1555881364b1d7e52542e7c45d8600ef2200a",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "e872e052e25708619a29312563a1555881364b1d7e52542e7c45d8600ef2200a"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:8347e64b5cdad8688f619184"
+      ],
+      "comment": null,
+      "constraint_id": "C2",
+      "failure_reason": "VALIDATION_FAILED",
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": null,
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "bda5c2a428160028042aeba76806995462657cde33256ac98d248910c6621dba",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "bda5c2a428160028042aeba76806995462657cde33256ac98d248910c6621dba"
+      },
+      "status": "UNAVAILABLE"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:1d194ee738de05768f1aec64",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-3ab29a7dcb1e-C1 a sh:NodeShape ;\n    sh:property shape:req-3ab29a7dcb1e-C1-prop ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-3ab29a7dcb1e-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"entry\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2b22c92a5e87708dc53a579f6947cfcbfc4612293617a536182ae2dd8d4ac93d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "e872e052e25708619a29312563a1555881364b1d7e52542e7c45d8600ef2200a",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "entry"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:8347e64b5cdad8688f619184",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasTotalAdditionsAndDeductions> ?value } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3ab29a7dcb1e-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This shape is a best-effort draft written when the normal path produced none; check it against the requirement before use.",
+      "comment_source": "FALLBACK",
+      "constraint_id": "C2",
+      "fallback_reason": "VALIDATION_FAILED",
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "bda5c2a428160028042aeba76806995462657cde33256ac98d248910c6621dba",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-67",
+  "scope": "single",
+  "shape": {
+    "bytes": 1704,
+    "path": "shapes.ttl",
+    "sha256": "0d32ade0b43576058c2b09bfb50b7fba104409748f148d74a4c774705e13becd"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

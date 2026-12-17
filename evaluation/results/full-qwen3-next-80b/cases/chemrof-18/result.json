@@ -1,0 +1,534 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C9:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C9",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"non-hydrogen bond connections\"."
+      },
+      "gap_id": "G:C9:MISSING_TERM:C9.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining a Chemical Salt, which is a chemical compound consisting of an ionic assembly of cations and anions, the data model is strictly closed, meaning no outside properties are permitted other than the explicitly ignored system type."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every record must specify exactly one string identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The salt may include a single string for the name of the chemical entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The salt may include at most one string for its formal IUPAC name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To represent its structure, the record can feature at most one empirical formula denoting the relative proportion of atoms."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To represent its structure, the record can feature a single InChI string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the datatype STRING: this constraint's own text ('To represent its structure, the record can feature any number of SMILES strings that encode the molecular graph without chiral or isotopic information.') does not state it; a datatype comes from the constraint itself, never from another clause of th…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "To represent its structure, the record can feature any number of SMILES strings that encode the molecular graph without chiral or isotopic information."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C8",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The salt may also contain at most one main chemical formula sublayer that must consist exclusively of uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The salt may also contain a single atom connections sublayer string detailing non-hydrogen bond connections, which must strictly begin with a lowercase letter c."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C10",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"a single boolean value may be provided to indicate whether the salt is a radical\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A single boolean value may be provided to indicate whether the salt is a radical."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C11",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression step 1: A2 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing [], extra ['https://w3id.org/chemrof/ChemicalSalt']\n- IRIs outside allowed_iris: https://w3id.org/chemrof/subtype_of",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The salt may include at most one general type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C12",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The salt can specify at most one chemical role, formatted as an internal nested record."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C13",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The salt may be hierarchically categorized under at most one broader grouping or metaclass, also represented as an internal nested record, to define its subclass relationship within the ontology."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C10",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C11",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-18",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:1fec336a9bb7b5106521cd60"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:1fec336a9bb7b5106521cd60"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:1fec336a9bb7b5106521cd60",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-e49f4c284837-C2",
+          "text": "shape:req-e49f4c284837-C2 a sh:NodeShape ;\n    sh:property shape:req-e49f4c284837-C2-prop ;\n    sh:targetClass chemrof:ChemicalSalt .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "bf5bc8935fd3a0598169c70c8805955fa14c580299800280955e3d7a9143e6ab",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "bf5bc8935fd3a0598169c70c8805955fa14c580299800280955e3d7a9143e6ab"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:927ece398bc59711bde6a3a8"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft; it assumes SMILES strings must be non-literal or have a language tag, but the requirement only says they encode the molecular graph without chiral or isotopic info—confirm this filter matches your intent.",
+      "constraint_id": "C7",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:927ece398bc59711bde6a3a8"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:927ece398bc59711bde6a3a8",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-e49f4c284837-C7-sparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/smiles_string> ?smiles . FILTER(!isLiteral(?smiles) || lang(?smiles) != \"\" || !isIRI(?smiles)) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C7:1",
+      "source": {
+        "artifact_digest": "23026e32da46c07746e1e1bf151be29332503745018585d1d6f98a22b94ecb4c",
+        "constraint_id": "C7",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "23026e32da46c07746e1e1bf151be29332503745018585d1d6f98a22b94ecb4c"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:aa9571ea03065275002392b7"
+      ],
+      "comment": "The shape does not enforce \"non-hydrogen bond connections\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C9",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:aa9571ea03065275002392b7"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:aa9571ea03065275002392b7",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-e49f4c284837-C9",
+          "text": "shape:req-e49f4c284837-C9 a sh:NodeShape ;\n    sh:property shape:req-e49f4c284837-C9-prop ;\n    sh:targetClass chemrof:ChemicalSalt .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C9:1",
+      "source": {
+        "artifact_digest": "469cea5ccf7b3d17fe14d797d814316e09b96973f510959a601537f0a1d0e911",
+        "constraint_id": "C9",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "469cea5ccf7b3d17fe14d797d814316e09b96973f510959a601537f0a1d0e911"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:1fec336a9bb7b5106521cd60",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e49f4c284837-C2 a sh:NodeShape ;\n    sh:property shape:req-e49f4c284837-C2-prop ;\n    sh:targetClass chemrof:ChemicalSalt ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-e49f4c284837-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "bf5bc8935fd3a0598169c70c8805955fa14c580299800280955e3d7a9143e6ab",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:927ece398bc59711bde6a3a8",
+          "blank_shape": null,
+          "constraint_id": "C7",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/smiles_string> ?smiles . FILTER(!isLiteral(?smiles) || lang(?smiles) != \"\" || !isIRI(?smiles)) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-e49f4c284837-C7-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft; it assumes SMILES strings must be non-literal or have a language tag, but the requirement only says they encode the molecular graph without chiral or isotopic info—confirm this filter matches your intent.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C7",
+      "fallback_reason": null,
+      "issue_key": "d479cdacb41da8b5e5c7ef2d005d09091634d85fc621590d03a6278ca9ff5a50",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "23026e32da46c07746e1e1bf151be29332503745018585d1d6f98a22b94ecb4c",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C7:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C7",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:aa9571ea03065275002392b7",
+          "blank_shape": null,
+          "constraint_id": "C9",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e49f4c284837-C9 a sh:NodeShape ;\n    sh:property shape:req-e49f4c284837-C9-prop ;\n    sh:targetClass chemrof:ChemicalSalt ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-e49f4c284837-C9",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C9:1"
+      ],
+      "comment": "The shape does not enforce \"non-hydrogen bond connections\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C9",
+      "fallback_reason": null,
+      "issue_key": "94bf293e12d35d280db2edb64047f0295ce05c70544f0bf8f5ccc3893ca2cc6b",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "469cea5ccf7b3d17fe14d797d814316e09b96973f510959a601537f0a1d0e911",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C9.M3",
+          "text": "non-hydrogen bond connections"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C9:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C9:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C9.M3"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-18",
+  "scope": "single",
+  "shape": {
+    "bytes": 7909,
+    "path": "shapes.ttl",
+    "sha256": "4bee5c628e68bb650fe6be61855bd9f1d57bbd1bc7da0bff195ca20441ab59ec"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,9 @@
+SELECT $this WHERE {
+  FILTER EXISTS { $this a <https://purl.org/edifact/ontology#SupplierRole> }
+  {
+    SELECT (COUNT(?vat) AS ?cnt) WHERE {
+      $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat .
+    }
+  }
+  FILTER ( ?cnt != 1 )
+}

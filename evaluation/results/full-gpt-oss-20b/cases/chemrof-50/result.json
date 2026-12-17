@@ -1,0 +1,213 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/GroupingClass",
+          "mention_id": "C1.M3",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/has_repeat_unit",
+          "mention_id": "C4.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M2",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C7:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C7",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/ClassificationLevelEnum#Class",
+          "mention_id": "C7.M4",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C7:MISSING_TERM:C7.M4",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_feature_representable] DIRECT: CLOSED is a Semantic IR construct: write it as GROUNDED (whatever route implements it), never DIRECT",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: used_iris must list exactly the query's IRIs; missing ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2000/01/rdf-schema#subClassOf', 'https://w3id.org/chemrof/GroupingClass'], extra ['<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>', '<http://www.w3.org…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a Monomeric Polymeric Grouping Class, no outside properties are allowed, with the sole exception of the basic system type."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "A Monomeric Polymeric Grouping Class record must specify exactly one string-based identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "A Monomeric Polymeric Grouping Class record may optionally provide a single string-based name for the chemical entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "A Monomeric Polymeric Grouping Class record may specify at most one repeat unit, which must be a direct link to a specific chemical entity."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A Monomeric Polymeric Grouping Class record may be linked to broader molecule grouping classes via direct links to establish arbitrarily deep hierarchies, but each such subtype relationship must connect exactly two grouping classes."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C6",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: this reply has several problems; fix them all in one reply:\n- query needs a data pattern and a constraint IRI, with no constant filter\n- used_iris must list exactly the query's IRIs; missing ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'], extra ['<http://www.w3.org/1999/02/22-rdf-…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A Monomeric Polymeric Grouping Class record must not have any properties other than the basic system type."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C7",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "min_count 1: this constraint's own text ('A Monomeric Polymeric Grouping Class record may include at most one subclass categorization, which must be an internal nested record pointing to a parent class.') does not state it; add a CARDINALITY min_count only when the constraint requires a value; a ty…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A Monomeric Polymeric Grouping Class record may include at most one subclass categorization, which must be an internal nested record pointing to a parent class."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-50",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "full-gpt-oss-20b--chemrof-50",
+  "scope": "single",
+  "shape": {
+    "bytes": 1556,
+    "path": "shapes.ttl",
+    "sha256": "dcb3c11d7ea344e525ec84e622e5fa6041b2fcde682a88f27c40db125300d00a"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

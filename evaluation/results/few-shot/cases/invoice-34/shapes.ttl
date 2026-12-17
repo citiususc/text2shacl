@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationShapeSparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?pc) AS ?c) WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> . OPTIONAL { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc } } GROUP BY $this HAVING ( ?c != 1 ) } }" .
+
+
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or ( shape:FormalOrganizationShape2Or1 shape:FormalOrganizationShape2Or2 ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShape2Or1 a sh:NodeShape ;
+    sh:not shape:FormalOrganizationShape2Or1Not .
+
+shape:FormalOrganizationShape2Or1Not a sh:NodeShape ;
+    sh:class <https://purl.org/edifact/ontology#SupplierRole> .
+
+shape:FormalOrganizationShape2Or2 a sh:NodeShape ;
+    sh:property shape:FormalOrganizationShape2Or2PostalCode,
+        shape:FormalOrganizationShape2Or2PostalCode_2,
+        shape:FormalOrganizationShape2Or2PostalCode_3 .
+
+shape:FormalOrganizationShape2Or2PostalCode a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+
+shape:FormalOrganizationShape2Or2PostalCode_2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+
+shape:FormalOrganizationShape2Or2PostalCode_3 a sh:PropertyShape ;
+    sh:maxLength 9 ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+

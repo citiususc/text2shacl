@@ -1,0 +1,203 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C5
+# Constraint C15: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MolecularComplexShape a sh:NodeShape ;
+    rdfs:label "MolecularComplex" ;
+    rdfs:comment "A molecular complex is a chemical complex composed of at least one weakly interacting molecule.[SIO] Examples: chromosome, double-standed DNA, protein-containing macromolecular complex" ;
+    sh:not shape:MolecularComplexComposedOfNotOperandShape ;
+    sh:property shape:MolecularComplexHasChemicalRolePropertyShape,
+        shape:MolecularComplexHasPartPropertyShape,
+        shape:MolecularComplexIUPACNamePropertyShape,
+        shape:MolecularComplexIdPropertyShape ;
+    sh:targetClass chemrof:MolecularComplex .
+
+shape:MolecularComplexComposedOfNotNodeShape a sh:NodeShape ;
+    sh:not shape:MolecularComplexComposedOfNotOperandShape2 .
+
+shape:MolecularComplexComposedOfNotOperandShape a sh:PropertyShape ;
+    sh:node shape:MolecularComplexComposedOfNotNodeShape ;
+    sh:path chemrof:composed_of .
+
+shape:MolecularComplexComposedOfNotOperandShape2 a sh:NodeShape ;
+    sh:class chemrof:WeaklyBonded .
+
+shape:MolecularComplexHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:IngredientRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:MolecularComplexHasPartPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:MolecularComplexIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:MolecularComplexIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:MolecularComplexShape2 a sh:NodeShape ;
+    rdfs:label "MolecularComplex" ;
+    rdfs:comment "A molecular complex is a chemical complex composed of at least one weakly interacting molecule.[SIO] Examples: chromosome, double-standed DNA, protein-containing macromolecular complex" ;
+    sh:property shape:MolecularComplexEmpiricalFormulaPropertyShape,
+        shape:MolecularComplexHasChemicalRolePropertyShape2,
+        shape:MolecularComplexNamePropertyShape,
+        shape:MolecularComplexOwlSubclassOfPropertyShape,
+        shape:MolecularComplexTypePropertyShape ;
+    sh:targetClass chemrof:MolecularComplex .
+
+shape:MolecularComplexEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:MolecularComplexHasChemicalRolePropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:MolecularComplexNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MolecularComplexOwlSubclassOfNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:MolecularComplexOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:MolecularComplexOwlSubclassOfNodeShape ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MolecularComplexTypePropertyShape a sh:PropertyShape ;
+    sh:description "type" ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MolecularComplexClosedShape a sh:NodeShape ;
+    rdfs:label "MolecularComplex" ;
+    rdfs:comment "A molecular complex is a chemical complex composed of at least one weakly interacting molecule.[SIO] Examples: chromosome, double-standed DNA, protein-containing macromolecular complex" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MolecularComplexComposedOfPropertyShapeClosed,
+        shape:MolecularComplexEmpiricalFormulaPropertyShapeClosed,
+        shape:MolecularComplexHasAtomsPropertyShapeClosed,
+        shape:MolecularComplexHasChemicalRolePropertyShapeClosed,
+        shape:MolecularComplexHasPartPropertyShapeClosed,
+        shape:MolecularComplexIUPACNamePropertyShapeClosed,
+        shape:MolecularComplexIdPropertyShapeClosed,
+        shape:MolecularComplexInchiComponentPropertyShapeClosed,
+        shape:MolecularComplexIsFullyCharacterizedPropertyShapeClosed,
+        shape:MolecularComplexNamePropertyShapeClosed,
+        shape:MolecularComplexOwlSubclassOfPropertyShapeClosed,
+        shape:MolecularComplexSmilesStringPropertyShapeClosed,
+        shape:MolecularComplexTypePropertyShapeClosed ;
+    sh:targetClass chemrof:MolecularComplex .
+
+shape:MolecularComplexComposedOfPropertyShapeClosed a sh:PropertyShape ;
+    sh:name "composed_of" ;
+    sh:path chemrof:composed_of .
+
+shape:MolecularComplexEmpiricalFormulaPropertyShapeClosed a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:MolecularComplexHasAtomsPropertyShapeClosed a sh:PropertyShape ;
+    sh:description "Relation between a molecule and the atoms it contains. Note that this is a shortcut relation: for granular representations go via atom occurrences" ;
+    sh:name "has_atoms" ;
+    sh:path chemrof:has_atoms .
+
+shape:MolecularComplexHasChemicalRolePropertyShapeClosed a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:MolecularComplexHasPartPropertyShapeClosed a sh:PropertyShape ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:MolecularComplexIUPACNamePropertyShapeClosed a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:MolecularComplexIdPropertyShapeClosed a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MolecularComplexInchiComponentPropertyShapeClosed a sh:PropertyShape ;
+    sh:description "A part of an InChI object" ;
+    sh:name "inchi_component" ;
+    sh:path chemrof:inchi_component .
+
+shape:MolecularComplexIsFullyCharacterizedPropertyShapeClosed a sh:PropertyShape ;
+    sh:description "False if includes R-groups" ;
+    sh:name "is_fully_characterized" ;
+    sh:path chemrof:is_fully_characterized .
+
+shape:MolecularComplexNamePropertyShapeClosed a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MolecularComplexOwlSubclassOfPropertyShapeClosed a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MolecularComplexSmilesStringPropertyShapeClosed a sh:PropertyShape ;
+    sh:description "A string encoding of a molecular graph, no chiral or isotopic information. There are usually a large number of valid SMILES which represent a given structure. For example, CCO, OCC and C(O)C all specify the structure of ethanol." ;
+    sh:name "smiles_string" ;
+    sh:path chemrof:smiles_string .
+
+shape:MolecularComplexTypePropertyShapeClosed a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MolecularComplexDraftShape a sh:NodeShape ;
+    rdfs:label "MolecularComplex" ;
+    rdfs:comment "A molecular complex is a chemical complex composed of at least one weakly interacting molecule.[SIO] Examples: chromosome, double-standed DNA, protein-containing macromolecular complex" ;
+    sh:sparql shape:MolecularComplexSparqlConstraint ;
+    sh:targetClass chemrof:MolecularComplex .
+
+shape:MolecularComplexSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?v) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/is_fully_characterized> ?v .
+      FILTER(datatype(?v) = <http://www.w3.org/2001/XMLSchema#boolean>)
+    } GROUP BY $this
+    HAVING(?cnt > 1)
+  }
+}""" .
+

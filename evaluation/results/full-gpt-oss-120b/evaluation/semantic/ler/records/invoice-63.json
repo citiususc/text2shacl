@@ -1,0 +1,71 @@
+{
+ "id": "invoice-63",
+ "prover": "vampire 4.9",
+ "prover_strategies": [
+  {
+   "name": "saturation",
+   "arguments": ""
+  },
+  {
+   "name": "fmb",
+   "arguments": "--saturation_algorithm fmb"
+  }
+ ],
+ "time_limit_seconds": 60,
+ "timeout_seconds": 300,
+ "unsupported_components": {
+  "reference": [],
+  "candidate": []
+ },
+ "shape_mapping": {
+  "reference": {
+   "http://mapping.example.com/Gesamtpositionsbetrag": "urn:text2shacl:ler:reference:0ad08b9384ae2305"
+  },
+  "candidate": {
+   "urn:text2shacl:generated-shapes:InvoiceContentHasTotalAmountPropertyShape": "urn:text2shacl:ler:candidate:28710ad62b98143f",
+   "urn:text2shacl:generated-shapes:InvoiceContentShape": "urn:text2shacl:ler:candidate:7a9c81f6652ff908",
+   "urn:text2shacl:generated-shapes:InvoiceDetailsHasTotalLineItemAmountPropertyShape": "urn:text2shacl:ler:candidate:143e8284bbb21053",
+   "urn:text2shacl:generated-shapes:InvoiceDetailsShape": "urn:text2shacl:ler:candidate:4db7f084ab8c075d"
+  }
+ },
+ "outcome": "NON_EQUIVALENT",
+ "reason": null,
+ "directions": {
+  "candidate_in_reference": {
+   "outcome": "CONTAINED",
+   "reason": null,
+   "decided_by": "saturation",
+   "attempts": [
+    {
+     "strategy": "saturation",
+     "arguments": "",
+     "exit_code": 0,
+     "outcome": "CONTAINED",
+     "reason": null
+    }
+   ]
+  },
+  "reference_in_candidate": {
+   "outcome": "NOT_CONTAINED",
+   "reason": null,
+   "decided_by": "fmb",
+   "attempts": [
+    {
+     "strategy": "saturation",
+     "arguments": "",
+     "exit_code": 0,
+     "outcome": "UNKNOWN",
+     "reason": "no_finite_counter_model"
+    },
+    {
+     "strategy": "fmb",
+     "arguments": "--saturation_algorithm fmb",
+     "exit_code": 0,
+     "outcome": "NOT_CONTAINED",
+     "reason": null
+    }
+   ]
+  }
+ },
+ "log_directory": "evaluation/semantic/ler/prover_logs/invoice-63"
+}

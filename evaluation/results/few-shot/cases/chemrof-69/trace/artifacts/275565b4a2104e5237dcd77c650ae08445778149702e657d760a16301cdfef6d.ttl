@@ -1,0 +1,15 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/subatomic_particle_type> ?val .
+    } GROUP BY $this
+    HAVING(?cnt > 1)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/subatomic_particle_type> ?val .
+    FILTER NOT EXISTS {
+      ?val <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/chemrof/SubatomicParticleEnum> .
+    }
+  }
+}

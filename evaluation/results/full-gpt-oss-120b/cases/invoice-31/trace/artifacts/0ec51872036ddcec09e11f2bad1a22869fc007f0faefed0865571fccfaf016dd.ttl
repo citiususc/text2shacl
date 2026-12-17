@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role a <https://purl.org/edifact/ontology#SupplierRole> .
+  {
+    SELECT $this (COUNT(DISTINCT ?city) AS ?cityCount) WHERE {
+      $this <https://purl.org/edifact/ontology#hasCity> ?city .
+    } GROUP BY $this
+    HAVING (?cityCount != 1)
+  }
+}

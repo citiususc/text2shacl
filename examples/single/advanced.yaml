@@ -1,0 +1,189 @@
+# Text2SHACL run configuration v1: complete reference.
+# Every key appears with its default, except the example inputs, the configured target, the custom
+# SHACL-for-SHACL profile and FULL tracing. Input paths are relative to this file (output_dir: to the
+# working directory).
+#   text2shacl generate --config examples/single/advanced.yaml
+# Credentials (DATABRICKS_BASE_URL, DATABRICKS_TOKEN, HF_TOKEN) come from the process environment or a
+# local .env, never from this file. Each run writes every effective value to resolved_config.json.
+
+system:
+  name: full                    # the workflow: full, few_shot (needs demonstrations) or an ablation (docs/workflows.md)
+  context_rounds:               # Ontology Context expansion rounds per stage, 0..5
+    grounding: 2                # Semantic Grounder
+    direct: 1                   # Direct SPARQL Synthesizer
+    critic: 1                   # Critic
+  recovery:
+    # Correction attempts per constraint after its first artifact (Validator/Critic findings,
+    # SHACL-for-SHACL failures); 0 disables recovery. Not provider retries, not context rounds.
+    max_retries: 5
+  # automatic: never waits for a person; open Reviews are part of the final result.
+  # hitl: may suspend with one bounded question (target choice, missing term or value, ambiguous reading, final
+  #   review; docs/hitl.md): no result, interaction_request.json, exit code 3; continue with
+  #   `text2shacl resume`. full workflow only; not with a combined batch.
+  interaction_mode: automatic
+  # How much admitted semantic uncertainty needs a person, 0.0..1.0. 1.0: every admitted uncertainty is a
+  # Review. 0.0: admissible issues become recorded Assumptions; NOT_ASSUMABLE issues stay Reviews.
+  # A Review is a recorded result, not a suspension; it never makes an inadmissible reading valid.
+  review_sensitivity: 1.0
+
+input:
+  batch: false                  # true: items come from constraints_file (see examples/batch)
+  batch_mode: null              # independent | combined; only with batch: true
+  constraints_file: null        # JSONL; only with batch: true
+  # Each input is given inline or as a file. If both are given the inline value wins and the shadowed
+  # file is recorded (path, and SHA-256 when it exists) in resolved_config.json and manifest.json.
+  constraint: null
+  constraint_file: ../data/requirement.txt
+  ontology: null                # inline content is read as Turtle
+  ontology_file: ../data/library.ttl    # syntax inferred from the file name
+  # Optional domain description: it informs interpretation, never authorizes terms absent from the ontology.
+  domain_context: null
+  domain_context_file: ../data/domain-context.md
+  # Optional authoring guidance (any language): how meanings are implemented and how the document is
+  # organized, never what they mean. Without it the packaged Default SHACL Generation Guidance is used as
+  # is (one NodeShape per target, named PropertyShapes); with it, one guidance_resolver call merges both
+  # and the user's instructions win.
+  shacl_generation_guidance: null
+  shacl_generation_guidance_file: ../data/generation-guidance.md
+  # Values the requirement refers to but the ontology does not hold.
+  # value (required); rdf_term_kind: IRI | LITERAL | AMBIGUOUS (default AMBIGUOUS);
+  # datatype: an XSD IRI (string, integer, decimal, boolean, date, dateTime), implies a literal.
+  supplementary_values: []
+  #  - {value: "Active", rdf_term_kind: LITERAL, datatype: "http://www.w3.org/2001/XMLSchema#string"}
+  # Explicit answers given before generation, each with exactly one selector (mention_text | phrase |
+  # gap_id) and an optional constraint_id. kind and answer fields:
+  #   TERM: iri, role (property | class | individual), external (optional bool)
+  #   VALUE: lexical_form, datatype     DATATYPE: datatype     DIRECTION: direction (forward | inverse)
+  # Two different answers to the same question are refused.
+  semantic_clarifications: []
+  #  - {kind: TERM, selector: {mention_text: "author"}, answer: {iri: "http://example.org/smoke/library#hasAuthor", role: property}}
+
+target:
+  # Optional. When given it is validated before any model call and is authoritative (no agent replaces
+  # it); otherwise the Ontology Target Selector chooses the focus among the linked class terms.
+  iri: http://example.org/smoke/library#Book
+  type: class                   # class | node | subjects_of | objects_of (sh:targetClass, ...); required with iri
+  property:
+    # Optional ontology property anchoring the requirement, not necessarily the final SHACL path
+    # (inverse, sequence or alternative paths remain possible).
+    iri: null
+    type: null                  # object_property | datatype_property | annotation_property | property; null: derived
+
+generation:
+  # Namespace and prefix of generated shapes. Defaults: urn:text2shacl:generated-shapes: (never derived
+  # from the ontology) and an existing prefix already bound to that namespace, else shape (then shape2,
+  # shape3, ... if taken). The ontology's own prefixes are used for its vocabulary.
+  shape_namespace: null
+  shape_prefix: null
+  prefixes: {}                  # extra prefixes, e.g. {ex: "https://example.org/"}
+
+inference:
+  backend: databricks           # databricks | hugging_face (required)
+  model: gpt-oss-120b           # required
+  temperature: 0.0
+  # Default 3000 per call, except critic_cases and document_composer (5000). Setting it here applies it
+  # to every role without its own value, those two included.
+  # max_new_tokens: 3000
+  # How each request's messages are shaped for the model's chat template (docs/configuration.md, Chat template profiles):
+  #   auto           the verified profile of this backend and model, else multi_system (default)
+  #   multi_system   the messages exactly as built (several system messages allowed)
+  #   single_system  the system messages at the start merged into one (texts joined by a blank line)
+  chat_template_profile: auto
+  timeouts:
+    connect_seconds: 60         # provider connection
+    read_seconds: 1800          # HTTP read/write
+    model_seconds: 1800         # longest duration of one logical model request
+  retries:                      # technical provider retries (connection errors, timeouts, 429, 5xx)
+    max_retries: 3              # 0 disables them; they never correct model output
+    initial_delay_seconds: 1.0
+    backoff_multiplier: 2.0
+    max_delay_seconds: 30.0
+    respect_retry_after: true   # wait as long as the provider's Retry-After asks
+    jitter_fraction: 0.0        # 0..1 random spread of each delay
+    coordinate_cooldown: false  # true: a 429 cooldown is shared by every process of the same host and model
+  # Preventive rate limit: one global quota shared by every role and every process of the same scope
+  # (databricks only). Off by default; with enabled: true at least one limit is required.
+  rate_limit:
+    enabled: false
+    scope: null                 # quota key; null: backend + host + model
+    output_tokens_per_minute: null
+    input_tokens_per_minute: null
+    requests_per_minute: null
+    requests_per_second: null
+    safety_fraction: 0.9        # share of each limit actually used
+    max_wait_seconds: 600.0     # longest local wait before an attempt fails
+    lock_timeout_seconds: 5.0
+    state_dir: null             # shared ledger; null: $TEXT2SHACL_PROVIDER_STATE_DIR or ~/.cache/text2shacl
+    on_state_error: fail        # fail | local (continue with a per-process ledger)
+  # Per-role overrides of backend, model, temperature, max_new_tokens, model_timeout_seconds, retries
+  # (field by field) and chat_template_profile; everything else is inherited. A role that changes backend must also
+  # give a model. With auto, a role's profile follows its own effective backend and model.
+  # The 9 roles built for every run:
+  agents:
+    decomposer: {}
+    ontology_mention_extractor: {}
+    ontology_linker: {}
+    ontology_target_selector: {}  # no call when the target is configured
+    grounder: {}
+    direct_synthesizer: {}
+    critic_cases: {}            # default max_new_tokens 5000
+    critic_review: {}
+    corrector: {}
+    # The 4 roles built only when a run needs them:
+    review_agent: {}            # presents each admitted Review (decides nothing)
+    guidance_resolver: {}       # only with user generation guidance
+    planner: {}                 # route preference, only with planning guidance
+    document_composer: {}       # default max_new_tokens 5000
+    #  grounder: {model: other-model, temperature: 0.1, max_new_tokens: 6000, model_timeout_seconds: 2400,
+    #             retries: {max_retries: 5}}
+
+ontology_linker:
+  # Links each mention to ontology terms (exact, lexical and semantic candidates, then the Linker's
+  # decision). Only linked and configured terms may be used downstream.
+  semantic:
+    enabled: true               # false: exact + lexical only (an ablation)
+    source: vector_index        # vector_index: the ontology's persistent index | in_run (needs in_run below)
+    # in_run: {backend: databricks, model: <embedding model>, limit: 5, min_score: 0.5,
+    #          timeout_seconds: 3600, retries: {}}
+  hybrid:                       # linker-hybrid/2: exact, lexical and semantic rankings fused by RRF
+    candidate_limit: 10         # non-exact candidates per mention; exact matches are always kept
+    depth: 50                   # depth read from each ranking (>= candidate_limit)
+    rrf_k: 0
+    vector_fusion: flat         # flat | grouped | max
+  non_hybrid_lexical:           # lexical retention when the hybrid policy does not run (semantic off,
+    limit: 5                    # TEXT2SHACL_ONTOLOGY_EMBEDDINGS=off or in_run); normalized Levenshtein
+    min_score: 0.0
+  ontology_context:             # the Linker may ask Ontology Context (describe/compare) once per decision
+    enabled: true
+    record_evidence: true       # false: context still informs the decision but creates no evidence record
+
+# Ontology Context for the agents after the Linker (Semantic Grounder, synthesizers, Critic, Corrector),
+# one on-demand request per decision within system.context_rounds. Separate from the Linker's own switch.
+ontology_context:
+  enabled: true
+  record_evidence: true
+
+# Execution budgets, null = unlimited, 0 = none. model_calls counts logical model calls (provider retries
+# are physical attempts of the same call); context_calls counts Ontology Context requests. run: the whole
+# run; constraint: each constraint. An exhausted budget stops with budget_exhausted. The service's daily
+# budget is configured separately (examples/service).
+budgets:
+  run: {model_calls: null, context_calls: null}
+  constraint: {model_calls: null, context_calls: null}
+
+validation:
+  # Packaged generic SHACL-for-SHACL profile; the internal structural checks always run.
+  generic_shacl_for_shacl: true
+  # Extra SHACL-for-SHACL profiles: validation only, never generation guidance.
+  custom_shacl_for_shacl:
+    - ../data/project-rules.ttl
+
+tracing:
+  # OFF -> minimal records, SUMMARY (default) -> standard, FULL -> full records and per-attempt trace.
+  mode: FULL
+  # Store exact prompts and replies (model_io); only with FULL. The benchmark profile enables it.
+  capture_model_io: false
+
+output:
+  run_id: null                  # null: a new id per run; a non-empty run directory is refused, never overwritten
+  output_dir: null              # null: ./runs/<run_id>/ (relative to the working directory)

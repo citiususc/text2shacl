@@ -1,0 +1,542 @@
+metadata:
+  name: Ontology Context retrieval profiles
+  version: '1.0'
+  default_depth: 1
+  hierarchy_default_depth: 2
+  principle: Retrieve a small semantically relevant ontology subgraph. Graph evidence has priority over vector similarity.
+  domain_specificity: Only standard RDF/RDFS/OWL/SKOS/SHACL/GeoSPARQL/OWL-Time predicates are declared statically. Domain
+    Context is interpretive context for the agents that read the requirement (Decomposer, Grounder, Direct SPARQL Synthesizer,
+    Critic, Corrector, HITL Draft Fallback); it never adds predicates, terms or authority to retrieval. The
+    APPLY_DOMAIN_CONTEXT_* strategies below are declared names without an implementation; expansion reports them as
+    unsupported and retrieves nothing for them.
+  annotations_default:
+  - rdfs:label
+  - rdfs:comment
+  - skos:prefLabel
+  - skos:altLabel
+  - skos:definition
+  - skos:scopeNote
+  annotations_excluded_by_default:
+  - dcterms:created
+  - dcterms:modified
+  - owl:versionInfo
+context_profiles:
+  PROPERTY_BASIC:
+    start_from:
+    - targetProperty
+    edges:
+    - predicate: rdfs:domain
+      direction: out
+      max_depth: 1
+      priority: high
+    - predicate: rdfs:range
+      direction: out
+      max_depth: 1
+      priority: high
+    - predicate: rdfs:subPropertyOf
+      direction: both
+      max_depth: 2
+      priority: medium
+    - predicate: owl:equivalentProperty
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: owl:inverseOf
+      direction: both
+      max_depth: 1
+      priority: medium
+    strategies:
+    - RESOLVE_DOMAIN_RANGE_EXPRESSIONS
+    special_handlers:
+    - OWL_UNION
+    - OWL_INTERSECTION
+    - OWL_RESTRICTION
+    - RDF_LIST
+    include_annotations: true
+  CLASS_HIERARCHY:
+    start_from:
+    - targetClass
+    - rangeClasses
+    - mentionedClasses
+    edges:
+    - predicate: rdfs:subClassOf
+      direction: both
+      max_depth: 2
+      priority: high
+    - predicate: owl:equivalentClass
+      direction: both
+      max_depth: 1
+      priority: high
+    - predicate: owl:disjointWith
+      direction: both
+      max_depth: 1
+      priority: medium
+    strategies:
+    - RESOLVE_CLASS_EXPRESSIONS
+    special_handlers:
+    - OWL_UNION
+    - OWL_INTERSECTION
+    - OWL_COMPLEMENT
+    - OWL_ONE_OF
+    - OWL_RESTRICTION
+    - RDF_LIST
+    include_annotations: true
+  PROPERTY_HIERARCHY:
+    start_from:
+    - targetProperty
+    - mentionedProperties
+    edges:
+    - predicate: rdfs:subPropertyOf
+      direction: both
+      max_depth: 2
+      priority: high
+    - predicate: owl:equivalentProperty
+      direction: both
+      max_depth: 1
+      priority: high
+    - predicate: owl:inverseOf
+      direction: both
+      max_depth: 1
+      priority: high
+    include_annotations: true
+  DATATYPE_CONTEXT:
+    start_from:
+    - targetProperty
+    - rangeDatatypes
+    edges:
+    - predicate: rdfs:range
+      direction: out
+      max_depth: 1
+      priority: critical
+    - predicate: owl:equivalentClass
+      direction: both
+      max_depth: 1
+      priority: low
+    strategies:
+    - RESOLVE_DATATYPE_EXPRESSIONS
+    special_handlers:
+    - OWL_DATATYPE_RESTRICTION
+    - OWL_ONE_OF
+    - RDF_LIST
+    include_annotations: true
+  VALUE_SET_CONTEXT:
+    start_from:
+    - targetProperty
+    - rangeClasses
+    - mentionedValues
+    edges:
+    - predicate: owl:oneOf
+      direction: out
+      max_depth: 1
+      priority: high
+    strategies:
+    - RESOLVE_ENUMERATED_VALUE_SETS
+    special_handlers:
+    - OWL_ONE_OF
+    - RDF_LIST
+    include_annotations: true
+  VOCABULARY_CONTEXT:
+    start_from:
+    - targetProperty
+    - rangeClasses
+    - mentionedVocabularyEntities
+    edges:
+    - predicate: rdfs:range
+      direction: out
+      max_depth: 1
+      priority: high
+    - predicate: skos:inScheme
+      direction: both
+      max_depth: 1
+      priority: critical
+    - predicate: skos:topConceptOf
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: skos:hasTopConcept
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: skos:broader
+      direction: both
+      max_depth: 2
+      priority: medium
+    - predicate: skos:narrower
+      direction: both
+      max_depth: 2
+      priority: medium
+    - predicate: skos:member
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: skos:memberList
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: owl:oneOf
+      direction: out
+      max_depth: 1
+      priority: high
+    strategies:
+    - DISCOVER_CONTROLLED_VOCABULARY_LINKS
+    - APPLY_DOMAIN_CONTEXT_VOCABULARY_HINTS
+    special_handlers:
+    - OWL_ONE_OF
+    - RDF_LIST
+    include_annotations: true
+  RELATED_PROPERTIES:
+    start_from:
+    - targetClass
+    - targetProperty
+    - mentionedProperties
+    edges:
+    - predicate: rdfs:subPropertyOf
+      direction: both
+      max_depth: 2
+      priority: medium
+    - predicate: owl:equivalentProperty
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: owl:inverseOf
+      direction: both
+      max_depth: 1
+      priority: medium
+    strategies:
+    - PROPERTIES_WITH_COMPATIBLE_DOMAIN
+    - RESOLVE_MENTIONED_RELATED_PROPERTIES
+    include_annotations: true
+  CLASS_PROPERTIES:
+    start_from:
+    - targetClass
+    edges:
+    - predicate: rdfs:subClassOf
+      direction: both
+      max_depth: 2
+      priority: medium
+    strategies:
+    - PROPERTIES_WITH_COMPATIBLE_DOMAIN
+    - INHERITED_CLASS_PROPERTIES
+    special_handlers:
+    - OWL_UNION
+    - OWL_INTERSECTION
+    - OWL_RESTRICTION
+    - RDF_LIST
+    include_annotations: true
+  OWL_RESTRICTIONS:
+    start_from:
+    - targetClass
+    - targetProperty
+    - rangeClasses
+    edges:
+    - predicate: rdfs:subClassOf
+      direction: out
+      max_depth: 2
+      priority: high
+    - predicate: owl:equivalentClass
+      direction: both
+      max_depth: 1
+      priority: medium
+    strategies:
+    - FIND_RESTRICTIONS_ON_TARGET_PROPERTY
+    special_handlers:
+    - OWL_RESTRICTION
+    - OWL_UNION
+    - OWL_INTERSECTION
+    - OWL_COMPLEMENT
+    - OWL_ONE_OF
+    - OWL_DATATYPE_RESTRICTION
+    - RDF_LIST
+    include_annotations: true
+  PATH_CONTEXT:
+    start_from:
+    - targetProperty
+    - mentionedProperties
+    - mentionedPaths
+    edges:
+    - predicate: owl:inverseOf
+      direction: both
+      max_depth: 1
+      priority: high
+    - predicate: rdfs:subPropertyOf
+      direction: both
+      max_depth: 2
+      priority: medium
+    strategies:
+    - RESOLVE_PROPERTY_PATH
+    - EXPAND_PATH_SCHEMA_CONTEXT
+    special_handlers:
+    - SHACL_PROPERTY_PATH
+    - RDF_LIST
+    include_annotations: true
+  GRAPH_NEIGHBORHOOD:
+    start_from:
+    - targetClass
+    - targetProperty
+    - mentionedEntities
+    edges:
+    - predicate: rdfs:domain
+      direction: out
+      max_depth: 1
+      priority: high
+    - predicate: rdfs:range
+      direction: out
+      max_depth: 1
+      priority: high
+    - predicate: rdfs:subClassOf
+      direction: both
+      max_depth: 2
+      priority: medium
+    - predicate: rdfs:subPropertyOf
+      direction: both
+      max_depth: 2
+      priority: medium
+    - predicate: owl:equivalentClass
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: owl:equivalentProperty
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: owl:inverseOf
+      direction: both
+      max_depth: 1
+      priority: medium
+    strategies:
+    - FOLLOW_ONLY_CONSTRAINT_RELEVANT_ENTITIES
+    - APPLY_DOMAIN_CONTEXT_GRAPH_HINTS
+    special_handlers:
+    - OWL_UNION
+    - OWL_INTERSECTION
+    - OWL_COMPLEMENT
+    - OWL_ONE_OF
+    - OWL_RESTRICTION
+    - RDF_LIST
+    include_annotations: true
+  LIST_CONTEXT:
+    start_from:
+    - targetProperty
+    - rangeClasses
+    edges:
+    - predicate: rdf:first
+      direction: out
+      max_depth: 1
+      priority: high
+    - predicate: rdf:rest
+      direction: out
+      max_depth: 2
+      priority: high
+    - predicate: owl:oneOf
+      direction: out
+      max_depth: 1
+      priority: medium
+    strategies:
+    - DETECT_RDF_LIST_MODELING
+    special_handlers:
+    - RDF_LIST
+    - OWL_ONE_OF
+    include_annotations: true
+  ONTOLOGY_SCHEMA_CONTEXT:
+    start_from:
+    - targetClass
+    - targetProperty
+    - mentionedEntities
+    edges:
+    - predicate: rdf:type
+      direction: out
+      max_depth: 1
+      priority: critical
+    - predicate: rdfs:subClassOf
+      direction: both
+      max_depth: 2
+      priority: high
+    - predicate: rdfs:subPropertyOf
+      direction: both
+      max_depth: 2
+      priority: high
+    - predicate: owl:equivalentClass
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: owl:equivalentProperty
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: owl:deprecated
+      direction: out
+      max_depth: 1
+      priority: high
+    strategies:
+    - CHECK_TERM_DECLARATION
+    - DISCOVER_REPLACEMENT_HINTS
+    - APPLY_DOMAIN_CONTEXT_SCHEMA_HINTS
+    include_annotations: true
+  SPATIAL_CONTEXT:
+    start_from:
+    - targetProperty
+    - mentionedProperties
+    - rangeClasses
+    edges:
+    - predicate: geo:hasGeometry
+      direction: both
+      max_depth: 1
+      priority: high
+    - predicate: geo:asWKT
+      direction: both
+      max_depth: 1
+      priority: high
+    - predicate: geo:asGML
+      direction: both
+      max_depth: 1
+      priority: medium
+    strategies:
+    - DISCOVER_GEOMETRY_PROPERTIES
+    - APPLY_DOMAIN_CONTEXT_SPATIAL_HINTS
+    include_annotations: true
+  TEMPORAL_CONTEXT:
+    start_from:
+    - targetProperty
+    - mentionedProperties
+    - rangeClasses
+    edges:
+    - predicate: time:hasBeginning
+      direction: both
+      max_depth: 1
+      priority: high
+    - predicate: time:hasEnd
+      direction: both
+      max_depth: 1
+      priority: high
+    - predicate: time:before
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: time:after
+      direction: both
+      max_depth: 1
+      priority: medium
+    - predicate: time:inside
+      direction: both
+      max_depth: 1
+      priority: medium
+    strategies:
+    - DISCOVER_TEMPORAL_PROPERTIES
+    - APPLY_DOMAIN_CONTEXT_TEMPORAL_HINTS
+    include_annotations: true
+  REIFICATION_CONTEXT:
+    start_from:
+    - targetProperty
+    - mentionedEntities
+    edges: []
+    strategies:
+    - DISCOVER_REIFICATION_MODEL
+    - APPLY_DOMAIN_CONTEXT_REIFICATION_HINTS
+    special_handlers:
+    - RDF_REIFICATION
+    - RDF_STAR_REIFICATION
+    include_annotations: true
+special_handlers:
+  RDF_LIST:
+    description: Traverse and normalize RDF collections represented with rdf:first/rdf:rest until rdf:nil.
+    triggers:
+    - rdf:first
+    - rdf:rest
+  OWL_UNION:
+    description: Interpret owl:unionOf class expressions as a union of normalized member class expressions.
+    triggers:
+    - owl:unionOf
+    depends_on:
+    - RDF_LIST
+  OWL_INTERSECTION:
+    description: Interpret owl:intersectionOf class expressions as an intersection of normalized member class expressions.
+    triggers:
+    - owl:intersectionOf
+    depends_on:
+    - RDF_LIST
+  OWL_COMPLEMENT:
+    description: Interpret owl:complementOf class expressions.
+    triggers:
+    - owl:complementOf
+  OWL_ONE_OF:
+    description: Interpret owl:oneOf enumerations and return the listed values/classes.
+    triggers:
+    - owl:oneOf
+    depends_on:
+    - RDF_LIST
+  OWL_RESTRICTION:
+    description: Interpret owl:Restriction structures, including onProperty, value restrictions and cardinality restrictions.
+    triggers:
+    - owl:onProperty
+    - owl:someValuesFrom
+    - owl:allValuesFrom
+    - owl:hasValue
+    - owl:minCardinality
+    - owl:maxCardinality
+    - owl:cardinality
+    - owl:minQualifiedCardinality
+    - owl:maxQualifiedCardinality
+    - owl:qualifiedCardinality
+    - owl:onClass
+    - owl:onDataRange
+  OWL_DATATYPE_RESTRICTION:
+    description: Interpret OWL datatype restrictions represented by owl:onDatatype and owl:withRestrictions.
+    triggers:
+    - owl:onDatatype
+    - owl:withRestrictions
+    depends_on:
+    - RDF_LIST
+  SHACL_PROPERTY_PATH:
+    description: Normalize SHACL property paths including alternative, inverse, sequence, zero-or-more, one-or-more and zero-or-one
+      paths.
+    triggers:
+    - sh:alternativePath
+    - sh:inversePath
+    - sh:zeroOrMorePath
+    - sh:oneOrMorePath
+    - sh:zeroOrOnePath
+    depends_on:
+    - RDF_LIST
+  RDF_REIFICATION:
+    description: Interpret classic RDF reification patterns using rdf:subject, rdf:predicate and rdf:object.
+    triggers:
+    - rdf:subject
+    - rdf:predicate
+    - rdf:object
+  RDF_STAR_REIFICATION:
+    description: Interpret RDF 1.2/RDF-star style statement reification when supported by the RDF stack.
+    triggers: []
+context_needs:
+  PROPERTY_SCHEMA:
+    description: "Structure of a property: domain, range, hierarchy, equivalences and relevant restrictions."
+    profiles:
+    - PROPERTY_BASIC
+  CLASS_HIERARCHY:
+    description: "Superclasses, subclasses, equivalent classes and other class relations."
+    profiles:
+    - CLASS_HIERARCHY
+  DATATYPE_CONTEXT:
+    description: "The datatype or range of a value and the definition or restrictions of that datatype."
+    profiles:
+    - DATATYPE_CONTEXT
+  VALUE_SET:
+    description: "Sets or enumerations of values defined by the ontology."
+    profiles:
+    - VALUE_SET_CONTEXT
+  RELATED_PROPERTIES:
+    description: "Properties semantically or structurally related to the given entities."
+    profiles:
+    - RELATED_PROPERTIES
+  PATH_CONTEXT:
+    description: "The links needed to walk from one entity to another, including inverse and intermediate properties."
+    profiles:
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+  SCHEMA_STATUS:
+    description: "Whether a term is declared, its type and whether it is deprecated."
+    profiles:
+    - ONTOLOGY_SCHEMA_CONTEXT
+  GRAPH_NEIGHBORHOOD:
+    description: "General structural context, used only when no more specific need describes what is missing."
+    profiles:
+    - GRAPH_NEIGHBORHOOD

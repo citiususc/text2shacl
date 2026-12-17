@@ -1,0 +1,86 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Within this structure, you may include at most one InChI atom connections sublayer."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This sublayer must be formatted as a text string starting with the letter 'c', and it is used to describe the bond connections between sequentially numbered non-hydrogen atoms in the chemical formula."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement demands that two identical values for the property chemrof:inchi_hydrogen_connections_sublayer cause a violation (i.e., duplicates must be counted). SHACL Core's cardinality constraints (sh:maxCount) use set semantics and do not count duplicate literal values, and there is no SHACL…",
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Furthermore, you may provide up to one InChI hydrogen connections sublayer."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This must also be a text string, strictly beginning with the letter 'h', which details the exact number of hydrogen atoms connected to each of the previously defined heavy atoms."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-28",
+  "review_reasons": [],
+  "review_required": true,
+  "run_id": "without-semantic-ir--chemrof-28",
+  "scope": "single",
+  "shape": {
+    "bytes": 1893,
+    "path": "shapes.ttl",
+    "sha256": "520bcd2a6a169023fc093a5d7c3c7de00b8ac7104f52ee5579ad0cd0f132e987"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

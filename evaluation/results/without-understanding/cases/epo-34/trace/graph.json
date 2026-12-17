@@ -1,0 +1,639 @@
+{
+  "agents": [
+    {
+      "actions": [
+        "DECOMPOSE"
+      ],
+      "agent_id": "requirement_decomposer",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Whole Requirement Unit",
+      "implementation": "WholeRequirementAgent",
+      "technical_nodes": [
+        "decompose"
+      ]
+    },
+    {
+      "actions": [
+        "EXPAND_CONTEXT"
+      ],
+      "agent_id": "ontology_context",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Ontology Context",
+      "implementation": "OntologyContextAgent",
+      "technical_nodes": [
+        "expand_critic_context"
+      ]
+    },
+    {
+      "actions": [
+        "VALIDATE",
+        "REVALIDATE_CORRECTED"
+      ],
+      "agent_id": "constraint_validator",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Constraint Validator",
+      "implementation": "ConstraintValidatorAgent",
+      "technical_nodes": [
+        "validate",
+        "revalidate_corrected"
+      ]
+    },
+    {
+      "actions": [
+        "CRITIQUE",
+        "FROZEN_REEVALUATION",
+        "SEMANTIC_REREVIEW"
+      ],
+      "agent_id": "constraint_critic",
+      "agent_type": "LLM",
+      "display_name": "Constraint Critic",
+      "implementation": "ConstraintCriticAgent",
+      "technical_nodes": [
+        "criticise",
+        "reevaluate_corrected_critiques"
+      ]
+    },
+    {
+      "actions": [
+        "CORRECT"
+      ],
+      "agent_id": "corrector",
+      "agent_type": "LLM",
+      "display_name": "IR-free Corrector",
+      "implementation": "IrFreeCorrectorAgent",
+      "technical_nodes": [
+        "correct"
+      ]
+    },
+    {
+      "actions": [
+        "INTEGRATE"
+      ],
+      "agent_id": "integrator",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Integrator",
+      "implementation": "IntegratorAgent",
+      "technical_nodes": [
+        "integrate"
+      ]
+    },
+    {
+      "actions": [
+        "SERIALIZE"
+      ],
+      "agent_id": "serializer",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Serializer",
+      "implementation": "SerializerAgent",
+      "technical_nodes": [
+        "serialize"
+      ]
+    },
+    {
+      "actions": [
+        "VALIDATE_DOCUMENT"
+      ],
+      "agent_id": "final_document_validator",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Final Document Validator",
+      "implementation": "FinalDocumentValidatorAgent",
+      "technical_nodes": [
+        "validate_document"
+      ]
+    },
+    {
+      "actions": [
+        "HITL_DRAFT_FALLBACK"
+      ],
+      "agent_id": "hitl_draft_fallback",
+      "agent_type": "LLM",
+      "display_name": "HITL Draft Fallback",
+      "implementation": "HitlDraftFallbackAgent",
+      "technical_nodes": [
+        "hitl_draft_fallback"
+      ]
+    },
+    {
+      "actions": [
+        "GENERATE_WITHOUT_IR"
+      ],
+      "agent_id": "ir_free_generator",
+      "agent_type": "LLM",
+      "display_name": "IR-free Generator",
+      "implementation": "IrFreeGeneratorAgent",
+      "technical_nodes": [
+        "generate_ir_free"
+      ]
+    },
+    {
+      "actions": [
+        "RETRIEVE_REQUIREMENT_CONTEXT"
+      ],
+      "agent_id": "requirement_retrieval",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Requirement Retrieval",
+      "implementation": "requirement_context",
+      "technical_nodes": [
+        "retrieve_requirement_context"
+      ]
+    }
+  ],
+  "display_name": "Text2SHACL w/o Understanding",
+  "edges": [
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "requirement_decomposer",
+      "target": "requirement_retrieval",
+      "technical_edges": [
+        [
+          "decompose",
+          "retrieve_requirement_context"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": true,
+      "source": "ontology_context",
+      "target": "constraint_critic",
+      "technical_edges": [
+        [
+          "expand_critic_context",
+          "criticise"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "ontology_context",
+      "target": "corrector",
+      "technical_edges": [
+        [
+          "expand_critic_context",
+          "correct"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "constraint_validator",
+      "target": "constraint_critic",
+      "technical_edges": [
+        [
+          "revalidate_corrected",
+          "reevaluate_corrected_critiques"
+        ],
+        [
+          "validate",
+          "criticise"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": true,
+      "source": "constraint_critic",
+      "target": "ontology_context",
+      "technical_edges": [
+        [
+          "criticise",
+          "expand_critic_context"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "constraint_critic",
+      "target": "corrector",
+      "technical_edges": [
+        [
+          "criticise",
+          "correct"
+        ],
+        [
+          "reevaluate_corrected_critiques",
+          "correct"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "constraint_critic",
+      "target": "integrator",
+      "technical_edges": [
+        [
+          "reevaluate_corrected_critiques",
+          "integrate"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "corrector",
+      "target": "constraint_validator",
+      "technical_edges": [
+        [
+          "correct",
+          "revalidate_corrected"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "integrator",
+      "target": "serializer",
+      "technical_edges": [
+        [
+          "integrate",
+          "serialize"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "serializer",
+      "target": "final_document_validator",
+      "technical_edges": [
+        [
+          "serialize",
+          "validate_document"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "final_document_validator",
+      "target": "corrector",
+      "technical_edges": [
+        [
+          "validate_document",
+          "correct"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "final_document_validator",
+      "target": "hitl_draft_fallback",
+      "technical_edges": [
+        [
+          "validate_document",
+          "hitl_draft_fallback"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "ir_free_generator",
+      "target": "constraint_validator",
+      "technical_edges": [
+        [
+          "generate_ir_free",
+          "validate"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "requirement_retrieval",
+      "target": "ir_free_generator",
+      "technical_edges": [
+        [
+          "retrieve_requirement_context",
+          "generate_ir_free"
+        ]
+      ]
+    }
+  ],
+  "entry_agents": [
+    "requirement_decomposer"
+  ],
+  "exit_agents": [
+    "requirement_decomposer",
+    "ontology_context",
+    "constraint_validator",
+    "constraint_critic",
+    "corrector",
+    "integrator",
+    "serializer",
+    "final_document_validator",
+    "hitl_draft_fallback",
+    "ir_free_generator",
+    "requirement_retrieval"
+  ],
+  "graph_schema_version": "1.0",
+  "system_id": "without_understanding",
+  "technical": {
+    "edges": [
+      {
+        "conditional": false,
+        "source": "__start__",
+        "target": "decompose"
+      },
+      {
+        "conditional": true,
+        "source": "correct",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "correct",
+        "target": "revalidate_corrected"
+      },
+      {
+        "conditional": true,
+        "source": "criticise",
+        "target": "correct"
+      },
+      {
+        "conditional": true,
+        "source": "criticise",
+        "target": "expand_critic_context"
+      },
+      {
+        "conditional": true,
+        "source": "criticise",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "decompose",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "decompose",
+        "target": "retrieve_requirement_context"
+      },
+      {
+        "conditional": true,
+        "source": "expand_critic_context",
+        "target": "correct"
+      },
+      {
+        "conditional": true,
+        "source": "expand_critic_context",
+        "target": "criticise"
+      },
+      {
+        "conditional": true,
+        "source": "expand_critic_context",
+        "target": "finalize"
+      },
+      {
+        "conditional": false,
+        "source": "finalize",
+        "target": "__end__"
+      },
+      {
+        "conditional": true,
+        "source": "generate_ir_free",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "generate_ir_free",
+        "target": "validate"
+      },
+      {
+        "conditional": true,
+        "source": "hitl_draft_fallback",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "integrate",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "integrate",
+        "target": "serialize"
+      },
+      {
+        "conditional": true,
+        "source": "reevaluate_corrected_critiques",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "reevaluate_corrected_critiques",
+        "target": "validate_profiles"
+      },
+      {
+        "conditional": true,
+        "source": "retrieve_requirement_context",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "retrieve_requirement_context",
+        "target": "generate_ir_free"
+      },
+      {
+        "conditional": true,
+        "source": "revalidate_corrected",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "revalidate_corrected",
+        "target": "reevaluate_corrected_critiques"
+      },
+      {
+        "conditional": true,
+        "source": "serialize",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "serialize",
+        "target": "validate_document"
+      },
+      {
+        "conditional": true,
+        "source": "validate",
+        "target": "criticise"
+      },
+      {
+        "conditional": true,
+        "source": "validate",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document",
+        "target": "validate_document_profiles"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document_profiles",
+        "target": "correct"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document_profiles",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document_profiles",
+        "target": "hitl_draft_fallback"
+      },
+      {
+        "conditional": true,
+        "source": "validate_profiles",
+        "target": "correct"
+      },
+      {
+        "conditional": true,
+        "source": "validate_profiles",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "validate_profiles",
+        "target": "integrate"
+      }
+    ],
+    "end": "__end__",
+    "nodes": [
+      {
+        "action": "DECOMPOSE",
+        "agent_id": "requirement_decomposer",
+        "execution_kind": "GLOBAL_AGENT_CALL",
+        "id": "decompose",
+        "visual": true
+      },
+      {
+        "action": "VALIDATE",
+        "agent_id": "constraint_validator",
+        "execution_kind": "AGENT_CALL",
+        "id": "validate",
+        "visual": true
+      },
+      {
+        "action": "CRITIQUE",
+        "agent_id": "constraint_critic",
+        "execution_kind": "AGENT_CALL",
+        "id": "criticise",
+        "visual": true
+      },
+      {
+        "action": "CORRECT",
+        "agent_id": "corrector",
+        "execution_kind": "AGENT_CALL",
+        "id": "correct",
+        "visual": true
+      },
+      {
+        "action": "REVALIDATE_CORRECTED",
+        "agent_id": "constraint_validator",
+        "execution_kind": "AGENT_CALL",
+        "id": "revalidate_corrected",
+        "visual": true
+      },
+      {
+        "action": "FROZEN_REEVALUATION",
+        "agent_id": "constraint_critic",
+        "execution_kind": "DETERMINISTIC_REEVALUATION",
+        "id": "reevaluate_corrected_critiques",
+        "variants": [
+          {
+            "action": "SEMANTIC_REREVIEW",
+            "execution_kind": "AGENT_CALL"
+          }
+        ],
+        "visual": true
+      },
+      {
+        "action": "VALIDATE_PROFILES",
+        "agent_id": null,
+        "execution_kind": "SYSTEM",
+        "id": "validate_profiles",
+        "visual": false
+      },
+      {
+        "action": "INTEGRATE",
+        "agent_id": "integrator",
+        "execution_kind": "GLOBAL_AGENT_CALL",
+        "id": "integrate",
+        "visual": true
+      },
+      {
+        "action": "SERIALIZE",
+        "agent_id": "serializer",
+        "execution_kind": "GLOBAL_AGENT_CALL",
+        "id": "serialize",
+        "visual": true
+      },
+      {
+        "action": "VALIDATE_DOCUMENT",
+        "agent_id": "final_document_validator",
+        "execution_kind": "GLOBAL_AGENT_CALL",
+        "id": "validate_document",
+        "visual": true
+      },
+      {
+        "action": "VALIDATE_DOCUMENT_PROFILES",
+        "agent_id": null,
+        "execution_kind": "SYSTEM",
+        "id": "validate_document_profiles",
+        "visual": false
+      },
+      {
+        "action": "HITL_DRAFT_FALLBACK",
+        "agent_id": "hitl_draft_fallback",
+        "execution_kind": "AGENT_CALL",
+        "id": "hitl_draft_fallback",
+        "visual": true
+      },
+      {
+        "action": "FINALIZE",
+        "agent_id": null,
+        "execution_kind": "SYSTEM",
+        "id": "finalize",
+        "visual": false
+      },
+      {
+        "action": "EXPAND_CONTEXT",
+        "agent_id": "ontology_context",
+        "execution_kind": "CONTEXT_EXPANSION",
+        "id": "expand_critic_context",
+        "visual": true
+      },
+      {
+        "action": "GENERATE_WITHOUT_IR",
+        "agent_id": "ir_free_generator",
+        "execution_kind": "AGENT_CALL",
+        "id": "generate_ir_free",
+        "visual": true
+      },
+      {
+        "action": "RETRIEVE_REQUIREMENT_CONTEXT",
+        "agent_id": "requirement_retrieval",
+        "execution_kind": "AGENT_CALL",
+        "id": "retrieve_requirement_context",
+        "visual": true
+      }
+    ],
+    "start": "__start__"
+  }
+}

@@ -1,0 +1,910 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "alternatives": [
+          "https://w3id.org/chemrof/property_of_atom",
+          "https://w3id.org/chemrof/description",
+          "https://w3id.org/chemrof/direction"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/reaction_type",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/id",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/IUPAC_name",
+          "mention_id": "C4.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C6:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C6",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/has_reaction_smiles_representation",
+          "mention_id": "C6.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C6:MISSING_TERM:C6.M1",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/IsomeraseReaction",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C4:VACUOUS_TARGET:these-include-a-string-representing-the-name-of-the-chemical-entity-such-as-nick-b87542043a4f",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When curating an isomerase reaction, defined as a reaction that converts a molecule from one isomer to another, the data model enforces a strict, closed schema where no unlisted properties are permitted other than standard system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every record must specify exactly one string-based identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Several optional attributes may be included, each limited to a maximum of one entry."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "These include a string representing the name of the chemical entity, such as nickel or carbon-16."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "NO_CONSTRAINT PERMISSION_ONLY: the constraint states no permission",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "These include a Proposed Reactions InChI representation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the datatype STRING: this constraint's own text ('These include a reaction SMILES representation.') does not state it; a datatype comes from the constraint itself, never from another clause of the requirement or an ontology range",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "These include a reaction SMILES representation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: unknown expression kind 'AND'",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record may capture kinetic data by specifying a single reaction rate and a single reaction rate coefficient, both of which must be recorded as floating-point numbers."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C8",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The reaction record may include a single type designation."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-37",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ac069dc1ccefb097604d23ed"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ac069dc1ccefb097604d23ed"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ac069dc1ccefb097604d23ed",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C2",
+          "text": "shape:req-bfad858b87f5-C2 a sh:NodeShape ;\n    sh:property shape:req-bfad858b87f5-C2-prop ;\n    sh:targetClass chemrof:IsomeraseReaction .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "af76c1813a494ef6116759a375a2e417ca610dc331f8972c768eb862fe652edc",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "af76c1813a494ef6116759a375a2e417ca610dc331f8972c768eb862fe652edc"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:0360d173dfd46b177ec47ebe"
+      ],
+      "comment": "chemrof:id was selected for \"string-based identifier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:0360d173dfd46b177ec47ebe"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:0360d173dfd46b177ec47ebe",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C2-prop",
+          "text": "shape:req-bfad858b87f5-C2 sh:property shape:req-bfad858b87f5-C2-prop .\nshape:req-bfad858b87f5-C2-prop a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path chemrof:id .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "af76c1813a494ef6116759a375a2e417ca610dc331f8972c768eb862fe652edc",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "af76c1813a494ef6116759a375a2e417ca610dc331f8972c768eb862fe652edc"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:de12e776e9eb2d827a1ed2c7"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft from model inference; it assumes 'has_rinchi_representation' matches 'Proposed Reactions InChI representation'—confirm this ontology mapping and whether the SPARQL filter correctly captures the intended value.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:de12e776e9eb2d827a1ed2c7"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:de12e776e9eb2d827a1ed2c7",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C5-sparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_rinchi_representation> ?v . FILTER(!isLiteral(?v) || !langMatches(lang(?v), \"\")) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": "b8eafbd727ded7471a8dc7fd0b92fe5002251902eeed89234aac362d1249774c",
+        "constraint_id": "C5",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b8eafbd727ded7471a8dc7fd0b92fe5002251902eeed89234aac362d1249774c"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:817bf9ab9cebe2a0f9927312"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft inferring the requirement from model data; it checks for non-string reaction SMILES, but you must confirm this matches the intent of 'These include a reaction SMILES representation.'",
+      "constraint_id": "C6",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:817bf9ab9cebe2a0f9927312"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:817bf9ab9cebe2a0f9927312",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C6-sparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_reaction_smiles_representation> ?value . FILTER (!isLiteral(?value) || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C6:1",
+      "source": {
+        "artifact_digest": "c80b8ff3c0277a7ab8440119a55d87cc13048d0133d163a2376c73ae6f3b6e55",
+        "constraint_id": "C6",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "c80b8ff3c0277a7ab8440119a55d87cc13048d0133d163a2376c73ae6f3b6e55"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:d0044fea278648637e15a35a"
+      ],
+      "comment": "chemrof:has_reaction_smiles_representation was selected for \"reaction SMILES representation\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C6",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d0044fea278648637e15a35a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d0044fea278648637e15a35a",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C6-sparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_reaction_smiles_representation> ?value . FILTER (!isLiteral(?value) || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C6:2",
+      "source": {
+        "artifact_digest": "c80b8ff3c0277a7ab8440119a55d87cc13048d0133d163a2376c73ae6f3b6e55",
+        "constraint_id": "C6",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "c80b8ff3c0277a7ab8440119a55d87cc13048d0133d163a2376c73ae6f3b6e55"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:b47dc8c6661513e27f907fd2"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft; it assumes kinetic data requires exactly one reaction rate and one coefficient as floats, but you must confirm this matches the requirement and that the SPARQL filter logic correctly enforces floating-point typing.",
+      "constraint_id": "C7",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b47dc8c6661513e27f907fd2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b47dc8c6661513e27f907fd2",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C7-sparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/reaction_rate> ?rate . FILTER(!isLiteral(?rate) || lang(?rate) != '' || !datatype(?rate) = <http://www.w3.org/2001/XMLSchema#float>) . ?this <https://w3id.org/chemrof/reaction_rate_coefficient> ?coeff . FILTER(!isLiteral(?coeff) || lang(?coeff) != '' || !datatype(?coeff) = <http://www.w3.org/2001/XMLSchema#float>) . FILTER(BOUND(?rate) && BOUND(?coeff)) . FILTER NOT EXISTS { ?this <https://w3id.org/chemrof/reaction_rate> ?rate1 . FILTER(?rate1 != ?rate) } . FILTER NOT EXISTS { ?this <https://w3id.org/chemrof/reaction_rate_coefficient> ?coeff1 . FILTER(?coeff1 != ?coeff) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C7:1",
+      "source": {
+        "artifact_digest": "f5a149a693d2bffcc1c447a61cf5c359dec48e77489b4b4dc1e77d372701e619",
+        "constraint_id": "C7",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "f5a149a693d2bffcc1c447a61cf5c359dec48e77489b4b4dc1e77d372701e619"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ac069dc1ccefb097604d23ed",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-bfad858b87f5-C2 a sh:NodeShape ;\n    sh:property shape:req-bfad858b87f5-C2-prop ;\n    sh:targetClass chemrof:IsomeraseReaction ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "af76c1813a494ef6116759a375a2e417ca610dc331f8972c768eb862fe652edc",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:0360d173dfd46b177ec47ebe",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-bfad858b87f5-C2-prop a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path chemrof:id ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C2-prop",
+            "path": "<https://w3id.org/chemrof/id>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/id"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "chemrof:id was selected for \"string-based identifier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "ad6c6eccb285af93d08e0217f36d789823835b672d8850d04e027e74a7291dc1",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "af76c1813a494ef6116759a375a2e417ca610dc331f8972c768eb862fe652edc",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "string-based identifier"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/id",
+          "label": "id"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:3",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/id",
+        "property",
+        "C2.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:de12e776e9eb2d827a1ed2c7",
+          "blank_shape": null,
+          "constraint_id": "C5",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_rinchi_representation> ?v . FILTER(!isLiteral(?v) || !langMatches(lang(?v), \"\")) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C5-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft from model inference; it assumes 'has_rinchi_representation' matches 'Proposed Reactions InChI representation'—confirm this ontology mapping and whether the SPARQL filter correctly captures the intended value.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "5fd0b91e16504d99a0d43a2f045970e4fe3731c673779cc707735bb64baaa14d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "b8eafbd727ded7471a8dc7fd0b92fe5002251902eeed89234aac362d1249774c",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C5:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C5",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:817bf9ab9cebe2a0f9927312",
+          "blank_shape": null,
+          "constraint_id": "C6",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_reaction_smiles_representation> ?value . FILTER (!isLiteral(?value) || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C6-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft inferring the requirement from model data; it checks for non-string reaction SMILES, but you must confirm this matches the intent of 'These include a reaction SMILES representation.'",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C6",
+      "fallback_reason": null,
+      "issue_key": "94e76d4ce181da1299c295650a99f5ed54778ed4bc3913da8b889314bf4dab61",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "c80b8ff3c0277a7ab8440119a55d87cc13048d0133d163a2376c73ae6f3b6e55",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C6:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C6",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d0044fea278648637e15a35a",
+          "blank_shape": null,
+          "constraint_id": "C6",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_reaction_smiles_representation> ?value . FILTER (!isLiteral(?value) || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C6-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/has_reaction_smiles_representation"
+          },
+          "token": {
+            "end": 97,
+            "line": 1,
+            "occurrence": 1,
+            "start": 36,
+            "text": "<https://w3id.org/chemrof/has_reaction_smiles_representation>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C6:1"
+      ],
+      "comment": "chemrof:has_reaction_smiles_representation was selected for \"reaction SMILES representation\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C6",
+      "fallback_reason": null,
+      "issue_key": "bcff0227a7426b4d6ac1e9b2cdf2933940ffed5ebc1cd6845c2cec3fb0173817",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "c80b8ff3c0277a7ab8440119a55d87cc13048d0133d163a2376c73ae6f3b6e55",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C6.M1",
+          "text": "reaction SMILES representation"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/has_reaction_smiles_representation",
+          "label": "has_reaction_smiles_representation"
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C6:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C6:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:6",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/has_reaction_smiles_representation",
+        "property",
+        "C6.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b47dc8c6661513e27f907fd2",
+          "blank_shape": null,
+          "constraint_id": "C7",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/reaction_rate> ?rate . FILTER(!isLiteral(?rate) || lang(?rate) != '' || !datatype(?rate) = <http://www.w3.org/2001/XMLSchema#float>) . ?this <https://w3id.org/chemrof/reaction_rate_coefficient> ?coeff . FILTER(!isLiteral(?coeff) || lang(?coeff) != '' || !datatype(?coeff) = <http://www.w3.org/2001/XMLSchema#float>) . FILTER(BOUND(?rate) && BOUND(?coeff)) . FILTER NOT EXISTS { ?this <https://w3id.org/chemrof/reaction_rate> ?rate1 . FILTER(?rate1 != ?rate) } . FILTER NOT EXISTS { ?this <https://w3id.org/chemrof/reaction_rate_coefficient> ?coeff1 . FILTER(?coeff1 != ?coeff) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bfad858b87f5-C7-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft; it assumes kinetic data requires exactly one reaction rate and one coefficient as floats, but you must confirm this matches the requirement and that the SPARQL filter logic correctly enforces floating-point typing.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C7",
+      "fallback_reason": null,
+      "issue_key": "d479cdacb41da8b5e5c7ef2d005d09091634d85fc621590d03a6278ca9ff5a50",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "f5a149a693d2bffcc1c447a61cf5c359dec48e77489b4b4dc1e77d372701e619",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C7:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C7",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-37",
+  "scope": "single",
+  "shape": {
+    "bytes": 8251,
+    "path": "shapes.ttl",
+    "sha256": "ddd1d80d7da94e85895a118c3814dba984678ea7e145655cf1d3e14e7573846e"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

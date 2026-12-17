@@ -1,0 +1,24 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasNetPriceOfItemPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasNetPriceOfItemPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "The price stated is the net price per item including allowances/ charges. Allowances/charges may be stated for information only." ;
+    sh:maxCount 1 ;
+    sh:maxLength 13 ;
+    sh:minCount 1 ;
+    sh:name "hasNetPriceOfItem" ;
+    sh:path <https://purl.org/edifact/ontology#hasNetPriceOfItem> .
+

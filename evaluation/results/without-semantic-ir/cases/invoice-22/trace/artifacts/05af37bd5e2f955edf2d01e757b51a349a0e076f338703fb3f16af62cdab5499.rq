@@ -1,0 +1,9 @@
+SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?vat) AS ?cnt) (MAX(STRLEN(STR(?vat))) AS ?maxlen) WHERE {
+      $this a <https://purl.org/edifact/ontology#BuyerRole> .
+      OPTIONAL { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 || ?maxlen > 14 )
+  }
+}

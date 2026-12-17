@@ -1,0 +1,74 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C4, Constraint_C5
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DatasetShape a sh:NodeShape ;
+    rdfs:label "Dataset"@en ;
+    rdfs:comment "A collection of data, published or curated by a single source, and available for access or download in one or more representations."@en ;
+    sh:or ( shape:DatasetShapeOr1 shape:DatasetShapeOr2 ) ;
+    sh:targetClass dcat:Dataset .
+
+shape:DatasetShapeOr1 a sh:NodeShape ;
+    sh:not shape:DatasetShapeOr1Not .
+
+shape:DatasetShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:accrualPeriodicity .
+
+shape:DatasetShapeOr2 a sh:PropertyShape ;
+    sh:node shape:DatasetShapeOr2Node ;
+    sh:path dcterms:accrualPeriodicity .
+
+shape:DatasetShapeOr2Node a sh:NodeShape ;
+    sh:and ( shape:DatasetShapeOr2NodeAnd1 ) ;
+    sh:property shape:DatasetShapeOr2NodeInScheme,
+        shape:DatasetShapeOr2NodeInScheme_2 .
+
+shape:DatasetShapeOr2NodeAnd1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:DatasetShapeOr2NodeInScheme a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path skos:inScheme .
+
+shape:DatasetShapeOr2NodeInScheme_2 a sh:PropertyShape ;
+    sh:hasValue <http://purl.org/adms/publishertype/NationalAuthority> ;
+    sh:path skos:inScheme .
+
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:or ( shape:ResourceShapeOr1 shape:ResourceShapeOr2 ) ;
+    sh:targetClass dcat:Resource .
+
+shape:ResourceShapeOr1 a sh:NodeShape ;
+    sh:not shape:ResourceShapeOr1Not .
+
+shape:ResourceShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:language .
+
+shape:ResourceShapeOr2 a sh:PropertyShape ;
+    sh:node shape:ResourceShapeOr2Node ;
+    sh:path dcterms:language .
+
+shape:ResourceShapeOr2Node a sh:NodeShape ;
+    sh:and ( shape:ResourceShapeOr2NodeAnd1 ) ;
+    sh:property shape:ResourceShapeOr2NodeInScheme .
+
+shape:ResourceShapeOr2NodeAnd1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:ResourceShapeOr2NodeInScheme a sh:PropertyShape ;
+    sh:hasValue skos:ConceptScheme ;
+    sh:path skos:inScheme .
+

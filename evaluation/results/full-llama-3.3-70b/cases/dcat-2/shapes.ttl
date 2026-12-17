@@ -1,0 +1,24 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ContinentShape a sh:NodeShape ;
+    rdfs:label "Continent" ;
+    rdfs:comment "One of the continents (for example, Europe or Africa)." ;
+    sh:property shape:ContinentResourcePropertyShape ;
+    sh:targetClass schema:Continent .
+
+shape:ContinentResourcePropertyShape a sh:PropertyShape ;
+    sh:description "A resource that is listed in the catalog."@en ;
+    sh:in ( skos:ConceptScheme ) ;
+    sh:name "resource" ;
+    sh:path dcat:resource .
+

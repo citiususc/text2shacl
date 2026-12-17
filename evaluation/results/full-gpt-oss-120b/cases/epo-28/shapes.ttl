@@ -1,0 +1,119 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonetaryValueShape a sh:NodeShape ;
+    rdfs:label "Monetary Value"@en ;
+    rdfs:comment "A number of monetary units specified using a given unit of currency. Additional information: In the pre-award phase of the procurement, all monetary values are considered to exclude VAT based on the Directive 2014/24/EU."@en ;
+    sh:property shape:MonetaryValueCurrencyLinkedToIdentifierPropertyShape,
+        shape:MonetaryValueCurrencyLinkedToPropertyShape,
+        shape:MonetaryValueCurrencyPropertyShape,
+        shape:MonetaryValueHasAmountValuePropertyShape,
+        shape:MonetaryValueHasCurrencyCodeListAgencyIDPropertyShape,
+        shape:MonetaryValueHasCurrencyCodeListAgencyNamePropertyShape,
+        shape:MonetaryValueHasCurrencyCodeListIDPropertyShape ;
+    sh:targetClass epo:MonetaryValue .
+
+shape:MonetaryValueCurrencyLinkedToIdentifierPropertyShape a sh:PropertyShape ;
+    sh:node shape:MonetaryValueCurrencyLinkedToList ;
+    sh:path ( <http://data.europa.eu/m8g/currency> org:linkedTo adms:identifier ) .
+
+shape:MonetaryValueCurrencyLinkedToList a sh:NodeShape ;
+    sh:class dcterms:Standard .
+
+shape:MonetaryValueCurrencyLinkedToNodeShape a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:MonetaryValueCurrencyLinkedToPropertyShape a sh:PropertyShape ;
+    sh:node shape:MonetaryValueCurrencyLinkedToNodeShape ;
+    sh:path ( <http://data.europa.eu/m8g/currency> org:linkedTo ) .
+
+shape:MonetaryValueCurrencyPropertyShape a sh:PropertyShape ;
+    sh:description "The currency in which the Cost needs to be paid and the value of the Cost is expressed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "currency"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path <http://data.europa.eu/m8g/currency> .
+
+shape:MonetaryValueHasAmountValuePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "The numeric value of the amount, including decimals. (epo:MonetaryValue)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Amount Value"@en ;
+    sh:path epo:hasAmountValue .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyIDLangStringNodeShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyIDList rdf:first shape:MonetaryValueHasCurrencyCodeListAgencyIDStandardNodeShape ;
+    rdf:rest shape:MonetaryValueHasCurrencyCodeListAgencyIDListCell .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyIDListCell rdf:first shape:MonetaryValueHasCurrencyCodeListAgencyIDLangStringNodeShape ;
+    rdf:rest () .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyIDNodeShape a sh:NodeShape ;
+    sh:or shape:MonetaryValueHasCurrencyCodeListAgencyIDList .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyIDPropertyShape a sh:PropertyShape ;
+    sh:description "Identifier of the agency that maintains the currency code list used. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List Agency ID"@en ;
+    sh:node shape:MonetaryValueHasCurrencyCodeListAgencyIDNodeShape ;
+    sh:path epo:hasCurrencyCodeListAgencyID .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyIDStandardNodeShape a sh:NodeShape ;
+    sh:class dcterms:Standard .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyNameLangStringNodeShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyNameList rdf:first shape:MonetaryValueHasCurrencyCodeListAgencyNameStringNodeShape ;
+    rdf:rest shape:MonetaryValueHasCurrencyCodeListAgencyNameListCell .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyNameListCell rdf:first shape:MonetaryValueHasCurrencyCodeListAgencyNameLangStringNodeShape ;
+    rdf:rest () .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyNameNodeShape a sh:NodeShape ;
+    sh:or shape:MonetaryValueHasCurrencyCodeListAgencyNameList .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyNamePropertyShape a sh:PropertyShape ;
+    sh:description "Name of the agency that maintains the currency code list used. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List Agency Name"@en ;
+    sh:node shape:MonetaryValueHasCurrencyCodeListAgencyNameNodeShape ;
+    sh:path epo:hasCurrencyCodeListAgencyName .
+
+shape:MonetaryValueHasCurrencyCodeListAgencyNameStringNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:MonetaryValueHasCurrencyCodeListIDLangStringNodeShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:MonetaryValueHasCurrencyCodeListIDList rdf:first shape:MonetaryValueHasCurrencyCodeListIDStringNodeShape ;
+    rdf:rest shape:MonetaryValueHasCurrencyCodeListIDListCell .
+
+shape:MonetaryValueHasCurrencyCodeListIDListCell rdf:first shape:MonetaryValueHasCurrencyCodeListIDLangStringNodeShape ;
+    rdf:rest () .
+
+shape:MonetaryValueHasCurrencyCodeListIDNodeShape a sh:NodeShape ;
+    sh:or shape:MonetaryValueHasCurrencyCodeListIDList .
+
+shape:MonetaryValueHasCurrencyCodeListIDPropertyShape a sh:PropertyShape ;
+    sh:description "Concept scheme URI used for the currency code list. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List ID"@en ;
+    sh:node shape:MonetaryValueHasCurrencyCodeListIDNodeShape ;
+    sh:path epo:hasCurrencyCodeListID .
+
+shape:MonetaryValueHasCurrencyCodeListIDStringNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+

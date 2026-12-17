@@ -1,0 +1,23 @@
+SELECT DISTINCT $this WHERE {
+  {
+    $this <http://purl.org/dc/terms/issued> ?v1 .
+    $this <http://purl.org/dc/terms/issued> ?v2 .
+    FILTER(?v1 != ?v2)
+  }
+  UNION
+  {
+    $this <http://purl.org/dc/terms/modified> ?v1 .
+    $this <http://purl.org/dc/terms/modified> ?v2 .
+    FILTER(?v1 != ?v2)
+  }
+  UNION
+  {
+    $this <http://purl.org/dc/terms/issued> ?v .
+    FILTER( !isLiteral(?v) || !(datatype(?v) = <http://www.w3.org/2001/XMLSchema#date> || datatype(?v) = <http://www.w3.org/2001/XMLSchema#dateTime>) )
+  }
+  UNION
+  {
+    $this <http://purl.org/dc/terms/modified> ?v .
+    FILTER( !isLiteral(?v) || !(datatype(?v) = <http://www.w3.org/2001/XMLSchema#date> || datatype(?v) = <http://www.w3.org/2001/XMLSchema#dateTime>) )
+  }
+}

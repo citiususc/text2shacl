@@ -1,0 +1,39 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationLinkedToPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:Contract ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OrderLineShape a sh:NodeShape ;
+    rdfs:label "Order Line"@en ;
+    rdfs:comment "Details concerning a given unit of goods, services or works requested in the Order. Additional information: In general, an Order Line contains the Quantity and Price of the goods, services and goods requested in the Order. However, in certain cases, the Price may not be known, as the Price may fluctuate from one day to the other."@en ;
+    sh:property shape:OrderLineHasURLPropertyShape ;
+    sh:targetClass epo:OrderLine .
+
+shape:OrderLineHasURLPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+

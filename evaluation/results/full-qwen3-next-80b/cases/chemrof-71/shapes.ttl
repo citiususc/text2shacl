@@ -1,0 +1,35 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:TypeTargetShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetSubjectsOf rdf:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubatomicParticleOccurrenceShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticleOccurrence" ;
+    sh:property shape:SubatomicParticleOccurrenceCountPropertyShape,
+        shape:SubatomicParticleOccurrenceOccurrenceOfPropertyShape ;
+    sh:targetClass chemrof:SubatomicParticleOccurrence .
+
+shape:SubatomicParticleOccurrenceCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "Count" ;
+    sh:path chemrof:Count .
+
+shape:SubatomicParticleOccurrenceOccurrenceOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "occurrence_of" ;
+    sh:path chemrof:occurrence_of .
+

@@ -1,0 +1,59 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationShapeSparql,
+        shape:FormalOrganizationShapeSparql_2,
+        shape:FormalOrganizationShapeSparql_3,
+        shape:FormalOrganizationShapeSparql_4,
+        shape:FormalOrganizationShapeSparql_5 ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#InvoiceeRole> .
+  {
+    SELECT $this (COUNT(DISTINCT ?city) AS ?cnt) WHERE {
+      $this <https://purl.org/edifact/ontology#hasCity> ?city .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}""" .
+
+shape:FormalOrganizationShapeSparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  # Assume that a FormalOrganization designated as invoice recipient has a recipientIndicator value
+  $this <https://purl.org/edifact/ontology#recipientIndicator> ?ri .
+  # The presence of the property is taken as the designation (value semantics are uncertain)
+  $this <https://purl.org/edifact/ontology#hasCity> ?city .
+  FILTER ( isLiteral(?city) && datatype(?city) != <http://www.w3.org/2001/XMLSchema#string> )
+}""" .
+
+shape:FormalOrganizationShapeSparql_3 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> .
+  $this <https://purl.org/edifact/ontology#hasCity> ?city .
+  FILTER (datatype(?city) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?city) > 35)
+}""" .
+
+shape:FormalOrganizationShapeSparql_4 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> .
+  FILTER NOT EXISTS { $this ?cityProp ?city . }
+}""" .
+
+shape:FormalOrganizationShapeSparql_5 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#InvoiceeRole> .
+  FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasCity> ?city }
+}""" .
+

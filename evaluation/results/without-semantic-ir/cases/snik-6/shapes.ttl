@@ -1,0 +1,46 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3, Constraint_C4, Constraint_C8
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:RoleShape a sh:NodeShape ;
+    rdfs:label "Rolle"@de,
+        "role"@en ;
+    rdfs:comment "Rollen beschreiben Personen und Personengruppen, die im Rahmen des Informationsmanagements im Krankenhaus und der Patientenbehandlung anzutreffen sind."@de ;
+    sh:property shape:RoleApprovesEntityTypePropertyShape,
+        shape:RoleApprovesFunctionPropertyShape,
+        shape:RoleIsInvolvedInPropertyShape,
+        shape:RolePrefLabelPropertyShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Role> .
+
+shape:RoleApprovesEntityTypePropertyShape a sh:PropertyShape ;
+    sh:class <http://www.snik.eu/ontology/meta/EntityType> ;
+    sh:description "Die Rolle stimmt dem Objekttyp zu oder kann potenziell diese Zustimmung geben."@de,
+        "The role approves the entity type or can potentially approve it."@en ;
+    sh:name "approves"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/approvesEntityType> .
+
+shape:RoleApprovesFunctionPropertyShape a sh:PropertyShape ;
+    sh:class <http://www.snik.eu/ontology/meta/Function> ;
+    sh:description "Die Rolle stimmt der Aufgabe zu Aufgabe oder kann potenziell diese Zustimmung geben."@de,
+        "The role approves the Function or can potentially approve it."@en ;
+    sh:name "approves"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/approvesFunction> .
+
+shape:RoleIsInvolvedInPropertyShape a sh:PropertyShape ;
+    sh:class <http://www.snik.eu/ontology/meta/Function> ;
+    sh:description "Die Rolle ist in der Aufgabe involviert, z.B. durch Teilnahme oder operative Mitarbeit"@de ;
+    sh:name "is involved in"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/isInvolvedIn> .
+
+shape:RolePrefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag."@en ;
+    sh:minCount 1 ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel .
+

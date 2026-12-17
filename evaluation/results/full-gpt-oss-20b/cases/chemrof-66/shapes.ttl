@@ -1,0 +1,67 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C6
+# Constraint C5: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MaterialGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MaterialGroupingClass" ;
+    rdfs:comment "A grouping class that classifies materials" ;
+    sh:sparql shape:MaterialGroupingClassShapeSparql ;
+    sh:targetClass chemrof:MaterialGroupingClass .
+
+shape:MaterialGroupingClassShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this ?p ?o . FILTER(?p != <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> && ?p != <http://www.w3.org/2000/01/rdf-schema#subClassOf> && ?p != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> && ?p != <http://www.w3.org/2001/XMLSchema#anyURI> && ?p != <http://www.w3.org/2001/XMLSchema#boolean> && ?p != <http://www.w3.org/2001/XMLSchema#date> && ?p != <http://www.w3.org/2001/XMLSchema#dateTime> && ?p != <http://www.w3.org/2001/XMLSchema#decimal> && ?p != <http://www.w3.org/2001/XMLSchema#double> && ?p != <http://www.w3.org/2001/XMLSchema#float> && ?p != <http://www.w3.org/2001/XMLSchema#integer> && ?p != <http://www.w3.org/2001/XMLSchema#string> && ?p != <https://w3id.org/chemrof/MaterialGroupingClass>)}" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialGroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "MaterialGroupingClass" ;
+    rdfs:comment "A grouping class that classifies materials" ;
+    sh:property shape:MaterialGroupingClassIdPropertyShape,
+        shape:MaterialGroupingClassNamePropertyShape ;
+    sh:targetClass chemrof:MaterialGroupingClass .
+
+shape:MaterialGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MaterialGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntitySubtypeOfPropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntitySubtypeOfNodeShape a sh:NodeShape ;
+    sh:and ( shape:MaterialGroupingClassNodeShape shape:IRINodeShape ) .
+
+shape:ChemicalEntitySubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:ChemicalEntitySubtypeOfNodeShape ;
+    sh:path chemrof:subtype_of .
+
+shape:IRINodeShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:MaterialGroupingClassNodeShape a sh:NodeShape ;
+    sh:class chemrof:MaterialGroupingClass .
+

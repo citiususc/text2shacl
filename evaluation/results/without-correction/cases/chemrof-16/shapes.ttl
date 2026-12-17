@@ -1,0 +1,81 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C6, Constraint_C7
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltByAnionShape2 a sh:NodeShape ;
+    rdfs:label "ChemicalSaltByAnion" ;
+    rdfs:comment "A grouping class for a chemical salt named by anion" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ChemicalSaltByAnionHasAnionicComponentClosedPropertyShape,
+        shape:ChemicalSaltByAnionHasCationicComponentClosedPropertyShape,
+        shape:ChemicalSaltByAnionHasPartClosedPropertyShape,
+        shape:ChemicalSaltByAnionIdClosedPropertyShape,
+        shape:ChemicalSaltByAnionNameClosedPropertyShape ;
+    sh:targetClass chemrof:ChemicalSaltByAnion .
+
+shape:ChemicalSaltByAnionHasAnionicComponentClosedPropertyShape a sh:PropertyShape ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltByAnionHasCationicComponentClosedPropertyShape a sh:PropertyShape ;
+    sh:name "has_cationic_component" ;
+    sh:path chemrof:has_cationic_component .
+
+shape:ChemicalSaltByAnionHasPartClosedPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:ChemicalSaltByAnionIdClosedPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltByAnionNameClosedPropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltByAnionShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltByAnion" ;
+    rdfs:comment "A grouping class for a chemical salt named by anion" ;
+    sh:property shape:ChemicalSaltByAnionHasAnionicComponentPropertyShape,
+        shape:ChemicalSaltByAnionHasCationicComponentPropertyShape,
+        shape:ChemicalSaltByAnionIdPropertyShape,
+        shape:ChemicalSaltByAnionNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalSaltByAnion .
+
+shape:ChemicalSaltByAnionHasAnionicComponentPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltByAnionHasCationicComponentPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "has_cationic_component" ;
+    sh:path chemrof:has_cationic_component .
+
+shape:ChemicalSaltByAnionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltByAnionNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

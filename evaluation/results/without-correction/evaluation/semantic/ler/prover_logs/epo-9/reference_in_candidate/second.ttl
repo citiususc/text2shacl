@@ -1,0 +1,46 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:8e4c809f9ceaec95> a sh:NodeShape ;
+    rdfs:label "Exclusion Ground"@en ;
+    rdfs:comment "Criterion that describes a legal Requirement to be met by the Economic Operator to be a Candidate in the Procurement."@en ;
+    sh:or ( <urn:text2shacl:ler:candidate:af034c38f0e51405> <urn:text2shacl:ler:candidate:bc9b02d4b12e0283> ) ;
+    sh:targetClass epo:ExclusionGround .
+
+<urn:text2shacl:ler:candidate:eb90873390eb1933> a sh:NodeShape ;
+    rdfs:label "Exclusion Ground"@en ;
+    rdfs:comment "Criterion that describes a legal Requirement to be met by the Economic Operator to be a Candidate in the Procurement."@en ;
+    sh:property <urn:text2shacl:ler:candidate:40aa7ed9142f91f0>,
+        <urn:text2shacl:ler:candidate:aaf4689f65c92bf0> ;
+    sh:targetClass epo:ExclusionGround .
+
+<urn:text2shacl:ler:candidate:40aa7ed9142f91f0> a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "Recommended practice is to identify the related resource by means of a URI.  If this is not possible or feasible, a string conforming to a formal identification system may be provided."@en ;
+    sh:minCount 1 ;
+    sh:name "Relation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:relation .
+
+<urn:text2shacl:ler:candidate:aaf4689f65c92bf0> a sh:PropertyShape ;
+    sh:description "Relation indicating the exclusion ground classification."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Exclusion Ground Type"@en ;
+    sh:path epo:hasExclusionGroundType .
+
+<urn:text2shacl:ler:candidate:af034c38f0e51405> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:c02c8bca84612dad> .
+
+<urn:text2shacl:ler:candidate:bc9b02d4b12e0283> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasExclusionGroundType .
+
+<urn:text2shacl:ler:candidate:c02c8bca84612dad> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasExclusionGroundType .
+

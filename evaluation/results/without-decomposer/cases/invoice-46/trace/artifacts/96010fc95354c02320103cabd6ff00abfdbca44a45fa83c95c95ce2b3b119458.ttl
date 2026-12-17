@@ -1,0 +1,25 @@
+SELECT DISTINCT $this WHERE {
+  { # missing formalName
+    $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#formalName> ?fn . }
+  }
+  UNION
+  { # more than one distinct formalName
+    $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+    $this <https://purl.org/p2p-o/organization#formalName> ?fn1 .
+    $this <https://purl.org/p2p-o/organization#formalName> ?fn2 .
+    FILTER(?fn1 != ?fn2)
+  }
+  UNION
+  { # formalName not an xsd:string literal
+    $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+    $this <https://purl.org/p2p-o/organization#formalName> ?fn .
+    FILTER ( datatype(?fn) != <http://www.w3.org/2001/XMLSchema#string> )
+  }
+  UNION
+  { # formalName longer than 35 characters
+    $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+    $this <https://purl.org/p2p-o/organization#formalName> ?fn .
+    FILTER ( datatype(?fn) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(str(?fn)) > 35 )
+  }
+}

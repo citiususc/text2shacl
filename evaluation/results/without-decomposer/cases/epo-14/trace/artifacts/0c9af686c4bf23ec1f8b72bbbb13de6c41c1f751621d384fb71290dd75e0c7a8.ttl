@@ -1,0 +1,11 @@
+SELECT DISTINCT $this WHERE {
+  FILTER ( NOT EXISTS {
+    $this ?buyerProp ?buyer .
+    ?buyer a <http://data.europa.eu/a4g/ontology#Buyer> ;
+           <http://data.europa.eu/a4g/ontology#hasURL> ?buyerURL .
+  } || NOT EXISTS {
+    $this ?sellerProp ?seller .
+    ?seller a <http://data.europa.eu/a4g/ontology#Seller> ;
+            <http://data.europa.eu/a4g/ontology#hasURL> ?sellerURL .
+  } )
+}

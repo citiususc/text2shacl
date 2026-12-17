@@ -1,0 +1,13 @@
+SELECT DISTINCT $this WHERE {
+  {
+    $this <https://w3id.org/chemrof/inchi_chemical_sublayer> ?val .
+    FILTER (!regex(str(?val), "^[A-Z0-9.]+$"))
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?v) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/inchi_chemical_sublayer> ?v .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}

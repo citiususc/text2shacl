@@ -1,0 +1,934 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#containsCandidate",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"specify\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#containsCandidate",
+          "mention_id": "C5.M4",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C5:MISSING_TERM:direct-link-to-a-candidate-entity-a38a192f0ccf",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: direct link"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Each candidate must be represented by a direct link to a Candidate entity."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A Candidate entity must be an agent that has sought an invitation or has been invited to participate in specialized procedures such as restricted procedures, competitive dialogues, or innovation partnerships."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The list may specify at most one start date."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence: unknown expression kind 'AND'",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If a start date is provided, it must be a specific identifier URL pointing to a time interval representing a temporal entity with a defined extent or duration."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Each candidate in the list must be represented by a direct link to a Candidate entity."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-5",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:4c098b2af83d68865f29e952"
+      ],
+      "comment": "The Candidate shape references a property shape but does not specify the direct link predicate required by the requirement, so Text2SHACL could not determine the missing term; please confirm the intended predicate linking a candidate to a Candidate entity.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4c098b2af83d68865f29e952"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:4c098b2af83d68865f29e952",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:CandidateShape",
+          "text": "shape:CandidateShape a sh:NodeShape ;\n    sh:property shape:CandidateInverseContainsCandidatePropertyShape1 ;\n    sh:targetClass epo:Candidate .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "f1ae64443634e4117f6a1da3c13c1ebf2097c5c0f20eba97a75af2daba8a787f",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "f1ae64443634e4117f6a1da3c13c1ebf2097c5c0f20eba97a75af2daba8a787f"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:94dbd1089d0bef0f3f87a0f8"
+      ],
+      "comment": "epo:containsCandidate was selected for \"represented by\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:94dbd1089d0bef0f3f87a0f8"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:94dbd1089d0bef0f3f87a0f8",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:CandidateInverseContainsCandidatePropertyShape1",
+          "text": "shape:CandidateShape sh:property shape:CandidateInverseContainsCandidatePropertyShape1 .\nshape:CandidateInverseContainsCandidatePropertyShape1 a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath epo:containsCandidate ] .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "f1ae64443634e4117f6a1da3c13c1ebf2097c5c0f20eba97a75af2daba8a787f",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "f1ae64443634e4117f6a1da3c13c1ebf2097c5c0f20eba97a75af2daba8a787f"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"sought\". Suggestions, none selected: epo:foreseesProcurementObject (\"foresees Procurement Object\"), epo:hasConditionVerificationMethod (\"has Condition Verification Method\"), epo:hasKeyword (\"has Keyword\"), epo:hasServiceReservedToParticularProfession (\"has Service Reserved To Particular Profession\"), epo:refersToEvidenceRequest (\"refers To Evidence Request\"), epo:requestsClarification (\"requests Clarification\"), epo:summarisesInformationForQualificationResponse (\"summarises Information For Qualification Response\"), <http://data.europa.eu/m8g/providesValueFor> (\"provides value for\"), <http://data.europa.eu/m8g/weight> (\"weight\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"invited\". Suggestions, none selected: epo:definesParticipationRequestReceiver (\"defines Participation Request Receiver\"), epo:hasEstimatedInvitationToExpressInterestDate (\"has Estimated Invitation To Express Interest Date\"), epo:hasEstimatedInvitationToTenderDate (\"has Estimated Invitation To Tender Date\"), <http://data.europa.eu/m8g/audience> (\"audience\"), <http://data.europa.eu/m8g/expectedNumberOfParticipants> (\"expected number of participants\"), <http://data.europa.eu/m8g/hasParticipant> (\"has participant\"), <http://data.europa.eu/m8g/longitude> (\"longitude\"), time:inside (\"has time instant inside tiene instante de tiempo dentro\"), org:member (\"es condición de miembro sobre agente member membre membro\"), org:memberOf (\"es miembro de member of membre de membro di\"), epo:hasNumberOfTenderersInvited (\"has Number Of Tenderers Invited\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"competitive dialogues\". Suggestions, none selected: epo:AwardOutcome (\"Award Outcome\"), epo:CallForExpressionOfInterest (\"Call For Expression Of Interest\"), epo:Catalogue, epo:CompetitionNotice (\"Competition Notice\"), epo:CompletionNotice (\"Completion Notice\"), epo:DesignContestRegimeTerm (\"Design Contest Regime Term\"), epo:Mediator, epo:MiniCompetitionAwardOutcome (\"Mini Competition Award Outcome\"), epo:QualificationCriteriaSummary (\"Qualification Criteria Summary\"), epo:SubmissionStatisticalInformation (\"Submission Statistical Information\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:3",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:71c024a8ccd6103b89500ea9"
+      ],
+      "comment": "The shape does not enforce \"specify\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:71c024a8ccd6103b89500ea9"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:71c024a8ccd6103b89500ea9",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:OrderedCollectionShape",
+          "text": "shape:OrderedCollectionShape a sh:NodeShape ;\n    sh:property shape:OrderedCollectionHasStartDatePropertyShape ;\n    sh:targetClass skos:OrderedCollection .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "5c75a7db6824ac307cf088c36f4cd7ed94550c4f7415f4a91266126721af9a2b",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "5c75a7db6824ac307cf088c36f4cd7ed94550c4f7415f4a91266126721af9a2b"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:6a6154b33d1ca9a84924ed90"
+      ],
+      "comment": "epo:containsCandidate was selected for \"direct link to a Candidate entity\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:6a6154b33d1ca9a84924ed90"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:6a6154b33d1ca9a84924ed90",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:CandidateInverseContainsCandidatePropertyShape2",
+          "text": "shape:CandidateShape sh:property shape:CandidateInverseContainsCandidatePropertyShape2 .\nshape:CandidateInverseContainsCandidatePropertyShape2 a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath epo:containsCandidate ] .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": "6c70dfe5f1c0d28aa23583e0d04c11ff038d0446156010d0cfecdd1443c4d584",
+        "constraint_id": "C5",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "6c70dfe5f1c0d28aa23583e0d04c11ff038d0446156010d0cfecdd1443c4d584"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4c098b2af83d68865f29e952",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-45a2d62fc73a-C1 a sh:NodeShape ;\n    sh:property shape:req-45a2d62fc73a-C1-prop ;\n    sh:targetClass epo:Candidate ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The Candidate shape references a property shape but does not specify the direct link predicate required by the requirement, so Text2SHACL could not determine the missing term; please confirm the intended predicate linking a candidate to a Candidate entity.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "f1ae64443634e4117f6a1da3c13c1ebf2097c5c0f20eba97a75af2daba8a787f",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:94dbd1089d0bef0f3f87a0f8",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-45a2d62fc73a-C1-prop a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath epo:containsCandidate ] ."
+          },
+          "kind": "TRIPLE",
+          "path_step": {
+            "index": 0,
+            "inverse": true
+          },
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C1-prop",
+            "path": "^<http://data.europa.eu/a4g/ontology#containsCandidate>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/a4g/ontology#containsCandidate"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "epo:containsCandidate was selected for \"represented by\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "1aa07088b7088112f04d83aa8b7edf8d387c00e812efdb3d5eb38f115aad2dd2",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "f1ae64443634e4117f6a1da3c13c1ebf2097c5c0f20eba97a75af2daba8a787f",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "represented by"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#containsCandidate",
+          "label": null
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://data.europa.eu/a4g/ontology#containsCandidate",
+        "property",
+        "C1.M2"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"sought\". Suggestions, none selected: epo:foreseesProcurementObject (\"foresees Procurement Object\"), epo:hasConditionVerificationMethod (\"has Condition Verification Method\"), epo:hasKeyword (\"has Keyword\"), epo:hasServiceReservedToParticularProfession (\"has Service Reserved To Particular Profession\"), epo:refersToEvidenceRequest (\"refers To Evidence Request\"), epo:requestsClarification (\"requests Clarification\"), epo:summarisesInformationForQualificationResponse (\"summarises Information For Qualification Response\"), <http://data.europa.eu/m8g/providesValueFor> (\"provides value for\"), <http://data.europa.eu/m8g/weight> (\"weight\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "0eb2717134b76cdfacf1d76748cee7a164f053dc0da7a0e203ec5cd6bcabd8cc",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#foreseesProcurementObject",
+            "label": "foresees Procurement Object"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#hasConditionVerificationMethod",
+            "label": "has Condition Verification Method"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#hasKeyword",
+            "label": "has Keyword"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#hasServiceReservedToParticularProfession",
+            "label": "has Service Reserved To Particular Profession"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#refersToEvidenceRequest",
+            "label": "refers To Evidence Request"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#requestsClarification",
+            "label": "requests Clarification"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse",
+            "label": "summarises Information For Qualification Response"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/providesValueFor",
+            "label": "provides value for"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/weight",
+            "label": "weight"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M3",
+          "text": "sought"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M3"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"invited\". Suggestions, none selected: epo:definesParticipationRequestReceiver (\"defines Participation Request Receiver\"), epo:hasEstimatedInvitationToExpressInterestDate (\"has Estimated Invitation To Express Interest Date\"), epo:hasEstimatedInvitationToTenderDate (\"has Estimated Invitation To Tender Date\"), <http://data.europa.eu/m8g/audience> (\"audience\"), <http://data.europa.eu/m8g/expectedNumberOfParticipants> (\"expected number of participants\"), <http://data.europa.eu/m8g/hasParticipant> (\"has participant\"), <http://data.europa.eu/m8g/longitude> (\"longitude\"), time:inside (\"has time instant inside tiene instante de tiempo dentro\"), org:member (\"es condición de miembro sobre agente member membre membro\"), org:memberOf (\"es miembro de member of membre de membro di\"), epo:hasNumberOfTenderersInvited (\"has Number Of Tenderers Invited\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "48da916ac585808754c1d36f8020933c3521ab6a6a13afb93e92143e4003106a",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#definesParticipationRequestReceiver",
+            "label": "defines Participation Request Receiver"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate",
+            "label": "has Estimated Invitation To Express Interest Date"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToTenderDate",
+            "label": "has Estimated Invitation To Tender Date"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/audience",
+            "label": "audience"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/expectedNumberOfParticipants",
+            "label": "expected number of participants"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/hasParticipant",
+            "label": "has participant"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/longitude",
+            "label": "longitude"
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inside",
+            "label": "has time instant inside tiene instante de tiempo dentro"
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#member",
+            "label": "es condición de miembro sobre agente member membre membro"
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#memberOf",
+            "label": "es miembro de member of membre de membro di"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#hasNumberOfTenderersInvited",
+            "label": "has Number Of Tenderers Invited"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M5",
+          "text": "invited"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:2",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M5",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M5"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"competitive dialogues\". Suggestions, none selected: epo:AwardOutcome (\"Award Outcome\"), epo:CallForExpressionOfInterest (\"Call For Expression Of Interest\"), epo:Catalogue, epo:CompetitionNotice (\"Competition Notice\"), epo:CompletionNotice (\"Completion Notice\"), epo:DesignContestRegimeTerm (\"Design Contest Regime Term\"), epo:Mediator, epo:MiniCompetitionAwardOutcome (\"Mini Competition Award Outcome\"), epo:QualificationCriteriaSummary (\"Qualification Criteria Summary\"), epo:SubmissionStatisticalInformation (\"Submission Statistical Information\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "e9a4c9a0b9bee4802149160885dd4926410f3907de22f4b01caff2453c870482",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#AwardOutcome",
+            "label": "Award Outcome"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#CallForExpressionOfInterest",
+            "label": "Call For Expression Of Interest"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Catalogue",
+            "label": "Catalogue"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#CompetitionNotice",
+            "label": "Competition Notice"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#CompletionNotice",
+            "label": "Completion Notice"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#DesignContestRegimeTerm",
+            "label": "Design Contest Regime Term"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Mediator",
+            "label": "Mediator"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#MiniCompetitionAwardOutcome",
+            "label": "Mini Competition Award Outcome"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#QualificationCriteriaSummary",
+            "label": "Qualification Criteria Summary"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#SubmissionStatisticalInformation",
+            "label": "Submission Statistical Information"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M9",
+          "text": "competitive dialogues"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:3",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M9",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M9"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:71c024a8ccd6103b89500ea9",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-45a2d62fc73a-C3 a sh:NodeShape ;\n    sh:property shape:req-45a2d62fc73a-C3-prop ;\n    sh:targetClass skos:OrderedCollection ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "The shape does not enforce \"specify\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "36a5c5088bf7fb0115e289494b988e6056547e1e4ec1437a3f6448c8c73249f5",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "5c75a7db6824ac307cf088c36f4cd7ed94550c4f7415f4a91266126721af9a2b",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M2",
+          "text": "specify"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:6a6154b33d1ca9a84924ed90",
+          "blank_shape": null,
+          "constraint_id": "C5",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-45a2d62fc73a-C5-prop a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath epo:containsCandidate ] ."
+          },
+          "kind": "TRIPLE",
+          "path_step": {
+            "index": 0,
+            "inverse": true
+          },
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C5-prop",
+            "path": "^<http://data.europa.eu/a4g/ontology#containsCandidate>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/a4g/ontology#containsCandidate"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C5:1"
+      ],
+      "comment": "epo:containsCandidate was selected for \"direct link to a Candidate entity\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "1c3a21def8425883548bd3a3dcee738b5b1e4ae357374a017538299878886f87",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "6c70dfe5f1c0d28aa23583e0d04c11ff038d0446156010d0cfecdd1443c4d584",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C5.M4",
+          "text": "direct link to a Candidate entity"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#containsCandidate",
+          "label": null
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C5:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C5:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:6",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://data.europa.eu/a4g/ontology#containsCandidate",
+        "property",
+        "C5.M4"
+      ]
+    }
+  ],
+  "run_id": "without-correction--epo-5",
+  "scope": "single",
+  "shape": {
+    "bytes": 2009,
+    "path": "shapes.ttl",
+    "sha256": "813c4bd084273ed34b685d49ee57ec9c48a5274606c469953bbf2f38d2b1612b"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

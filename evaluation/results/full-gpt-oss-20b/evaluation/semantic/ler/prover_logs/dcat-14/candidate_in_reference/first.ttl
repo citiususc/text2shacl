@@ -1,0 +1,29 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:578acab8856fc349> a sh:NodeShape ;
+    sh:property <urn:text2shacl:ler:candidate:0a54afb864f18481> ;
+    sh:targetSubjectsOf skos:notation .
+
+<urn:text2shacl:ler:candidate:c4203a42ae6c89e4> a sh:NodeShape ;
+    rdfs:label "Identifier" ;
+    rdfs:comment "This class is based on the UN/CEFACT Identifier complex type defined in See Section 5.8 of Core Components Data Type Catalogue Version 3.1 (http://www.unece.org/fileadmin/DAM/cefact/codesfortrade/CCTS/CCTS-DTCatalogueVersion3p1.pdf) In RDF this is expressed using the following properties: - the content string should be provided using skos:notation, datatyped with the identifier scheme (inclduing the version number if appropriate); - use dcterms:creator to link to a class describing the agency that manages the identifier scheme or adms:schemaAgency to provide the name as a literal. Although not part of the ADMS conceptual model, it may be useful to provide further properties to the Identifier class such as dcterms:created to provide the date on which the identifier was issued." ;
+    sh:property <urn:text2shacl:ler:candidate:32cdb6a8ce82f071> ;
+    sh:targetClass adms:Identifier .
+
+<urn:text2shacl:ler:candidate:0a54afb864f18481> a sh:PropertyShape ;
+    sh:description "A notation, also known as classification code, is a string of characters such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within the scope of a given concept scheme."@en ;
+    sh:maxCount 1 ;
+    sh:name "notation"@en ;
+    sh:path skos:notation .
+
+<urn:text2shacl:ler:candidate:32cdb6a8ce82f071> a sh:PropertyShape ;
+    sh:description "A short textual code that uniquely identifies the value." ;
+    sh:name "codeValue" ;
+    sh:nodeKind sh:Literal ;
+    sh:path schema:codeValue .
+

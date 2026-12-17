@@ -1,0 +1,6 @@
+SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#BuyerRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gl . }
+}
+GROUP BY $this
+HAVING (COUNT(?gl) != 1)

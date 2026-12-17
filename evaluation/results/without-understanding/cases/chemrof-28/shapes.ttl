@@ -1,0 +1,32 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ConnectivityShape a sh:NodeShape ;
+    rdfs:label "Connectivity" ;
+    rdfs:comment "Abstract grouping for slots that related chemical entities via a connectivity relationships" ;
+    sh:property shape:InchiAtomConnectionsSublayerPropertyShape,
+        shape:InchiHydrogenConnectionsSublayerPropertyShape ;
+    sh:targetClass chemrof:Connectivity .
+
+shape:InchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c.*" .
+
+shape:InchiHydrogenConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Describes how many hydrogen atoms are connected to each of the other atoms." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_hydrogen_connections_sublayer" ;
+    sh:path chemrof:inchi_hydrogen_connections_sublayer ;
+    sh:pattern "^h.*" .
+

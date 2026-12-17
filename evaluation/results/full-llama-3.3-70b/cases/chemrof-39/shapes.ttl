@@ -1,0 +1,60 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:TypeShape1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:TypePropertyShape1 ;
+    sh:targetSubjectsOf chemrof:type .
+
+shape:TypePropertyShape1 a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:TypeShape2 a sh:NodeShape ;
+    sh:property shape:TypePropertyShape2 ;
+    sh:targetSubjectsOf chemrof:type .
+
+shape:TypePropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:NameShape a sh:NodeShape ;
+    sh:property shape:NamePropertyShape ;
+    sh:targetSubjectsOf chemrof:name .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialShape a sh:NodeShape ;
+    sh:property shape:HasRepeatUnitPropertyShape ;
+    sh:targetClass chemrof:Material .
+
+shape:HasRepeatUnitPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_repeat_unit" ;
+    sh:path chemrof:has_repeat_unit .
+
+
+shape:UnitShape a sh:NodeShape ;
+    sh:property shape:UnitPropertyShape ;
+    sh:targetSubjectsOf chemrof:unit .
+
+shape:UnitPropertyShape a sh:PropertyShape ;
+    sh:name "unit" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:unit .
+

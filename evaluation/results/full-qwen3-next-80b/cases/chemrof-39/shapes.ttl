@@ -1,0 +1,75 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MaterialShape a sh:NodeShape ;
+    rdfs:label "Material" ;
+    rdfs:comment "A substance composed of repeated chemical units that has a specific arrangement of atoms or molecules." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MaterialIdPropertyShape,
+        shape:MaterialInchiKeyStringPropertyShape,
+        shape:MaterialNamePropertyShape,
+        shape:MaterialTypePropertyShape ;
+    sh:targetClass chemrof:Material .
+
+shape:MaterialIdPropertyShape a sh:PropertyShape ;
+    rdfs:label "id" ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MaterialInchiKeyStringPropertyShape a sh:PropertyShape ;
+    rdfs:label "inchi_key_string" ;
+    sh:description "A hashed representation of an InChi string" ;
+    sh:name "inchi_key_string" ;
+    sh:path chemrof:inchi_key_string .
+
+shape:MaterialNamePropertyShape a sh:PropertyShape ;
+    rdfs:label "name" ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialTypePropertyShape a sh:PropertyShape ;
+    rdfs:label "type" ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:MaterialInchiKeyStringPropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            rdfs:label "inchi_key_string" ;
+            sh:description "A hashed representation of an InChi string" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "inchi_key_string" ;
+            sh:path chemrof:inchi_key_string ] ;
+    sh:targetClass chemrof:Material .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialNamePropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            rdfs:label "name" ;
+            sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+            sh:maxCount 1 ;
+            sh:name "name" ;
+            sh:path chemrof:name ] ;
+    sh:targetClass chemrof:Material .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialTypePropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            rdfs:label "type" ;
+            sh:maxCount 1 ;
+            sh:name "type" ;
+            sh:path chemrof:type ] ;
+    sh:targetClass chemrof:Material .
+

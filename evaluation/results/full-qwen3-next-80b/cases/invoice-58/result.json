@@ -1,0 +1,217 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "mention_id": "C3.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "mention_id": "C3.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining an item record, the data model strictly requires exactly one date associated with the buyer's order number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This single required value must be formatted as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Providing this specific date is mandatory to ensure complete records and to prevent system errors indicating that the date of the supplier's order number, known as RFF+ON, is missing from the item part."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "invoice-58",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:4dc3f1e31760e8f168278e52"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4dc3f1e31760e8f168278e52"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:4dc3f1e31760e8f168278e52",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemDatePropertyShape",
+          "text": "shape:ItemDateShape sh:property shape:ItemDatePropertyShape .\nshape:ItemDatePropertyShape a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path <http://purl.org/dc/elements/1.1/date> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "8e3a11530143ee55751d5f88ff78f663fad30876eee1d7d521d0ad1f6f929fcd",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "8e3a11530143ee55751d5f88ff78f663fad30876eee1d7d521d0ad1f6f929fcd"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4dc3f1e31760e8f168278e52",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-a9b7d30ceb59-C3-prop a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path <http://purl.org/dc/elements/1.1/date> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-a9b7d30ceb59-C3-prop",
+            "path": "<http://purl.org/dc/elements/1.1/date>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://purl.org/dc/elements/1.1/date"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "16cce1501cd5e03d5f34fe9e7b3872a89f0a11c85b6b6ca19c2ee2866da0299c",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "8e3a11530143ee55751d5f88ff78f663fad30876eee1d7d521d0ad1f6f929fcd",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "date"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "label": "date"
+        },
+        "selection_basis": "LINKER_DEGRADED_EXACT_LABEL",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "LINKER_DEGRADED_EXACT_LABEL",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://purl.org/dc/elements/1.1/date",
+        "property",
+        "C3.M1"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--invoice-58",
+  "scope": "single",
+  "shape": {
+    "bytes": 1332,
+    "path": "shapes.ttl",
+    "sha256": "5706c4fbbbbf97d880cfe2fb06f1c30d3e88edc2858ab15545f9310b3d10b3cb"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

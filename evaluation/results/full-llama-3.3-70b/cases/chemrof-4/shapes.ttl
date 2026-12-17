@@ -1,0 +1,83 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C6
+# Constraint C5: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AcidShape a sh:NodeShape ;
+    rdfs:label "acid" ;
+    rdfs:comment "CHEBI:39141" ;
+    sh:property shape:ConjugateAcidOfPropertyShape ;
+    sh:targetClass <https://w3id.org/chemrof/BronstedAcidBaseRoleEnum#acid> .
+
+shape:ConjugateAcidOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "conjugate_acid_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:conjugate_acid_of .
+
+
+shape:AcidConstraintShape a sh:NodeShape ;
+    rdfs:label "acid" ;
+    rdfs:comment "CHEBI:39141" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass <https://w3id.org/chemrof/BronstedAcidBaseRoleEnum#acid> .
+
+
+shape:BaseShape a sh:NodeShape ;
+    rdfs:label "base" ;
+    rdfs:comment "CHEBI:39142" ;
+    sh:property shape:ConjugateBaseOfPropertyShape ;
+    sh:targetClass <https://w3id.org/chemrof/BronstedAcidBaseRoleEnum#base> .
+
+shape:ConjugateBaseOfPropertyShape a sh:PropertyShape ;
+    sh:description "connects the base form of an acid to an acid. Also connects the different charge states of the base. Example: the different charge states of lactate (CHEBI:24996) conjugate base of lactic acid (CHEBI:28358)" ;
+    sh:maxCount 1 ;
+    sh:name "conjugate_base_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:conjugate_base_of .
+
+
+shape:ClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+
+shape:NameShape a sh:NodeShape ;
+    sh:and ( shape:NameRestrictionShape ) ;
+    sh:property shape:NamePropertyShape ;
+    sh:targetSubjectsOf chemrof:name .
+
+shape:NameDataTypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:name .
+
+shape:NamePatternPropertyShape a sh:PropertyShape ;
+    sh:path chemrof:name ;
+    sh:pattern "ate$" .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:NameRestrictionShape a sh:NodeShape ;
+    sh:property shape:NameDataTypePropertyShape,
+        shape:NamePatternPropertyShape .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, LINKING/linker_degraded_no_term
+shape:TypeShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetSubjectsOf rdf:type .
+

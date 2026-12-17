@@ -1,0 +1,716 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "http://data.europa.eu/a4g/ontology#Batch",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:if-a-batch-id-is-provided-it-must-be-a-specific-identifier-url-pointing-to-an-id-51857918417f",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"day\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"quality of the item\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Batch, which represents a production lot in which item instances were produced, the record must include exactly one direct link to an Abstract Item—a gathering class for items, item requests, and deliverables related to a procurement need—to indicate the specific item that is manufactured."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "min_count 1: this constraint's own text ('If a batch ID is provided, it must be a specific identifier URL pointing to an Identifier record assigned to this specific batch of the produced item.') does not state it; add a CARDINALITY min_count only when the constraint requires a value; a type, format…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If a batch ID is provided, it must be a specific identifier URL pointing to an Identifier record assigned to this specific batch of the produced item."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The batch may specify at most one manufacture date, formatted as a date and time."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "It can also include at most one best before date, formatted as a standard date, to specify the day until which the quality of the item will remain optimal."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "It can also include at most one expiry date, also formatted as a standard date, to indicate the last day until which the item can be used."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining a Batch, the record must include exactly one direct link to an Abstract Item."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may provide at most one batch ID."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C8",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The batch may include at most one best before date, formatted as a standard date."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The batch may include at most one expiry date, formatted as a standard date."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-40",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:307043ef2a384887c15646f0"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:307043ef2a384887c15646f0"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:307043ef2a384887c15646f0",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:BatchShape_Review",
+          "text": "shape:BatchShape_Review a sh:NodeShape ;\n    sh:property shape:BatchLinkedToPropertyShape ;\n    sh:targetClass epo:Batch .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "b7694844a301aeb915fbc08f9307674821ab0d03c1033b667a48ca10697570de",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "b7694844a301aeb915fbc08f9307674821ab0d03c1033b667a48ca10697570de"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:23049a9fa0c442cca96039d5"
+      ],
+      "comment": "The shape applies to instances of epo:Batch (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:23049a9fa0c442cca96039d5"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:23049a9fa0c442cca96039d5",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:BatchShape_Draft",
+          "text": "shape:BatchShape_Draft sh:targetClass epo:Batch .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "755f86a285d17f88bea9dc4f840c7501ee14724b8d92ab309a445587d2b8252d",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "755f86a285d17f88bea9dc4f840c7501ee14724b8d92ab309a445587d2b8252d"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:c3df90263c6b40ac45490386"
+      ],
+      "comment": "The generated SPARQL is a best‑effort draft because no approved shape was found; please verify that it correctly enforces that a provided batch ID has a URL of datatype anyURI equal to the ID string and that it points to the appropriate Identifier record.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c3df90263c6b40ac45490386"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:c3df90263c6b40ac45490386",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:BatchShape_DraftSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?id .\n  FILTER NOT EXISTS {\n    ?id <http://data.europa.eu/a4g/ontology#hasURL> ?url .\n    FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> && ?url = STR(?id) )\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "755f86a285d17f88bea9dc4f840c7501ee14724b8d92ab309a445587d2b8252d",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "755f86a285d17f88bea9dc4f840c7501ee14724b8d92ab309a445587d2b8252d"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:08cb823d4b3009be4089f078"
+      ],
+      "comment": "The shape does not enforce \"quality of the item\", linked to epo:hasQualityTargetDescription, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:08cb823d4b3009be4089f078"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:08cb823d4b3009be4089f078",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:BatchShape_Review",
+          "text": "shape:BatchShape_Review a sh:NodeShape ;\n    sh:property shape:BatchBestBeforeDatePropertyShape ;\n    sh:targetClass epo:Batch .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "9af2a256dfd83d0c95d8acdbf0238acf757b854d271eecc57aa22e4b50628028",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "9af2a256dfd83d0c95d8acdbf0238acf757b854d271eecc57aa22e4b50628028"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:08cb823d4b3009be4089f078"
+      ],
+      "comment": "The shape does not enforce \"day\", linked to time:day (\"día\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:08cb823d4b3009be4089f078"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:08cb823d4b3009be4089f078",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:BatchShape_Review",
+          "text": "shape:BatchShape_Review a sh:NodeShape ;\n    sh:property shape:BatchBestBeforeDatePropertyShape ;\n    sh:targetClass epo:Batch .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "9af2a256dfd83d0c95d8acdbf0238acf757b854d271eecc57aa22e4b50628028",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "9af2a256dfd83d0c95d8acdbf0238acf757b854d271eecc57aa22e4b50628028"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:307043ef2a384887c15646f0",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-62880d6f5b2f-C1 a sh:NodeShape ;\n    sh:and shape:req-62880d6f5b2f-C1-and-0 ;\n    sh:targetClass epo:Batch .\nshape:req-62880d6f5b2f-C1-and-0 rdf:first shape:req-62880d6f5b2f-C1-o0 ;\n    rdf:rest shape:req-62880d6f5b2f-C1-and-1 .\nshape:req-62880d6f5b2f-C1-and-1 rdf:first shape:req-62880d6f5b2f-C1-o1 ;\n    rdf:rest shape:req-62880d6f5b2f-C1-and-2 .\nshape:req-62880d6f5b2f-C1-and-2 rdf:first shape:req-62880d6f5b2f-C1-o2 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-62880d6f5b2f-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "939b76f6644208b653363f64c8e2fba0b3ed0b78b0385091d1eb7ac34d521077",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "b7694844a301aeb915fbc08f9307674821ab0d03c1033b667a48ca10697570de",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M4",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:23049a9fa0c442cca96039d5",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-62880d6f5b2f-C2 a sh:NodeShape ;\n    sh:sparql shape:req-62880d6f5b2f-C2-sparql ;\n    sh:targetClass epo:Batch ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-62880d6f5b2f-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/a4g/ontology#Batch"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape applies to instances of epo:Batch (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "9927474e7f22a53fb8badb582e13fa8aab066df20c360d8a91cb56c15552b2cb",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "755f86a285d17f88bea9dc4f840c7501ee14724b8d92ab309a445587d2b8252d",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "ONTOLOGY_SUPPORTED",
+        "strategy": "T2",
+        "target": {
+          "iri": "http://data.europa.eu/a4g/ontology#Batch",
+          "kind": "CLASS",
+          "label": null
+        }
+      },
+      "reason_code": "T2",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "http://data.europa.eu/a4g/ontology#Batch"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c3df90263c6b40ac45490386",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?id .\n  FILTER NOT EXISTS {\n    ?id <http://data.europa.eu/a4g/ontology#hasURL> ?url .\n    FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> && ?url = STR(?id) )\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-62880d6f5b2f-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL is a best‑effort draft because no approved shape was found; please verify that it correctly enforces that a provided batch ID has a URL of datatype anyURI equal to the ID string and that it points to the appropriate Identifier record.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "755f86a285d17f88bea9dc4f840c7501ee14724b8d92ab309a445587d2b8252d",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:08cb823d4b3009be4089f078",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-62880d6f5b2f-C4 a sh:NodeShape ;\n    sh:and shape:req-62880d6f5b2f-C4-and-0 ;\n    sh:targetClass epo:Batch .\nshape:req-62880d6f5b2f-C4-and-0 rdf:first shape:req-62880d6f5b2f-C4-o0 ;\n    rdf:rest shape:req-62880d6f5b2f-C4-and-1 .\nshape:req-62880d6f5b2f-C4-and-1 rdf:first shape:req-62880d6f5b2f-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-62880d6f5b2f-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:2"
+      ],
+      "comment": "The shape does not enforce \"quality of the item\", linked to epo:hasQualityTargetDescription, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "1408f903fccab81c85b2bb6e6526ef9a08b0d2b367c4e5e9aeb7a1116943d0e1",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "9af2a256dfd83d0c95d8acdbf0238acf757b854d271eecc57aa22e4b50628028",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#hasQualityTargetDescription",
+          "label": null
+        },
+        "mention": {
+          "mention_id": "C4.M3",
+          "text": "quality of the item"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:08cb823d4b3009be4089f078",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-62880d6f5b2f-C4 a sh:NodeShape ;\n    sh:and shape:req-62880d6f5b2f-C4-and-0 ;\n    sh:targetClass epo:Batch .\nshape:req-62880d6f5b2f-C4-and-0 rdf:first shape:req-62880d6f5b2f-C4-o0 ;\n    rdf:rest shape:req-62880d6f5b2f-C4-and-1 .\nshape:req-62880d6f5b2f-C4-and-1 rdf:first shape:req-62880d6f5b2f-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-62880d6f5b2f-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "The shape does not enforce \"day\", linked to time:day (\"día\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6ce2e9a75446a7e52201974a5fad82a0d5d45ed5efde1fbbdf645829705720d6",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "9af2a256dfd83d0c95d8acdbf0238acf757b854d271eecc57aa22e4b50628028",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://www.w3.org/2006/time#day",
+          "label": "día"
+        },
+        "mention": {
+          "mention_id": "C4.M2",
+          "text": "day"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C4:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M2"
+      ]
+    }
+  ],
+  "run_id": "few-shot--epo-40",
+  "scope": "single",
+  "shape": {
+    "bytes": 4054,
+    "path": "shapes.ttl",
+    "sha256": "b5361be7a1df9906c1bd1a58325bd3682d05c25f098e009b65f4f18ff4a1a7b4"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

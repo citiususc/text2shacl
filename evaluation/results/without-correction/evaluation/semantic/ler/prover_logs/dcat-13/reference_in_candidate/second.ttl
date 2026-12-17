@@ -1,0 +1,69 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:3180d5c5a63d1180> a sh:NodeShape ;
+    rdfs:label "Dataset"@en ;
+    rdfs:comment "A collection of data, published or curated by a single source, and available for access or download in one or more representations."@en ;
+    sh:or ( <urn:text2shacl:ler:candidate:ce27c13812d6ebcc> <urn:text2shacl:ler:candidate:6e95b68efe0aed1e> ) ;
+    sh:targetClass dcat:Dataset .
+
+<urn:text2shacl:ler:candidate:ba4c6fb79b9bcced> a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:or ( <urn:text2shacl:ler:candidate:e5f8e6d9d6f0f76b> <urn:text2shacl:ler:candidate:90e35f117121f4f1> ) ;
+    sh:targetClass dcat:Resource .
+
+<urn:text2shacl:ler:candidate:1384dce2d4e39104> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:language .
+
+<urn:text2shacl:ler:candidate:2d4496138c0cb76c> a sh:NodeShape ;
+    sh:class skos:Concept .
+
+<urn:text2shacl:ler:candidate:6dac723fc220a0d2> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:accrualPeriodicity .
+
+<urn:text2shacl:ler:candidate:6e95b68efe0aed1e> a sh:PropertyShape ;
+    sh:node <urn:text2shacl:ler:candidate:876e9449f9caeec1> ;
+    sh:path dcterms:accrualPeriodicity .
+
+<urn:text2shacl:ler:candidate:7b41d917c986e579> a sh:PropertyShape ;
+    sh:hasValue <http://purl.org/adms/publishertype/NationalAuthority> ;
+    sh:path skos:inScheme .
+
+<urn:text2shacl:ler:candidate:876e9449f9caeec1> a sh:NodeShape ;
+    sh:and ( <urn:text2shacl:ler:candidate:2d4496138c0cb76c> ) ;
+    sh:property <urn:text2shacl:ler:candidate:7b41d917c986e579>,
+        <urn:text2shacl:ler:candidate:d69d94c7591d5479> .
+
+<urn:text2shacl:ler:candidate:90e35f117121f4f1> a sh:PropertyShape ;
+    sh:node <urn:text2shacl:ler:candidate:c57b11ac70d5e51e> ;
+    sh:path dcterms:language .
+
+<urn:text2shacl:ler:candidate:9410df0076705f8f> a sh:NodeShape ;
+    sh:class skos:Concept .
+
+<urn:text2shacl:ler:candidate:c57b11ac70d5e51e> a sh:NodeShape ;
+    sh:and ( <urn:text2shacl:ler:candidate:9410df0076705f8f> ) ;
+    sh:property <urn:text2shacl:ler:candidate:ef51d8ec18e7063f> .
+
+<urn:text2shacl:ler:candidate:ce27c13812d6ebcc> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:6dac723fc220a0d2> .
+
+<urn:text2shacl:ler:candidate:d69d94c7591d5479> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path skos:inScheme .
+
+<urn:text2shacl:ler:candidate:e5f8e6d9d6f0f76b> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:1384dce2d4e39104> .
+
+<urn:text2shacl:ler:candidate:ef51d8ec18e7063f> a sh:PropertyShape ;
+    sh:hasValue skos:ConceptScheme ;
+    sh:path skos:inScheme .
+

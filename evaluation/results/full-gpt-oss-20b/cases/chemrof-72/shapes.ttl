@@ -1,0 +1,73 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AtomOccurrenceShape a sh:NodeShape ;
+    rdfs:label "AtomOccurrence" ;
+    rdfs:comment "An occurrence of an atom in the context of a particular molecule. For example, one of two occurrences of oxygen in nitrate" ;
+    sh:property shape:coordinationNumberPropertyShape,
+        shape:formalChargePropertyShape,
+        shape:oxidationNumberPropertyShape,
+        shape:valencePropertyShape ;
+    sh:targetClass chemrof:AtomOccurrence .
+
+shape:coordinationNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The number of atoms bonded to the atom of interest. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:maxCount 1 ;
+    sh:name "coordination_number" ;
+    sh:path chemrof:coordination_number .
+
+shape:formalChargePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The charge remaining on an atom when all ligands are removed homolytically. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:maxCount 1 ;
+    sh:name "formal_charge" ;
+    sh:path chemrof:formal_charge .
+
+shape:oxidationNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The charge remaining on an atom when all ligands are removed heterolytically in their closed form, with the electrons being transferred to the more electronegative partner; homonuclear bonds do not contribute to the oxidation number. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:maxCount 1 ;
+    sh:name "oxidation_number" ;
+    sh:path chemrof:oxidation_number .
+
+shape:valencePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:name "valence" ;
+    sh:path chemrof:valence .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AtomOccurrenceShape2 a sh:NodeShape ;
+    rdfs:label "AtomOccurrence" ;
+    rdfs:comment "An occurrence of an atom in the context of a particular molecule. For example, one of two occurrences of oxygen in nitrate" ;
+    sh:property shape:namePropertyShape ;
+    sh:targetClass chemrof:AtomOccurrence .
+
+shape:namePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AtomOccurrenceShape3 a sh:NodeShape ;
+    rdfs:label "AtomOccurrence" ;
+    rdfs:comment "An occurrence of an atom in the context of a particular molecule. For example, one of two occurrences of oxygen in nitrate" ;
+    sh:sparql shape:AtomOccurrenceHasPartSparqlConstraint ;
+    sh:targetClass chemrof:AtomOccurrence .
+
+shape:AtomOccurrenceHasPartSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/has_part> ?part . ?part <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> . } GROUP BY $this HAVING (COUNT(DISTINCT ?part) > 1)" .
+

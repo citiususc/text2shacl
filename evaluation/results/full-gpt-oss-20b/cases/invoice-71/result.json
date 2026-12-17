@@ -1,0 +1,234 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:it-must-either-restrict-any-allowance-amounts-to-a-maximum-of-two-entries-with-n-7ead33cf2f4e",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"allowance amounts\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining an item record, the gross final amount of the invoice must be indicated correctly to prevent errors in segments such as MOA+8, MOA+23, or MOA+204."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"allowance amounts\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The item must satisfy at least one of two strict formatting conditions regarding its financial adjustments."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting ',' delimiter: line 1 column 790 (char 789)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "It must either restrict any allowance amounts to a maximum of two entries with neither exceeding thirteen characters in length, or it must apply these exact same limitations to its discount amounts, ensuring no more than two discount entries are provided and each is capped at thirteen characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-71",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:16e3a445232e50708571ef84"
+      ],
+      "comment": "The SPARQL shape selects items where the property used for the gross final amount is missing or not a float. Please confirm this matches the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:16e3a445232e50708571ef84"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:16e3a445232e50708571ef84",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { { $this <https://purl.org/edifact/ontology#hasTotalAmount> ?amount . FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasTotalAmount> ?amount . FILTER(isLiteral(?amount) && datatype(?amount) = <http://www.w3.org/2001/XMLSchema#float>) } } UNION { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasTotalAmount> ?amount } } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "ce5a264dbc7ff4fd449eaf9465a4aae9a93e789f4316174c63d3a2e7687c4d4c",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "ce5a264dbc7ff4fd449eaf9465a4aae9a93e789f4316174c63d3a2e7687c4d4c"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:16e3a445232e50708571ef84",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { $this <https://purl.org/edifact/ontology#hasTotalAmount> ?amount . FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasTotalAmount> ?amount . FILTER(isLiteral(?amount) && datatype(?amount) = <http://www.w3.org/2001/XMLSchema#float>) } } UNION { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasTotalAmount> ?amount } } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-223f194e765d-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape selects items where the property used for the gross final amount is missing or not a float. Please confirm this matches the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "ce5a264dbc7ff4fd449eaf9465a4aae9a93e789f4316174c63d3a2e7687c4d4c",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-71",
+  "scope": "single",
+  "shape": {
+    "bytes": 1179,
+    "path": "shapes.ttl",
+    "sha256": "0cb89223b9462c82a9a8ed2d34dd934d0d3406d0eff31b3e7ff5712a6aa9b0f3"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

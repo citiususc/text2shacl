@@ -1,0 +1,19 @@
+# Text2SHACL real-model smoke scenario — path equals path (pairwise sameTerm, vacuous truth; never sh:equals)
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (path-equals-path).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/path-equals-path.yaml
+
+input:
+  constraint: "The title of every book must be equal to its catalogue title."
+  ontology_file: inputs/library.ttl
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-path-equals-path

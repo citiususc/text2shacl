@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ProcurementCriterionShape a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:sparql shape:ProcurementCriterionSparql ;
+    sh:targetClass epo:ProcurementCriterion .
+
+shape:ProcurementCriterionSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?ai) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasAdditionalInformation> ?ai .
+    } GROUP BY $this HAVING (?cnt > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasAdditionalInformation> ?ai .
+    FILTER (!isLiteral(?ai) || (datatype(?ai) != <http://www.w3.org/2001/XMLSchema#string> && datatype(?ai) != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>))
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?f) AS ?cntF) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasFormula> ?f .
+    } GROUP BY $this HAVING (?cntF > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasFormula> ?f .
+    FILTER (!isLiteral(?f) || (datatype(?f) != <http://www.w3.org/2001/XMLSchema#string> && datatype(?f) != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>))
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasConstraint> ?c .
+    FILTER (!isIRI(?c) || NOT EXISTS { ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/m8g/Constraint> })
+  }
+}""" .
+

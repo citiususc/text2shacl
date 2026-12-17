@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?date) AS ?cnt) WHERE {
+      $this <http://purl.org/cerif/frapo/hasInvoiceDate> ?date .
+    } GROUP BY $this
+    HAVING (COUNT(DISTINCT ?date) > 1)
+  }
+}

@@ -1,0 +1,131 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C7
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:PolyatomicEntityShape a sh:NodeShape ;
+    rdfs:label "PolyatomicEntity" ;
+    rdfs:comment "Any chemical entity consisting of more than one atom." ;
+    sh:property shape:PolyatomicEntityShape_IUPAC_name_PropertyShape,
+        shape:PolyatomicEntityShape_classified_by_PropertyShape,
+        shape:PolyatomicEntityShape_has_chemical_role_PropertyShape,
+        shape:PolyatomicEntityShape_id_PropertyShape,
+        shape:PolyatomicEntityShape_inchi_atom_connections_sublayer_PropertyShape,
+        shape:PolyatomicEntityShape_is_radical_PropertyShape,
+        shape:PolyatomicEntityShape_type_PropertyShape ;
+    sh:targetClass chemrof:PolyatomicEntity .
+
+shape:PolyatomicEntityShape_IUPAC_name_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:PolyatomicEntityShape_classified_by_PropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:PolyatomicEntityShape_has_chemical_role_PropertyShape a sh:PropertyShape ;
+    sh:class chemrof:IngredientRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:PolyatomicEntityShape_id_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:PolyatomicEntityShape_inchi_atom_connections_sublayer_PropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:PolyatomicEntityShape_is_radical_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:PolyatomicEntityShape_type_PropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PolyatomicEntityShape2 a sh:NodeShape ;
+    rdfs:label "PolyatomicEntity" ;
+    rdfs:comment "Any chemical entity consisting of more than one atom." ;
+    sh:property shape:PolyatomicEntityShape2_empirical_formula_PropertyShape,
+        shape:PolyatomicEntityShape2_inchi_string_PropertyShape,
+        shape:PolyatomicEntityShape2_name_PropertyShape ;
+    sh:targetClass chemrof:PolyatomicEntity .
+
+shape:PolyatomicEntityShape2_empirical_formula_PropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:PolyatomicEntityShape2_inchi_string_PropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:PolyatomicEntityShape2_name_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:PolyatomicEntityShape3 a sh:NodeShape ;
+    rdfs:label "PolyatomicEntity" ;
+    rdfs:comment "Any chemical entity consisting of more than one atom." ;
+    sh:sparql shape:PolyatomicEntityShape3Sparql ;
+    sh:targetClass chemrof:PolyatomicEntity .
+
+shape:PolyatomicEntityShape3Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS { $this <https://w3id.org/chemrof/classification_relationship> ?val }
+}""" .
+
+
+shape:InchiObjectShape a sh:NodeShape ;
+    rdfs:label "InchiObject" ;
+    rdfs:comment "A representation of an InChI string as an object, composed of distinct sublayers" ;
+    sh:or ( shape:InchiObjectShapeOr1 shape:InchiObjectShapeOr2 ) ;
+    sh:targetClass chemrof:InchiObject .
+
+shape:InchiObjectShapeOr1 a sh:NodeShape ;
+    sh:not shape:InchiObjectShapeOr1Not .
+
+shape:InchiObjectShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_component .
+
+shape:InchiObjectShapeOr2 a sh:NodeShape ;
+    sh:property shape:InchiObjectShapeOr2InchiChemicalSublayer,
+        shape:InchiObjectShapeOr2InchiChemicalSublayer_2 .
+
+shape:InchiObjectShapeOr2InchiChemicalSublayer a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:InchiObjectShapeOr2InchiChemicalSublayer_2 a sh:PropertyShape ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+

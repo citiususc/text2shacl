@@ -1,0 +1,24 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-2b0e0f9ea423-C1 a sh:NodeShape ;
+    sh:sparql shape:req-2b0e0f9ea423-C1-sparql ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:req-2b0e0f9ea423-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role a <https://purl.org/edifact/ontology#BuyerRole> .
+  {
+    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?g }
+  } UNION {
+    $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?g .
+    FILTER (!regex(str(?g), "^[0-9]{13}$"))
+  } UNION {
+    $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?g1 .
+    $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?g2 .
+    FILTER ( ?g1 != ?g2 )
+  }
+}""" .
+

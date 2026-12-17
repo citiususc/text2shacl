@@ -1,0 +1,27 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateHasCertificationNumberPropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateHasCertificationNumberPropertyShape a sh:PropertyShape ;
+    sh:description "The unique identifier of the certificate. (epo:Certificate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Certification Number"@en ;
+    sh:or ( shape:CertificateHasCertificationNumberPropertyShapeOr1 shape:CertificateHasCertificationNumberPropertyShapeOr2 ) ;
+    sh:path epo:hasCertificationNumber .
+
+shape:CertificateHasCertificationNumberPropertyShapeOr1 sh:datatype xsd:string .
+
+shape:CertificateHasCertificationNumberPropertyShapeOr2 sh:datatype rdf:langString .
+

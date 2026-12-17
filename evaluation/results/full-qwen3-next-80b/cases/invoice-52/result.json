@@ -1,0 +1,213 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "alternatives": [
+          "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+          "https://purl.org/edifact/ontology#hasVATamount",
+          "https://purl.org/edifact/ontology#hasVATfirstValue"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#effectiveDate",
+          "mention_id": "C2.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining an item record, you must provide exactly one date for the supplier's order number, which must be recorded as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The date associated with the supplier's order reference, specifically identified as RFF+VN, is never missing from the item portion of the document."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "invoice-52",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:3f817281a01c1baa047dc41b"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#effectiveDate> (\"effectiveDate\") was selected for \"RFF+VN\" (the closest available term, chosen automatically). Other candidates considered: <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#hasVATamount> (\"hasVATamount\"), <https://purl.org/edifact/ontology#hasVATfirstValue> (\"hasVATfirstValue\"). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3f817281a01c1baa047dc41b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3f817281a01c1baa047dc41b",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemEffectiveDatePropertyShape",
+          "text": "shape:ItemShape2 sh:property shape:ItemEffectiveDatePropertyShape .\nshape:ItemEffectiveDatePropertyShape a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path <https://purl.org/edifact/ontology#effectiveDate> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "7cd2587a36c20f86ea07ef3dbdb4bb5b5a3460eb171dc715033f7de884f71304",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "7cd2587a36c20f86ea07ef3dbdb4bb5b5a3460eb171dc715033f7de884f71304"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3f817281a01c1baa047dc41b",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-883af4bcba92-C2-prop a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path <https://purl.org/edifact/ontology#effectiveDate> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-883af4bcba92-C2-prop",
+            "path": "<https://purl.org/edifact/ontology#effectiveDate>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#effectiveDate"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#effectiveDate> (\"effectiveDate\") was selected for \"RFF+VN\" (the closest available term, chosen automatically). Other candidates considered: <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#hasVATamount> (\"hasVATamount\"), <https://purl.org/edifact/ontology#hasVATfirstValue> (\"hasVATfirstValue\"). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f6e05be3cde0c69f07ac730d113bae44fea2bba811f393afe7713666bb228d97",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "7cd2587a36c20f86ea07ef3dbdb4bb5b5a3460eb171dc715033f7de884f71304",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "alternatives": [
+          {
+            "iri": "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+            "label": "hasAdditionalProductIdentification"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasVATamount",
+            "label": "hasVATamount"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasVATfirstValue",
+            "label": "hasVATfirstValue"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "RFF+VN"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#effectiveDate",
+          "label": "effectiveDate"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#effectiveDate",
+        "property",
+        "C2.M1"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--invoice-52",
+  "scope": "single",
+  "shape": {
+    "bytes": 1404,
+    "path": "shapes.ttl",
+    "sha256": "f0b537fef90b98cfe7d2b33761348cc7d91c31f0ed118683f5a39f7120e4fd20"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

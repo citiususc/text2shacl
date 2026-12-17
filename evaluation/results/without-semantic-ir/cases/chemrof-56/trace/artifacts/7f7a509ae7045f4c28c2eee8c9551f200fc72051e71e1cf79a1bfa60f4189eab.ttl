@@ -1,0 +1,29 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-1e5f8e207198-C2 a sh:NodeShape ;
+    sh:sparql shape:req-1e5f8e207198-C2-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/RNASequenceInterval> .
+
+shape:req-1e5f8e207198-C2-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this ?id WHERE {
+  {
+    FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?id . }
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id .
+    FILTER EXISTS {
+      ?other <https://w3id.org/chemrof/id> ?id .
+      FILTER(?other != $this)
+    }
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id1 .
+    $this <https://w3id.org/chemrof/id> ?id2 .
+    FILTER(?id1 != ?id2)
+    BIND(?id1 AS ?id)
+  }
+}""" .
+

@@ -1,0 +1,656 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"valid record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C6:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C6",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C6:MISSING_TERM:C6.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C9:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C9",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/inchi_chemical_sublayer",
+          "mention_id": "C9.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C9:MISSING_TERM:C9.M1",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C15:1",
+      "basis": {
+        "alternatives": [
+          "https://w3id.org/chemrof/classified_by",
+          "https://w3id.org/chemrof/classifies",
+          "https://w3id.org/chemrof/has_subtype"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C15",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/classification_relationship",
+          "mention_id": "C15.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C15:MISSING_TERM:C15.M2",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining an RNA sequence interval, the data model is strictly closed, meaning no outside properties are permitted other than standard system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every valid record must specify exactly one unique identifier string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To describe the entity, the record may include a single name string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To describe the entity, the record may include up to one IUPAC name string."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "To describe the entity, the record may include a single boolean flag indicating whether the structure is a radical."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record can also provide at most one sequence representation, which by convention should be the cDNA sequence for RNA intervals."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C7",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "NO_CONSTRAINT PERMISSION_ONLY: the constraint states no permission",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: IMPLICIT_NEGATION: 'without'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "For chemical and structural details, the interval allows for SMILES strings to encode the molecular graph without chiral or isotopic information."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C8",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "For chemical and structural details, the interval is restricted to at most one standard InChI string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The interval may specify up to one InChI chemical sublayer string representing the main chemical formula—which must consist entirely of uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C10",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The interval may specify a single InChI atom connections sublayer string that must begin with the lowercase letter 'c' to describe how non-hydrogen atoms are bonded."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C11",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may contain up to one empirical formula denoting the relative proportion of atoms."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C12",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression step 1: A1 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/subtype_of",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may contain a single general type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C13",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The interval may define at most one chemical role."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C14",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "term_refs: 'X9' is no authorized term: the context answers questions about authorized terms (A refs) only; a term you do not have is SEMANTIC_GAP MISSING_TERM",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: this reply has several problems; fix them all in one reply:\n- IRIs outside allowed_iris: https://w3id.org/chemrof/chemical_to_chemical_relationship, https://w3id.org/chemrof/owl_subclass_of, https://w3id.org/chemrof/subtype_of\n- do not require $this <http://www.w3.org/1999/02/22-r…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The interval can be categorized under at most one hierarchical relationship to connect the specific element to broader grouping classes."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C15",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_feature_invalid] unrepresentable.feature must be one of QUALIFIED_VALUE_COUNT, AGGREGATE, ARITHMETIC, CROSS_NODE_COMPARISON, PATH_CLOSURE, STRING_RELATION, CHECK_DIGIT",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Both of these complex attributes [chemical role and hierarchical relationship] must be structured as internal nested records."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C10",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C12",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C14",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C15",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-56",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:2b93593eca15e5f556ca9e63"
+      ],
+      "comment": "The shape does not enforce \"valid record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2b93593eca15e5f556ca9e63"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:2b93593eca15e5f556ca9e63",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-1e5f8e207198-C2",
+          "text": "shape:req-1e5f8e207198-C2 a sh:NodeShape ;\n    sh:property shape:req-1e5f8e207198-C2-prop ;\n    sh:targetClass chemrof:RNASequenceInterval .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "a90cc353f40229428d79e9e5c441db5fb0e64445afea4b5d480d98b889536587",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "a90cc353f40229428d79e9e5c441db5fb0e64445afea4b5d480d98b889536587"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f4bb2f5a7374314f574e815e"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C6",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f4bb2f5a7374314f574e815e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:f4bb2f5a7374314f574e815e",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-1e5f8e207198-C6",
+          "text": "shape:req-1e5f8e207198-C6 a sh:NodeShape ;\n    sh:property shape:req-1e5f8e207198-C6-prop ;\n    sh:targetClass chemrof:RNASequenceInterval .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C6:1",
+      "source": {
+        "artifact_digest": "dfe045b958afde3c10707f4cf89c5f595411ec61aa51b0afe9d5f42a3c29c71d",
+        "constraint_id": "C6",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "dfe045b958afde3c10707f4cf89c5f595411ec61aa51b0afe9d5f42a3c29c71d"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:b8c7c27abf2bf71a34e8db69"
+      ],
+      "comment": "The SPARQL constraint is a best-effort draft; it assumes the InChI atom connections sublayer must start with 'c', but you must confirm this matches the requirement exactly.",
+      "constraint_id": "C10",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b8c7c27abf2bf71a34e8db69"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b8c7c27abf2bf71a34e8db69",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-1e5f8e207198-C10-sparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?value . FILTER(!STRSTARTS(STR(?value), \"c\")) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C10:1",
+      "source": {
+        "artifact_digest": "754d09077204c8b4c5c8cc908aa33acc906c29da1a7fe47700fbf6912e2e3058",
+        "constraint_id": "C10",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "754d09077204c8b4c5c8cc908aa33acc906c29da1a7fe47700fbf6912e2e3058"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "closed_inventory_incomplete",
+      "detail": "{\"closed_constraint_id\": \"C1\", \"constraint_id\": \"C14\", \"mention_id\": \"C14.M1\", \"reason\": \"UNRESOLVED_SIBLING_MENTION\", \"text\": \"hierarchical relationship\"}",
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2b93593eca15e5f556ca9e63",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-1e5f8e207198-C2 a sh:NodeShape ;\n    sh:property shape:req-1e5f8e207198-C2-prop ;\n    sh:targetClass chemrof:RNASequenceInterval ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-1e5f8e207198-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"valid record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "a90cc353f40229428d79e9e5c441db5fb0e64445afea4b5d480d98b889536587",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "valid record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f4bb2f5a7374314f574e815e",
+          "blank_shape": null,
+          "constraint_id": "C6",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-1e5f8e207198-C6 a sh:NodeShape ;\n    sh:property shape:req-1e5f8e207198-C6-prop ;\n    sh:targetClass chemrof:RNASequenceInterval ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-1e5f8e207198-C6",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C6:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C6",
+      "fallback_reason": null,
+      "issue_key": "2efe1266c0a8ed66ad1c224003dc172fb9e63d1adb2adda508dd169d8904ee3f",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "dfe045b958afde3c10707f4cf89c5f595411ec61aa51b0afe9d5f42a3c29c71d",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C6.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C6:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C6:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C6.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b8c7c27abf2bf71a34e8db69",
+          "blank_shape": null,
+          "constraint_id": "C10",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?value . FILTER(!STRSTARTS(STR(?value), \"c\")) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-1e5f8e207198-C10-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL constraint is a best-effort draft; it assumes the InChI atom connections sublayer must start with 'c', but you must confirm this matches the requirement exactly.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C10",
+      "fallback_reason": null,
+      "issue_key": "0496feec1214b8ab8c8836a48a62e9878d30b34acb196e9038d713bdaad9c88c",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "754d09077204c8b4c5c8cc908aa33acc906c29da1a7fe47700fbf6912e2e3058",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C10:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C10",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-56",
+  "scope": "single",
+  "shape": {
+    "bytes": 7866,
+    "path": "shapes.ttl",
+    "sha256": "0cd60d1d0798c64a15a9323ab8c2c512de004b60de802c816050e30317d7eb12"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

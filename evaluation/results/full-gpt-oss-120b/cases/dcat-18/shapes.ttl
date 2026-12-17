@@ -1,0 +1,74 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:property shape:ResourceLanguageInSchemePropertyShape,
+        shape:ResourceLanguagePropertyShape ;
+    sh:targetClass dcat:Resource .
+
+shape:ResourceLanguageInSchemePropertyShape a sh:PropertyShape ;
+    sh:hasValue <http://publications.europa.eu/resource/authority/language> ;
+    sh:path ( dcterms:language skos:inScheme ) .
+
+shape:ResourceLanguagePropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "A language of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Language"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:language .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogPublisherPropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogPublisherConceptShape a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:CatalogPublisherInSchemePropertyShape a sh:PropertyShape ;
+    sh:hasValue <http://publications.europa.eu/resource/authority/corporate-body> ;
+    sh:path skos:inScheme .
+
+shape:CatalogPublisherNestedShape a sh:NodeShape ;
+    sh:and ( shape:CatalogPublisherConceptShape ) ;
+    sh:property shape:CatalogPublisherInSchemePropertyShape .
+
+shape:CatalogPublisherPropertyShape a sh:PropertyShape ;
+    sh:description "An entity responsible for making the resource available."@en ;
+    sh:minCount 1 ;
+    sh:name "Publisher"@en ;
+    sh:node shape:CatalogPublisherNestedShape ;
+    sh:path dcterms:publisher .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CatalogShape2 a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:sparql shape:CatalogSparqlConstraint ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <http://www.w3.org/ns/dcat#themeTaxonomy> ?theme .
+    ?theme <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+    FILTER (STR(?theme) = "http://publications.europa.eu/resource/authority/data-theme")
+  }
+}""" .
+

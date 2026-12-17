@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?v) AS ?cnt)
+    WHERE {
+      $this <https://purl.org/edifact/ontology#belongsToProcess> ?v .
+    }
+    GROUP BY $this
+  }
+  FILTER(?cnt != 1)
+}

@@ -1,0 +1,107 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5, Constraint_C7, Constraint_C8, Constraint_C9, Constraint_C11, Constraint_C12, Constraint_C16
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceInterval_empirical_formulaPropertyShape,
+        shape:SequenceInterval_owl_subclass_ofPropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceInterval_empirical_formulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:SequenceInterval_owl_subclass_ofPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+shape:NucleotideSequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:property shape:NucleotideSequenceInterval_IUPAC_namePropertyShape,
+        shape:NucleotideSequenceInterval_idPropertyShape,
+        shape:NucleotideSequenceInterval_inchi_atom_connections_sublayerPropertyShape,
+        shape:NucleotideSequenceInterval_inchi_chemical_sublayerPropertyShape,
+        shape:NucleotideSequenceInterval_typePropertyShape ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceInterval_IUPAC_namePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:NucleotideSequenceInterval_idPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "id" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:NucleotideSequenceInterval_inchi_atom_connections_sublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:minCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c.*" .
+
+shape:NucleotideSequenceInterval_inchi_chemical_sublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:nodeKind sh:Literal ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]*$" .
+
+shape:NucleotideSequenceInterval_typePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:InchiObjectShape a sh:NodeShape ;
+    rdfs:label "InchiObject" ;
+    rdfs:comment "A representation of an InChI string as an object, composed of distinct sublayers" ;
+    sh:property shape:InchiObject_inchi_chemical_sublayerPropertyShape ;
+    sh:targetClass chemrof:InchiObject .
+
+shape:InchiObject_inchi_chemical_sublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntity_namePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntity_namePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

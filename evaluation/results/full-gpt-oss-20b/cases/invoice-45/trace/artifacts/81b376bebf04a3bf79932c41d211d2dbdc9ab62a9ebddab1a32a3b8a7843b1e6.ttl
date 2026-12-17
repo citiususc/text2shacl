@@ -1,0 +1,13 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  {
+    FILTER NOT EXISTS { $this <http://purl.org/cerif/frapo/hasCountryCode> ?cc }
+  } UNION {
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?cc1 .
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?cc2 .
+    FILTER(?cc1 != ?cc2)
+  } UNION {
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?cc .
+    FILTER(STRLEN(STR(?cc)) > 3)
+  }
+}

@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-de109f9196f2-C2 a sh:NodeShape ;
+    sh:sparql shape:req-de109f9196f2-C2-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/AtomOccurrence> .
+
+shape:req-de109f9196f2-C2-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?sp) AS ?cnt) WHERE {
+  $this ?p ?sp .
+  ?sp a <https://w3id.org/chemrof/SubatomicParticle> .
+} GROUP BY $this HAVING (COUNT(?sp) != 1)""" .
+

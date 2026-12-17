@@ -1,0 +1,86 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CatalogRecordShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:CatalogRecordIssuedPropertyShape,
+        shape:CatalogRecordModifiedPropertyShape,
+        shape:CatalogRecordPrimaryTopicPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordIssuedPropertyShape a sh:PropertyShape ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Date Issued"@en ;
+    sh:path dcterms:issued .
+
+shape:CatalogRecordModifiedPropertyShape a sh:PropertyShape ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Date Modified"@en ;
+    sh:path dcterms:modified .
+
+shape:CatalogRecordPrimaryTopicPropertyShape a sh:PropertyShape ;
+    sh:description "The primary topic of some page or document." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "primary topic" ;
+    sh:path foaf:primaryTopic .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordReviewShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:CatalogRecordConformsToPropertyShape,
+        shape:CatalogRecordLinkRelationshipPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordConformsToPropertyShape a sh:PropertyShape ;
+    sh:description "An established standard to which the described resource conforms."@en ;
+    sh:maxCount 1 ;
+    sh:name "Conforms To"@en ;
+    sh:path dcterms:conformsTo .
+
+shape:CatalogRecordLinkRelationshipPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates the relationship type of a Web link. " ;
+    sh:maxCount 1 ;
+    sh:name "linkRelationship" ;
+    sh:path schema:linkRelationship .
+
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:property shape:ResourceTitlePropertyShape ;
+    sh:targetClass dcat:Resource .
+
+shape:ResourceTitlePropertyShape a sh:PropertyShape ;
+    sh:description "A name given to the resource."@en ;
+    sh:name "Title"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:title .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:LanguageShape a sh:NodeShape ;
+    rdfs:label "Language" ;
+    rdfs:comment "Natural languages such as Spanish, Tamil, Hindi, English, etc. Formal language code tags expressed in [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag) can be used via the [[alternateName]] property. The Language type previously also covered programming languages such as Scheme and Lisp, which are now best represented using [[ComputerLanguage]]." ;
+    sh:sparql shape:LanguageSparqlConstraint ;
+    sh:targetClass schema:Language .
+
+shape:LanguageSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { ?s ?p $this . FILTER NOT EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://purl.org/dc/terms/LinguisticSystem> } }" .
+

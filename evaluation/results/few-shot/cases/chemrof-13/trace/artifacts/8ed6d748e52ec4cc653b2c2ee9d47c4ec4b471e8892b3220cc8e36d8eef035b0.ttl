@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/elemental_charge> ?val .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}

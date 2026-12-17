@@ -1,0 +1,67 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ReactionGroupingClassShape a sh:NodeShape ;
+    rdfs:label "ReactionGroupingClass" ;
+    rdfs:comment "A grouping class for reactions, for example, dehalogenase; breaking of covalent bond" ;
+    sh:and ( shape:ReactionGroupingClassShapeAnd1 ) ;
+    sh:property shape:ReactionIdPropertyShape,
+        shape:ReactionNamePropertyShape,
+        shape:ReactionSubtypeOfPropertyShape,
+        shape:ReactionTypePropertyShape ;
+    sh:targetClass chemrof:ReactionGroupingClass .
+
+shape:ReactionGroupingClassShapeAnd1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ReactionGroupingClassShapeAnd1Id,
+        shape:ReactionGroupingClassShapeAnd1Name,
+        shape:ReactionGroupingClassShapeAnd1ReactionType,
+        shape:ReactionGroupingClassShapeAnd1SubtypeOf .
+
+shape:ReactionGroupingClassShapeAnd1Id a sh:PropertyShape ;
+    sh:path chemrof:id .
+
+shape:ReactionGroupingClassShapeAnd1Name a sh:PropertyShape ;
+    sh:path chemrof:name .
+
+shape:ReactionGroupingClassShapeAnd1ReactionType a sh:PropertyShape ;
+    sh:path chemrof:reaction_type .
+
+shape:ReactionGroupingClassShapeAnd1SubtypeOf a sh:PropertyShape ;
+    sh:path chemrof:subtype_of .
+
+shape:ReactionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ReactionNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ReactionSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ReactionGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+
+shape:ReactionTypePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ReactionTypeEnum ;
+    sh:description "Classification of the chemical reaction based on mechanistic and functional categories" ;
+    sh:maxCount 1 ;
+    sh:name "reaction_type" ;
+    sh:path chemrof:reaction_type .
+

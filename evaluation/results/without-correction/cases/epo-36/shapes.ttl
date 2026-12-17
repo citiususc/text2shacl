@@ -1,0 +1,65 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ProfessionalSuitabilitySummaryShape a sh:NodeShape ;
+    rdfs:label "Professional Suitability Summary"@en ;
+    rdfs:comment "Overview of the professional ability required for the economic operator to execute the contract."@en ;
+    sh:property shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShape ;
+    sh:targetClass epo:ProfessionalSuitabilitySummary .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShape a sh:PropertyShape ;
+    sh:description "Explanatory text about the law concerning the profession. (epo:ProfessionalSuitabilitySummary)"@en ;
+    sh:maxCount 1 ;
+    sh:name "describes Profession Relevant Law"@en ;
+    sh:node shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShapeNode ;
+    sh:path epo:describesProfessionRelevantLaw .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShapeNodeOr1 shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShapeNodeOr2 ) .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:ProfessionalSuitabilitySummaryShape2 a sh:NodeShape ;
+    rdfs:label "Professional Suitability Summary"@en ;
+    rdfs:comment "Overview of the professional ability required for the economic operator to execute the contract."@en ;
+    sh:property shape:ProfessionalSuitabilitySummaryAbstractPropertyShape,
+        shape:ProfessionalSuitabilitySummaryHasServiceReservedToParticularProfessionPropertyShape ;
+    sh:targetClass epo:ProfessionalSuitabilitySummary .
+
+shape:ProfessionalSuitabilitySummaryAbstractPropertyShape a sh:PropertyShape ;
+    sh:description "A summary of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Abstract"@en ;
+    sh:node shape:ProfessionalSuitabilitySummaryAbstractPropertyShapeNode ;
+    sh:path dcterms:abstract .
+
+shape:ProfessionalSuitabilitySummaryAbstractPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ProfessionalSuitabilitySummaryAbstractPropertyShapeNodeOr1 shape:ProfessionalSuitabilitySummaryAbstractPropertyShapeNodeOr2 ) .
+
+shape:ProfessionalSuitabilitySummaryAbstractPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ProfessionalSuitabilitySummaryAbstractPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:ProfessionalSuitabilitySummaryHasServiceReservedToParticularProfessionPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Execution of the contract is limited to a particular profession. (epo:ProfessionalSuitabilitySummary)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Service Reserved To Particular Profession"@en ;
+    sh:path epo:hasServiceReservedToParticularProfession .
+

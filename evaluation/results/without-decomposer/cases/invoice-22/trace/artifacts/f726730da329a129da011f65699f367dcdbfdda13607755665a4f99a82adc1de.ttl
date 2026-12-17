@@ -1,0 +1,16 @@
+SELECT DISTINCT $this WHERE {
+  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .
+    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v . }
+  }
+  UNION
+  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .
+    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v1 .
+    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v2 .
+    FILTER(?v1 != ?v2)
+  }
+  UNION
+  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .
+    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v .
+    FILTER(STRLEN(STR(?v)) > 14)
+  }
+}

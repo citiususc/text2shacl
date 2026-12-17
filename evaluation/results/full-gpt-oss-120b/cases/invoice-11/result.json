@@ -1,0 +1,180 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "This specific date value must be provided as a text string."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"R1 property usage requires a CLOSED shape declaring it\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_parse_error: ParseException: Expected SelectQuery, found 'FILTER'  (at char 186), (line:1, col:187)",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This specific date value is strictly limited to a maximum length of eight characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-11",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:687a72349e1432eff9fb1db6"
+      ],
+      "comment": "The SPARQL query checks that a dc:date value is present and that its datatype is xsd:string; please verify that this satisfies the requirement that the date be provided as a text string.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:687a72349e1432eff9fb1db6"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:687a72349e1432eff9fb1db6",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    FILTER NOT EXISTS {\n      $this <http://purl.org/dc/elements/1.1/date> ?d .\n      FILTER ( datatype(?d) = <http://www.w3.org/2001/XMLSchema#string> )\n    }\n  }\n  UNION\n  {\n    $this <http://purl.org/dc/elements/1.1/date> ?bad .\n    FILTER ( datatype(?bad) != <http://www.w3.org/2001/XMLSchema#string> )\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "dbd4192d4ef0ea19f79c669f66be6093f068778d001e60c5809924f411502c7a",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "dbd4192d4ef0ea19f79c669f66be6093f068778d001e60c5809924f411502c7a"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:687a72349e1432eff9fb1db6",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    FILTER NOT EXISTS {\n      $this <http://purl.org/dc/elements/1.1/date> ?d .\n      FILTER ( datatype(?d) = <http://www.w3.org/2001/XMLSchema#string> )\n    }\n  }\n  UNION\n  {\n    $this <http://purl.org/dc/elements/1.1/date> ?bad .\n    FILTER ( datatype(?bad) != <http://www.w3.org/2001/XMLSchema#string> )\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-fc848647b4a7-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL query checks that a dc:date value is present and that its datatype is xsd:string; please verify that this satisfies the requirement that the date be provided as a text string.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "dbd4192d4ef0ea19f79c669f66be6093f068778d001e60c5809924f411502c7a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-11",
+  "scope": "single",
+  "shape": {
+    "bytes": 1197,
+    "path": "shapes.ttl",
+    "sha256": "b182e7b9a8d5d015339151fa6ad269a3f3f05e75d8ac908af990818a86ce79ce"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

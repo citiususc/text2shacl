@@ -1,0 +1,68 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    sh:property shape:DocumentationLinkedToPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:CertificationLabel ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateHasCertificationNumberPropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateHasCertificationNumberLangStringOperand a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:CertificateHasCertificationNumberListCell rdf:first shape:CertificateHasCertificationNumberLangStringOperand ;
+    rdf:rest () .
+
+shape:CertificateHasCertificationNumberOrList rdf:first shape:CertificateHasCertificationNumberStringOperand ;
+    rdf:rest shape:CertificateHasCertificationNumberListCell .
+
+shape:CertificateHasCertificationNumberOrShape a sh:NodeShape ;
+    sh:or shape:CertificateHasCertificationNumberOrList .
+
+shape:CertificateHasCertificationNumberPropertyShape a sh:PropertyShape ;
+    sh:description "The unique identifier of the certificate. (epo:Certificate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Certification Number"@en ;
+    sh:node shape:CertificateHasCertificationNumberOrShape ;
+    sh:path epo:hasCertificationNumber .
+
+shape:CertificateHasCertificationNumberStringOperand a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CertificateShape2 a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateIssuedByCertifierPropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateIssuedByCertifierPropertyShape a sh:PropertyShape ;
+    sh:class epo:Certifier ;
+    sh:description "Relation indicating the Certifier responsible for providing the ItemCertificate. Additional Information: Certifier is a role played by an organisation."@en ;
+    sh:maxCount 1 ;
+    sh:name "issued By Certifier"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:issuedByCertifier .
+

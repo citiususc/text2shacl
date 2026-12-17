@@ -1,0 +1,22 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChargedShape a sh:NodeShape ;
+    rdfs:label "Charged" ;
+    rdfs:comment "Applies to entities that are charged, either positive or negative" ;
+    sh:property shape:ChargedElementalChargePropertyShape ;
+    sh:targetClass chemrof:Charged .
+
+shape:ChargedElementalChargePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "number of protons minus number of electrons" ;
+    sh:maxCount 1 ;
+    sh:name "elemental_charge" ;
+    sh:path chemrof:elemental_charge .
+

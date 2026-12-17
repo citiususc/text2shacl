@@ -1,0 +1,180 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"identifier\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The item must include exactly one direct link to a Despatch Line, which provides details concerning the fulfillment of an order line."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The Goods Item may specify at most one trace ID, provided as a specific identifier URL, which serves as the identifier used for tracking the item during transport, such as an EPC number used in RFID."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "epo-44",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:09973233fb6f08b2b8897a53"
+      ],
+      "comment": "The shape does not enforce \"identifier\", linked to dcterms:identifier, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:09973233fb6f08b2b8897a53"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:09973233fb6f08b2b8897a53",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:GoodsItemShape",
+          "text": "shape:GoodsItemShape a sh:NodeShape ;\n    sh:property shape:GoodsItemHasTraceIDPropertyShape ;\n    sh:targetClass epo:GoodsItem .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "32dad51b7b28e628d48d69cdd413d14f6f25804b267abdc39935c10d86f286e8",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "32dad51b7b28e628d48d69cdd413d14f6f25804b267abdc39935c10d86f286e8"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:09973233fb6f08b2b8897a53",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-0e0cad897b3e-C2 a sh:NodeShape ;\n    sh:and shape:req-0e0cad897b3e-C2-and-0 ;\n    sh:targetClass epo:GoodsItem .\nshape:req-0e0cad897b3e-C2-and-0 rdf:first shape:req-0e0cad897b3e-C2-o0 ;\n    rdf:rest shape:req-0e0cad897b3e-C2-and-1 .\nshape:req-0e0cad897b3e-C2-and-1 rdf:first shape:req-0e0cad897b3e-C2-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-0e0cad897b3e-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"identifier\", linked to dcterms:identifier, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "3dd1c5f95fd6f8a8355df6a0ac1185a310f91d1f52a6e467118ac172b7cb9bc7",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "32dad51b7b28e628d48d69cdd413d14f6f25804b267abdc39935c10d86f286e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://purl.org/dc/terms/identifier",
+          "label": "Identifier"
+        },
+        "mention": {
+          "mention_id": "C2.M4",
+          "text": "identifier"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M4"
+      ]
+    }
+  ],
+  "run_id": "few-shot--epo-44",
+  "scope": "single",
+  "shape": {
+    "bytes": 2969,
+    "path": "shapes.ttl",
+    "sha256": "da5d4b5f372a77a3c61e89c919ff111958a5680a426d2a07748ba3469b9daa09"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

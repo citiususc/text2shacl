@@ -1,0 +1,241 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ChemicalGroupShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroup" ;
+    sh:and ( shape:ChemicalGroupClosedNodeShape ) ;
+    sh:property shape:ChemicalGroupEmpirical_formulaDatatypeShape,
+        shape:ChemicalGroupEmpirical_formulaMaxCountShape,
+        shape:ChemicalGroupHas_chemical_roleClassShape,
+        shape:ChemicalGroupHas_chemical_roleMaxCountShape,
+        shape:ChemicalGroupIUPAC_nameDatatypeShape,
+        shape:ChemicalGroupIUPAC_nameMaxCountShape,
+        shape:ChemicalGroupIdCardinalityShape,
+        shape:ChemicalGroupIdDatatypeShape,
+        shape:ChemicalGroupInchi_atom_connections_sublayerMaxCountShape,
+        shape:ChemicalGroupInchi_atom_connections_sublayerPatternShape,
+        shape:ChemicalGroupInchi_chemical_sublayerMaxCountShape,
+        shape:ChemicalGroupInchi_chemical_sublayerPatternShape,
+        shape:ChemicalGroupInchi_stringDatatypeShape,
+        shape:ChemicalGroupInchi_stringMaxCountShape,
+        shape:ChemicalGroupIs_radicalDatatypeShape,
+        shape:ChemicalGroupIs_radicalMaxCountShape,
+        shape:ChemicalGroupNameDatatypeShape,
+        shape:ChemicalGroupNameMaxCountShape,
+        shape:ChemicalGroupOwl_subclass_ofClassShape,
+        shape:ChemicalGroupOwl_subclass_ofMaxCountShape,
+        shape:ChemicalGroupSmiles_stringDatatypeShape,
+        shape:ChemicalGroupSmiles_stringMaxCountShape,
+        shape:ChemicalGroupTypeMaxCountShape ;
+    sh:targetClass chemrof:ChemicalGroup .
+
+shape:ChemicalGroupClosedNodeShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ChemicalGroupClosedNodeShapeEmpiricalFormula,
+        shape:ChemicalGroupClosedNodeShapeHasChemicalRole,
+        shape:ChemicalGroupClosedNodeShapeId,
+        shape:ChemicalGroupClosedNodeShapeInchiAtomConnectionsSublayer,
+        shape:ChemicalGroupClosedNodeShapeInchiChemicalSublayer,
+        shape:ChemicalGroupClosedNodeShapeInchiString,
+        shape:ChemicalGroupClosedNodeShapeIsRadical,
+        shape:ChemicalGroupClosedNodeShapeName,
+        shape:ChemicalGroupClosedNodeShapeName_2,
+        shape:ChemicalGroupClosedNodeShapeOwlSubclassOf,
+        shape:ChemicalGroupClosedNodeShapeSmilesString,
+        shape:ChemicalGroupClosedNodeShapeType .
+
+shape:ChemicalGroupClosedNodeShapeEmpiricalFormula a sh:PropertyShape ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalGroupClosedNodeShapeHasChemicalRole a sh:PropertyShape ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalGroupClosedNodeShapeId a sh:PropertyShape ;
+    sh:path chemrof:id .
+
+shape:ChemicalGroupClosedNodeShapeInchiAtomConnectionsSublayer a sh:PropertyShape ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:ChemicalGroupClosedNodeShapeInchiChemicalSublayer a sh:PropertyShape ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:ChemicalGroupClosedNodeShapeInchiString a sh:PropertyShape ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalGroupClosedNodeShapeIsRadical a sh:PropertyShape ;
+    sh:path chemrof:is_radical .
+
+shape:ChemicalGroupClosedNodeShapeName a sh:PropertyShape ;
+    sh:path chemrof:name .
+
+shape:ChemicalGroupClosedNodeShapeName_2 a sh:PropertyShape ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalGroupClosedNodeShapeOwlSubclassOf a sh:PropertyShape ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:ChemicalGroupClosedNodeShapeSmilesString a sh:PropertyShape ;
+    sh:path chemrof:smiles_string .
+
+shape:ChemicalGroupClosedNodeShapeType a sh:PropertyShape ;
+    sh:path chemrof:type .
+
+shape:ChemicalGroupEmpirical_formulaDatatypeNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ChemicalGroupEmpirical_formulaDatatypeShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:node shape:ChemicalGroupEmpirical_formulaDatatypeNodeShape ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalGroupEmpirical_formulaMaxCountShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalGroupHas_chemical_roleClassNodeShape a sh:NodeShape ;
+    sh:class chemrof:ChemicalRole .
+
+shape:ChemicalGroupHas_chemical_roleClassShape a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:node shape:ChemicalGroupHas_chemical_roleClassNodeShape ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalGroupHas_chemical_roleMaxCountShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalGroupIUPAC_nameDatatypeNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ChemicalGroupIUPAC_nameDatatypeShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:node shape:ChemicalGroupIUPAC_nameDatatypeNodeShape ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalGroupIUPAC_nameMaxCountShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalGroupIdCardinalityShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalGroupIdDatatypeNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ChemicalGroupIdDatatypeShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:node shape:ChemicalGroupIdDatatypeNodeShape ;
+    sh:path chemrof:id .
+
+shape:ChemicalGroupInchi_atom_connections_sublayerMaxCountShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:ChemicalGroupInchi_atom_connections_sublayerPatternShape a sh:PropertyShape ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:ChemicalGroupInchi_chemical_sublayerMaxCountShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:ChemicalGroupInchi_chemical_sublayerPatternShape a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:ChemicalGroupInchi_stringDatatypeNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ChemicalGroupInchi_stringDatatypeShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:node shape:ChemicalGroupInchi_stringDatatypeNodeShape ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalGroupInchi_stringMaxCountShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalGroupIs_radicalDatatypeNodeShape a sh:NodeShape ;
+    sh:datatype xsd:boolean .
+
+shape:ChemicalGroupIs_radicalDatatypeShape a sh:PropertyShape ;
+    sh:name "is_radical" ;
+    sh:node shape:ChemicalGroupIs_radicalDatatypeNodeShape ;
+    sh:path chemrof:is_radical .
+
+shape:ChemicalGroupIs_radicalMaxCountShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:ChemicalGroupNameDatatypeNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ChemicalGroupNameDatatypeShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:node shape:ChemicalGroupNameDatatypeNodeShape ;
+    sh:path chemrof:name .
+
+shape:ChemicalGroupNameMaxCountShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ChemicalGroupOwl_subclass_ofClassNodeShape a sh:NodeShape ;
+    sh:class chemrof:OwlClass .
+
+shape:ChemicalGroupOwl_subclass_ofClassShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:ChemicalGroupOwl_subclass_ofClassNodeShape ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:ChemicalGroupOwl_subclass_ofMaxCountShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:ChemicalGroupSmiles_stringDatatypeNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ChemicalGroupSmiles_stringDatatypeShape a sh:PropertyShape ;
+    sh:description "A string encoding of a molecular graph, no chiral or isotopic information. There are usually a large number of valid SMILES which represent a given structure. For example, CCO, OCC and C(O)C all specify the structure of ethanol." ;
+    sh:name "smiles_string" ;
+    sh:node shape:ChemicalGroupSmiles_stringDatatypeNodeShape ;
+    sh:path chemrof:smiles_string .
+
+shape:ChemicalGroupSmiles_stringMaxCountShape a sh:PropertyShape ;
+    sh:description "A string encoding of a molecular graph, no chiral or isotopic information. There are usually a large number of valid SMILES which represent a given structure. For example, CCO, OCC and C(O)C all specify the structure of ethanol." ;
+    sh:maxCount 1 ;
+    sh:name "smiles_string" ;
+    sh:path chemrof:smiles_string .
+
+shape:ChemicalGroupTypeMaxCountShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

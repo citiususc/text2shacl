@@ -1,0 +1,7 @@
+SELECT $this (COUNT(?ct) AS ?ctCount) WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Documentation> .
+  $this <http://www.w3.org/ns/org#linkedTo> ?ct .
+  ?ct a <http://data.europa.eu/a4g/ontology#ContractTerm> .
+}
+GROUP BY $this
+HAVING ( ?ctCount != 1 )

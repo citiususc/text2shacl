@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  # Organization appears as buyer in an invoice
+  ?invoice <https://purl.org/p2p-o/invoice#hasBuyer> $this .
+  {
+    SELECT $this (COUNT(DISTINCT ?code) AS ?cnt) WHERE {
+      $this <http://purl.org/cerif/frapo/hasCountryCode> ?code .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}

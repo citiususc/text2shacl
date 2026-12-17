@@ -1,0 +1,114 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C7
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:QualityTargetInformationShape a sh:NodeShape ;
+    rdfs:label "Quality Target Information"@en ;
+    rdfs:comment "Information about a specific performance goal."@en ;
+    sh:property shape:QualityTargetInformationHasQualityTargetCodeHasURLCountPropertyShape,
+        shape:QualityTargetInformationHasQualityTargetCodeHasURLNodePropertyShape,
+        shape:QualityTargetInformationLinkedToPropertyShape ;
+    sh:targetClass epo:QualityTargetInformation .
+
+shape:QualityTargetInformationHasQualityTargetCodeHasURLCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ( epo:hasQualityTargetCode epo:hasURL ) .
+
+shape:QualityTargetInformationHasQualityTargetCodeHasURLNodePropertyShape a sh:PropertyShape ;
+    sh:node shape:QualityTargetInformationHasQualityTargetCodeHasURLNodePropertyShapeNode ;
+    sh:path ( epo:hasQualityTargetCode epo:hasURL ) .
+
+shape:QualityTargetInformationHasQualityTargetCodeHasURLNodePropertyShapeNode a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:QualityTargetInformationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:ContractTerm ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ResourceTypeShape a sh:NodeShape ;
+    rdfs:label "Resource type"@en ;
+    rdfs:comment "Formally defined as the set of skos:Concept in concept scheme eli:ResourceTypeTable"@en ;
+    sh:sparql shape:ResourceTypeShapeSparql ;
+    sh:targetClass <http://data.europa.eu/eli/ontology#ResourceType> .
+
+shape:ResourceTypeShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?url) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+      FILTER (datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI>)
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}""" .
+
+
+shape:QualityTargetInformationShape2 a sh:NodeShape ;
+    rdfs:label "Quality Target Information"@en ;
+    rdfs:comment "Information about a specific performance goal."@en ;
+    sh:property shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShape ;
+    sh:targetClass epo:QualityTargetInformation .
+
+shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "Explanatory text about the performance goal. (epo:QualityTargetInformation)"@en ;
+    sh:name "has Quality Target Description"@en ;
+    sh:node shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShapeNode ;
+    sh:path epo:hasQualityTargetDescription .
+
+shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShapeNodeOr1 shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShapeNodeOr2 ) .
+
+shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationLinkedToPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:ContractTerm ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DocumentationShape2 a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationHasURLPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationHasURLPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+

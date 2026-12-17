@@ -1,0 +1,75 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:BatchReviewShape a sh:NodeShape ;
+    rdfs:label "Batch"@en ;
+    rdfs:comment "A production lot in which the Item instances were produced."@en ;
+    sh:property shape:concernsItemPropertyShape,
+        shape:hasBestBeforeDatePropertyShape ;
+    sh:targetClass epo:Batch .
+
+shape:concernsItemPropertyShape a sh:PropertyShape ;
+    sh:description "Relates to Item."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "concerns Item"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:concernsItem .
+
+shape:hasBestBeforeDatePropertyShape a sh:PropertyShape ;
+    sh:description "The day until which the quality of the item will remain optimal. (epo-cat:Batch)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Best Before Date"@en ;
+    sh:path epo:hasBestBeforeDate .
+
+
+shape:BatchShape a sh:NodeShape ;
+    rdfs:label "Batch"@en ;
+    rdfs:comment "A production lot in which the Item instances were produced."@en ;
+    sh:property shape:datePropertyShape,
+        shape:hasBatchIDPropertyShape ;
+    sh:targetClass epo:Batch .
+
+shape:datePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:description "A point or period of time associated with an event in the lifecycle of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Date"@en ;
+    sh:path dcterms:date .
+
+shape:hasBatchIDIRINodeShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:hasBatchIDIdentifierNodeShape a sh:NodeShape ;
+    sh:class adms:Identifier .
+
+shape:hasBatchIDNodeShape a sh:NodeShape ;
+    sh:and ( shape:hasBatchIDIRINodeShape shape:hasBatchIDIdentifierNodeShape ) .
+
+shape:hasBatchIDPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier assigned to a specific batch of the produced Item."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Batch ID"@en ;
+    sh:node shape:hasBatchIDNodeShape ;
+    sh:path epo:hasBatchID .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_unauthorized_term, HITL_DRAFT_FALLBACK/hitl_draft
+shape:BatchDraftShape a sh:NodeShape ;
+    rdfs:label "Batch"@en ;
+    rdfs:comment "A production lot in which the Item instances were produced."@en ;
+    sh:sparql shape:batchDateSparql ;
+    sh:targetClass epo:Batch .
+
+shape:batchDateSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/terms/date> ?date1 . $this <http://purl.org/dc/terms/date> ?date2 . FILTER (?date1 != ?date2) }" .
+

@@ -1,0 +1,230 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# WARNING: No usable SHACL proposal could be produced for:
+# - Constraint_C6
+# - Constraint_C7
+# - Constraint_C8
+# - Constraint_C11
+# See result.json for diagnostics.
+# One or more constraints require human review.
+# Document review: COMPLETION / semantic_assumption
+# Document review: COMPLETION / unrepresented_mention
+# ============================================================
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-41375c25ca3d-C1 a sh:NodeShape ;
+    sh:property shape:req-41375c25ca3d-C1-prop ;
+    sh:targetClass dcat:Distribution .
+
+shape:req-41375c25ca3d-C1-prop a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcat:accessURL .
+
+
+# ============================================================
+# Constraint C2
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-41375c25ca3d-C2 a sh:NodeShape ;
+    sh:and shape:req-41375c25ca3d-C2-and-0 ;
+    sh:targetClass dcat:Distribution .
+
+shape:req-41375c25ca3d-C2-and-0 rdf:first shape:req-41375c25ca3d-C2-o0 ;
+    rdf:rest shape:req-41375c25ca3d-C2-and-1 .
+
+shape:req-41375c25ca3d-C2-and-1 rdf:first shape:req-41375c25ca3d-C2-o1 ;
+    rdf:rest () .
+
+shape:req-41375c25ca3d-C2-o0 a sh:NodeShape ;
+    sh:or shape:req-41375c25ca3d-C2-o0-or-0 .
+
+shape:req-41375c25ca3d-C2-o0-o0 a sh:NodeShape ;
+    sh:not shape:req-41375c25ca3d-C2-o0-o0-o0 .
+
+shape:req-41375c25ca3d-C2-o0-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:title .
+
+shape:req-41375c25ca3d-C2-o0-o1 a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:title .
+
+shape:req-41375c25ca3d-C2-o0-or-0 rdf:first shape:req-41375c25ca3d-C2-o0-o0 ;
+    rdf:rest shape:req-41375c25ca3d-C2-o0-or-1 .
+
+shape:req-41375c25ca3d-C2-o0-or-1 rdf:first shape:req-41375c25ca3d-C2-o0-o1 ;
+    rdf:rest () .
+
+shape:req-41375c25ca3d-C2-o1 a sh:NodeShape ;
+    sh:or shape:req-41375c25ca3d-C2-o1-or-0 .
+
+shape:req-41375c25ca3d-C2-o1-o0 a sh:NodeShape ;
+    sh:not shape:req-41375c25ca3d-C2-o1-o0-o0 .
+
+shape:req-41375c25ca3d-C2-o1-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path schema:description .
+
+shape:req-41375c25ca3d-C2-o1-o1 a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path schema:description .
+
+shape:req-41375c25ca3d-C2-o1-or-0 rdf:first shape:req-41375c25ca3d-C2-o1-o0 ;
+    rdf:rest shape:req-41375c25ca3d-C2-o1-or-1 .
+
+shape:req-41375c25ca3d-C2-o1-or-1 rdf:first shape:req-41375c25ca3d-C2-o1-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C3
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-41375c25ca3d-C3 a sh:NodeShape ;
+    sh:sparql shape:req-41375c25ca3d-C3-sparql ;
+    sh:targetClass dcat:Distribution .
+
+shape:req-41375c25ca3d-C3-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { $this <http://purl.org/dc/terms/modified> ?mod . FILTER (!isLiteral(?mod) || !datatype(?mod) IN (<http://www.w3.org/2001/XMLSchema#date>, <http://www.w3.org/2001/XMLSchema#dateTime>)) } UNION { $this <https://schema.org/dateIssued> ?issued . FILTER (!isLiteral(?issued) || !datatype(?issued) IN (<http://www.w3.org/2001/XMLSchema#date>, <http://www.w3.org/2001/XMLSchema#dateTime>)) } UNION { SELECT ?this WHERE { ?this <http://purl.org/dc/terms/modified> ?m1 ; <http://purl.org/dc/terms/modified> ?m2 . FILTER (?m1 != ?m2) } } UNION { SELECT ?this WHERE { ?this <https://schema.org/dateIssued> ?i1 ; <https://schema.org/dateIssued> ?i2 . FILTER (?i1 != ?i2) } } }" .
+
+
+# ============================================================
+# Constraint C4
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-41375c25ca3d-C4 a sh:NodeShape ;
+    sh:sparql shape:req-41375c25ca3d-C4-sparql ;
+    sh:targetClass dcat:Distribution .
+
+shape:req-41375c25ca3d-C4-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/ns/dcat#downloadURL> ?url . FILTER NOT EXISTS { ?url <https://schema.org/url> ?id } }" .
+
+
+# ============================================================
+# Constraint C5
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-41375c25ca3d-C5 a sh:NodeShape ;
+    sh:or shape:req-41375c25ca3d-C5-or-0 ;
+    sh:targetClass dcat:Distribution .
+
+shape:req-41375c25ca3d-C5-o0 a sh:NodeShape ;
+    sh:not shape:req-41375c25ca3d-C5-o0-o0 .
+
+shape:req-41375c25ca3d-C5-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path schema:url .
+
+shape:req-41375c25ca3d-C5-o1 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:url .
+
+shape:req-41375c25ca3d-C5-or-0 rdf:first shape:req-41375c25ca3d-C5-o0 ;
+    rdf:rest shape:req-41375c25ca3d-C5-or-1 .
+
+shape:req-41375c25ca3d-C5-or-1 rdf:first shape:req-41375c25ca3d-C5-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C9
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: semantic_assumption
+# Human review recommended.
+# ============================================================
+shape:req-41375c25ca3d-C9 a sh:NodeShape ;
+    sh:or shape:req-41375c25ca3d-C9-or-0 ;
+    sh:targetClass dcterms:Standard .
+
+shape:req-41375c25ca3d-C9-o0 a sh:PropertyShape ;
+    sh:class adms:Identifier ;
+    sh:path [ sh:inversePath dcat:distribution ] .
+
+shape:req-41375c25ca3d-C9-o1 a sh:PropertyShape ;
+    sh:class schema:StructuredValue ;
+    sh:path [ sh:inversePath dcat:distribution ] .
+
+shape:req-41375c25ca3d-C9-or-0 rdf:first shape:req-41375c25ca3d-C9-o0 ;
+    rdf:rest shape:req-41375c25ca3d-C9-or-1 .
+
+shape:req-41375c25ca3d-C9-or-1 rdf:first shape:req-41375c25ca3d-C9-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C10
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-41375c25ca3d-C10 a sh:NodeShape ;
+    sh:sparql shape:req-41375c25ca3d-C10-sparql ;
+    sh:targetClass dcterms:LinguisticSystem .
+
+shape:req-41375c25ca3d-C10-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this ?p ?o . FILTER(isLiteral(?o) && lang(?o) != \"\" && !EXISTS { ?o <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/LinguisticSystem> }) }" .
+
+
+# ============================================================
+# Constraint C12
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-41375c25ca3d-C12 a sh:NodeShape ;
+    sh:property shape:req-41375c25ca3d-C12-prop ;
+    sh:targetClass dcat:Distribution .
+
+shape:req-41375c25ca3d-C12-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#checksum> .
+
+
+# ============================================================
+# Constraint C13
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-41375c25ca3d-C13 a sh:NodeShape ;
+    sh:property shape:req-41375c25ca3d-C13-prop ;
+    sh:targetClass dcat:Distribution .
+
+shape:req-41375c25ca3d-C13-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( adms:status schema:identifier ) .
+

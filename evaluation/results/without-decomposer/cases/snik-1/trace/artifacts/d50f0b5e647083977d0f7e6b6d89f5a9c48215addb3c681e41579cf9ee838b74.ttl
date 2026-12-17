@@ -1,0 +1,18 @@
+SELECT DISTINCT $this WHERE {
+  {
+    # EntityType must have at least one human‑readable label (skos:prefLabel)
+    FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?lbl }
+  }
+  UNION
+  {
+    # EntityType must not use properties outside the allowed set
+    $this ?p ?o .
+    FILTER(?p NOT IN (
+      <http://www.snik.eu/ontology/meta/entityTypeComponent>,
+      <http://www.snik.eu/ontology/meta/isBasedOn>,
+      <http://www.w3.org/2004/02/skos/core#prefLabel>,
+      <http://www.w3.org/2004/02/skos/core#altLabel>,
+      <http://www.w3.org/2004/02/skos/core#related>
+    ))
+  }
+}

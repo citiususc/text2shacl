@@ -1,0 +1,37 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:OfferShape a sh:NodeShape ;
+    rdfs:label "Offer"@en ;
+    rdfs:comment "Document providing the Monetary Value and the details to fulfill the Requirements set out in the Procurement Documents or Request for Offer. Additional information: A quotation is considered to be an Offer in the eProcurement Ontology."@en ;
+    sh:property shape:OfferAccessURLPropertyShape ;
+    sh:targetClass epo:Offer .
+
+shape:OfferAccessURLPropertyShape a sh:PropertyShape ;
+    sh:description "Location where the resource can be accessed. (epo-ord:DeliveryInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Access URL"@en ;
+    sh:path epo:hasAccessURL .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:EvidenceShape a sh:NodeShape ;
+    rdfs:label "Evidence"@en ;
+    rdfs:comment "Proof that a Requirement is met."@en ;
+    sh:property shape:EvidenceRequirementPropertyShape ;
+    sh:targetClass <http://data.europa.eu/m8g/Evidence> .
+
+shape:EvidenceRequirementPropertyShape a sh:PropertyShape ;
+    sh:description "A more specific Requirement that is part of the Requirement."@en ;
+    sh:in ( <http://data.europa.eu/m8g/Requirement> ) ;
+    sh:name "has requirement"@en ;
+    sh:path <http://data.europa.eu/m8g/hasRequirement> .
+

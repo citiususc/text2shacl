@@ -1,0 +1,479 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/type",
+          "mention_id": "C5.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C5:MISSING_TERM:C5.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C10:1",
+      "basis": {
+        "alternatives": [
+          "https://w3id.org/chemrof/BondTypeEnum#salt%20bridge",
+          "https://w3id.org/chemrof/ChemicalGroupingClass",
+          "https://w3id.org/chemrof/EntityWithStereochemistrySpecified"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C10",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/GeneralizedMolecularStructureClass",
+          "mention_id": "C10.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C10:MISSING_TERM:C10.M1",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C11:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C11",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"InChI\"."
+      },
+      "gap_id": "G:C11:MISSING_TERM:C11.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C12:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C12",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/inchi_chemical_sublayer",
+          "mention_id": "C12.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C12:MISSING_TERM:C12.M1",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining a moiety, which represents a named part of a molecule that may itself be composed of smaller functional groups, the data model is strictly closed, meaning no outside properties are permitted other than standard system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Each moiety must specify exactly one string identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may include at most one string for its general chemical name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may include at most one formal IUPAC name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may include a single type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The moiety can provide at most one boolean flag indicating whether it is a radical."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The moiety can provide an optional internal nested record to define a single chemical role."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C8",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression step 1: A2 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_parse_error: ParseException: Expected SelectQuery, found 'FILTER'  (at char 79), (line:1, col:80)",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The moiety may also be categorized under a broader grouping or hierarchical class using at most one internal nested record."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may contain at most one empirical formula denoting the relative proportion of its atoms."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C10",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression step 1: A1 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/classifies",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may contain any number of SMILES strings used to encode the molecular graph without chiral or isotopic information."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C11",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If specifying InChI details, the record permits at most one general InChI identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C12",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record can also include at most one InChI chemical sublayer string representing the main chemical formula, which must strictly consist of uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C13",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may contain at most one InChI atom connections sublayer string to describe non-hydrogen bond connectivity, provided this specific string begins with a lowercase 'c'."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C8",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C10",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-42",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:034826afd936ec44a67b1934"
+      ],
+      "comment": "Text2SHACL drafted a SPARQL constraint as a best-effort guess because no approved artifact was found; it assumes any non-ChemicalRole typed node is invalid, but you must confirm this matches the requirement for an optional internal nested record.",
+      "constraint_id": "C7",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:034826afd936ec44a67b1934"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:034826afd936ec44a67b1934",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-5ee167c35ba7-C7-sparql",
+          "text": "SELECT DISTINCT $this WHERE { $this ?p ?role . FILTER NOT EXISTS { ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ChemicalRole> } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C7:1",
+      "source": {
+        "artifact_digest": "6b7e3fada7e133ab06b361541cb3514fa6a1c7ab7744d080cd6e9a2c03842112",
+        "constraint_id": "C7",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6b7e3fada7e133ab06b361541cb3514fa6a1c7ab7744d080cd6e9a2c03842112"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:3880c53f545c43ef3ded64ac"
+      ],
+      "comment": "The shape does not enforce \"InChI\", linked to chemrof:inchi2d_string, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C11",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3880c53f545c43ef3ded64ac"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3880c53f545c43ef3ded64ac",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-5ee167c35ba7-C11",
+          "text": "shape:req-5ee167c35ba7-C11 a sh:NodeShape ;\n    sh:property shape:req-5ee167c35ba7-C11-prop ;\n    sh:targetClass chemrof:Moiety .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C11:1",
+      "source": {
+        "artifact_digest": "ffc47aa77507c5e42abc6d34305277d9c3337a2943ea14e59b631ab90124420c",
+        "constraint_id": "C11",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "ffc47aa77507c5e42abc6d34305277d9c3337a2943ea14e59b631ab90124420c"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:034826afd936ec44a67b1934",
+          "blank_shape": null,
+          "constraint_id": "C7",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this ?p ?role . FILTER NOT EXISTS { ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ChemicalRole> } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-5ee167c35ba7-C7-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Text2SHACL drafted a SPARQL constraint as a best-effort guess because no approved artifact was found; it assumes any non-ChemicalRole typed node is invalid, but you must confirm this matches the requirement for an optional internal nested record.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C7",
+      "fallback_reason": null,
+      "issue_key": "d479cdacb41da8b5e5c7ef2d005d09091634d85fc621590d03a6278ca9ff5a50",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6b7e3fada7e133ab06b361541cb3514fa6a1c7ab7744d080cd6e9a2c03842112",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C7:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C7",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3880c53f545c43ef3ded64ac",
+          "blank_shape": null,
+          "constraint_id": "C11",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5ee167c35ba7-C11 a sh:NodeShape ;\n    sh:property shape:req-5ee167c35ba7-C11-prop ;\n    sh:targetClass chemrof:Moiety ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5ee167c35ba7-C11",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C11:1"
+      ],
+      "comment": "The shape does not enforce \"InChI\", linked to chemrof:inchi2d_string, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C11",
+      "fallback_reason": null,
+      "issue_key": "e4a7ef3765ad2fd7e693bf678a52b00c0771d114731bb9eab7ce780ba5ea24b0",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "ffc47aa77507c5e42abc6d34305277d9c3337a2943ea14e59b631ab90124420c",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/inchi2d_string",
+          "label": "inchi2d_string"
+        },
+        "mention": {
+          "mention_id": "C11.M1",
+          "text": "InChI"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C11:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C11:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C11.M1"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-42",
+  "scope": "single",
+  "shape": {
+    "bytes": 7694,
+    "path": "shapes.ttl",
+    "sha256": "64aaabca84f2f6120be727d03108c4125513689b68091ed27a9b70a9364e2335"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

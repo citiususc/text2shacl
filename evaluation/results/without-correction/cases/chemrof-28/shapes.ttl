@@ -1,0 +1,24 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:EntityWithConnectivitySpecificiedShape a sh:NodeShape ;
+    rdfs:label "EntityWithConnectivitySpecificied" ;
+    rdfs:comment "A mixin for an entity that consists of two or more atom occurrences where the connectivity is specified (corresponding to the /c layer in InChI)" ;
+    sh:property shape:EntityWithConnectivitySpecificiedInchiAtomConnectionsSublayerPropertyShape ;
+    sh:targetClass chemrof:EntityWithConnectivitySpecificied .
+
+shape:EntityWithConnectivitySpecificiedInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+

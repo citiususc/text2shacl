@@ -1,0 +1,20 @@
+SELECT $this ?id WHERE {
+  {
+    FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?id . }
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id .
+    FILTER EXISTS {
+      ?other <https://w3id.org/chemrof/id> ?id .
+      FILTER(?other != $this)
+    }
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id1 .
+    $this <https://w3id.org/chemrof/id> ?id2 .
+    FILTER(?id1 != ?id2)
+    BIND(?id1 AS ?id)
+  }
+}

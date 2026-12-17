@@ -1,0 +1,79 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C7
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AcidAnionGroupingClassShape a sh:NodeShape ;
+    rdfs:label "AcidAnionGroupingClass" ;
+    rdfs:comment "A molecule grouping class that groups the different ion forms of the base of an acid" ;
+    sh:property shape:AcidAnionGroupingClassShapeIdPropertyShape,
+        shape:AcidAnionGroupingClassShapeNamePropertyShape,
+        shape:AcidAnionGroupingClassShapeOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:AcidAnionGroupingClass .
+
+shape:AcidAnionGroupingClassShapeIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AcidAnionGroupingClassShapeNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name ;
+    sh:pattern "ate$" .
+
+shape:AcidAnionGroupingClassShapeOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft, GROUNDING/grounding_output_invalid, +1 more
+shape:AcidAnionGroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "AcidAnionGroupingClass" ;
+    rdfs:comment "A molecule grouping class that groups the different ion forms of the base of an acid" ;
+    sh:sparql shape:AcidAnionGroupingClassShape2ConjAcidConstraint,
+        shape:AcidAnionGroupingClassShape2ConjBaseConstraint,
+        shape:AcidAnionGroupingClassShape2DuplicateConjAcidConstraint,
+        shape:AcidAnionGroupingClassShape2DuplicateConjBaseConstraint ;
+    sh:targetClass chemrof:AcidAnionGroupingClass .
+
+shape:AcidAnionGroupingClassShape2ConjAcidConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/conjugate_acid_of> ?value . } GROUP BY $this HAVING (COUNT(DISTINCT ?value) > 1)" .
+
+shape:AcidAnionGroupingClassShape2ConjBaseConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/conjugate_base_of> ?value . { SELECT $this WHERE { $this <https://w3id.org/chemrof/conjugate_base_of> ?value2 . } GROUP BY $this HAVING(COUNT(DISTINCT ?value2) > 1) } }" .
+
+shape:AcidAnionGroupingClassShape2DuplicateConjAcidConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/conjugate_acid_of> ?v1 . $this <https://w3id.org/chemrof/conjugate_acid_of> ?v2 . FILTER(?v1 != ?v2) }" .
+
+shape:AcidAnionGroupingClassShape2DuplicateConjBaseConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/conjugate_base_of> ?cb .
+  ?cb <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ChemicalEntity> .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?cb) > 1)""" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_unauthorized_term, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:sparql shape:MoleculeGroupingClassShapeConjBaseConstraint ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassShapeConjBaseConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/subtype_of> $obj . FILTER NOT EXISTS { $obj <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/MoleculeGroupingClass> } }" .
+

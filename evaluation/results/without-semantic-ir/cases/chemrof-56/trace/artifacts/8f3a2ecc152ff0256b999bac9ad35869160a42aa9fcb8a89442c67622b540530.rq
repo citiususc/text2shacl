@@ -1,0 +1,5 @@
+SELECT $this (COUNT(?o) AS ?cnt) WHERE {
+  $this a <https://w3id.org/chemrof/RNASequenceInterval> .
+  $this ?p ?o .
+  FILTER(isLiteral(?o) && (datatype(?o) = <http://www.w3.org/2001/XMLSchema#string> || datatype(?o) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>))
+} GROUP BY $this HAVING (COUNT(?o) > 1)

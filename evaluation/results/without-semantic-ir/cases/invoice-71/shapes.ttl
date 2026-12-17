@@ -1,0 +1,33 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:or ( shape:ItemShapeOr1 shape:ItemShapeOr2 ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemShapeOr1 a sh:NodeShape ;
+    sh:property shape:ItemShapeOr1HasAllowanceAmount .
+
+shape:ItemShapeOr1HasAllowanceAmount a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 2 ;
+    sh:path <https://purl.org/edifact/ontology#hasAllowanceAmount> ;
+    sh:pattern "^.{0,13}$" .
+
+shape:ItemShapeOr2 a sh:NodeShape ;
+    sh:property shape:ItemShapeOr2HasDiscountAmount .
+
+shape:ItemShapeOr2HasDiscountAmount a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 2 ;
+    sh:path <https://purl.org/edifact/ontology#hasDiscountAmount> ;
+    sh:pattern "^.{0,13}$" .
+

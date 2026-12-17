@@ -1,0 +1,306 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: organization is specifically designated as a Buyer"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/p2p-o/invoice#hasBuyer",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is specifically designated as a Buyer, it must include exactly one formal name that is provided as a text string and is strictly limited to a maximum length of 35 characters."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "invoice-17",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:15bec0f562c358b2b455b31d"
+      ],
+      "comment": "The shape does not show where the ‘Buyer’ designation and the 35‑character name limit are expressed; Text2SHACL could not determine the missing term and assumed the organization is a Buyer. Please verify that the shape includes a condition for the Buyer role and the exact name length constraint.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:15bec0f562c358b2b455b31d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:15bec0f562c358b2b455b31d",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape a sh:NodeShape ;\n    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "e3757984f453a68bcffeabcecdcba29e05b216e920072bcb6917bb3725b7046b",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "e3757984f453a68bcffeabcecdcba29e05b216e920072bcb6917bb3725b7046b"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:4b3d88c6c6970fabe77a1298"
+      ],
+      "comment": "<https://purl.org/p2p-o/invoice#hasBuyer> (\"hasBuyer\") was selected for \"Buyer\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4b3d88c6c6970fabe77a1298"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:4b3d88c6c6970fabe77a1298",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeOr1Not",
+          "text": "shape:FormalOrganizationShapeOr1 sh:not shape:FormalOrganizationShapeOr1Not .\nshape:FormalOrganizationShapeOr1Not a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath <https://purl.org/p2p-o/invoice#hasBuyer> ] .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "e3757984f453a68bcffeabcecdcba29e05b216e920072bcb6917bb3725b7046b",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "e3757984f453a68bcffeabcecdcba29e05b216e920072bcb6917bb3725b7046b"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:15bec0f562c358b2b455b31d",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-c3584e94cdaa-C1 a sh:NodeShape ;\n    sh:or shape:req-c3584e94cdaa-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-c3584e94cdaa-C1-or-0 rdf:first shape:req-c3584e94cdaa-C1-o0 ;\n    rdf:rest shape:req-c3584e94cdaa-C1-or-1 .\nshape:req-c3584e94cdaa-C1-or-1 rdf:first shape:req-c3584e94cdaa-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-c3584e94cdaa-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not show where the ‘Buyer’ designation and the 35‑character name limit are expressed; Text2SHACL could not determine the missing term and assumed the organization is a Buyer. Please verify that the shape includes a condition for the Buyer role and the exact name length constraint.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "e3757984f453a68bcffeabcecdcba29e05b216e920072bcb6917bb3725b7046b",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4b3d88c6c6970fabe77a1298",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-c3584e94cdaa-C1-o0-o0 a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath <https://purl.org/p2p-o/invoice#hasBuyer> ] ."
+          },
+          "kind": "TRIPLE",
+          "path_step": {
+            "index": 0,
+            "inverse": true
+          },
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.condition",
+            "iri": "urn:text2shacl:generated-shapes:req-c3584e94cdaa-C1-o0-o0",
+            "path": "^<https://purl.org/p2p-o/invoice#hasBuyer>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://purl.org/p2p-o/invoice#hasBuyer"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "<https://purl.org/p2p-o/invoice#hasBuyer> (\"hasBuyer\") was selected for \"Buyer\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "d1b37a1c2c8c2224a0d619b79308048227ecb4d54a13d8ac3b023334ba378813",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "e3757984f453a68bcffeabcecdcba29e05b216e920072bcb6917bb3725b7046b",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "Buyer"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/p2p-o/invoice#hasBuyer",
+          "label": "hasBuyer"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://purl.org/p2p-o/invoice#hasBuyer",
+        "property",
+        "C1.M2"
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-17",
+  "scope": "single",
+  "shape": {
+    "bytes": 1719,
+    "path": "shapes.ttl",
+    "sha256": "54ff39f5a25aaa8b00ca9a2b94127695291a8ee98e71ed24417826700ba07d24"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

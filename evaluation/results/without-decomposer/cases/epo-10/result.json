@@ -1,0 +1,175 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#isSubmittedBy",
+          "mention_id": "C1.M20",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M20",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Security Clearance Term, which establishes the conditions and stipulations regarding the status required for individuals to access classified information, state secrets, or restricted areas following a thorough background check, specific data rules apply. You may indicate whether a security clearance is required by providing a single true or false value. Additionally, you can specify at most one deadline, formatted as a specific date and time, to establish the exact time limit by which the security clearance documentation must be submitted to the buyer."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "epo-10",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:9d0641b93500415546e46b5f"
+      ],
+      "comment": "The SPARQL shape is a best‑effort draft; it assumes the constraint enforces at most one deadline and a single true/false clearance flag because no standard pattern was found. Please confirm the shape matches the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:9d0641b93500415546e46b5f"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:9d0641b93500415546e46b5f",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:SecurityClearanceTermSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?d) AS ?cnt) WHERE {\n      $this <http://data.europa.eu/a4g/ontology#hasDeadline> ?d .\n    } GROUP BY $this\n    HAVING(?cnt > 1)\n  }\n  UNION\n  {\n    SELECT $this (COUNT(DISTINCT ?b) AS ?cntB) WHERE {\n      $this <http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement> ?b .\n      FILTER(datatype(?b) = <http://www.w3.org/2001/XMLSchema#boolean>)\n    } GROUP BY $this\n    HAVING(?cntB > 1)\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "2b72fe29bfa584f741137872fe4677e9fd75948416df83a32921c0142e795138",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "2b72fe29bfa584f741137872fe4677e9fd75948416df83a32921c0142e795138"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:9d0641b93500415546e46b5f",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?d) AS ?cnt) WHERE {\n      $this <http://data.europa.eu/a4g/ontology#hasDeadline> ?d .\n    } GROUP BY $this\n    HAVING(?cnt > 1)\n  }\n  UNION\n  {\n    SELECT $this (COUNT(DISTINCT ?b) AS ?cntB) WHERE {\n      $this <http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement> ?b .\n      FILTER(datatype(?b) = <http://www.w3.org/2001/XMLSchema#boolean>)\n    } GROUP BY $this\n    HAVING(?cntB > 1)\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-25f01e24d014-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape is a best‑effort draft; it assumes the constraint enforces at most one deadline and a single true/false clearance flag because no standard pattern was found. Please confirm the shape matches the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "2b72fe29bfa584f741137872fe4677e9fd75948416df83a32921c0142e795138",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-10",
+  "scope": "single",
+  "shape": {
+    "bytes": 1512,
+    "path": "shapes.ttl",
+    "sha256": "6d601c9eb01195d846c0fb38c55e7430d1fc755e2d0f5e27dedc5cd423d5dcaf"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  {
+    SELECT $this (COUNT(DISTINCT ?vat) AS ?cnt) WHERE {
+      $this <https://purl.org/edifact/ontology#hasVATIdentifierDeliveryParty> ?vat .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}

@@ -1,0 +1,19 @@
+# Text2SHACL real-model smoke scenario — simple Core (cardinality)
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (simple-core).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/simple-core.yaml
+
+input:
+  constraint: "Every book must have exactly one ISBN."
+  ontology_file: inputs/library.ttl
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-simple-core

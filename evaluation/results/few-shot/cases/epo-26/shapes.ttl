@@ -1,0 +1,22 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:PreMarketConsultationNoticeShape a sh:NodeShape ;
+    rdfs:label "Pre Market Consultation Notice"@en ;
+    rdfs:comment "Announcement of a pre-market consultation. Additional information: A pre-market consultation is not a call for competition and no procurement documents are available at the time of consultation. A consultation may or may not be followed by a future competition."@en ;
+    sh:property shape:PreMarketConsultationNoticeInvolvesProcurementDocumentPropertyShape ;
+    sh:targetClass epo:PreMarketConsultationNotice .
+
+shape:PreMarketConsultationNoticeInvolvesProcurementDocumentPropertyShape a sh:PropertyShape ;
+    sh:description "Is about Procurement Document."@en ;
+    sh:maxCount 0 ;
+    sh:name "involves Procurement Document"@en ;
+    sh:path epo:involvesProcurementDocument .
+

@@ -1,0 +1,276 @@
+{
+  "artifact_valid": null,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "mention_id": "C1.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#hasNetPriceOfItem",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:net-price-3f6f84fc8cde",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: a CARDINALITY has path (and optionally max_count, min_count) and optional \"fact_ids\", nothing else",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining an item record, you must provide exactly one net price for the individual article."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://purl.org/edifact/ontology#hasGrosspriceOfItem",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The price itself must be formatted as a decimal number."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: http://schema.org/hasMeasurement",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The price itself is strictly limited to a maximum length of thirteen characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-50",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [],
+      "comment": "The term 'price' is unclear, Text2SHACL could not decide its meaning, please confirm how it should be interpreted to generate the SHACL constraint.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [],
+      "comment": "The term 'price' is unclear, Text2SHACL could not decide its meaning, please confirm how it should be interpreted to generate the SHACL constraint.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": false,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "The term 'price' is unclear, Text2SHACL could not decide its meaning, please confirm how it should be interpreted to generate the SHACL constraint.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "91cde62633a179357ffd8d02596cd9cde2a078a5b3df08950d675d9f54ab0560",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "phrase": "price",
+        "reason": "OPEN_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "OPEN_GAP",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:price-cc56fe372372",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "OPEN_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        "price",
+        "G:C2:MISSING_TERM:price-cc56fe372372"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "The term 'price' is unclear, Text2SHACL could not decide its meaning, please confirm how it should be interpreted to generate the SHACL constraint.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "55e65a21bd50329f459fdb0ca7e7bf7e3b649ccc3e0f26c327de0f48dcfaa89e",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "phrase": "price",
+        "reason": "OPEN_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "OPEN_GAP",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:price-cc56fe372372",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "OPEN_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        "price",
+        "G:C3:MISSING_TERM:price-cc56fe372372"
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--invoice-50",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

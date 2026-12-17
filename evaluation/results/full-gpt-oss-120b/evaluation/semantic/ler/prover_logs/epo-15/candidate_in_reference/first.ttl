@@ -1,0 +1,64 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:313871202ba50492> a sh:NodeShape ;
+    rdfs:label "Technique"@en ;
+    rdfs:comment "Method used for conducting Procurement Procedures. Several Techniques can be combined in one single Procurement Procedure (e.g. eAuction can be carried out in a Framework Agreement or DPS)."@en ;
+    sh:property <urn:text2shacl:ler:candidate:af363639b4bd46ce>,
+        <urn:text2shacl:ler:candidate:fdcc97e410f90e1e> ;
+    sh:targetClass epo:Technique .
+
+<urn:text2shacl:ler:candidate:e7fcd7ee6f24540c> a sh:NodeShape ;
+    rdfs:label "Technique"@en ;
+    rdfs:comment "Method used for conducting Procurement Procedures. Several Techniques can be combined in one single Procurement Procedure (e.g. eAuction can be carried out in a Framework Agreement or DPS)."@en ;
+    sh:property <urn:text2shacl:ler:candidate:13eff3280730f2d8> ;
+    sh:targetClass epo:Technique .
+
+shape:TechniqueHasValidityPeriodNestedShapeList rdf:first <urn:text2shacl:ler:candidate:605e746fdba698be> ;
+    rdf:rest () .
+
+<urn:text2shacl:ler:candidate:13eff3280730f2d8> a sh:PropertyShape ;
+    sh:description "Relation indicating the time range in which the instance of the concept is valid."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Validity Period"@en ;
+    sh:path epo:hasEstimatedValidityPeriod .
+
+<urn:text2shacl:ler:candidate:30f9d043ad364e5d> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:4237406c8c8948d5> a sh:NodeShape ;
+    sh:class time:Interval .
+
+<urn:text2shacl:ler:candidate:57b02a368571466b> a sh:NodeShape ;
+    sh:and shape:TechniqueHasValidityPeriodNestedShapeList ;
+    sh:property <urn:text2shacl:ler:candidate:30f9d043ad364e5d>,
+        <urn:text2shacl:ler:candidate:fbf5785080fc4a63> .
+
+<urn:text2shacl:ler:candidate:605e746fdba698be> a sh:NodeShape ;
+    sh:class adms:Identifier .
+
+<urn:text2shacl:ler:candidate:af363639b4bd46ce> a sh:PropertyShape ;
+    sh:description "The relation indicating until when a given instance of a concept is applicable."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Validity Period"@en ;
+    sh:node <urn:text2shacl:ler:candidate:57b02a368571466b> ;
+    sh:path epo:hasValidityPeriod .
+
+<urn:text2shacl:ler:candidate:fbf5785080fc4a63> a sh:PropertyShape ;
+    sh:node <urn:text2shacl:ler:candidate:4237406c8c8948d5> ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:fdcc97e410f90e1e> a sh:PropertyShape ;
+    sh:class time:Interval ;
+    sh:description "Relation indicating the time range in which the instance of the concept is valid."@en ;
+    sh:name "has Estimated Validity Period"@en ;
+    sh:path epo:hasEstimatedValidityPeriod .
+

@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <http://dbpedia.org/ontology/gender> ?g .
+    FILTER ( ?g = "Male"^^<http://www.w3.org/2001/XMLSchema#string> ||
+             ?g = "Female"^^<http://www.w3.org/2001/XMLSchema#string> ||
+             ?g = "Other"^^<http://www.w3.org/2001/XMLSchema#string> )
+  }
+}

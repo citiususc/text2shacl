@@ -1,0 +1,28 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    sh:property shape:hasCityPropertyShape ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:hasCityPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Cotains the city name of a party involved in the invoice" ;
+    sh:maxLength 35 ;
+    sh:name "hasCity"@en ;
+    sh:path <https://purl.org/edifact/ontology#hasCity> .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationDraftShape a sh:NodeShape ;
+    sh:sparql shape:FormalOrganizationSparqlShape ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:FormalOrganizationSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/org#FormalOrganization> } }" .
+

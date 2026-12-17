@@ -1,0 +1,763 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"current state\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M5",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"include\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "unknown gap kind",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining Order Response Information, which captures details about an order response, the record must include exactly one status."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The status must be provided as a specific identifier URL that links to a standardized concept representing the current state of the response."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When the record includes information that is particular to an individual line item, it must provide a direct link to an Order Response Line, an entity that details the seller's ability to fulfill a given order line, such as indicating the acceptance or rejection of the item, or making a counter-offer."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record must include exactly one status."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "epo-19",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ab29c79572c172a19224a438"
+      ],
+      "comment": "The shape does not enforce \"current state\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ab29c79572c172a19224a438"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ab29c79572c172a19224a438",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:OrderResponseInformationShape",
+          "text": "shape:OrderResponseInformationShape a sh:NodeShape ;\n    sh:property shape:OrderResponseInformationStatusLinkedToClassPropertyShape,\n        shape:OrderResponseInformationStatusLinkedToMinCountPropertyShape,\n        shape:OrderResponseInformationStatusPropertyShape ;\n    sh:targetClass epo:OrderResponseInformation .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "35cee68e741cddf7e61a04c1d1dd992ec2d7cc896a5836e38429a15c7dd56291",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "35cee68e741cddf7e61a04c1d1dd992ec2d7cc896a5836e38429a15c7dd56291"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"acceptance\". Suggestions, none selected: epo:AwardEvaluationTerm (\"Award Evaluation Term\"), epo:EvidenceOutcome (\"Evidence Outcome\"), epo:ParticipationCondition (\"Participation Condition\"), epo:QualificationDecisionInformation (\"Qualification Decision Information\"), epo:ReceiptAdvice (\"Receipt Advice\"), epo:ReviewDecision (\"Review Decision\"), epo:ReviewTerm (\"Review Term\"), epo:SelectionEvaluationTerm (\"Selection Evaluation Term\"), epo:Term, skos:ConceptScheme (\"Concept Scheme\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"seller's ability\". Suggestions, none selected: epo:agreedBySeller (\"agreed By Seller\"), epo:hasSellerItemID (\"has Seller Item ID\"), epo:hasSellerOrderID (\"has Seller Order ID\"), epo:specifiesSeller (\"specifies Seller\"), epo:specifiesSellerTaxRepresentative (\"specifies Seller Tax Representative\"), epo:involvesBuyer (\"involves Buyer\"), epo:isResponsibilityOfBuyer (\"is Responsibility Of Buyer\"), epo:specifiesBuyer (\"specifies Buyer\"), <http://data.europa.eu/eli/ontology#date_applicability> (\"date of applicability\"), <http://data.europa.eu/m8g/accessibility> (\"accessibility\"), time:after (\"after después\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"entity\". Suggestions, none selected: epo:ReliedUponEntity (\"Relied Upon Entity\"), time:TemporalEntity (\"Temporal entity entidad temporal\"), epo:Estimate, epo:OrganisationInformationSummary (\"Organisation Information Summary\"), epo:Quantity, <http://data.europa.eu/eli/ontology#ResourceType> (\"Resource type\"), <http://data.europa.eu/m8g/BusinessEvent> (\"Business Event\"), dcterms:PhysicalResource (\"Physical Resource\"), time:Interval (\"Time interval intervalo de tiempo\"), org:FormalOrganization (\"Formal Organization Organisation Formelle Organizzazione formale organización formal\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:3",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:4163396cd9cadb4724611524"
+      ],
+      "comment": "The shape does not enforce \"include\", linked to dcterms:hasPart (\"Has Part\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4163396cd9cadb4724611524"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:4163396cd9cadb4724611524",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:OrderResponseInformationShape",
+          "text": "shape:OrderResponseInformationShape a sh:NodeShape ;\n    sh:property shape:OrderResponseInformationStatusPropertyShape ;\n    sh:targetClass epo:OrderResponseInformation .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "07b25b913e34ce75823b4481db4cc99ff967da1aed3241681747302f3160babf",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "07b25b913e34ce75823b4481db4cc99ff967da1aed3241681747302f3160babf"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:4163396cd9cadb4724611524"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4163396cd9cadb4724611524"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:4163396cd9cadb4724611524",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:OrderResponseInformationShape",
+          "text": "shape:OrderResponseInformationShape a sh:NodeShape ;\n    sh:property shape:OrderResponseInformationStatusPropertyShape ;\n    sh:targetClass epo:OrderResponseInformation .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "07b25b913e34ce75823b4481db4cc99ff967da1aed3241681747302f3160babf",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "07b25b913e34ce75823b4481db4cc99ff967da1aed3241681747302f3160babf"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ab29c79572c172a19224a438",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-41acfb6a3341-C2 a sh:NodeShape ;\n    sh:and shape:req-41acfb6a3341-C2-and-0 ;\n    sh:targetClass epo:OrderResponseInformation .\nshape:req-41acfb6a3341-C2-and-0 rdf:first shape:req-41acfb6a3341-C2-o0 ;\n    rdf:rest shape:req-41acfb6a3341-C2-and-1 .\nshape:req-41acfb6a3341-C2-and-1 rdf:first shape:req-41acfb6a3341-C2-o1 ;\n    rdf:rest shape:req-41acfb6a3341-C2-and-2 .\nshape:req-41acfb6a3341-C2-and-2 rdf:first shape:req-41acfb6a3341-C2-o2 ;\n    rdf:rest shape:req-41acfb6a3341-C2-and-3 .\nshape:req-41acfb6a3341-C2-and-3 rdf:first shape:req-41acfb6a3341-C2-o3 ;\n    rdf:rest shape:req-41acfb6a3341-C2-and-4 .\nshape:req-41acfb6a3341-C2-and-4 rdf:first shape:req-41acfb6a3341-C2-o4 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-41acfb6a3341-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"current state\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "48da916ac585808754c1d36f8020933c3521ab6a6a13afb93e92143e4003106a",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "35cee68e741cddf7e61a04c1d1dd992ec2d7cc896a5836e38429a15c7dd56291",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M5",
+          "text": "current state"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M5"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"acceptance\". Suggestions, none selected: epo:AwardEvaluationTerm (\"Award Evaluation Term\"), epo:EvidenceOutcome (\"Evidence Outcome\"), epo:ParticipationCondition (\"Participation Condition\"), epo:QualificationDecisionInformation (\"Qualification Decision Information\"), epo:ReceiptAdvice (\"Receipt Advice\"), epo:ReviewDecision (\"Review Decision\"), epo:ReviewTerm (\"Review Term\"), epo:SelectionEvaluationTerm (\"Selection Evaluation Term\"), epo:Term, skos:ConceptScheme (\"Concept Scheme\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "b7c81db54ef2f7b5c68155f12ea17d09e61af1b8c635f1da4698dcbcd5e75b81",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#AwardEvaluationTerm",
+            "label": "Award Evaluation Term"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#EvidenceOutcome",
+            "label": "Evidence Outcome"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#ParticipationCondition",
+            "label": "Participation Condition"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#QualificationDecisionInformation",
+            "label": "Qualification Decision Information"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdvice",
+            "label": "Receipt Advice"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#ReviewDecision",
+            "label": "Review Decision"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#ReviewTerm",
+            "label": "Review Term"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#SelectionEvaluationTerm",
+            "label": "Selection Evaluation Term"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Term",
+            "label": "Term"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+            "label": "Concept Scheme"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M10",
+          "text": "acceptance"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M10",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M10"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"seller's ability\". Suggestions, none selected: epo:agreedBySeller (\"agreed By Seller\"), epo:hasSellerItemID (\"has Seller Item ID\"), epo:hasSellerOrderID (\"has Seller Order ID\"), epo:specifiesSeller (\"specifies Seller\"), epo:specifiesSellerTaxRepresentative (\"specifies Seller Tax Representative\"), epo:involvesBuyer (\"involves Buyer\"), epo:isResponsibilityOfBuyer (\"is Responsibility Of Buyer\"), epo:specifiesBuyer (\"specifies Buyer\"), <http://data.europa.eu/eli/ontology#date_applicability> (\"date of applicability\"), <http://data.europa.eu/m8g/accessibility> (\"accessibility\"), time:after (\"after después\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "f476aba1e4466065ca7d32a510ecb7e7004c1df15092dbefeec6b5c37014b2fc",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#agreedBySeller",
+            "label": "agreed By Seller"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#hasSellerItemID",
+            "label": "has Seller Item ID"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#hasSellerOrderID",
+            "label": "has Seller Order ID"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#specifiesSeller",
+            "label": "specifies Seller"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative",
+            "label": "specifies Seller Tax Representative"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#involvesBuyer",
+            "label": "involves Buyer"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#isResponsibilityOfBuyer",
+            "label": "is Responsibility Of Buyer"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#specifiesBuyer",
+            "label": "specifies Buyer"
+          },
+          {
+            "iri": "http://data.europa.eu/eli/ontology#date_applicability",
+            "label": "date of applicability"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/accessibility",
+            "label": "accessibility"
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#after",
+            "label": "after después"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M8",
+          "text": "seller's ability"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:2",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M8",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M8"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"entity\". Suggestions, none selected: epo:ReliedUponEntity (\"Relied Upon Entity\"), time:TemporalEntity (\"Temporal entity entidad temporal\"), epo:Estimate, epo:OrganisationInformationSummary (\"Organisation Information Summary\"), epo:Quantity, <http://data.europa.eu/eli/ontology#ResourceType> (\"Resource type\"), <http://data.europa.eu/m8g/BusinessEvent> (\"Business Event\"), dcterms:PhysicalResource (\"Physical Resource\"), time:Interval (\"Time interval intervalo de tiempo\"), org:FormalOrganization (\"Formal Organization Organisation Formelle Organizzazione formale organización formal\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "fce5c8458421e263f5a0eea4c34c0c5317eefecb25a374551bf4616f4e3ed3b1",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#ReliedUponEntity",
+            "label": "Relied Upon Entity"
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#TemporalEntity",
+            "label": "Temporal entity entidad temporal"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Estimate",
+            "label": "Estimate"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#OrganisationInformationSummary",
+            "label": "Organisation Information Summary"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+            "label": "Quantity"
+          },
+          {
+            "iri": "http://data.europa.eu/eli/ontology#ResourceType",
+            "label": "Resource type"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/BusinessEvent",
+            "label": "Business Event"
+          },
+          {
+            "iri": "http://purl.org/dc/terms/PhysicalResource",
+            "label": "Physical Resource"
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#Interval",
+            "label": "Time interval intervalo de tiempo"
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#FormalOrganization",
+            "label": "Formal Organization Organisation Formelle Organizzazione formale organización formal"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M7",
+          "text": "entity"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:3",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M7",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M7"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4163396cd9cadb4724611524",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-41acfb6a3341-C4 a sh:NodeShape ;\n    sh:property shape:req-41acfb6a3341-C4-prop ;\n    sh:targetClass epo:OrderResponseInformation ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-41acfb6a3341-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:2"
+      ],
+      "comment": "The shape does not enforce \"include\", linked to dcterms:hasPart (\"Has Part\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6ce2e9a75446a7e52201974a5fad82a0d5d45ed5efde1fbbdf645829705720d6",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "07b25b913e34ce75823b4481db4cc99ff967da1aed3241681747302f3160babf",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://purl.org/dc/terms/hasPart",
+          "label": "Has Part"
+        },
+        "mention": {
+          "mention_id": "C4.M2",
+          "text": "include"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4163396cd9cadb4724611524",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-41acfb6a3341-C4 a sh:NodeShape ;\n    sh:property shape:req-41acfb6a3341-C4-prop ;\n    sh:targetClass epo:OrderResponseInformation ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-41acfb6a3341-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "7a64b6442b8eaeda9b4a522b5e5609b1fd6139a2b6facb76273f383bbd0a2c1d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "07b25b913e34ce75823b4481db4cc99ff967da1aed3241681747302f3160babf",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C4:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M1"
+      ]
+    }
+  ],
+  "run_id": "without-correction--epo-19",
+  "scope": "single",
+  "shape": {
+    "bytes": 1848,
+    "path": "shapes.ttl",
+    "sha256": "7f2db0e6c84f9fc2b3f841466ef386e3ca6adcbf3c778f6df761d5998ab2b801"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,320 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"property\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[4].OR[1]: '0' is not written in the constraint",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: LOGICAL: 'either'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A charged entity must be a chemical structure carrying either a positive or negative charge."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the datatype INTEGER: this constraint's own text ('Within this structure, you may specify at most one elemental charge.') does not state it; a datatype comes from the constraint itself, never from another clause of the requirement or an ontology range",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Within this structure, you may specify at most one elemental charge."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If this property is included, it must be recorded as a whole number integer that represents the net difference calculated by subtracting the number of electrons from the number of protons."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-13",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:30722664158aa04912225f4d"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft because no standard pattern was found; it checks for more than one elemental charge. Please confirm that this fragment correctly enforces the requirement “at most one elemental charge” for the structure.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:30722664158aa04912225f4d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:30722664158aa04912225f4d",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:GeneralizedMolecularStructureClassShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {\n      $this <https://w3id.org/chemrof/elemental_charge> ?val .\n    } GROUP BY $this\n    HAVING (?cnt > 1)\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "335e0a6301654c8f0b297fd2ffb8f9384dcceeae5eb4b5e3e5e13ad0bf484f41",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "335e0a6301654c8f0b297fd2ffb8f9384dcceeae5eb4b5e3e5e13ad0bf484f41"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:5792d0fa2e503ab353131399"
+      ],
+      "comment": "The shape does not enforce \"property\", linked to chemrof:chemical_property, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5792d0fa2e503ab353131399"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:5792d0fa2e503ab353131399",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargedShape",
+          "text": "shape:ChargedShape a sh:NodeShape ;\n    sh:or ( shape:ChargedShapeOr1 shape:ChargedShapeOr2 ) ;\n    sh:targetClass chemrof:Charged .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "ec4fde84f22034a8df8eb280602607314a7a53703bc495b5c81bc15c802c4737",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "ec4fde84f22034a8df8eb280602607314a7a53703bc495b5c81bc15c802c4737"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:30722664158aa04912225f4d",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {\n      $this <https://w3id.org/chemrof/elemental_charge> ?val .\n    } GROUP BY $this\n    HAVING (?cnt > 1)\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft because no standard pattern was found; it checks for more than one elemental charge. Please confirm that this fragment correctly enforces the requirement “at most one elemental charge” for the structure.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "335e0a6301654c8f0b297fd2ffb8f9384dcceeae5eb4b5e3e5e13ad0bf484f41",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5792d0fa2e503ab353131399",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-77ec83e7781c-C3 a sh:NodeShape ;\n    sh:or shape:req-77ec83e7781c-C3-or-0 ;\n    sh:targetClass chemrof:Charged .\nshape:req-77ec83e7781c-C3-or-0 rdf:first shape:req-77ec83e7781c-C3-o0 ;\n    rdf:rest shape:req-77ec83e7781c-C3-or-1 .\nshape:req-77ec83e7781c-C3-or-1 rdf:first shape:req-77ec83e7781c-C3-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "The shape does not enforce \"property\", linked to chemrof:chemical_property, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "643dbed67e52868b5f9701ea6bfea138cd78485428af56a882297bbce8fbcf65",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "ec4fde84f22034a8df8eb280602607314a7a53703bc495b5c81bc15c802c4737",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/chemical_property",
+          "label": "chemical_property"
+        },
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "property"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M1"
+      ]
+    }
+  ],
+  "run_id": "few-shot--chemrof-13",
+  "scope": "single",
+  "shape": {
+    "bytes": 2126,
+    "path": "shapes.ttl",
+    "sha256": "568c46ceddce3fdec624a8dcd08654437e57572f4ea2e8cb62736a06d28cb7b2"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,33 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epo-shape: <http://data.europa.eu/a4g/data-shape#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:reference:fc875005e251bc6c> a sh:NodeShape ;
+    rdfs:label "Order Response Information" ;
+    rdfs:comment "Information about an Order Response." ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:property <urn:text2shacl:ler:reference:697716a4dcaec5e4>,
+        <urn:text2shacl:ler:reference:cefac294bfeea01b> ;
+    sh:targetClass epo:OrderResponseInformation .
+
+<urn:text2shacl:ler:reference:697716a4dcaec5e4> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:class epo:OrderResponseLine ;
+    sh:description "Information that is particular to an Order Response Line." ;
+    sh:name "Is specific to order response line" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:isSpecificToOrderResponseLine .
+
+<urn:text2shacl:ler:reference:cefac294bfeea01b> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:class skos:Concept ;
+    sh:description "Relation indicating the status." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Has status" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasStatus .
+

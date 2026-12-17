@@ -1,0 +1,55 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C5
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Review
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PaymentCardInformationReviewShape a sh:NodeShape ;
+    rdfs:label "Payment Card Information" ;
+    rdfs:comment "Information about card used for payment contemporaneous with invoice issuance." ;
+    sh:property shape:PaymentCardHolderNamePropertyShape,
+        shape:PaymentCardPrimaryAccountNumberPropertyShape ;
+    sh:targetClass epo:PaymentCardInformation .
+
+shape:PaymentCardHolderNamePropertyShape a sh:PropertyShape ;
+    sh:description "The name of the account holder of the card used for payment. Additional Information: An account holder is the entity listed or identified as the holder of a Financial Account by the Financial Institution. (epo-inv:PaymentCardInformation)" ;
+    sh:maxCount 1 ;
+    sh:name "has Payment Card Holder Name" ;
+    sh:path epo:hasPaymentCardHolderName .
+
+shape:PaymentCardPrimaryAccountNumberPropertyShape a sh:PropertyShape ;
+    sh:description "The series of digits embossed on the front of a card used for payment. (epo-inv:PaymentCardInformation)" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Payment Card Primary Account Number" ;
+    sh:path epo:hasPaymentCardPrimaryAccountNumber .
+
+
+# Draft
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:PaymentCardInformationDraftShape a sh:NodeShape ;
+    rdfs:label "Payment Card Information" ;
+    rdfs:comment "Information about card used for payment contemporaneous with invoice issuance." ;
+    sh:sparql shape:PaymentCardInformationDraftSparqlConstraint ;
+    sh:targetClass epo:PaymentCardInformation .
+
+shape:PaymentCardInformationDraftSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber> ?value . FILTER(isLiteral(?value) && datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) } }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ReliedUponEntityDraftShape a sh:NodeShape ;
+    rdfs:label "Relied Upon Entity" ;
+    rdfs:comment "Economic Operator (who is not a Subcontractor) on which the Tenderer relies upon, to meet Selection Criteria." ;
+    sh:sparql shape:ReliedUponEntityDraftSparqlConstraint ;
+    sh:targetClass epo:ReliedUponEntity .
+
+shape:ReliedUponEntityDraftSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName> ?name . FILTER(isLiteral(?name)) } }" .
+

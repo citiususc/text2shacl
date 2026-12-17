@@ -1,0 +1,46 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C4
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ParticipationConditionsSummaryShape a sh:NodeShape ;
+    rdfs:label "Participation Conditions Summary"@en ;
+    rdfs:comment "Overview of the Participation Conditions."@en ;
+    sh:property shape:ParticipationConditionsSummaryDescriptionPropertyShape,
+        shape:ParticipationConditionsSummaryLinkedToPropertyShape ;
+    sh:targetClass epo:ParticipationConditionsSummary .
+
+shape:ParticipationConditionsSummaryDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "An account of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Description"@en ;
+    sh:or ( shape:ParticipationConditionsSummaryDescriptionPropertyShapeOr1 shape:ParticipationConditionsSummaryDescriptionPropertyShapeOr2 ) ;
+    sh:path dcterms:description .
+
+shape:ParticipationConditionsSummaryDescriptionPropertyShapeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ParticipationConditionsSummaryDescriptionPropertyShapeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:ParticipationConditionsSummaryLinkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:or ( shape:ParticipationConditionsSummaryLinkedToPropertyShapeOr1 shape:ParticipationConditionsSummaryLinkedToPropertyShapeOr2 ) ;
+    sh:path org:linkedTo .
+
+shape:ParticipationConditionsSummaryLinkedToPropertyShapeOr1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:ParticipationConditionsSummaryLinkedToPropertyShapeOr2 a sh:NodeShape ;
+    sh:class epo:Term .
+

@@ -1,0 +1,22 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:InvoiceContentShape a sh:NodeShape ;
+    rdfs:label "Invoice Content"@en ;
+    rdfs:comment "Defined as the union of the classes Item and InvoiceDetails"@en ;
+    sh:property shape:amountPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceContent> .
+
+shape:amountPropertyShape a sh:PropertyShape ;
+    sh:description "Amount of money" ;
+    sh:maxCount 1 ;
+    sh:maxLength 14 ;
+    sh:minCount 1 ;
+    sh:name "amount"@en ;
+    sh:path <http://schema.org/amount> .
+

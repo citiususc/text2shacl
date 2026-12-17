@@ -1,0 +1,2574 @@
+{
+  "artifact_versions": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 13
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1-holderName"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1-primaryNumber"
+          }
+        ]
+      },
+      "constraint_id": "C1",
+      "corrected": false,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "iri_safe": true,
+      "query_sha256": null,
+      "structurally_usable": true,
+      "validation_status": "VALID",
+      "version": 1
+    }
+  ],
+  "constraint_corrections": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 13
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1-holderName"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1-primaryNumber"
+          }
+        ]
+      },
+      "assumptions": [],
+      "change_summary": "Adjusted interpretation vacuity semantics from NO_VALUE_VIOLATES to NOT_APPLICABLE to reflect that the optional holder name may be absent without violating the constraint, while the required primary account number is already captured by the existence condition and quantification.",
+      "constraint_id": "C1",
+      "detail": null,
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "RDF_TERM"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MUST_EXIST",
+            "role": "primaryNumber"
+          },
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "holderName"
+          }
+        ],
+        "implementation_notes": [
+          "Uses SHACL Core property shapes to enforce exact cardinality for the primary account number and a maximum cardinality for the holder name, both typed as xsd:string. Vacuity semantics set to NOT_APPLICABLE because the constraint includes an optional role; absence of the optional value does not constitute a violation."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "primary account number of the payment card",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber"
+              }
+            ],
+            "role": "primaryNumber"
+          },
+          {
+            "meaning": "name of the payment card holder",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName"
+              }
+            ],
+            "role": "holderName"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "EXACTLY_N",
+            "n": 1,
+            "role": "primaryNumber"
+          },
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "holderName"
+          }
+        ],
+        "semantic_summary": "Each PaymentCardInformation must have exactly one primary account number (as a string) and may have at most one card holder name (as a string).",
+        "target_iri": "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "NOT_APPLICABLE"
+        }
+      },
+      "reason_code": null,
+      "route": "WITHOUT_IR",
+      "status": "CORRECTED",
+      "supporting_fact_ids": [],
+      "trace": {
+        "attempt_count": 1,
+        "correction_round": 1,
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "input_sha256": "2aad92e00a352d5d5f01d0060d69c3e8288eb98f847b2d9496e4024c159e098b",
+        "lineage": [
+          null,
+          null
+        ],
+        "model": "_DatabricksChatRunnable",
+        "motivated_by": {
+          "critique_category": "SEMANTIC_MISMATCH",
+          "validation_failures": [],
+          "validation_status": "VALID"
+        },
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-corrector-prompt/3",
+        "semantic_authority": "CONSTRAINT_TEXT"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber"
+      ]
+    }
+  ],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [
+        {
+          "axis": "TARGET",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "PATHS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VALUES",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "DIRECTION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "QUANTIFICATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EXISTENCE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VACUITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EQUALITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "NEGATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "LOGICAL_SCOPE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "ADDED_CONDITIONS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "CONDITION_COVERAGE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        }
+      ],
+      "case_results": [
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES",
+            "QUANTIFICATION",
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "data_triples": [
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-1:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber> \"1234567890123456\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-1:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#PaymentCardInformation> ."
+          ],
+          "description": "exactly one primary account number, no holder name",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "SATISFYING",
+            "BOUNDARY"
+          ]
+        },
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES",
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-2",
+          "data_triples": [
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-2:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName> \"Alice Smith\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-2:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber> \"9876543210987654\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-2:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#PaymentCardInformation> ."
+          ],
+          "description": "primary account number with holder name",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "SATISFYING",
+            "MIXED"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "EXISTENCE"
+          ],
+          "case_id": "case-3",
+          "data_triples": [
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-3:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName> \"Bob Jones\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-3:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#PaymentCardInformation> ."
+          ],
+          "description": "missing primary account number (holder optional present)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "ABSENCE",
+            "VIOLATING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-4",
+          "data_triples": [
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-4:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber> \"1111222233334444\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-4:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber> \"5555666677778888\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-4:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#PaymentCardInformation> ."
+          ],
+          "description": "two primary account numbers",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING",
+            "DISCRIMINATING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-5",
+          "data_triples": [
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-5:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName> \"Carol White\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-5:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName> \"David Black\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-5:focus> <http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber> \"9999000011112222\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:dc1d32d40295795e:case-5:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#PaymentCardInformation> ."
+          ],
+          "description": "two holder names (exceeds optional max)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING",
+            "DISCRIMINATING"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES",
+            "QUANTIFICATION",
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "exactly one primary account number, no holder name",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING",
+            "BOUNDARY"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "1234567890123456"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES",
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-2",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "primary account number with holder name",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING",
+            "MIXED"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "9876543210987654"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "Alice Smith"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "EXISTENCE"
+          ],
+          "case_id": "case-3",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "missing primary account number (holder optional present)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "ABSENCE",
+            "VIOLATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "Bob Jones"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-4",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "two primary account numbers",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING",
+            "DISCRIMINATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "1111222233334444"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "5555666677778888"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-5",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "two holder names (exceeds optional max)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING",
+            "DISCRIMINATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "9999000011112222"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "Carol White"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "David Black"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+              "subject": "focus"
+            }
+          ]
+        }
+      ],
+      "category": null,
+      "constraint_id": "C1",
+      "detail": "5 distinct cases met; every axis MATCH or NOT_APPLICABLE",
+      "reason_code": null,
+      "retrieval_request": null,
+      "status": "APPROVED",
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "kind": "CLASS",
+        "origin": "RETRIEVED_CANDIDATE"
+      },
+      "trace": {
+        "axis_verdicts": {
+          "ADDED_CONDITIONS": "MATCH",
+          "CONDITION_COVERAGE": "MATCH",
+          "DIRECTION": "MATCH",
+          "EQUALITY": "MATCH",
+          "EXISTENCE": "MATCH",
+          "LOGICAL_SCOPE": "MATCH",
+          "NEGATION": "MATCH",
+          "PATHS": "MATCH",
+          "QUANTIFICATION": "MATCH",
+          "TARGET": "MATCH",
+          "VACUITY": "MATCH",
+          "VALUES": "MATCH"
+        },
+        "case_ids": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "case_phase": {
+          "attempt_count": 1,
+          "input_sha256": "dc1d32d40295795e0959e5415e5f494c2c15a3e9892c53710b31b960f727beff",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "33ac654883a605120317ee856bac8602de357c4face04cf3568e8a7823fe20a2"
+        },
+        "coverage_roles": [
+          "ABSENCE",
+          "SATISFYING",
+          "VIOLATING",
+          "DISCRIMINATING",
+          "BOUNDARY",
+          "MIXED"
+        ],
+        "execution_summary": {
+          "executed": 5,
+          "failed": 0,
+          "passed": 5,
+          "unmaterializable": 0
+        },
+        "reevaluated_correction_version": "18f8e07c318a1eaf33eb79a30373eaec582181186e6a71aca99569450174ffb6",
+        "reevaluated_query_sha256": null,
+        "review_phase": {
+          "attempt_count": 1,
+          "input_sha256": "1048ec912f9cb491c7387edf1806d2bd701ea7578bff5a77651ec0d36e0682fa",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "84ffb87d8f534539cba59014c7d4ef655de1e73fbacc80eb26ed1444acd0713c"
+        },
+        "review_scope": {
+          "direct_feature": null,
+          "generation_mode": "GENERATED_WITHOUT_IR",
+          "prompt_versions": {
+            "cases": "constraint-critic-cases-prompt/2",
+            "review": "constraint-critic-review-prompt/2"
+          },
+          "reviewed_query_sha256": null,
+          "semantic_authority": "CONSTRAINT_TEXT",
+          "validation_assurance": "STRUCTURALLY_VERIFIED",
+          "validation_status": "VALID",
+          "why": "a validated GENERATED_WITHOUT_IR artifact (ablation workflow) without a deterministic semantic oracle"
+        }
+      }
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": true,
+      "artifact_digest": "a3de565b8d9eb6a621a912b1283068146264e66cec60483765ed87cf68d55209",
+      "constraint_id": "C1",
+      "contribution_status": "READY",
+      "corrected": true,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "APPROVED_ARTIFACT_EXISTS"
+      },
+      "emitted": true,
+      "execution_failure": null,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": null,
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": "approved_corrected_generated_without_ir",
+      "selection_source": "NORMAL_PATH"
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_validations": [
+    {
+      "artifact_digest": "a3de565b8d9eb6a621a912b1283068146264e66cec60483765ed87cf68d55209",
+      "artifact_query_sha256": null,
+      "assurance": "STRUCTURALLY_VERIFIED",
+      "checks": [
+        {
+          "code": "non_empty_graph",
+          "detail": "13 triples",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_in_graph",
+          "detail": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_is_node_shape",
+          "detail": "the root is a sh:NodeShape",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "single_target",
+          "detail": "one sh:targetClass, on the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "blank_nodes_in_paths",
+          "detail": "0 blank nodes, all building property paths",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "subjects_reachable",
+          "detail": "every subject is reachable from the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "turtle_roundtrip",
+          "detail": "serialised as Turtle and parsed back unchanged",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "meta_shacl",
+          "detail": "the shapes graph conforms to SHACL-SHACL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "no_sparql_constraint",
+          "detail": "a Core artifact without SHACL-SPARQL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "origin_consistent",
+          "detail": "an IR-free generation: a GENERATED result, its authority and no ConstraintPlan",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "generation_mode_consistent",
+          "detail": "GENERATED_WITHOUT_IR produces CORE, as its result says",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "implementation_matches_strategy",
+          "detail": "no strategy was planned",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "target_matches_origin",
+          "detail": "sh:targetClass http://data.europa.eu/a4g/ontology#PaymentCardInformation, an authorized target",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "artifact_result_linkage",
+          "detail": "the artifact is its IR-free generation result's",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "plan_comparison",
+          "detail": "no ConstraintPlan by design",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "exact_regeneration",
+          "detail": "GENERATED_WITHOUT_IR: nothing to regenerate",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "root_in_shape_namespace",
+          "detail": "the root is in urn:text2shacl:generated-shapes:req-a4c0c547cb6f-*",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "unauthorized_iri",
+          "detail": "17 IRIs: the constraint's, the artifact's own shapes, RDF/RDFS/SHACL/XSD",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "constraint_id_consistent",
+          "detail": "one constraint id C1",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "used_iris_consistent",
+          "detail": "used_iris are exactly the artifact's 3 domain IRIs",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "supporting_facts_exist",
+          "detail": "every supporting fact is in the context",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "interpretation_iris_allowed",
+          "detail": "the interpretation names only the target and authorized terms",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_nodes_resolve",
+          "detail": "3 shape nodes, each an IR node and a shape here",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_iri_paths_consistent",
+          "detail": "each shape implements one IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shapes_mapped",
+          "detail": "every shape is mapped to an IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "profile_conforms",
+          "detail": "artifact conforms to generic:shacl-shacl.ttl",
+          "layer": "SHACL_PROFILE",
+          "status": "PASS"
+        }
+      ],
+      "constraint_id": "C1",
+      "correction_version": "18f8e07c318a1eaf33eb79a30373eaec582181186e6a71aca99569450174ffb6",
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "implementation": "CORE",
+      "issues": [],
+      "profile_validation": {
+        "profile_ids": [
+          "generic:shacl-shacl.ttl"
+        ],
+        "scope": "ARTIFACT",
+        "status": "PASS",
+        "violations": [],
+        "warnings": []
+      },
+      "reason": null,
+      "status": "VALID"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": null,
+      "reason": "APPROVED_ARTIFACT_EXISTS",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#CreditNoteLine",
+        "http://data.europa.eu/a4g/ontology#CreditTransferInformation",
+        "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider",
+        "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation",
+        "http://data.europa.eu/a4g/ontology#InvoiceNote",
+        "http://data.europa.eu/a4g/ontology#Payee",
+        "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "http://data.europa.eu/a4g/ontology#PaymentExecutor",
+        "http://data.europa.eu/a4g/ontology#PaymentInformation",
+        "http://data.europa.eu/a4g/ontology#PaymentInstructionsInformation",
+        "http://data.europa.eu/a4g/ontology#RemittanceAdvice",
+        "http://data.europa.eu/a4g/ontology#comprisesInvoiceLine",
+        "http://data.europa.eu/a4g/ontology#comprisesReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#concernsInternationalProcurementInstrumentMeasure",
+        "http://data.europa.eu/a4g/ontology#definesPaymentExecutor",
+        "http://data.europa.eu/a4g/ontology#definesProcurementProcedureInformationProvider",
+        "http://data.europa.eu/a4g/ontology#definesReviewProcedureInformationProvider",
+        "http://data.europa.eu/a4g/ontology#describesDirectAwardPrenotificationNotice",
+        "http://data.europa.eu/a4g/ontology#hasAmountDueForPayment",
+        "http://data.europa.eu/a4g/ontology#hasAwardCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasBalanceAmount",
+        "http://data.europa.eu/a4g/ontology#hasBankingIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasChargeInformation",
+        "http://data.europa.eu/a4g/ontology#hasCompensationCostParametersDescription",
+        "http://data.europa.eu/a4g/ontology#hasContactName",
+        "http://data.europa.eu/a4g/ontology#hasCreditAmount",
+        "http://data.europa.eu/a4g/ontology#hasCreditTransferInformation",
+        "http://data.europa.eu/a4g/ontology#hasDebitAmount",
+        "http://data.europa.eu/a4g/ontology#hasDebitedAccountIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasEPayment",
+        "http://data.europa.eu/a4g/ontology#hasEstimatedContractNoticePublicationDate",
+        "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate",
+        "http://data.europa.eu/a4g/ontology#hasInternationalProcurementInstrumentExceptionInformation",
+        "http://data.europa.eu/a4g/ontology#hasInvoiceLineObjectIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasInvoiceNote",
+        "http://data.europa.eu/a4g/ontology#hasInvoiceNoteDescription",
+        "http://data.europa.eu/a4g/ontology#hasInvoiceNoteSubject",
+        "http://data.europa.eu/a4g/ontology#hasInvoicedObjectIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasLegalName",
+        "http://data.europa.eu/a4g/ontology#hasMandateIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasNonAccessibilityCriterionJustification",
+        "http://data.europa.eu/a4g/ontology#hasOverallPriceAwardCriteriaPonderation",
+        "http://data.europa.eu/a4g/ontology#hasParticipationPayment",
+        "http://data.europa.eu/a4g/ontology#hasPayerReference",
+        "http://data.europa.eu/a4g/ontology#hasPaymentAccountIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasPaymentAccountName",
+        "http://data.europa.eu/a4g/ontology#hasPaymentArrangement",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber",
+        "http://data.europa.eu/a4g/ontology#hasPaymentDate",
+        "http://data.europa.eu/a4g/ontology#hasPaymentDueDate",
+        "http://data.europa.eu/a4g/ontology#hasPaymentIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasPaymentInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentInstructionsInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentMeansDescription",
+        "http://data.europa.eu/a4g/ontology#hasPaymentMeansInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentMeansType",
+        "http://data.europa.eu/a4g/ontology#hasPaymentOrderReference",
+        "http://data.europa.eu/a4g/ontology#hasPaymentServiceProviderIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasPaymentTerm",
+        "http://data.europa.eu/a4g/ontology#hasPaymentValueDiscrepancyJustification",
+        "http://data.europa.eu/a4g/ontology#hasPerformingStaffQualificationInformation",
+        "http://data.europa.eu/a4g/ontology#hasPlaceOfPerformanceAdditionalInformation",
+        "http://data.europa.eu/a4g/ontology#hasPreferredLanguageForProcurementDocument",
+        "http://data.europa.eu/a4g/ontology#hasPrepaidAmount",
+        "http://data.europa.eu/a4g/ontology#hasPrimaryContactPoint",
+        "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInESPDRequest",
+        "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasReceiptPreliminaryMarketConsultationDeadline",
+        "http://data.europa.eu/a4g/ontology#hasRemittanceInformation",
+        "http://data.europa.eu/a4g/ontology#hasSMEReceivedTendersExcludingSubcontractors",
+        "http://data.europa.eu/a4g/ontology#hasSelectionCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasSpecificPaymentArrangement",
+        "http://data.europa.eu/a4g/ontology#hasTaxIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasTaxInformation",
+        "http://data.europa.eu/a4g/ontology#hasTotalAccountingCurrencyTaxAmount",
+        "http://data.europa.eu/a4g/ontology#hasTotalChargeAmount",
+        "http://data.europa.eu/a4g/ontology#hasTotalCreditAmount",
+        "http://data.europa.eu/a4g/ontology#hasTotalDebitAmount",
+        "http://data.europa.eu/a4g/ontology#hasTotalPaymentAmount",
+        "http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement",
+        "http://data.europa.eu/a4g/ontology#isSpecificToInvoiceLine",
+        "http://data.europa.eu/a4g/ontology#isSpecificToReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#providesOrganisationCompletedTaskDescription",
+        "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInOfficialLanguage",
+        "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInUnofficialLanguage",
+        "http://data.europa.eu/a4g/ontology#specifiesChargeInformation",
+        "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveVehicleCategory",
+        "http://data.europa.eu/a4g/ontology#specifiesConsignee",
+        "http://data.europa.eu/a4g/ontology#specifiesForeignSubsidiesMeasureConclusion",
+        "http://data.europa.eu/a4g/ontology#specifiesInvoicee",
+        "http://data.europa.eu/a4g/ontology#specifiesOriginatorInformation",
+        "http://data.europa.eu/a4g/ontology#specifiesPayee",
+        "http://data.europa.eu/a4g/ontology#specifiesReceiptAdviceInformation",
+        "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative",
+        "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse",
+        "http://data.europa.eu/eli/ontology#WorkType",
+        "http://purl.org/dc/terms/rightsHolder",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/ns/person#patronymicName"
+      ],
+      "retrieval": {
+        "fused": true,
+        "kept": [
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 1,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 2,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentCardInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 3,
+            "uri": "http://data.europa.eu/a4g/ontology#PaymentCardInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 4,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 5,
+            "uri": "http://data.europa.eu/eli/ontology#WorkType"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 6,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentAccountName"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 7,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentAccountIdentifier"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 8,
+            "uri": "http://data.europa.eu/a4g/ontology#hasInternationalProcurementInstrumentExceptionInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 9,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentInformation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 10,
+            "uri": "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 11,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 12,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentMeansInformation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 13,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentServiceProviderIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 14,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentMeansDescription"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 15,
+            "uri": "http://data.europa.eu/a4g/ontology#PaymentInstructionsInformation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 16,
+            "uri": "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInProcurementDocuments"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 17,
+            "uri": "http://data.europa.eu/a4g/ontology#PaymentInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 18,
+            "uri": "http://data.europa.eu/a4g/ontology#hasDebitedAccountIdentifier"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 19,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentInstructionsInformation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 20,
+            "uri": "http://data.europa.eu/a4g/ontology#hasSelectionCriteriaStatedInProcurementDocuments"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 21,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentMeansType"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 22,
+            "uri": "http://data.europa.eu/a4g/ontology#hasBankingIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 23,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesPayee"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 24,
+            "uri": "http://data.europa.eu/a4g/ontology#hasRemittanceInformation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 25,
+            "uri": "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInUnofficialLanguage"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 26,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentDate"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 27,
+            "uri": "http://data.europa.eu/a4g/ontology#hasAwardCriteriaStatedInProcurementDocuments"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 28,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPayerReference"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 29,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentTerm"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 30,
+            "uri": "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInOfficialLanguage"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 31,
+            "uri": "http://data.europa.eu/a4g/ontology#hasSpecificPaymentArrangement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 32,
+            "uri": "http://data.europa.eu/a4g/ontology#CreditTransferInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 33,
+            "uri": "http://data.europa.eu/a4g/ontology#hasInvoiceLineObjectIdentifier"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 34,
+            "uri": "http://data.europa.eu/a4g/ontology#concernsInternationalProcurementInstrumentMeasure"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 35,
+            "uri": "http://data.europa.eu/a4g/ontology#hasCreditTransferInformation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 36,
+            "uri": "http://data.europa.eu/a4g/ontology#definesProcurementProcedureInformationProvider"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 37,
+            "uri": "http://data.europa.eu/a4g/ontology#hasAmountDueForPayment"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 38,
+            "uri": "http://data.europa.eu/a4g/ontology#hasContactName"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 39,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTotalPaymentAmount"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 40,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentArrangement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 41,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentOrderReference"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 42,
+            "uri": "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 43,
+            "uri": "http://data.europa.eu/a4g/ontology#hasMandateIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 44,
+            "uri": "http://data.europa.eu/a4g/ontology#hasCreditAmount"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 45,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPrimaryContactPoint"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 46,
+            "uri": "http://data.europa.eu/a4g/ontology#hasDebitAmount"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 47,
+            "uri": "http://data.europa.eu/a4g/ontology#hasReceiptPreliminaryMarketConsultationDeadline"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 48,
+            "uri": "http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 49,
+            "uri": "http://data.europa.eu/a4g/ontology#hasInvoiceNoteDescription"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 50,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTaxIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 51,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentDueDate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 52,
+            "uri": "http://data.europa.eu/a4g/ontology#PaymentExecutor"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 53,
+            "uri": "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 54,
+            "uri": "http://data.europa.eu/a4g/ontology#hasInvoicedObjectIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 55,
+            "uri": "http://data.europa.eu/a4g/ontology#isSpecificToReceiptAdviceLine"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 56,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesInvoicee"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 57,
+            "uri": "http://data.europa.eu/a4g/ontology#hasEPayment"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 58,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPlaceOfPerformanceAdditionalInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 59,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTotalCreditAmount"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 60,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesChargeInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 61,
+            "uri": "http://data.europa.eu/a4g/ontology#isSpecificToInvoiceLine"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 62,
+            "uri": "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInESPDRequest"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 63,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesConsignee"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 64,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTotalDebitAmount"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 65,
+            "uri": "http://data.europa.eu/a4g/ontology#hasSMEReceivedTendersExcludingSubcontractors"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 66,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTotalAccountingCurrencyTaxAmount"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 67,
+            "uri": "http://data.europa.eu/a4g/ontology#comprisesInvoiceLine"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 68,
+            "uri": "http://data.europa.eu/a4g/ontology#providesOrganisationCompletedTaskDescription"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 69,
+            "uri": "http://data.europa.eu/a4g/ontology#hasBalanceAmount"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 70,
+            "uri": "http://data.europa.eu/a4g/ontology#Payee"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 71,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveVehicleCategory"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 72,
+            "uri": "http://data.europa.eu/a4g/ontology#CreditNoteLine"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 73,
+            "uri": "http://data.europa.eu/a4g/ontology#definesPaymentExecutor"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 74,
+            "uri": "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 75,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPrepaidAmount"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 76,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesOriginatorInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 77,
+            "uri": "http://www.w3.org/ns/person#patronymicName"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 78,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPaymentValueDiscrepancyJustification"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 79,
+            "uri": "http://data.europa.eu/a4g/ontology#comprisesReceiptAdviceLine"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 80,
+            "uri": "http://data.europa.eu/a4g/ontology#hasParticipationPayment"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 81,
+            "uri": "http://data.europa.eu/a4g/ontology#hasCompensationCostParametersDescription"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 82,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTaxInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 83,
+            "uri": "http://data.europa.eu/a4g/ontology#hasLegalName"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 84,
+            "uri": "http://data.europa.eu/a4g/ontology#hasEstimatedContractNoticePublicationDate"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 85,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesForeignSubsidiesMeasureConclusion"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 86,
+            "uri": "http://data.europa.eu/a4g/ontology#hasInvoiceNoteSubject"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 87,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 88,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTotalChargeAmount"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 89,
+            "uri": "http://data.europa.eu/a4g/ontology#definesReviewProcedureInformationProvider"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 90,
+            "uri": "http://data.europa.eu/a4g/ontology#InvoiceNote"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 91,
+            "uri": "http://data.europa.eu/a4g/ontology#describesDirectAwardPrenotificationNotice"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 92,
+            "uri": "http://data.europa.eu/a4g/ontology#hasChargeInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 93,
+            "uri": "http://data.europa.eu/a4g/ontology#RemittanceAdvice"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 94,
+            "uri": "http://data.europa.eu/a4g/ontology#hasNonAccessibilityCriterionJustification"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 95,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesReceiptAdviceInformation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 96,
+            "uri": "http://data.europa.eu/a4g/ontology#hasOverallPriceAwardCriteriaPonderation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 97,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPerformingStaffQualificationInformation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 98,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPreferredLanguageForProcurementDocument"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 99,
+            "uri": "http://purl.org/dc/terms/rightsHolder"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 100,
+            "uri": "http://data.europa.eu/a4g/ontology#hasInvoiceNote"
+          }
+        ],
+        "limits": {
+          "channels": {
+            "hybrid_candidate_limit": 100,
+            "hybrid_depth": 100,
+            "lexical_limit": null,
+            "mode": "hybrid",
+            "semantic_limit": null
+          },
+          "max_entities": 100,
+          "max_facts": 200,
+          "max_hops": 2,
+          "max_terms": 100
+        },
+        "methods_run": [
+          "exact",
+          "lexical",
+          "semantic"
+        ],
+        "omitted_terms": 0,
+        "query": "When documenting payment card information, which captures details about the card used for payment contemporaneously with invoice issuance, specific data constraints apply. The record must specify exactly one primary account number, provided as a text string, representing the series of digits embossed on the front of the card. Furthermore, the record may optionally include up to one payment card holder name, also formatted as a text string, which identifies the specific entity officially listed by the financial institution as the holder of the account.",
+        "retrieved": 100,
+        "version": "requirement-retrieval/3"
+      },
+      "source": "requirement_retrieval",
+      "target": null,
+      "target_candidates": [
+        "http://data.europa.eu/a4g/ontology#CreditNoteLine",
+        "http://data.europa.eu/a4g/ontology#CreditTransferInformation",
+        "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider",
+        "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation",
+        "http://data.europa.eu/a4g/ontology#InvoiceNote",
+        "http://data.europa.eu/a4g/ontology#Payee",
+        "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "http://data.europa.eu/a4g/ontology#PaymentExecutor",
+        "http://data.europa.eu/a4g/ontology#PaymentInformation",
+        "http://data.europa.eu/a4g/ontology#PaymentInstructionsInformation",
+        "http://data.europa.eu/a4g/ontology#RemittanceAdvice",
+        "http://data.europa.eu/eli/ontology#WorkType"
+      ],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#CreditNoteLine",
+          "kind": "Class",
+          "qname": "epo:CreditNoteLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#CreditTransferInformation",
+          "kind": "Class",
+          "qname": "epo:CreditTransferInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider",
+          "kind": "Class",
+          "qname": "epo:EnvironmentalProtectionInformationProvider"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation",
+          "kind": "Class",
+          "qname": "epo:InternationalProcurementInstrumentMeasuresInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#InvoiceNote",
+          "kind": "Class",
+          "qname": "epo:InvoiceNote"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Payee",
+          "kind": "Class",
+          "qname": "epo:Payee"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+          "kind": "Class",
+          "qname": "epo:PaymentCardInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#PaymentExecutor",
+          "kind": "Class",
+          "qname": "epo:PaymentExecutor"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#PaymentInformation",
+          "kind": "Class",
+          "qname": "epo:PaymentInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#PaymentInstructionsInformation",
+          "kind": "Class",
+          "qname": "epo:PaymentInstructionsInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#RemittanceAdvice",
+          "kind": "Class",
+          "qname": "epo:RemittanceAdvice"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#comprisesInvoiceLine",
+          "kind": "ObjectProperty",
+          "qname": "epo:comprisesInvoiceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#comprisesReceiptAdviceLine",
+          "kind": "ObjectProperty",
+          "qname": "epo:comprisesReceiptAdviceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#concernsInternationalProcurementInstrumentMeasure",
+          "kind": "ObjectProperty",
+          "qname": "epo:concernsInternationalProcurementInstrumentMeasure"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#definesPaymentExecutor",
+          "kind": "ObjectProperty",
+          "qname": "epo:definesPaymentExecutor"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#definesProcurementProcedureInformationProvider",
+          "kind": "ObjectProperty",
+          "qname": "epo:definesProcurementProcedureInformationProvider"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#definesReviewProcedureInformationProvider",
+          "kind": "ObjectProperty",
+          "qname": "epo:definesReviewProcedureInformationProvider"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#describesDirectAwardPrenotificationNotice",
+          "kind": "ObjectProperty",
+          "qname": "epo:describesDirectAwardPrenotificationNotice"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasAmountDueForPayment",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasAmountDueForPayment"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasAwardCriteriaStatedInProcurementDocuments",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasAwardCriteriaStatedInProcurementDocuments"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasBalanceAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasBalanceAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasBankingIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasBankingIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasChargeInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasChargeInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasCompensationCostParametersDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasCompensationCostParametersDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasContactName",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasContactName"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasCreditAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasCreditAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasCreditTransferInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasCreditTransferInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasDebitAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasDebitAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasDebitedAccountIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasDebitedAccountIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasEPayment",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasEPayment"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasEstimatedContractNoticePublicationDate",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasEstimatedContractNoticePublicationDate"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasEstimatedInvitationToExpressInterestDate"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasInternationalProcurementInstrumentExceptionInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasInternationalProcurementInstrumentExceptionInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasInvoiceLineObjectIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasInvoiceLineObjectIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasInvoiceNote",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasInvoiceNote"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasInvoiceNoteDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasInvoiceNoteDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasInvoiceNoteSubject",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasInvoiceNoteSubject"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasInvoicedObjectIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasInvoicedObjectIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasLegalName",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasLegalName"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasMandateIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasMandateIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasNonAccessibilityCriterionJustification",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasNonAccessibilityCriterionJustification"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasOverallPriceAwardCriteriaPonderation",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasOverallPriceAwardCriteriaPonderation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasParticipationPayment",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasParticipationPayment"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPayerReference",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPayerReference"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentAccountIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPaymentAccountIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentAccountName",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentAccountName"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentArrangement",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentArrangement"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentCardHolderName"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPaymentCardInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentCardPrimaryAccountNumber"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentDate",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentDate"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentDueDate",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentDueDate"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPaymentIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPaymentInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentInstructionsInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPaymentInstructionsInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentMeansDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentMeansDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentMeansInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPaymentMeansInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentMeansType",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPaymentMeansType"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentOrderReference",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentOrderReference"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentServiceProviderIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPaymentServiceProviderIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentTerm",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentTerm"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPaymentValueDiscrepancyJustification",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPaymentValueDiscrepancyJustification"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPerformingStaffQualificationInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPerformingStaffQualificationInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPlaceOfPerformanceAdditionalInformation",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPlaceOfPerformanceAdditionalInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPreferredLanguageForProcurementDocument",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPreferredLanguageForProcurementDocument"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPrepaidAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPrepaidAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPrimaryContactPoint",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPrimaryContactPoint"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInESPDRequest",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasQualificationCriteriaStatedInESPDRequest"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInProcurementDocuments",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasQualificationCriteriaStatedInProcurementDocuments"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasReceiptPreliminaryMarketConsultationDeadline",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasReceiptPreliminaryMarketConsultationDeadline"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasRemittanceInformation",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasRemittanceInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasSMEReceivedTendersExcludingSubcontractors",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasSMEReceivedTendersExcludingSubcontractors"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasSelectionCriteriaStatedInProcurementDocuments",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasSelectionCriteriaStatedInProcurementDocuments"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasSpecificPaymentArrangement",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasSpecificPaymentArrangement"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTaxIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTaxIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTaxInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTaxInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTotalAccountingCurrencyTaxAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTotalAccountingCurrencyTaxAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTotalChargeAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTotalChargeAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTotalCreditAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTotalCreditAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTotalDebitAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTotalDebitAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTotalPaymentAmount",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTotalPaymentAmount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement",
+          "kind": "DatatypeProperty",
+          "qname": "epo:indicatesPerformingStaffInformationRequirement"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#isSpecificToInvoiceLine",
+          "kind": "ObjectProperty",
+          "qname": "epo:isSpecificToInvoiceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#isSpecificToReceiptAdviceLine",
+          "kind": "ObjectProperty",
+          "qname": "epo:isSpecificToReceiptAdviceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#providesOrganisationCompletedTaskDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:providesOrganisationCompletedTaskDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInOfficialLanguage",
+          "kind": "ObjectProperty",
+          "qname": "epo:providesProcurementDocumentsInOfficialLanguage"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInUnofficialLanguage",
+          "kind": "ObjectProperty",
+          "qname": "epo:providesProcurementDocumentsInUnofficialLanguage"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesChargeInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesChargeInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveVehicleCategory",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesCleanVehicleDirectiveVehicleCategory"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesConsignee",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesConsignee"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesForeignSubsidiesMeasureConclusion",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesForeignSubsidiesMeasureConclusion"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesInvoicee",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesInvoicee"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesOriginatorInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesOriginatorInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesPayee",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesPayee"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesReceiptAdviceInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesReceiptAdviceInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesSellerTaxRepresentative"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse",
+          "kind": "ObjectProperty",
+          "qname": "epo:summarisesInformationForQualificationResponse"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#WorkType",
+          "kind": "Class",
+          "qname": ":WorkType"
+        },
+        {
+          "iri": "http://purl.org/dc/terms/rightsHolder",
+          "kind": "Property",
+          "qname": "dcterms:rightsHolder"
+        },
+        {
+          "iri": "http://www.w3.org/ns/person#patronymicName",
+          "kind": "DatatypeProperty",
+          "qname": "<http://www.w3.org/ns/person#patronymicName>"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#CreditNoteLine",
+        "http://data.europa.eu/a4g/ontology#CreditTransferInformation",
+        "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider",
+        "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation",
+        "http://data.europa.eu/a4g/ontology#InvoiceNote",
+        "http://data.europa.eu/a4g/ontology#Payee",
+        "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "http://data.europa.eu/a4g/ontology#PaymentExecutor",
+        "http://data.europa.eu/a4g/ontology#PaymentInformation",
+        "http://data.europa.eu/a4g/ontology#PaymentInstructionsInformation",
+        "http://data.europa.eu/a4g/ontology#RemittanceAdvice",
+        "http://data.europa.eu/a4g/ontology#comprisesInvoiceLine",
+        "http://data.europa.eu/a4g/ontology#comprisesReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#concernsInternationalProcurementInstrumentMeasure",
+        "http://data.europa.eu/a4g/ontology#definesPaymentExecutor",
+        "http://data.europa.eu/a4g/ontology#definesProcurementProcedureInformationProvider",
+        "http://data.europa.eu/a4g/ontology#definesReviewProcedureInformationProvider",
+        "http://data.europa.eu/a4g/ontology#describesDirectAwardPrenotificationNotice",
+        "http://data.europa.eu/a4g/ontology#hasAmountDueForPayment",
+        "http://data.europa.eu/a4g/ontology#hasAwardCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasBalanceAmount",
+        "http://data.europa.eu/a4g/ontology#hasBankingIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasChargeInformation",
+        "http://data.europa.eu/a4g/ontology#hasCompensationCostParametersDescription",
+        "http://data.europa.eu/a4g/ontology#hasContactName",
+        "http://data.europa.eu/a4g/ontology#hasCreditAmount",
+        "http://data.europa.eu/a4g/ontology#hasCreditTransferInformation",
+        "http://data.europa.eu/a4g/ontology#hasDebitAmount",
+        "http://data.europa.eu/a4g/ontology#hasDebitedAccountIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasEPayment",
+        "http://data.europa.eu/a4g/ontology#hasEstimatedContractNoticePublicationDate",
+        "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate",
+        "http://data.europa.eu/a4g/ontology#hasInternationalProcurementInstrumentExceptionInformation",
+        "http://data.europa.eu/a4g/ontology#hasInvoiceLineObjectIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasInvoiceNote",
+        "http://data.europa.eu/a4g/ontology#hasInvoiceNoteDescription",
+        "http://data.europa.eu/a4g/ontology#hasInvoiceNoteSubject",
+        "http://data.europa.eu/a4g/ontology#hasInvoicedObjectIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasLegalName",
+        "http://data.europa.eu/a4g/ontology#hasMandateIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasNonAccessibilityCriterionJustification",
+        "http://data.europa.eu/a4g/ontology#hasOverallPriceAwardCriteriaPonderation",
+        "http://data.europa.eu/a4g/ontology#hasParticipationPayment",
+        "http://data.europa.eu/a4g/ontology#hasPayerReference",
+        "http://data.europa.eu/a4g/ontology#hasPaymentAccountIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasPaymentAccountName",
+        "http://data.europa.eu/a4g/ontology#hasPaymentArrangement",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber",
+        "http://data.europa.eu/a4g/ontology#hasPaymentDate",
+        "http://data.europa.eu/a4g/ontology#hasPaymentDueDate",
+        "http://data.europa.eu/a4g/ontology#hasPaymentIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasPaymentInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentInstructionsInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentMeansDescription",
+        "http://data.europa.eu/a4g/ontology#hasPaymentMeansInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentMeansType",
+        "http://data.europa.eu/a4g/ontology#hasPaymentOrderReference",
+        "http://data.europa.eu/a4g/ontology#hasPaymentServiceProviderIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasPaymentTerm",
+        "http://data.europa.eu/a4g/ontology#hasPaymentValueDiscrepancyJustification",
+        "http://data.europa.eu/a4g/ontology#hasPerformingStaffQualificationInformation",
+        "http://data.europa.eu/a4g/ontology#hasPlaceOfPerformanceAdditionalInformation",
+        "http://data.europa.eu/a4g/ontology#hasPreferredLanguageForProcurementDocument",
+        "http://data.europa.eu/a4g/ontology#hasPrepaidAmount",
+        "http://data.europa.eu/a4g/ontology#hasPrimaryContactPoint",
+        "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInESPDRequest",
+        "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasReceiptPreliminaryMarketConsultationDeadline",
+        "http://data.europa.eu/a4g/ontology#hasRemittanceInformation",
+        "http://data.europa.eu/a4g/ontology#hasSMEReceivedTendersExcludingSubcontractors",
+        "http://data.europa.eu/a4g/ontology#hasSelectionCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasSpecificPaymentArrangement",
+        "http://data.europa.eu/a4g/ontology#hasTaxIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasTaxInformation",
+        "http://data.europa.eu/a4g/ontology#hasTotalAccountingCurrencyTaxAmount",
+        "http://data.europa.eu/a4g/ontology#hasTotalChargeAmount",
+        "http://data.europa.eu/a4g/ontology#hasTotalCreditAmount",
+        "http://data.europa.eu/a4g/ontology#hasTotalDebitAmount",
+        "http://data.europa.eu/a4g/ontology#hasTotalPaymentAmount",
+        "http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement",
+        "http://data.europa.eu/a4g/ontology#isSpecificToInvoiceLine",
+        "http://data.europa.eu/a4g/ontology#isSpecificToReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#providesOrganisationCompletedTaskDescription",
+        "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInOfficialLanguage",
+        "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInUnofficialLanguage",
+        "http://data.europa.eu/a4g/ontology#specifiesChargeInformation",
+        "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveVehicleCategory",
+        "http://data.europa.eu/a4g/ontology#specifiesConsignee",
+        "http://data.europa.eu/a4g/ontology#specifiesForeignSubsidiesMeasureConclusion",
+        "http://data.europa.eu/a4g/ontology#specifiesInvoicee",
+        "http://data.europa.eu/a4g/ontology#specifiesOriginatorInformation",
+        "http://data.europa.eu/a4g/ontology#specifiesPayee",
+        "http://data.europa.eu/a4g/ontology#specifiesReceiptAdviceInformation",
+        "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative",
+        "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse",
+        "http://data.europa.eu/eli/ontology#WorkType",
+        "http://purl.org/dc/terms/rightsHolder",
+        "http://www.w3.org/ns/person#patronymicName"
+      ],
+      "unresolved": []
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 13
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1-holderName"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-a4c0c547cb6f-C1-primaryNumber"
+          }
+        ]
+      },
+      "constraint_id": "C1",
+      "detail": null,
+      "implementation": "CORE",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "RDF_TERM"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MUST_EXIST",
+            "role": "primaryNumber"
+          },
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "holderName"
+          }
+        ],
+        "implementation_notes": [
+          "Uses SHACL Core property shapes to enforce exact cardinality for the primary account number and a maximum cardinality for the holder name, both typed as xsd:string."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "primary account number of the payment card",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber"
+              }
+            ],
+            "role": "primaryNumber"
+          },
+          {
+            "meaning": "name of the payment card holder",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName"
+              }
+            ],
+            "role": "holderName"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "EXACTLY_N",
+            "n": 1,
+            "role": "primaryNumber"
+          },
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "holderName"
+          }
+        ],
+        "semantic_summary": "Each PaymentCardInformation must have exactly one primary account number (as a string) and may have at most one card holder name (as a string).",
+        "target_iri": "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "NO_VALUE_VIOLATES"
+        }
+      },
+      "reason_code": null,
+      "status": "GENERATED",
+      "strategy": null,
+      "supporting_fact_ids": [
+        "C1.F5",
+        "C1.F6"
+      ],
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "kind": "CLASS"
+      },
+      "target_origin": "RETRIEVED_CANDIDATE",
+      "trace": {
+        "artifact_query_sha256": null,
+        "attempt_count": 1,
+        "input_sha256": "beb7f030f78e2a0e5dfd3b3cd0a2fb7e94964581e57c726339c8923c266032c4",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#PaymentCardInformation",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardHolderName",
+        "http://data.europa.eu/a4g/ontology#hasPaymentCardPrimaryAccountNumber"
+      ]
+    }
+  ],
+  "recovery": {
+    "attempts": [
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 1,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      }
+    ],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 1,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    }
+  ],
+  "route_history": [],
+  "sparql_artifacts": []
+}

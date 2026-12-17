@@ -1,0 +1,15 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-74bff611dc83-C2 a sh:NodeShape ;
+    sh:sparql shape:req-74bff611dc83-C2-sparql ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:req-74bff611dc83-C2-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  FILTER NOT EXISTS {
+    ?catalog <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/dcat#Catalog> .
+  }
+}""" .
+

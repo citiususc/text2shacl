@@ -1,0 +1,1601 @@
+{
+  "artifact_versions": [],
+  "constraint_corrections": [],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C1",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C1",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "no_suitable_target",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_validations": [
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C1",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [],
+      "ontology_iris": [
+        "http://dbpedia.org/ontology/AthleticsPlayer",
+        "http://dbpedia.org/ontology/AustralianFootballLeague",
+        "http://dbpedia.org/ontology/AustralianFootballTeam",
+        "http://dbpedia.org/ontology/AustralianRulesFootballPlayer",
+        "http://dbpedia.org/ontology/BeachVolleyballPlayer",
+        "http://dbpedia.org/ontology/ClassicalMusicArtist",
+        "http://dbpedia.org/ontology/GridironFootballPlayer",
+        "http://dbpedia.org/ontology/adjacentSettlement",
+        "http://dbpedia.org/ontology/agencyStationCode",
+        "http://dbpedia.org/ontology/aitaCode",
+        "http://dbpedia.org/ontology/alpsSoiusaCode",
+        "http://dbpedia.org/ontology/amsterdamCode",
+        "http://dbpedia.org/ontology/approvedByUpperParliament",
+        "http://dbpedia.org/ontology/areaCode",
+        "http://dbpedia.org/ontology/ascent",
+        "http://dbpedia.org/ontology/atcCode",
+        "http://dbpedia.org/ontology/awayColourHexCode",
+        "http://dbpedia.org/ontology/blackLongDistancePisteNumber",
+        "http://dbpedia.org/ontology/blueSkiPisteNumber",
+        "http://dbpedia.org/ontology/brinCode",
+        "http://dbpedia.org/ontology/capitalCountry",
+        "http://dbpedia.org/ontology/code",
+        "http://dbpedia.org/ontology/codeBook",
+        "http://dbpedia.org/ontology/codeDistrict",
+        "http://dbpedia.org/ontology/codeMunicipalMonument",
+        "http://dbpedia.org/ontology/codeSettlement",
+        "http://dbpedia.org/ontology/colourHexCode",
+        "http://dbpedia.org/ontology/communityIsoCode",
+        "http://dbpedia.org/ontology/continent",
+        "http://dbpedia.org/ontology/continentRank",
+        "http://dbpedia.org/ontology/continentalTournament",
+        "http://dbpedia.org/ontology/continentalTournamentBronze",
+        "http://dbpedia.org/ontology/continentalTournamentGold",
+        "http://dbpedia.org/ontology/continentalTournamentSilver",
+        "http://dbpedia.org/ontology/council",
+        "http://dbpedia.org/ontology/country",
+        "http://dbpedia.org/ontology/countryCode",
+        "http://dbpedia.org/ontology/countryRank",
+        "http://dbpedia.org/ontology/countryWithFirstAstronaut",
+        "http://dbpedia.org/ontology/countryWithFirstSatellite",
+        "http://dbpedia.org/ontology/countryWithFirstSatelliteLaunched",
+        "http://dbpedia.org/ontology/countryWithFirstSpaceflight",
+        "http://dbpedia.org/ontology/currencyCode",
+        "http://dbpedia.org/ontology/dbnlCodeDutch",
+        "http://dbpedia.org/ontology/dutchCOROPCode",
+        "http://dbpedia.org/ontology/dutchMIPCode",
+        "http://dbpedia.org/ontology/dutchPPNCode",
+        "http://dbpedia.org/ontology/dutchRKDCode",
+        "http://dbpedia.org/ontology/ekatteCode",
+        "http://dbpedia.org/ontology/fdaUniiCode",
+        "http://dbpedia.org/ontology/fipsCode",
+        "http://dbpedia.org/ontology/galicianSpeakersPercentage",
+        "http://dbpedia.org/ontology/gnisCode",
+        "http://dbpedia.org/ontology/homeColourHexCode",
+        "http://dbpedia.org/ontology/iataAirlineCode",
+        "http://dbpedia.org/ontology/icaoAirlineCode",
+        "http://dbpedia.org/ontology/internationalPhonePrefix",
+        "http://dbpedia.org/ontology/internationalPhonePrefixLabel",
+        "http://dbpedia.org/ontology/iso31661Code",
+        "http://dbpedia.org/ontology/iso6391Code",
+        "http://dbpedia.org/ontology/iso6392Code",
+        "http://dbpedia.org/ontology/iso6393Code",
+        "http://dbpedia.org/ontology/isoCode",
+        "http://dbpedia.org/ontology/isoCodeRegion",
+        "http://dbpedia.org/ontology/istat",
+        "http://dbpedia.org/ontology/landRegistryCode",
+        "http://dbpedia.org/ontology/languageCode",
+        "http://dbpedia.org/ontology/lawCountry",
+        "http://dbpedia.org/ontology/licenceLetter",
+        "http://dbpedia.org/ontology/licensee",
+        "http://dbpedia.org/ontology/localPhonePrefix",
+        "http://dbpedia.org/ontology/locality",
+        "http://dbpedia.org/ontology/locationCountry",
+        "http://dbpedia.org/ontology/managementCountry",
+        "http://dbpedia.org/ontology/millsCodeBE",
+        "http://dbpedia.org/ontology/millsCodeDutch",
+        "http://dbpedia.org/ontology/millsCodeNL",
+        "http://dbpedia.org/ontology/municipalityCode",
+        "http://dbpedia.org/ontology/nation",
+        "http://dbpedia.org/ontology/nisCode",
+        "http://dbpedia.org/ontology/numberOfCity",
+        "http://dbpedia.org/ontology/numberOfCountries",
+        "http://dbpedia.org/ontology/numberOfMusicalArtistEntities",
+        "http://dbpedia.org/ontology/nutsCode",
+        "http://dbpedia.org/ontology/ofsCode",
+        "http://dbpedia.org/ontology/okatoCode",
+        "http://dbpedia.org/ontology/phonePrefix",
+        "http://dbpedia.org/ontology/postalCode",
+        "http://dbpedia.org/ontology/provinceIsoCode",
+        "http://dbpedia.org/ontology/registry",
+        "http://dbpedia.org/ontology/schoolCode",
+        "http://dbpedia.org/ontology/sourceCountry",
+        "http://dbpedia.org/ontology/terytCode",
+        "http://dbpedia.org/ontology/topLevelDomain",
+        "http://dbpedia.org/ontology/typeCoordinate",
+        "http://dbpedia.org/ontology/uciCode",
+        "http://dbpedia.org/ontology/usingCountry",
+        "http://dbpedia.org/ontology/vehicleCode",
+        "http://dbpedia.org/ontology/wordBefore",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "retrieval": {
+        "fused": true,
+        "kept": [
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 1,
+            "uri": "http://dbpedia.org/ontology/countryCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 2,
+            "uri": "http://dbpedia.org/ontology/iso31661Code"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 3,
+            "uri": "http://dbpedia.org/ontology/AthleticsPlayer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 4,
+            "uri": "http://dbpedia.org/ontology/currencyCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 5,
+            "uri": "http://dbpedia.org/ontology/isoCodeRegion"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 6,
+            "uri": "http://dbpedia.org/ontology/provinceIsoCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 7,
+            "uri": "http://dbpedia.org/ontology/countryWithFirstSatellite"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 8,
+            "uri": "http://dbpedia.org/ontology/amsterdamCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 9,
+            "uri": "http://dbpedia.org/ontology/isoCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 10,
+            "uri": "http://dbpedia.org/ontology/countryWithFirstSatelliteLaunched"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 11,
+            "uri": "http://dbpedia.org/ontology/vehicleCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 12,
+            "uri": "http://dbpedia.org/ontology/areaCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 13,
+            "uri": "http://dbpedia.org/ontology/iso6392Code"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 14,
+            "uri": "http://dbpedia.org/ontology/nisCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 15,
+            "uri": "http://dbpedia.org/ontology/ClassicalMusicArtist"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 16,
+            "uri": "http://dbpedia.org/ontology/phonePrefix"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 17,
+            "uri": "http://dbpedia.org/ontology/GridironFootballPlayer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 18,
+            "uri": "http://dbpedia.org/ontology/wordBefore"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 19,
+            "uri": "http://dbpedia.org/ontology/internationalPhonePrefixLabel"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 20,
+            "uri": "http://dbpedia.org/ontology/icaoAirlineCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 21,
+            "uri": "http://dbpedia.org/ontology/languageCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 22,
+            "uri": "http://dbpedia.org/ontology/adjacentSettlement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 23,
+            "uri": "http://dbpedia.org/ontology/iataAirlineCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 24,
+            "uri": "http://dbpedia.org/ontology/alpsSoiusaCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 25,
+            "uri": "http://dbpedia.org/ontology/internationalPhonePrefix"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 26,
+            "uri": "http://dbpedia.org/ontology/locationCountry"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 27,
+            "uri": "http://dbpedia.org/ontology/dutchCOROPCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 28,
+            "uri": "http://dbpedia.org/ontology/continentalTournament"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 29,
+            "uri": "http://dbpedia.org/ontology/aitaCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 30,
+            "uri": "http://dbpedia.org/ontology/dutchRKDCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 31,
+            "uri": "http://dbpedia.org/ontology/ekatteCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 32,
+            "uri": "http://dbpedia.org/ontology/numberOfCountries"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 33,
+            "uri": "http://dbpedia.org/ontology/continentalTournamentGold"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 34,
+            "uri": "http://dbpedia.org/ontology/usingCountry"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 35,
+            "uri": "http://dbpedia.org/ontology/istat"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 36,
+            "uri": "http://dbpedia.org/ontology/landRegistryCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 37,
+            "uri": "http://dbpedia.org/ontology/okatoCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 38,
+            "uri": "http://dbpedia.org/ontology/schoolCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 39,
+            "uri": "http://dbpedia.org/ontology/agencyStationCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 40,
+            "uri": "http://dbpedia.org/ontology/continentalTournamentSilver"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 41,
+            "uri": "http://dbpedia.org/ontology/lawCountry"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 42,
+            "uri": "http://dbpedia.org/ontology/topLevelDomain"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 43,
+            "uri": "http://dbpedia.org/ontology/countryWithFirstAstronaut"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 44,
+            "uri": "http://dbpedia.org/ontology/council"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 45,
+            "uri": "http://dbpedia.org/ontology/millsCodeNL"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 46,
+            "uri": "http://dbpedia.org/ontology/communityIsoCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 47,
+            "uri": "http://dbpedia.org/ontology/countryWithFirstSpaceflight"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 48,
+            "uri": "http://dbpedia.org/ontology/dutchPPNCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 49,
+            "uri": "http://dbpedia.org/ontology/fipsCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 50,
+            "uri": "http://dbpedia.org/ontology/homeColourHexCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 51,
+            "uri": "http://dbpedia.org/ontology/countryRank"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 52,
+            "uri": "http://dbpedia.org/ontology/uciCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 53,
+            "uri": "http://dbpedia.org/ontology/municipalityCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 54,
+            "uri": "http://dbpedia.org/ontology/continent"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 55,
+            "uri": "http://dbpedia.org/ontology/ofsCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 56,
+            "uri": "http://dbpedia.org/ontology/iso6393Code"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 57,
+            "uri": "http://dbpedia.org/ontology/terytCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 58,
+            "uri": "http://dbpedia.org/ontology/code"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 59,
+            "uri": "http://dbpedia.org/ontology/brinCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 60,
+            "uri": "http://dbpedia.org/ontology/continentRank"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 61,
+            "uri": "http://dbpedia.org/ontology/postalCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 62,
+            "uri": "http://dbpedia.org/ontology/numberOfMusicalArtistEntities"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 63,
+            "uri": "http://dbpedia.org/ontology/iso6391Code"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 64,
+            "uri": "http://dbpedia.org/ontology/AustralianFootballLeague"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 65,
+            "uri": "http://dbpedia.org/ontology/AustralianFootballTeam"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 66,
+            "uri": "http://dbpedia.org/ontology/capitalCountry"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 67,
+            "uri": "http://dbpedia.org/ontology/codeDistrict"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 68,
+            "uri": "http://dbpedia.org/ontology/awayColourHexCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 69,
+            "uri": "http://dbpedia.org/ontology/atcCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 70,
+            "uri": "http://dbpedia.org/ontology/AustralianRulesFootballPlayer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 71,
+            "uri": "http://dbpedia.org/ontology/country"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 72,
+            "uri": "http://dbpedia.org/ontology/BeachVolleyballPlayer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 73,
+            "uri": "http://dbpedia.org/ontology/millsCodeBE"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 74,
+            "uri": "http://dbpedia.org/ontology/managementCountry"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 76,
+            "uri": "http://dbpedia.org/ontology/dbnlCodeDutch"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 77,
+            "uri": "http://dbpedia.org/ontology/approvedByUpperParliament"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 78,
+            "uri": "http://dbpedia.org/ontology/typeCoordinate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 79,
+            "uri": "http://dbpedia.org/ontology/millsCodeDutch"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 80,
+            "uri": "http://dbpedia.org/ontology/fdaUniiCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 81,
+            "uri": "http://dbpedia.org/ontology/codeSettlement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 82,
+            "uri": "http://dbpedia.org/ontology/codeBook"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 83,
+            "uri": "http://dbpedia.org/ontology/blackLongDistancePisteNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 84,
+            "uri": "http://dbpedia.org/ontology/codeMunicipalMonument"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 85,
+            "uri": "http://dbpedia.org/ontology/gnisCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 86,
+            "uri": "http://dbpedia.org/ontology/blueSkiPisteNumber"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 87,
+            "uri": "http://dbpedia.org/ontology/continentalTournamentBronze"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 88,
+            "uri": "http://dbpedia.org/ontology/registry"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 89,
+            "uri": "http://dbpedia.org/ontology/dutchMIPCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 90,
+            "uri": "http://dbpedia.org/ontology/colourHexCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 91,
+            "uri": "http://dbpedia.org/ontology/galicianSpeakersPercentage"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 92,
+            "uri": "http://dbpedia.org/ontology/numberOfCity"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 93,
+            "uri": "http://dbpedia.org/ontology/sourceCountry"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 94,
+            "uri": "http://dbpedia.org/ontology/licenceLetter"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 95,
+            "uri": "http://dbpedia.org/ontology/licensee"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 96,
+            "uri": "http://dbpedia.org/ontology/nutsCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 97,
+            "uri": "http://dbpedia.org/ontology/ascent"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 98,
+            "uri": "http://dbpedia.org/ontology/locality"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 99,
+            "uri": "http://dbpedia.org/ontology/nation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 100,
+            "uri": "http://dbpedia.org/ontology/localPhonePrefix"
+          }
+        ],
+        "limits": {
+          "channels": {
+            "hybrid_candidate_limit": 100,
+            "hybrid_depth": 100,
+            "lexical_limit": null,
+            "mode": "hybrid",
+            "semantic_limit": null
+          },
+          "max_entities": 100,
+          "max_facts": 200,
+          "max_hops": 2,
+          "max_terms": 100
+        },
+        "methods_run": [
+          "exact",
+          "lexical",
+          "semantic"
+        ],
+        "omitted_terms": 0,
+        "query": "A country code must be exactly two uppercase letters.",
+        "retrieved": 100,
+        "version": "requirement-retrieval/3"
+      },
+      "source": "requirement_retrieval",
+      "target": null,
+      "target_candidates": [
+        "http://dbpedia.org/ontology/AthleticsPlayer",
+        "http://dbpedia.org/ontology/AustralianFootballLeague",
+        "http://dbpedia.org/ontology/AustralianFootballTeam",
+        "http://dbpedia.org/ontology/AustralianRulesFootballPlayer",
+        "http://dbpedia.org/ontology/BeachVolleyballPlayer",
+        "http://dbpedia.org/ontology/ClassicalMusicArtist",
+        "http://dbpedia.org/ontology/GridironFootballPlayer"
+      ],
+      "term_details": [
+        {
+          "iri": "http://dbpedia.org/ontology/AthleticsPlayer",
+          "kind": "Class",
+          "qname": ":AthleticsPlayer"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/AustralianFootballLeague",
+          "kind": "Class",
+          "qname": ":AustralianFootballLeague"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/AustralianFootballTeam",
+          "kind": "Class",
+          "qname": ":AustralianFootballTeam"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/AustralianRulesFootballPlayer",
+          "kind": "Class",
+          "qname": ":AustralianRulesFootballPlayer"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/BeachVolleyballPlayer",
+          "kind": "Class",
+          "qname": ":BeachVolleyballPlayer"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/ClassicalMusicArtist",
+          "kind": "Class",
+          "qname": ":ClassicalMusicArtist"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/GridironFootballPlayer",
+          "kind": "Class",
+          "qname": ":GridironFootballPlayer"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/adjacentSettlement",
+          "kind": "ObjectProperty",
+          "qname": ":adjacentSettlement"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/agencyStationCode",
+          "kind": "DatatypeProperty",
+          "qname": ":agencyStationCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/aitaCode",
+          "kind": "DatatypeProperty",
+          "qname": ":aitaCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/alpsSoiusaCode",
+          "kind": "DatatypeProperty",
+          "qname": ":alpsSoiusaCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/amsterdamCode",
+          "kind": "DatatypeProperty",
+          "qname": ":amsterdamCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/approvedByUpperParliament",
+          "kind": "DatatypeProperty",
+          "qname": ":approvedByUpperParliament"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/areaCode",
+          "kind": "DatatypeProperty",
+          "qname": ":areaCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/ascent",
+          "kind": "DatatypeProperty",
+          "qname": ":ascent"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/atcCode",
+          "kind": "DatatypeProperty",
+          "qname": ":atcCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/awayColourHexCode",
+          "kind": "DatatypeProperty",
+          "qname": ":awayColourHexCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/blackLongDistancePisteNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":blackLongDistancePisteNumber"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/blueSkiPisteNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":blueSkiPisteNumber"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/brinCode",
+          "kind": "DatatypeProperty",
+          "qname": ":brinCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/capitalCountry",
+          "kind": "ObjectProperty",
+          "qname": ":capitalCountry"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/code",
+          "kind": "DatatypeProperty",
+          "qname": ":code"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/codeBook",
+          "kind": "DatatypeProperty",
+          "qname": ":codeBook"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/codeDistrict",
+          "kind": "DatatypeProperty",
+          "qname": ":codeDistrict"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/codeMunicipalMonument",
+          "kind": "DatatypeProperty",
+          "qname": ":codeMunicipalMonument"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/codeSettlement",
+          "kind": "DatatypeProperty",
+          "qname": ":codeSettlement"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/colourHexCode",
+          "kind": "DatatypeProperty",
+          "qname": ":colourHexCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/communityIsoCode",
+          "kind": "DatatypeProperty",
+          "qname": ":communityIsoCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/continent",
+          "kind": "ObjectProperty",
+          "qname": ":continent"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/continentRank",
+          "kind": "DatatypeProperty",
+          "qname": ":continentRank"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/continentalTournament",
+          "kind": "ObjectProperty",
+          "qname": ":continentalTournament"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/continentalTournamentBronze",
+          "kind": "DatatypeProperty",
+          "qname": ":continentalTournamentBronze"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/continentalTournamentGold",
+          "kind": "DatatypeProperty",
+          "qname": ":continentalTournamentGold"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/continentalTournamentSilver",
+          "kind": "DatatypeProperty",
+          "qname": ":continentalTournamentSilver"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/council",
+          "kind": "DatatypeProperty",
+          "qname": ":council"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/country",
+          "kind": "ObjectProperty",
+          "qname": ":country"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/countryCode",
+          "kind": "DatatypeProperty",
+          "qname": ":countryCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/countryRank",
+          "kind": "DatatypeProperty",
+          "qname": ":countryRank"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/countryWithFirstAstronaut",
+          "kind": "ObjectProperty",
+          "qname": ":countryWithFirstAstronaut"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/countryWithFirstSatellite",
+          "kind": "ObjectProperty",
+          "qname": ":countryWithFirstSatellite"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/countryWithFirstSatelliteLaunched",
+          "kind": "ObjectProperty",
+          "qname": ":countryWithFirstSatelliteLaunched"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/countryWithFirstSpaceflight",
+          "kind": "ObjectProperty",
+          "qname": ":countryWithFirstSpaceflight"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/currencyCode",
+          "kind": "DatatypeProperty",
+          "qname": ":currencyCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/dbnlCodeDutch",
+          "kind": "DatatypeProperty",
+          "qname": ":dbnlCodeDutch"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/dutchCOROPCode",
+          "kind": "DatatypeProperty",
+          "qname": ":dutchCOROPCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/dutchMIPCode",
+          "kind": "DatatypeProperty",
+          "qname": ":dutchMIPCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/dutchPPNCode",
+          "kind": "DatatypeProperty",
+          "qname": ":dutchPPNCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/dutchRKDCode",
+          "kind": "DatatypeProperty",
+          "qname": ":dutchRKDCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/ekatteCode",
+          "kind": "DatatypeProperty",
+          "qname": ":ekatteCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/fdaUniiCode",
+          "kind": "DatatypeProperty",
+          "qname": ":fdaUniiCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/fipsCode",
+          "kind": "DatatypeProperty",
+          "qname": ":fipsCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/galicianSpeakersPercentage",
+          "kind": "DatatypeProperty",
+          "qname": ":galicianSpeakersPercentage"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/gnisCode",
+          "kind": "DatatypeProperty",
+          "qname": ":gnisCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/homeColourHexCode",
+          "kind": "DatatypeProperty",
+          "qname": ":homeColourHexCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/iataAirlineCode",
+          "kind": "DatatypeProperty",
+          "qname": ":iataAirlineCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/icaoAirlineCode",
+          "kind": "DatatypeProperty",
+          "qname": ":icaoAirlineCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/internationalPhonePrefix",
+          "kind": "DatatypeProperty",
+          "qname": ":internationalPhonePrefix"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/internationalPhonePrefixLabel",
+          "kind": "DatatypeProperty",
+          "qname": ":internationalPhonePrefixLabel"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/iso31661Code",
+          "kind": "DatatypeProperty",
+          "qname": ":iso31661Code"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/iso6391Code",
+          "kind": "DatatypeProperty",
+          "qname": ":iso6391Code"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/iso6392Code",
+          "kind": "DatatypeProperty",
+          "qname": ":iso6392Code"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/iso6393Code",
+          "kind": "DatatypeProperty",
+          "qname": ":iso6393Code"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/isoCode",
+          "kind": "DatatypeProperty",
+          "qname": ":isoCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/isoCodeRegion",
+          "kind": "DatatypeProperty",
+          "qname": ":isoCodeRegion"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/istat",
+          "kind": "DatatypeProperty",
+          "qname": ":istat"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/landRegistryCode",
+          "kind": "DatatypeProperty",
+          "qname": ":landRegistryCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/languageCode",
+          "kind": "DatatypeProperty",
+          "qname": ":languageCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/lawCountry",
+          "kind": "DatatypeProperty",
+          "qname": ":lawCountry"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/licenceLetter",
+          "kind": "DatatypeProperty",
+          "qname": ":licenceLetter"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/licensee",
+          "kind": "DatatypeProperty",
+          "qname": ":licensee"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/localPhonePrefix",
+          "kind": "DatatypeProperty",
+          "qname": ":localPhonePrefix"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/locality",
+          "kind": "DatatypeProperty",
+          "qname": ":locality"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/locationCountry",
+          "kind": "ObjectProperty",
+          "qname": ":locationCountry"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/managementCountry",
+          "kind": "ObjectProperty",
+          "qname": ":managementCountry"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/millsCodeBE",
+          "kind": "DatatypeProperty",
+          "qname": ":millsCodeBE"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/millsCodeDutch",
+          "kind": "DatatypeProperty",
+          "qname": ":millsCodeDutch"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/millsCodeNL",
+          "kind": "DatatypeProperty",
+          "qname": ":millsCodeNL"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/municipalityCode",
+          "kind": "DatatypeProperty",
+          "qname": ":municipalityCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/nation",
+          "kind": "DatatypeProperty",
+          "qname": ":nation"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/nisCode",
+          "kind": "DatatypeProperty",
+          "qname": ":nisCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfCity",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfCity"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfCountries",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfCountries"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfMusicalArtistEntities",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfMusicalArtistEntities"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/nutsCode",
+          "kind": "DatatypeProperty",
+          "qname": ":nutsCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/ofsCode",
+          "kind": "DatatypeProperty",
+          "qname": ":ofsCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/okatoCode",
+          "kind": "DatatypeProperty",
+          "qname": ":okatoCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/phonePrefix",
+          "kind": "DatatypeProperty",
+          "qname": ":phonePrefix"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/postalCode",
+          "kind": "DatatypeProperty",
+          "qname": ":postalCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/provinceIsoCode",
+          "kind": "DatatypeProperty",
+          "qname": ":provinceIsoCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/registry",
+          "kind": "DatatypeProperty",
+          "qname": ":registry"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/schoolCode",
+          "kind": "DatatypeProperty",
+          "qname": ":schoolCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/sourceCountry",
+          "kind": "ObjectProperty",
+          "qname": ":sourceCountry"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/terytCode",
+          "kind": "ObjectProperty",
+          "qname": ":terytCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/topLevelDomain",
+          "kind": "ObjectProperty",
+          "qname": ":topLevelDomain"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/typeCoordinate",
+          "kind": "DatatypeProperty",
+          "qname": ":typeCoordinate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/uciCode",
+          "kind": "DatatypeProperty",
+          "qname": ":uciCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/usingCountry",
+          "kind": "ObjectProperty",
+          "qname": ":usingCountry"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/vehicleCode",
+          "kind": "DatatypeProperty",
+          "qname": ":vehicleCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/wordBefore",
+          "kind": "DatatypeProperty",
+          "qname": ":wordBefore"
+        }
+      ],
+      "terms": [
+        "http://dbpedia.org/ontology/AthleticsPlayer",
+        "http://dbpedia.org/ontology/AustralianFootballLeague",
+        "http://dbpedia.org/ontology/AustralianFootballTeam",
+        "http://dbpedia.org/ontology/AustralianRulesFootballPlayer",
+        "http://dbpedia.org/ontology/BeachVolleyballPlayer",
+        "http://dbpedia.org/ontology/ClassicalMusicArtist",
+        "http://dbpedia.org/ontology/GridironFootballPlayer",
+        "http://dbpedia.org/ontology/adjacentSettlement",
+        "http://dbpedia.org/ontology/agencyStationCode",
+        "http://dbpedia.org/ontology/aitaCode",
+        "http://dbpedia.org/ontology/alpsSoiusaCode",
+        "http://dbpedia.org/ontology/amsterdamCode",
+        "http://dbpedia.org/ontology/approvedByUpperParliament",
+        "http://dbpedia.org/ontology/areaCode",
+        "http://dbpedia.org/ontology/ascent",
+        "http://dbpedia.org/ontology/atcCode",
+        "http://dbpedia.org/ontology/awayColourHexCode",
+        "http://dbpedia.org/ontology/blackLongDistancePisteNumber",
+        "http://dbpedia.org/ontology/blueSkiPisteNumber",
+        "http://dbpedia.org/ontology/brinCode",
+        "http://dbpedia.org/ontology/capitalCountry",
+        "http://dbpedia.org/ontology/code",
+        "http://dbpedia.org/ontology/codeBook",
+        "http://dbpedia.org/ontology/codeDistrict",
+        "http://dbpedia.org/ontology/codeMunicipalMonument",
+        "http://dbpedia.org/ontology/codeSettlement",
+        "http://dbpedia.org/ontology/colourHexCode",
+        "http://dbpedia.org/ontology/communityIsoCode",
+        "http://dbpedia.org/ontology/continent",
+        "http://dbpedia.org/ontology/continentRank",
+        "http://dbpedia.org/ontology/continentalTournament",
+        "http://dbpedia.org/ontology/continentalTournamentBronze",
+        "http://dbpedia.org/ontology/continentalTournamentGold",
+        "http://dbpedia.org/ontology/continentalTournamentSilver",
+        "http://dbpedia.org/ontology/council",
+        "http://dbpedia.org/ontology/country",
+        "http://dbpedia.org/ontology/countryCode",
+        "http://dbpedia.org/ontology/countryRank",
+        "http://dbpedia.org/ontology/countryWithFirstAstronaut",
+        "http://dbpedia.org/ontology/countryWithFirstSatellite",
+        "http://dbpedia.org/ontology/countryWithFirstSatelliteLaunched",
+        "http://dbpedia.org/ontology/countryWithFirstSpaceflight",
+        "http://dbpedia.org/ontology/currencyCode",
+        "http://dbpedia.org/ontology/dbnlCodeDutch",
+        "http://dbpedia.org/ontology/dutchCOROPCode",
+        "http://dbpedia.org/ontology/dutchMIPCode",
+        "http://dbpedia.org/ontology/dutchPPNCode",
+        "http://dbpedia.org/ontology/dutchRKDCode",
+        "http://dbpedia.org/ontology/ekatteCode",
+        "http://dbpedia.org/ontology/fdaUniiCode",
+        "http://dbpedia.org/ontology/fipsCode",
+        "http://dbpedia.org/ontology/galicianSpeakersPercentage",
+        "http://dbpedia.org/ontology/gnisCode",
+        "http://dbpedia.org/ontology/homeColourHexCode",
+        "http://dbpedia.org/ontology/iataAirlineCode",
+        "http://dbpedia.org/ontology/icaoAirlineCode",
+        "http://dbpedia.org/ontology/internationalPhonePrefix",
+        "http://dbpedia.org/ontology/internationalPhonePrefixLabel",
+        "http://dbpedia.org/ontology/iso31661Code",
+        "http://dbpedia.org/ontology/iso6391Code",
+        "http://dbpedia.org/ontology/iso6392Code",
+        "http://dbpedia.org/ontology/iso6393Code",
+        "http://dbpedia.org/ontology/isoCode",
+        "http://dbpedia.org/ontology/isoCodeRegion",
+        "http://dbpedia.org/ontology/istat",
+        "http://dbpedia.org/ontology/landRegistryCode",
+        "http://dbpedia.org/ontology/languageCode",
+        "http://dbpedia.org/ontology/lawCountry",
+        "http://dbpedia.org/ontology/licenceLetter",
+        "http://dbpedia.org/ontology/licensee",
+        "http://dbpedia.org/ontology/localPhonePrefix",
+        "http://dbpedia.org/ontology/locality",
+        "http://dbpedia.org/ontology/locationCountry",
+        "http://dbpedia.org/ontology/managementCountry",
+        "http://dbpedia.org/ontology/millsCodeBE",
+        "http://dbpedia.org/ontology/millsCodeDutch",
+        "http://dbpedia.org/ontology/millsCodeNL",
+        "http://dbpedia.org/ontology/municipalityCode",
+        "http://dbpedia.org/ontology/nation",
+        "http://dbpedia.org/ontology/nisCode",
+        "http://dbpedia.org/ontology/numberOfCity",
+        "http://dbpedia.org/ontology/numberOfCountries",
+        "http://dbpedia.org/ontology/numberOfMusicalArtistEntities",
+        "http://dbpedia.org/ontology/nutsCode",
+        "http://dbpedia.org/ontology/ofsCode",
+        "http://dbpedia.org/ontology/okatoCode",
+        "http://dbpedia.org/ontology/phonePrefix",
+        "http://dbpedia.org/ontology/postalCode",
+        "http://dbpedia.org/ontology/provinceIsoCode",
+        "http://dbpedia.org/ontology/registry",
+        "http://dbpedia.org/ontology/schoolCode",
+        "http://dbpedia.org/ontology/sourceCountry",
+        "http://dbpedia.org/ontology/terytCode",
+        "http://dbpedia.org/ontology/topLevelDomain",
+        "http://dbpedia.org/ontology/typeCoordinate",
+        "http://dbpedia.org/ontology/uciCode",
+        "http://dbpedia.org/ontology/usingCountry",
+        "http://dbpedia.org/ontology/vehicleCode",
+        "http://dbpedia.org/ontology/wordBefore"
+      ],
+      "unresolved": []
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": null,
+      "constraint_id": "C1",
+      "detail": "The requirement concerns a country code (property http://dbpedia.org/ontology/countryCode) but none of the candidate target classes (http://dbpedia.org/ontology/AthleticsPlayer, http://dbpedia.org/ontology/AustralianFootballLeague, http://dbpedia.org/ontology/AustralianFootballTeam, http://dbpedia.org/ontology/AustralianRulesFootballPlayer, http://dbpedia.org/ontology/BeachVolleyballPlayer, http://dbpedia.org/ontology/ClassicalMusicArtist, http://dbpedia.org/ontology/GridironFootballPlayer) are appropriate for this constraint.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "no_suitable_target",
+      "status": "FAILED",
+      "strategy": null,
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "952557fe492b20d4be655cb0c8662baa677686b03d7bb9b147fdfd4d7ea25d33",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    }
+  ],
+  "recovery": {
+    "attempts": [],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [],
+  "route_history": [],
+  "sparql_artifacts": []
+}

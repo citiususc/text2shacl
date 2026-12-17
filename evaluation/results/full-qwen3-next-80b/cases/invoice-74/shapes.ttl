@@ -1,0 +1,38 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasDiscountPercentagePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasDiscountPercentagePropertyShape a sh:PropertyShape ;
+    rdfs:label "hasDiscountPercentage"@en ;
+    rdfs:comment "Discount expressed as a percentage." ;
+    sh:maxCount 15 ;
+    sh:path <https://purl.org/edifact/ontology#hasDiscountPercentage> .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ItemShape2 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasAllowancePercentagePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasAllowancePercentageNodeShape a sh:NodeShape ;
+    sh:datatype xsd:decimal .
+
+shape:ItemHasAllowancePercentagePropertyShape a sh:PropertyShape ;
+    rdfs:label "hasAllowancePercentage"@en ;
+    rdfs:comment "Allowance expressed as a percentage." ;
+    sh:node shape:ItemHasAllowancePercentageNodeShape ;
+    sh:path <https://purl.org/edifact/ontology#hasAllowancePercentage> .
+

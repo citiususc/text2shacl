@@ -1,0 +1,564 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/charge",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/Charged",
+          "mention_id": "C1.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/charge",
+          "mention_id": "C3.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/ChemicalEntity",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:if-an-elemental-charge-is-included-it-must-be-recorded-as-a-whole-number-integer-b83b0dd25059",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/charge",
+          "kind": "SUBJECTS_OF",
+          "strategy": "T3"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:if-an-elemental-charge-is-included-it-must-represent-the-net-difference-calculat-870a5f0ce4b6",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When curating a charged entity, you may specify at most one elemental charge."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If an elemental charge is included, it must be recorded as a whole number integer."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"minus\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If an elemental charge is included, it must represent the net difference calculated by subtracting the number of electrons from the number of protons."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-13",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:6626059a984884d36e5e57a4",
+        "A:b5c4cbf482c5e91cdab3dac0",
+        "A:4daf1f4f8e0c03e2be4c1717"
+      ],
+      "comment": "chemrof:charge was selected for \"charge\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:6626059a984884d36e5e57a4",
+        "A:b5c4cbf482c5e91cdab3dac0",
+        "A:4daf1f4f8e0c03e2be4c1717"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:6626059a984884d36e5e57a4",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetSubjectsOf",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargeShape",
+          "text": "shape:ChargeShape sh:targetSubjectsOf chemrof:charge .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b5c4cbf482c5e91cdab3dac0",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargeSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/charge> ?charge . FILTER NOT EXISTS { $this <https://w3id.org/chemrof/charge> ?calculatedCharge . FILTER (?calculatedCharge = ?protons - ?electrons) } }",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:4daf1f4f8e0c03e2be4c1717",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargeSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/charge> ?charge . FILTER NOT EXISTS { $this <https://w3id.org/chemrof/charge> ?calculatedCharge . FILTER (?calculatedCharge = ?protons - ?electrons) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:6626059a984884d36e5e57a4"
+      ],
+      "comment": "The shape applies to subjects of chemrof:charge (the subjects of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:6626059a984884d36e5e57a4"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:6626059a984884d36e5e57a4",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetSubjectsOf",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargeShape",
+          "text": "shape:ChargeShape sh:targetSubjectsOf chemrof:charge .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:6cbf23b649c4d27f68125e91"
+      ],
+      "comment": "Confirm this shape correctly represents the charge calculation requirement.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:6cbf23b649c4d27f68125e91"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:6cbf23b649c4d27f68125e91",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargeSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/charge> ?charge . FILTER NOT EXISTS { $this <https://w3id.org/chemrof/charge> ?calculatedCharge . FILTER (?calculatedCharge = ?protons - ?electrons) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C3:3",
+      "source": {
+        "artifact_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:6626059a984884d36e5e57a4",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-77ec83e7781c-C3 a sh:NodeShape ;\n    sh:sparql shape:req-77ec83e7781c-C3-sparql ;\n    sh:targetSubjectsOf chemrof:charge ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetSubjectsOf",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/charge"
+          },
+          "token": null
+        },
+        {
+          "anchor_id": "A:b5c4cbf482c5e91cdab3dac0",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/charge> ?charge . FILTER NOT EXISTS { $this <https://w3id.org/chemrof/charge> ?calculatedCharge . FILTER (?calculatedCharge = ?protons - ?electrons) } }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/charge"
+          },
+          "token": {
+            "end": 69,
+            "line": 1,
+            "occurrence": 1,
+            "start": 36,
+            "text": "<https://w3id.org/chemrof/charge>"
+          }
+        },
+        {
+          "anchor_id": "A:4daf1f4f8e0c03e2be4c1717",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/charge> ?charge . FILTER NOT EXISTS { $this <https://w3id.org/chemrof/charge> ?calculatedCharge . FILTER (?calculatedCharge = ?protons - ?electrons) } }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/charge"
+          },
+          "token": {
+            "end": 139,
+            "line": 1,
+            "occurrence": 2,
+            "start": 106,
+            "text": "<https://w3id.org/chemrof/charge>"
+          }
+        }
+      ],
+      "anchors_total": 3,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "chemrof:charge was selected for \"charge\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "9d412eadeb18ab4aabe96005f085c441cfc09f4e74ace94fde1889458dbb9f53",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "charge"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/charge",
+          "label": "charge"
+        },
+        "selection_basis": "LINKER_DEGRADED_EXACT_LABEL",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "LINKER_DEGRADED_EXACT_LABEL",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/charge",
+        "property",
+        "C3.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:6626059a984884d36e5e57a4",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-77ec83e7781c-C3 a sh:NodeShape ;\n    sh:sparql shape:req-77ec83e7781c-C3-sparql ;\n    sh:targetSubjectsOf chemrof:charge ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetSubjectsOf",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/charge"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:2"
+      ],
+      "comment": "The shape applies to subjects of chemrof:charge (the subjects of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "86b4a6666c0fd30fe5dfbd832068df2817a7f7e8295b168eab486fc2f0ad5a75",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T3",
+        "target": {
+          "iri": "https://w3id.org/chemrof/charge",
+          "kind": "SUBJECTS_OF",
+          "label": "charge"
+        }
+      },
+      "reason_code": "T3",
+      "review_id": "RV:C3:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:2",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "SUBJECTS_OF",
+        "https://w3id.org/chemrof/charge"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:6cbf23b649c4d27f68125e91",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/charge> ?charge . FILTER NOT EXISTS { $this <https://w3id.org/chemrof/charge> ?calculatedCharge . FILTER (?calculatedCharge = ?protons - ?electrons) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Confirm this shape correctly represents the charge calculation requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "08747b053b5050827dfd53215bc67a56e75b6fe597681f6041ad872c8e6d8e7a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:3",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--chemrof-13",
+  "scope": "single",
+  "shape": {
+    "bytes": 1926,
+    "path": "shapes.ttl",
+    "sha256": "4a44e0b7dcecac8f5abd77e48ba76aa96b032317c619fc8bf280e6d5f81908ff"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

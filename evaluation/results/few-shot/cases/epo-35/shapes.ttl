@@ -1,0 +1,81 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:OrderChangeConfirmationShape2 a sh:NodeShape ;
+    rdfs:label "Order Change Confirmation"@en ;
+    rdfs:comment "A Document providing information on the acknowledgment of the Order Change."@en ;
+    sh:property shape:SpecifiesBuyerHasURLPropertyShape,
+        shape:SpecifiesBuyerPropertyShape,
+        shape:SpecifiesSellerPropertyShape ;
+    sh:targetClass epo:OrderChangeConfirmation .
+
+shape:SpecifiesBuyerHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ( epo:specifiesBuyer epo:hasURL ) .
+
+shape:SpecifiesBuyerPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating that the instance of the concept involves the Buyer."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "specifies Buyer"@en ;
+    sh:path epo:specifiesBuyer .
+
+shape:SpecifiesSellerPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating that the instance of the concept involves the Seller."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "specifies Seller"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:specifiesSeller .
+
+
+shape:OrderChangeConfirmationShape a sh:NodeShape ;
+    rdfs:label "Order Change Confirmation"@en ;
+    rdfs:comment "A Document providing information on the acknowledgment of the Order Change."@en ;
+    sh:property shape:LinkedToPropertyShape,
+        shape:RespondsToOrderChangePropertyShape ;
+    sh:targetClass epo:OrderChangeConfirmation .
+
+shape:LinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:Seller ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+shape:RespondsToOrderChangePropertyShape a sh:PropertyShape ;
+    sh:description "Takes action in reaction to an Order Change."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "responds To Order Change"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:respondsToOrderChange .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ItemRelationShape a sh:NodeShape ;
+    rdfs:label "Item Relation"@en ;
+    rdfs:comment "Connection between two Items."@en ;
+    sh:sparql shape:ItemRelationShapeSparql ;
+    sh:targetClass epo:ItemRelation .
+
+shape:ItemRelationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  { FILTER NOT EXISTS { $this ?pAgent <http://data.europa.eu/a4g/ontology#AgentInRole> . } }
+  UNION
+  { FILTER NOT EXISTS { $this ?pResult <http://data.europa.eu/a4g/ontology#AwardDecision> . } }
+  UNION
+  { FILTER NOT EXISTS { $this ?pBuyer <http://data.europa.eu/a4g/ontology#Buyer> . } }
+}""" .
+

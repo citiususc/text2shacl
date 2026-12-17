@@ -1,0 +1,287 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:the-buyer-s-order-number-must-be-recorded-as-a-text-string-that-strictly-does-no-b5fcf640d5c8",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting ',' delimiter: line 1 column 208 (char 207)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The buyer's order number must be recorded as a text string that strictly does not exceed 35 characters in length."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-56",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:50052fae0e40c9261c8d5910"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:50052fae0e40c9261c8d5910"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:50052fae0e40c9261c8d5910",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "99235d6f37919345c1e4808dff6c748812d86cbea8ea3d29d07f301a0e15f715",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "99235d6f37919345c1e4808dff6c748812d86cbea8ea3d29d07f301a0e15f715"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:d87640b777a7b1802c0f57ad"
+      ],
+      "comment": "The requirement says the order number must not exceed 35 characters, but the SPARQL filter selects values with length > 35, which is the opposite. Confirm that this logic matches the intended rule.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d87640b777a7b1802c0f57ad"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d87640b777a7b1802c0f57ad",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?value . FILTER(STRLEN(STR(?value)) > 35) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "99235d6f37919345c1e4808dff6c748812d86cbea8ea3d29d07f301a0e15f715",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "99235d6f37919345c1e4808dff6c748812d86cbea8ea3d29d07f301a0e15f715"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:50052fae0e40c9261c8d5910",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-af63c94276cd-C1 a sh:NodeShape ;\n    sh:sparql shape:req-af63c94276cd-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-af63c94276cd-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "83d7350a7bdcd18981d00c2209cd00cb4c85e2b9f968727995882c8aec46c418",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "99235d6f37919345c1e4808dff6c748812d86cbea8ea3d29d07f301a0e15f715",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "ONTOLOGY_SUPPORTED",
+        "strategy": "T2",
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+          "kind": "CLASS",
+          "label": "FormalOrganization"
+        }
+      },
+      "reason_code": "T2",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://purl.org/edifact/ontology#FormalOrganization"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d87640b777a7b1802c0f57ad",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?value . FILTER(STRLEN(STR(?value)) > 35) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-af63c94276cd-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The requirement says the order number must not exceed 35 characters, but the SPARQL filter selects values with length > 35, which is the opposite. Confirm that this logic matches the intended rule.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "99235d6f37919345c1e4808dff6c748812d86cbea8ea3d29d07f301a0e15f715",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-56",
+  "scope": "single",
+  "shape": {
+    "bytes": 973,
+    "path": "shapes.ttl",
+    "sha256": "1fe57715481d2051ff15223651734ddd0bfe290068388380a156ecab38fdf8e5"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

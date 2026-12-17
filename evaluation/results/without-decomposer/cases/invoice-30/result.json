@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_phrase_without_feature] DIRECT: \"If the organization is categorized specifically as a supplier, it must include exactly one street address...\" states no QUALIFIED_VALUE_COUNT — a bounded count of the values that satisfy a condition beside values that need not, with a bound of one or more (m…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Formal Organization, specific data entry rules apply based on the organization's designated role. If the organization is categorized specifically as a supplier, it must include exactly one street address formatted as a text string that does not exceed 35 characters in length. This conditional requirement ensures proper record completeness, as omitting this information will trigger a validation error indicating that data element 3042 is missing for the NAD+SU segment, which strictly mandates the specification of the supplier's street. However, if the formal organization is not classified under the supplier role, it is entirely exempt from this specific street address constraint."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-30",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:e6fcde82e777d1f3d5db4cdb"
+      ],
+      "comment": "The SPARQL shape was generated as a best‑effort draft because no standard pattern matched; please confirm that it correctly enforces the rule that a supplier must have exactly one street address not longer than 35 characters and that non‑suppliers are exempt.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e6fcde82e777d1f3d5db4cdb"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:e6fcde82e777d1f3d5db4cdb",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role . ?role a <https://purl.org/edifact/ontology#SupplierRole> . { SELECT $this (COUNT(DISTINCT ?addr) AS ?cnt) (MAX(STRLEN(?addr)) AS ?maxLen) WHERE { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr . } GROUP BY $this } FILTER ( (!BOUND(?cnt)) || ?cnt != 1 || ?maxLen > 35 ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "73fed26b1df1acbaea01b9c899530292cb8f1b4aae027135c9c83e1cc2439eeb",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "73fed26b1df1acbaea01b9c899530292cb8f1b4aae027135c9c83e1cc2439eeb"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e6fcde82e777d1f3d5db4cdb",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role . ?role a <https://purl.org/edifact/ontology#SupplierRole> . { SELECT $this (COUNT(DISTINCT ?addr) AS ?cnt) (MAX(STRLEN(?addr)) AS ?maxLen) WHERE { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr . } GROUP BY $this } FILTER ( (!BOUND(?cnt)) || ?cnt != 1 || ?maxLen > 35 ) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-d50747b6e512-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape was generated as a best‑effort draft because no standard pattern matched; please confirm that it correctly enforces the rule that a supplier must have exactly one street address not longer than 35 characters and that non‑suppliers are exempt.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "73fed26b1df1acbaea01b9c899530292cb8f1b4aae027135c9c83e1cc2439eeb",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--invoice-30",
+  "scope": "single",
+  "shape": {
+    "bytes": 1274,
+    "path": "shapes.ttl",
+    "sha256": "aa75125fa43357d39b82d8a242f04b4cf0098193932cc41cb5f7a60e7342a2ac"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

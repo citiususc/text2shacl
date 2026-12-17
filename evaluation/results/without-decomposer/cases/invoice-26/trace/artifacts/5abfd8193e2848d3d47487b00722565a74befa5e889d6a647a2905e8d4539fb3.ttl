@@ -1,0 +1,12 @@
+SELECT DISTINCT $this WHERE {
+  FILTER EXISTS {
+    $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+    ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> .
+  }
+  {
+    SELECT $this (COUNT(DISTINCT ?vat) AS ?cnt) (MAX(STRLEN(?vat)) AS ?maxLen) WHERE {
+      $this <https://purl.org/edifact/ontology#hasVATIdentifierSupplier> ?vat .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 || ?maxLen > 14 )
+  }
+}

@@ -1,0 +1,18 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:PhysicochemicalEntityShape a sh:NodeShape ;
+    rdfs:label "PhysicochemicalEntity" ;
+    rdfs:comment "A discrete chemical structure, material structure, or subatomic particle type" ;
+    sh:sparql shape:PhysicochemicalEntitySparqlConstraint ;
+    sh:targetClass chemrof:PhysicochemicalEntity .
+
+shape:PhysicochemicalEntitySparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE {   { SELECT $this (COUNT(DISTINCT ?id) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/id> ?id .   } GROUP BY $this HAVING (?cnt != 1) }   UNION   { $this <https://w3id.org/chemrof/id> ?badId . FILTER ( datatype(?badId) != <http://www.w3.org/2001/XMLSchema#string> ) }   UNION   { FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?any . } }   UNION   { SELECT $this (COUNT(DISTINCT ?name) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/name> ?name .   } GROUP BY $this HAVING (?cnt > 1) }   UNION   { $this <https://w3id.org/chemrof/name> ?badName . FILTER ( datatype(?badName) != <http://www.w3.org/2001/XMLSchema#string> ) }   UNION   { SELECT $this (COUNT(DISTINCT ?cls) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/classification_relationship> ?cls .   } GROUP BY $this HAVING (?cnt > 1) } }" .
+

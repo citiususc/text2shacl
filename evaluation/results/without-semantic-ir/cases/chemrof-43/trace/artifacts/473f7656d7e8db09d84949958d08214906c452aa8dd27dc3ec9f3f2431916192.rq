@@ -1,0 +1,23 @@
+SELECT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?id . }
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id1 .
+    $this <https://w3id.org/chemrof/id> ?id2 .
+    FILTER ( ?id1 != ?id2 || ( isLiteral(?id1) && isLiteral(?id2) && ?id1 = ?id2 && datatype(?id1) = <http://www.w3.org/2001/XMLSchema#string> ) )
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id .
+    ?other a <https://w3id.org/chemrof/MolecularComponent> .
+    ?other <https://w3id.org/chemrof/id> ?id .
+    FILTER ( ?other != $this )
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id .
+    FILTER ( !isLiteral(?id) || datatype(?id) != <http://www.w3.org/2001/XMLSchema#string> )
+  }
+}

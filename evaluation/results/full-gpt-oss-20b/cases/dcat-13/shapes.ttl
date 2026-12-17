@@ -1,0 +1,34 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3, Constraint_C4, Constraint_C6, Constraint_C7
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DatasetShape a sh:NodeShape ;
+    rdfs:label "قائمة بيانات"@ar,
+        "Datová sada"@cs,
+        "Datasæt"@da,
+        "Σύνολο Δεδομένων"@el,
+        "Dataset"@en,
+        "Conjunto de datos"@es,
+        "Jeu de données"@fr,
+        "Dataset"@it,
+        "データセット"@ja ;
+    rdfs:comment "قائمة بيانات منشورة أو مجموعة من قبل مصدر ما و متاح الوصول إليها أو تحميلها"@ar,
+        "Kolekce dat poskytovaná či řízená jedním zdrojem, která je k dispozici pro přístup či stažení v jednom či více formátech."@cs,
+        "Μία συλλογή από δεδομένα, δημοσιευμένη ή επιμελημένη από μία και μόνο πηγή, διαθέσιμη δε προς πρόσβαση ή μεταφόρτωση σε μία ή περισσότερες μορφές."@el,
+        "A collection of data, published or curated by a single source, and available for access or download in one or more representations."@en,
+        "Una colección de datos, publicados o conservados por una única fuente, y disponibles para ser accedidos o descargados en uno o más formatos."@es,
+        "Une collection de données, publiée ou élaborée par une seule source, et disponible pour accès ou téléchargement dans un ou plusieurs formats."@fr,
+        "Raccolta di dati, pubblicati o curati da un'unica fonte, disponibili per l'accesso o il download in uno o più formati."@it,
+        "1つのエージェントによって公開またはキュレートされ、1つ以上の形式でアクセスまたはダウンロードできるデータの集合。"@ja ;
+    sh:sparql shape:DatasetPublisherSparqlConstraint ;
+    sh:targetClass dcat:Dataset .
+
+shape:DatasetPublisherSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/terms/publisher> ?publisher . FILTER NOT EXISTS { FILTER isIRI(?publisher) . ?publisher <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> . } }" .
+

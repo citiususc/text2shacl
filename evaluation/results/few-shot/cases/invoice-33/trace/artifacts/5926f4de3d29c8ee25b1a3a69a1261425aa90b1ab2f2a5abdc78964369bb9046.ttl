@@ -1,0 +1,5 @@
+SELECT DISTINCT $this WHERE {
+  { FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . } }
+  UNION
+  { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . FILTER (STRLEN(?vat) > 14) }
+}

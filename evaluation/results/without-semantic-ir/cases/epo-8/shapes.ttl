@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C4, Constraint_C5, Constraint_C6
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ProcurementProcessInformationShape a sh:NodeShape ;
+    rdfs:label "Procurement Process Information"@en ;
+    rdfs:comment "Information about the temporal unfolding or succession of Procurement Objects."@en ;
+    sh:property shape:ProcurementProcessInformationIsCompetitionTerminatedPropertyShape ;
+    sh:targetClass epo:ProcurementProcessInformation .
+
+shape:ProcurementProcessInformationIsCompetitionTerminatedPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "No further contracts will be awarded in this procedure. Additional Information: This can be instantiated in the post award phase. PIN for Competition needs to be signaled. This field can be used even if no contracts are awarded in the contract award notice. (epo:ProcurementProcessInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Competition Terminated"@en ;
+    sh:path epo:isCompetitionTerminated .
+

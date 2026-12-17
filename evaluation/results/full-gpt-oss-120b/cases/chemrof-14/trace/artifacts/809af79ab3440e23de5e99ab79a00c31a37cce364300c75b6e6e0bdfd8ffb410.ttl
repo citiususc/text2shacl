@@ -1,0 +1,7 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/subtype_of> $obj .
+  FILTER (
+    !( ( isIRI($obj) && EXISTS { $obj a <https://w3id.org/chemrof/MoleculeGroupingClass> } )
+       || ( isLiteral($obj) && ( datatype($obj) = <http://www.w3.org/2001/XMLSchema#string> || datatype($obj) = <http://www.w3.org/2001/XMLSchema#anyURI> ) ) )
+  )
+}

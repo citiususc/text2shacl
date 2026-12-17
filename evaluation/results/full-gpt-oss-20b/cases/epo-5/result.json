@@ -1,0 +1,268 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "mention_id": "C2.M3",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M3",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "The list may include candidates."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "NO_CONSTRAINT PERMISSION_ONLY: the constraint states no permission",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: no explicit existence or absence statement",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Each candidate in the list must be represented by a direct link to a Candidate entity."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing ['http://data.europa.eu/a4g/ontology#InnovativeProcurement', 'http://data.europa.eu/a4g/ontology#containsCandidate', 'http://data.europa.eu/eli/ontology#Agent', 'h…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The Candidate entity must be an agent that has sought an invitation or has been invited to participate in specialized procedures such as restricted procedures, competitive dialogues, or innovation partnerships."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the node kind IRI: this constraint's own text ('The list may specify at most one start date.') does not state it; a node kind comes from the constraint itself",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The list may specify at most one start date."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence: unknown expression kind 'AND'",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If a start date is provided, it must be a specific identifier URL pointing to a time interval, representing a temporal entity with a defined extent or duration."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-5",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:b3dbb4a72c3cad839c4c5354"
+      ],
+      "comment": "The SPARQL fragment selects intervals that do not have an extent or duration, which seems contrary to the requirement that a start date must point to an interval with a defined extent or duration. Please confirm whether this is intentional or if the fragment should be revised.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b3dbb4a72c3cad839c4c5354"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b3dbb4a72c3cad839c4c5354",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:SelectedCandidateListSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasStartDate> $interval . FILTER(isIRI($interval)) . $interval <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/time#Interval> . FILTER NOT EXISTS { $interval <http://purl.org/dc/terms/extent> ?extent . } FILTER NOT EXISTS { $interval <http://www.w3.org/2006/time#hasDuration> ?duration . } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": "94d109db3470bcd77b2c8e6efd86910112e447024a91735b636bb4877937c577",
+        "constraint_id": "C5",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "94d109db3470bcd77b2c8e6efd86910112e447024a91735b636bb4877937c577"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b3dbb4a72c3cad839c4c5354",
+          "blank_shape": null,
+          "constraint_id": "C5",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasStartDate> $interval . FILTER(isIRI($interval)) . $interval <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/time#Interval> . FILTER NOT EXISTS { $interval <http://purl.org/dc/terms/extent> ?extent . } FILTER NOT EXISTS { $interval <http://www.w3.org/2006/time#hasDuration> ?duration . } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C5-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment selects intervals that do not have an extent or duration, which seems contrary to the requirement that a start date must point to an interval with a defined extent or duration. Please confirm whether this is intentional or if the fragment should be revised.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "5fd0b91e16504d99a0d43a2f045970e4fe3731c673779cc707735bb64baaa14d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "94d109db3470bcd77b2c8e6efd86910112e447024a91735b636bb4877937c577",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C5:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C5",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--epo-5",
+  "scope": "single",
+  "shape": {
+    "bytes": 1401,
+    "path": "shapes.ttl",
+    "sha256": "aba075857ed315b8ef1f39b312a779cc32ef377f59f8713d966806c5fa3ba494"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

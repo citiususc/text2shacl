@@ -1,0 +1,40 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PaymentCardInformationShape a sh:NodeShape ;
+    rdfs:label "Payment Card Information"@en ;
+    rdfs:comment "Information about card used for payment contemporaneous with invoice issuance."@en ;
+    sh:property shape:PaymentCardPrimaryAccountNumberPropertyShape ;
+    sh:targetClass epo:PaymentCardInformation .
+
+shape:PaymentCardPrimaryAccountNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The series of digits embossed on the front of a card used for payment. (epo-inv:PaymentCardInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Payment Card Primary Account Number"@en ;
+    sh:path epo:hasPaymentCardPrimaryAccountNumber ;
+    sh:pattern "[0-9]+" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:PaymentCardHolderNamePropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:PaymentCardHolderNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The name of the account holder of the card used for payment. Additional Information: An account holder is the entity listed or identified as the holder of a Financial Account by the Financial Institution. (epo-inv:PaymentCardInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Payment Card Holder Name"@en ;
+    sh:path epo:hasPaymentCardHolderName .
+

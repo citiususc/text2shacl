@@ -1,0 +1,25 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:EntityWithStereochemistrySpecifiedShape a sh:NodeShape ;
+    rdfs:label "EntityWithStereochemistrySpecified" ;
+    rdfs:comment "A mixin for an entity where the stereochemistry is explicitly specified (corresponding to the /t, m/, and /s layers in InChI)" ;
+    sh:sparql shape:EntityWithStereochemistrySpecifiedSparqlShape ;
+    sh:targetClass chemrof:EntityWithStereochemistrySpecified .
+
+shape:EntityWithStereochemistrySpecifiedSparqlShape a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  { $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl . FILTER (!STRSTARTS(STR(?dbl), "b")) }
+  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl1 . $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl2 . FILTER (?dbl1 != ?dbl2) }
+  UNION { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet . FILTER (! (STRSTARTS(STR(?tet), "t") || STRSTARTS(STR(?tet), "m"))) }
+  UNION { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet1 . $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet2 . FILTER (?tet1 != ?tet2) }
+  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type . FILTER (!STRSTARTS(STR(?type), "s")) }
+  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type1 . $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type2 . FILTER (?type1 != ?type2) }
+}""" .
+

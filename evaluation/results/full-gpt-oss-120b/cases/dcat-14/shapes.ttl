@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:IdentifierShape a sh:NodeShape ;
+    rdfs:label "Identifier"@en ;
+    rdfs:comment "This class is based on the UN/CEFACT Identifier complex type defined in See Section 5.8 of Core Components Data Type Catalogue Version 3.1 (http://www.unece.org/fileadmin/DAM/cefact/codesfortrade/CCTS/CCTS-DTCatalogueVersion3p1.pdf) In RDF this is expressed using the following properties: - the content string should be provided using skos:notation, datatyped with the identifier scheme (inclduing the version number if appropriate); - use dcterms:creator to link to a class describing the agency that manages the identifier scheme or adms:schemaAgency to provide the name as a literal. Although not part of the ADMS conceptual model, it may be useful to provide further properties to the Identifier class such as dcterms:created to provide the date on which the identifier was issued." ;
+    sh:sparql shape:IdentifierSparqlConstraint ;
+    sh:targetClass adms:Identifier .
+
+shape:IdentifierSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/2004/02/skos/core#notation> ?notation .
+} GROUP BY $this HAVING (COUNT(DISTINCT ?notation) > 1)""" .
+
+
+shape:IdentifierShape2 a sh:NodeShape ;
+    rdfs:label "Identifier"@en ;
+    rdfs:comment "This class is based on the UN/CEFACT Identifier complex type defined in See Section 5.8 of Core Components Data Type Catalogue Version 3.1 (http://www.unece.org/fileadmin/DAM/cefact/codesfortrade/CCTS/CCTS-DTCatalogueVersion3p1.pdf) In RDF this is expressed using the following properties: - the content string should be provided using skos:notation, datatyped with the identifier scheme (inclduing the version number if appropriate); - use dcterms:creator to link to a class describing the agency that manages the identifier scheme or adms:schemaAgency to provide the name as a literal. Although not part of the ADMS conceptual model, it may be useful to provide further properties to the Identifier class such as dcterms:created to provide the date on which the identifier was issued." ;
+    sh:or ( shape:IdentifierCategoryCodeNotShape shape:IdentifierCategoryCodeStringNodeShape ) ;
+    sh:targetClass adms:Identifier .
+
+shape:IdentifierCategoryCodeMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path schema:hasCategoryCode .
+
+shape:IdentifierCategoryCodeNotShape a sh:NodeShape ;
+    sh:not shape:IdentifierCategoryCodeMinCountShape .
+
+shape:IdentifierCategoryCodeStringNodeShape a sh:PropertyShape ;
+    sh:node shape:IdentifierCategoryCodeStringShape ;
+    sh:path schema:hasCategoryCode .
+
+shape:IdentifierCategoryCodeStringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+

@@ -1,0 +1,29 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DynamicPurchaseSystemTechniqueShape a sh:NodeShape ;
+    rdfs:label "Dynamic Purchase System Technique"@en ;
+    rdfs:comment "A Technique that allows the selection of Candidates throughout the Procedure via the Qualification Criteria, followed by individual Mini-Competitions for the Award of Purchase Contracts."@en ;
+    sh:property shape:hasDPSScopePropertyShape,
+        shape:hasEstimatedDurationPropertyShape ;
+    sh:targetClass epo:DynamicPurchaseSystemTechnique .
+
+shape:hasDPSScopePropertyShape a sh:PropertyShape ;
+    sh:description "Explanation as to whether a dps is used and by whom. The codelist to be used is at-voc:dps-usage which is available at http://publications.europa.eu/resource/dataset/dps-usage"@en ;
+    sh:maxCount 1 ;
+    sh:name "has DPS Scope"@en ;
+    sh:path epo:hasDPSScope .
+
+shape:hasEstimatedDurationPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating a Dynamic Purchase System has an estimated Duration."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Duration"@en ;
+    sh:path epo:hasEstimatedDuration .
+

@@ -1,0 +1,20 @@
+SELECT DISTINCT $this WHERE {
+  { # disallowed properties
+    FILTER EXISTS {
+      $this ?p ?o .
+      FILTER(?p NOT IN (<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, <https://w3id.org/chemrof/entities>))
+      FILTER NOT EXISTS {
+        $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?cls .
+        ?cls a <https://w3id.org/chemrof/ClassificationLevelEnum> .
+      }
+    }
+  }
+  UNION
+  { # invalid entities
+    FILTER EXISTS {
+      $this <https://w3id.org/chemrof/entities> ?entity .
+      FILTER ( isIRI(?entity) && NOT EXISTS { ?entity a <https://w3id.org/chemrof/DomainEntity> } )
+      FILTER ( isLiteral(?entity) && datatype(?entity) != <http://www.w3.org/2001/XMLSchema#anyURI> )
+    }
+  }
+}

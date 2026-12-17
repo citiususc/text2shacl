@@ -1,0 +1,38 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# Constraint C2: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:entitiesPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:entitiesNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:entitiesPropertyShape a sh:PropertyShape ;
+    sh:in ( chemrof:DomainEntity ) ;
+    sh:name "entities" ;
+    sh:node shape:entitiesNodeShape ;
+    sh:path chemrof:entities .
+
+
+shape:ClosedCollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:entitiesPropertyShape2 ;
+    sh:targetClass chemrof:Collection .
+
+shape:entitiesPropertyShape2 a sh:PropertyShape ;
+    sh:name "entities" ;
+    sh:path chemrof:entities .
+

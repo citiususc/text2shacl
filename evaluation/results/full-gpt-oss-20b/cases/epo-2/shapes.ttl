@@ -1,0 +1,39 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ParticipationConditionsSummaryShape a sh:NodeShape ;
+    rdfs:label "Participation Conditions Summary"@en ;
+    rdfs:comment "Overview of the Participation Conditions."@en ;
+    sh:or ( shape:ParticipationConditionsSummaryShapeOr1 shape:ParticipationConditionsSummaryShapeOr2 ) ;
+    sh:targetClass epo:ParticipationConditionsSummary .
+
+shape:ParticipationConditionsSummaryShapeOr1 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <http://data.europa.eu/eli/ontology#description> .
+
+shape:ParticipationConditionsSummaryShapeOr2 a sh:PropertyShape ;
+    sh:datatype rdf:langString ;
+    sh:path <http://data.europa.eu/eli/ontology#description> .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ParticipationConditionsSummaryShape2 a sh:NodeShape ;
+    rdfs:label "Participation Conditions Summary"@en ;
+    rdfs:comment "Overview of the Participation Conditions."@en ;
+    sh:property shape:ParticipationConditionsSummaryHasReservedProcurementPropertyShape ;
+    sh:targetClass epo:ParticipationConditionsSummary .
+
+shape:ParticipationConditionsSummaryHasReservedProcurementPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "Explanation as to whether a procurement may be reserved for the participation of certain types of organisation."@en ;
+    sh:name "has Reserved Procurement"@en ;
+    sh:path epo:hasReservedProcurement .
+

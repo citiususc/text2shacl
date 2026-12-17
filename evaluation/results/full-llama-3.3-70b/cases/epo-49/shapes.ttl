@@ -1,0 +1,57 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AwardCriterionShape a sh:NodeShape ;
+    rdfs:label "Award Criterion"@en ;
+    rdfs:comment "Criterion that describes a Requirement that the Tender needs to resolve and on which the Tender is evaluated and ranked."@en ;
+    sh:property shape:TypeIRIPropertyShape,
+        shape:TypePropertyShape ;
+    sh:targetClass epo:AwardCriterion .
+
+shape:TypeIRIPropertyShape a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource."@en ;
+    sh:name "Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:type .
+
+shape:TypePropertyShape a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Type"@en ;
+    sh:path dcterms:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AwardCriterionReviewShape a sh:NodeShape ;
+    rdfs:label "Award Criterion"@en ;
+    rdfs:comment "Criterion that describes a Requirement that the Tender needs to resolve and on which the Tender is evaluated and ranked."@en ;
+    sh:property shape:NumberPropertyShape,
+        shape:TypeIRIPropertyShapeReview,
+        shape:TypePropertyShapeReview ;
+    sh:targetClass epo:AwardCriterion .
+
+shape:NumberPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "number"@en ;
+    sh:path <http://data.europa.eu/eli/ontology#number> .
+
+shape:TypeIRIPropertyShapeReview a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource."@en ;
+    sh:name "Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:type .
+
+shape:TypePropertyShapeReview a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Type"@en ;
+    sh:path dcterms:type .
+

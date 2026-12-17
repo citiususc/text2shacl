@@ -1,0 +1,89 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CreditTransferInformationShape a sh:NodeShape ;
+    rdfs:label "Credit Transfer Information"@en ;
+    rdfs:comment "Information about a direct payment of money from one bank account into another."@en ;
+    sh:or ( shape:CreditTransferInformationShapeOr1 shape:CreditTransferInformationShapeOr2 ) ;
+    sh:property shape:hasPaymentAccountIdentifierPropertyShape ;
+    sh:targetClass epo:CreditTransferInformation .
+
+shape:CreditTransferInformationShapeOr1 a sh:NodeShape ;
+    sh:not shape:CreditTransferInformationShapeOr1Not .
+
+shape:CreditTransferInformationShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasPaymentAccountName .
+
+shape:CreditTransferInformationShapeOr2 a sh:PropertyShape ;
+    sh:node shape:CreditTransferInformationShapeOr2Node ;
+    sh:path epo:hasPaymentAccountName .
+
+shape:CreditTransferInformationShapeOr2Node a sh:NodeShape ;
+    sh:or ( shape:CreditTransferInformationShapeOr2NodeOr1 shape:CreditTransferInformationShapeOr2NodeOr2 ) .
+
+shape:CreditTransferInformationShapeOr2NodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:CreditTransferInformationShapeOr2NodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:IdentifierShapeNested a sh:NodeShape ;
+    sh:and ( shape:IdentifierShapeNestedAnd1 shape:IdentifierShapeNestedAnd2 ) .
+
+shape:IdentifierShapeNestedAnd1 a sh:NodeShape ;
+    sh:class adms:Identifier .
+
+shape:IdentifierShapeNestedAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:hasPaymentAccountIdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "A unique identifier of the financial payment account, at a payment service provider, to which payment should be made."@en ;
+    sh:minCount 1 ;
+    sh:name "has Payment Account Identifier"@en ;
+    sh:node shape:IdentifierShapeNested ;
+    sh:path epo:hasPaymentAccountIdentifier .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CreditTransferInformationShape2 a sh:NodeShape ;
+    rdfs:label "Credit Transfer Information"@en ;
+    rdfs:comment "Information about a direct payment of money from one bank account into another."@en ;
+    sh:property shape:hasPaymentAccountIdentifierPropertyShape2,
+        shape:hasPaymentAccountNamePropertyShape,
+        shape:hasPaymentServiceProviderIdentifierPropertyShape ;
+    sh:targetClass epo:CreditTransferInformation .
+
+shape:hasPaymentAccountIdentifierPropertyShape2 a sh:PropertyShape ;
+    sh:description "A unique identifier of the financial payment account, at a payment service provider, to which payment should be made."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Payment Account Identifier"@en ;
+    sh:path epo:hasPaymentAccountIdentifier .
+
+shape:hasPaymentAccountNamePropertyShape a sh:PropertyShape ;
+    sh:description "The name of the account that can send and receive payments to and from a payment service provider. (epo-inv:CreditTransferInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Payment Account Name"@en ;
+    sh:path epo:hasPaymentAccountName .
+
+shape:hasPaymentServiceProviderIdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "An identifier for the payment service provider where a payment account is located."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Payment Service Provider Identifier"@en ;
+    sh:path epo:hasPaymentServiceProviderIdentifier .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:IdentifierShape a sh:NodeShape ;
+    rdfs:label "Identifier" ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass adms:Identifier .
+

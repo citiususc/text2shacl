@@ -1,0 +1,102 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/2006/vcard/ns#hasStreetAddress",
+          "mention_id": "C2.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:this-mandatory-address-ac64fe673388",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression.condition step 1: X8 is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "term_role_position: this reply has several problems; fix them all in one reply:\n- terms used in incompatible positions: https://purl.org/edifact/ontology#InvoiceeRole\n- IRIs outside allowed_iris: http://www.w3.org/2006/vcard/ns#hasStreetAddress",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is designated with an Invoicee Role, it is strictly required to provide exactly one street address."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This mandatory address must be formatted as a standard text string and cannot exceed a maximum length of 35 characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.condition.NOT[1] step 1: A1 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing ['http://www.w3.org/2006/vcard/ns#hasStreetAddress'], extra []\n- IRIs outside allowed_iris: http://www.w3.org/2006/vcard/ns#hasStreetAddress",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is not categorized as an invoice recipient, it is exempt from this specific street address constraint."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-37",
+  "review_reasons": [],
+  "review_required": true,
+  "run_id": "full-qwen3-next-80b--invoice-37",
+  "scope": "single",
+  "shape": {
+    "bytes": 1053,
+    "path": "shapes.ttl",
+    "sha256": "2cb5b09f1832e8ab618aabcb33432c466beee8a565ab654babecdc5d70ef9023"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

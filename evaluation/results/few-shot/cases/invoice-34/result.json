@@ -1,0 +1,188 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is explicitly categorized as a supplier, it is strictly required to provide exactly one postal code to satisfy the business requirement for data element 3251 within the NAD+SU segment."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If the organization is explicitly categorized as a supplier, the supplier postal code must be recorded as a text string and cannot exceed a maximum length of nine characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_phrase_without_feature] DIRECT: \"If the organization is explicitly categorized as a supplier\" states no QUALIFIED_VALUE_COUNT — a bounded count of the values that satisfy a condition beside values that need not, with a bound of one or more (more than N >= 1, at least N >= 2, at most N >= 1,…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is explicitly categorized as a supplier, it must provide exactly one postal code."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-34",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:37b1f046876ae4e3abe15e74"
+      ],
+      "comment": "This SPARQL shape was generated as a best‑effort draft; please verify that it correctly enforces exactly one postal code for organizations typed as SupplierRole, as the automatic inference may not fully capture the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:37b1f046876ae4e3abe15e74"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:37b1f046876ae4e3abe15e74",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?pc) AS ?c) WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> . OPTIONAL { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc } } GROUP BY $this HAVING ( ?c != 1 ) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "e76fb7f6cd7e4a22fa29c6cf4028dab13c8a61860969e8e1e115ccdd332f5679",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "e76fb7f6cd7e4a22fa29c6cf4028dab13c8a61860969e8e1e115ccdd332f5679"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:37b1f046876ae4e3abe15e74",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?pc) AS ?c) WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> . OPTIONAL { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc } } GROUP BY $this HAVING ( ?c != 1 ) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-e77fe8a3485f-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This SPARQL shape was generated as a best‑effort draft; please verify that it correctly enforces exactly one postal code for organizations typed as SupplierRole, as the automatic inference may not fully capture the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "e76fb7f6cd7e4a22fa29c6cf4028dab13c8a61860969e8e1e115ccdd332f5679",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-34",
+  "scope": "single",
+  "shape": {
+    "bytes": 2503,
+    "path": "shapes.ttl",
+    "sha256": "9b0e4d315e560cf0cec05393a48807681bb51f9df39d3b66f25b52b72d39b3dc"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

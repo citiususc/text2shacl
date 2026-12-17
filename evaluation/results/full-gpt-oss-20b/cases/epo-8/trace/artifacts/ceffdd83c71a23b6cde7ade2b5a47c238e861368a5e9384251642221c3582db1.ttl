@@ -1,0 +1,11 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?lot) AS ?cnt)
+    WHERE {
+      $this <http://www.w3.org/ns/org#linkedTo> ?lot .
+      ?lot <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Lot> .
+    }
+    GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}

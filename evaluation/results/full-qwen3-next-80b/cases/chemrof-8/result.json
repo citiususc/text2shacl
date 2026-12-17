@@ -1,0 +1,471 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"system type\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/id",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining an atom grouping class, which is used to classify atoms such as metal atoms, the data model is strictly closed, meaning no outside properties are permitted except for the standard system type."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every record must specify exactly one unique identifier as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may also optionally include a single name for the chemical entity, such as nickel or carbon-16."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To establish hierarchical relationships, the class can include at most one subclass reference, formatted as an internal nested record, which links it to a broader metaclass."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "The record may include direct links to molecule grouping classes to define a subtype relationship, indicating that this specific atom grouping is a more specialized form of a broader parent grouping class."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    }
+  ],
+  "id": "chemrof-8",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:10c2db8f84123eb7c1e6b8a1"
+      ],
+      "comment": "The shape does not enforce \"system type\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:10c2db8f84123eb7c1e6b8a1"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:10c2db8f84123eb7c1e6b8a1",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-03f72a40d678-C1",
+          "text": "shape:req-03f72a40d678-C1 a sh:NodeShape ;\n    sh:closed true ;\n    sh:ignoredProperties shape:req-03f72a40d678-C1-c0-ignored-0 ;\n    sh:property shape:req-03f72a40d678-C1-c0-declared-0,\n        shape:req-03f72a40d678-C1-c0-declared-1,\n        shape:req-03f72a40d678-C1-c0-declared-2 ;\n    sh:targetClass chemrof:AtomGroupingClass .\nshape:req-03f72a40d678-C1-c0-ignored-0 rdf:first rdf:type ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "b37d582eeadc05ca003ce10147816465ad401a6467acb8a4871c165c16c7ea82",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "b37d582eeadc05ca003ce10147816465ad401a6467acb8a4871c165c16c7ea82"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c69eb403c23bdfc8e6e333dc"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c69eb403c23bdfc8e6e333dc"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c69eb403c23bdfc8e6e333dc",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-03f72a40d678-C2",
+          "text": "shape:req-03f72a40d678-C2 a sh:NodeShape ;\n    sh:property shape:req-03f72a40d678-C2-prop ;\n    sh:targetClass chemrof:AtomGroupingClass .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "bfb71dbd37387a3c38c873b9f2fc84b6ea3054d1415e7460fa9aa619d921c159",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "bfb71dbd37387a3c38c873b9f2fc84b6ea3054d1415e7460fa9aa619d921c159"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:67f40897f5d34fc59b853948"
+      ],
+      "comment": "chemrof:id was selected for \"unique identifier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:67f40897f5d34fc59b853948"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:67f40897f5d34fc59b853948",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-03f72a40d678-C2-prop",
+          "text": "shape:req-03f72a40d678-C2 sh:property shape:req-03f72a40d678-C2-prop .\nshape:req-03f72a40d678-C2-prop a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path chemrof:id .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "bfb71dbd37387a3c38c873b9f2fc84b6ea3054d1415e7460fa9aa619d921c159",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "bfb71dbd37387a3c38c873b9f2fc84b6ea3054d1415e7460fa9aa619d921c159"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:10c2db8f84123eb7c1e6b8a1",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-03f72a40d678-C1 a sh:NodeShape ;\n    sh:closed true ;\n    sh:ignoredProperties shape:req-03f72a40d678-C1-c0-ignored-0 ;\n    sh:property shape:req-03f72a40d678-C1-c0-declared-0,\n        shape:req-03f72a40d678-C1-c0-declared-1,\n        shape:req-03f72a40d678-C1-c0-declared-2 ;\n    sh:targetClass chemrof:AtomGroupingClass .\nshape:req-03f72a40d678-C1-c0-ignored-0 rdf:first rdf:type ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-03f72a40d678-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"system type\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "939b76f6644208b653363f64c8e2fba0b3ed0b78b0385091d1eb7ac34d521077",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "b37d582eeadc05ca003ce10147816465ad401a6467acb8a4871c165c16c7ea82",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M4",
+          "text": "system type"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c69eb403c23bdfc8e6e333dc",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-03f72a40d678-C2 a sh:NodeShape ;\n    sh:property shape:req-03f72a40d678-C2-prop ;\n    sh:targetClass chemrof:AtomGroupingClass ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-03f72a40d678-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "bfb71dbd37387a3c38c873b9f2fc84b6ea3054d1415e7460fa9aa619d921c159",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:67f40897f5d34fc59b853948",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-03f72a40d678-C2-prop a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path chemrof:id ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-03f72a40d678-C2-prop",
+            "path": "<https://w3id.org/chemrof/id>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/id"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "chemrof:id was selected for \"unique identifier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "ad6c6eccb285af93d08e0217f36d789823835b672d8850d04e027e74a7291dc1",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "bfb71dbd37387a3c38c873b9f2fc84b6ea3054d1415e7460fa9aa619d921c159",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "unique identifier"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/id",
+          "label": "id"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/id",
+        "property",
+        "C2.M2"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-8",
+  "scope": "single",
+  "shape": {
+    "bytes": 3217,
+    "path": "shapes.ttl",
+    "sha256": "ff6c11e1d5621df43eaa02521a988262e82098d64ddc03f3c32856a84e2b2d05"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

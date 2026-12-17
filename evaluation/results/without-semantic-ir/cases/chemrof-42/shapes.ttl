@@ -1,0 +1,89 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C5, Constraint_C7, Constraint_C9, Constraint_C10, Constraint_C12, Constraint_C13, Constraint_C14, Constraint_C15, Constraint_C17, Constraint_C18
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MoietyClosedShape a sh:NodeShape ;
+    rdfs:label "Moiety" ;
+    rdfs:comment "a named part of a molecule. In some instances moieties may be composed of yet smaller moieties and functional groups" ;
+    sh:closed true ;
+    sh:ignoredProperties shape:req-5ee167c35ba7-C1-b6fa67bf7171d ;
+    sh:property shape:MoietyRdfTypePropertyShape,
+        shape:req-5ee167c35ba7-C1-b6fa67bf7171d ;
+    sh:targetClass chemrof:Moiety .
+
+shape:MoietyRdfTypePropertyShape a sh:PropertyShape ;
+    sh:nodeKind sh:IRI ;
+    sh:path rdf:type .
+
+shape:req-5ee167c35ba7-C1-b8940f2cc6912 rdf:first rdfs:subClassOf ;
+    rdf:rest () .
+
+shape:req-5ee167c35ba7-C1-b6fa67bf7171d a sh:PropertyShape ;
+    rdf:first rdf:type ;
+    rdf:rest shape:req-5ee167c35ba7-C1-b8940f2cc6912 ;
+    sh:nodeKind sh:IRI ;
+    sh:path rdfs:subClassOf .
+
+
+shape:MoietyShape a sh:NodeShape ;
+    rdfs:label "Moiety" ;
+    rdfs:comment "a named part of a molecule. In some instances moieties may be composed of yet smaller moieties and functional groups" ;
+    sh:property shape:MoietyEmpiricalFormulaPropertyShape,
+        shape:MoietyHasChemicalRolePropertyShape,
+        shape:MoietyHasPartPropertyShape,
+        shape:MoietyIdPropertyShape,
+        shape:MoietyInchiAtomConnectionsSublayerPropertyShape,
+        shape:MoietyNamePropertyShape ;
+    sh:targetClass chemrof:Moiety .
+
+shape:MoietyEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:MoietyHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:MoietyHasPartPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:MoietyIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MoietyInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c.*" .
+
+shape:MoietyNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name ;
+    sh:qualifiedMaxCount 1 ;
+    sh:qualifiedValueShape shape:MoietyNameValueShape .
+
+shape:MoietyNameValueShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+

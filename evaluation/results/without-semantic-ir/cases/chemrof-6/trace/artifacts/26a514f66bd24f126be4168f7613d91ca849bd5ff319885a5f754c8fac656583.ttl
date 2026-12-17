@@ -1,0 +1,23 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-6276db725200-C3 a sh:NodeShape ;
+    sh:sparql shape:req-6276db725200-C3-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/AminoAcidSequenceInterval> .
+
+shape:req-6276db725200-C3-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this ?p WHERE {
+  {
+    SELECT $this ?p (COUNT(?o) AS ?cnt) WHERE {
+      $this ?p ?o .
+      FILTER(?p != <https://w3id.org/chemrof/id>)
+    } GROUP BY $this ?p
+    HAVING (?cnt > 1)
+  }
+  UNION
+  {
+    FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?v }
+    BIND(<https://w3id.org/chemrof/id> AS ?p)
+  }
+}""" .
+

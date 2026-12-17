@@ -1,0 +1,27 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ConceptShape a sh:NodeShape ;
+    rdfs:label "Concept" ;
+    rdfs:comment "An idea or notion; a unit of thought."@en ;
+    sh:property shape:ConceptPrefLabelPropertyShape ;
+    sh:targetClass skos:Concept .
+
+shape:ConceptPrefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "The preferred lexical label for a resource, in a given language."@en ;
+    sh:minCount 1 ;
+    sh:name "preferred label"@en ;
+    sh:or ( shape:ConceptPrefLabelPropertyShapeOr1 shape:ConceptPrefLabelPropertyShapeOr2 ) ;
+    sh:path skos:prefLabel .
+
+shape:ConceptPrefLabelPropertyShapeOr1 sh:datatype xsd:string .
+
+shape:ConceptPrefLabelPropertyShapeOr2 sh:datatype rdf:langString .
+

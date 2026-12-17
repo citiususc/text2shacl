@@ -1,0 +1,82 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ProcurementProcessInformationShape a sh:NodeShape ;
+    rdfs:label "Procurement Process Information"@en ;
+    rdfs:comment "Information about the temporal unfolding or succession of Procurement Objects."@en ;
+    sh:property shape:HasURLPropertyShape ;
+    sh:targetClass epo:ProcurementProcessInformation .
+
+shape:HasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:IsDPSTerminatedPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:IsDPSTerminatedPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "End of the Dynamic Purchase System (DPS). Additional Information: This property can be used in the contract award notice even if no contracts are awarded. (epo:ProcurementProcessInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is DPS Terminated"@en ;
+    sh:path epo:isDPSTerminated .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ProcurementProcessInformationShape2 a sh:NodeShape ;
+    rdfs:label "Procurement Process Information"@en ;
+    rdfs:comment "Information about the temporal unfolding or succession of Procurement Objects."@en ;
+    sh:property shape:HasURLPropertyShape2,
+        shape:IsCompetitionTerminatedPropertyShape,
+        shape:IsToBeRelaunchedPropertyShape ;
+    sh:targetClass epo:ProcurementProcessInformation .
+
+shape:HasURLPropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+shape:IsCompetitionTerminatedPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "No further contracts will be awarded in this procedure. Additional Information: This can be instantiated in the post award phase. PIN for Competition needs to be signaled. This field can be used even if no contracts are awarded in the contract award notice. (epo:ProcurementProcessInformation)"@en ;
+    sh:name "is Competition Terminated"@en ;
+    sh:path epo:isCompetitionTerminated .
+
+shape:IsToBeRelaunchedPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicator of whether the procurement object is to be relaunched. Additional information: This can be instantiated in the post award phase. (epo:ProcurementProcessInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is To Be Relaunched"@en ;
+    sh:path epo:isToBeRelaunched .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DocumentationShape2 a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:sparql shape:DocumentationShape2Sparql ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?lot) AS ?cnt) WHERE {
+      $this <http://www.w3.org/ns/org#linkedTo> ?lot .
+      ?lot <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Lot> .
+    } GROUP BY $this
+    HAVING ( ?cnt > 1 )
+  }
+}""" .
+

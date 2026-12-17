@@ -1,0 +1,39 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3, Constraint_C5
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ContractShape a sh:NodeShape ;
+    rdfs:label "Contract"@en ;
+    rdfs:comment "A voluntary, deliberate, and legally binding agreement between two or more competent parties."@en ;
+    sh:property shape:ContractLinkedToPropertyShape ;
+    sh:targetClass epo:Contract .
+
+shape:ContractLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:LotAwardOutcome ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:DirectContractShape a sh:NodeShape ;
+    rdfs:label "Direct Contract"@en ;
+    rdfs:comment "A Contract resulting from Lot Award Outcome. Additional information: A Framework Agreement is not a Direct Contract."@en ;
+    sh:property shape:DirectContractResultsFromLotAwardOutcomePropertyShape ;
+    sh:targetClass epo:DirectContract .
+
+shape:DirectContractResultsFromLotAwardOutcomePropertyShape a sh:PropertyShape ;
+    sh:description "Relation to indicate that a given type of Contract is a consequence of a given Lot Award Outcome."@en ;
+    sh:minCount 1 ;
+    sh:name "results From Lot Award Outcome"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:resultsFromLotAwardOutcome .
+

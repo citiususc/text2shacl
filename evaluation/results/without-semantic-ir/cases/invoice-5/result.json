@@ -1,0 +1,63 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "For any detail record of an Invoice, the data model requires exactly one document date provided as a text string."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement demands that duplicate date values (identical literals) on an InvoiceDetails instance be detected as a violation. In RDF, identical triples are collapsed, so a SHACL Core shape cannot distinguish or count duplicate literal occurrences. Expressing this constraint would require SPARQL…",
+          "stage": "CORRECTOR"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Providing this single required date is mandatory, as its absence directly indicates that the critical DTM+137 segment is missing or extra from the transaction."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    }
+  ],
+  "id": "invoice-5",
+  "review_reasons": [],
+  "review_required": true,
+  "run_id": "without-semantic-ir--invoice-5",
+  "scope": "single",
+  "shape": {
+    "bytes": 1030,
+    "path": "shapes.ttl",
+    "sha256": "85590cd5695e78640e4a79cc5bd1a55ce1ba34acb38db01736a37af1b098a94f"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

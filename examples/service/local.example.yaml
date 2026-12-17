@@ -1,0 +1,52 @@
+# Text2SHACL HTTP service: local deployment (one user, loopback). Copy, adapt and start with
+#   text2shacl serve --settings local.yaml        (needs the `api` extra: pip install -e ".[api]")
+# Admin-owned file: requests can never override it. It holds no secret.
+# Credentials are read from the process environment only (serve loads no .env file), e.g. exported in the
+# shell that starts the service or in a systemd EnvironmentFile readable only by its user (chmod 600):
+#   DATABRICKS_BASE_URL, DATABRICKS_TOKEN    (Hugging Face, if used: HF_TOKEN)
+
+deployment_mode: local
+workflow: full                  # fixed by the administrator (full, few_shot with demonstrations, or an ablation);
+                                # clients cannot choose it; only full offers the hitl interaction mode
+# Private, persistent, absolute directory owned by the service user (workspaces, jobs, results, its own
+# ontology store). Not /tmp: results must survive a restart.
+data_root: /home/CHANGE_ME/.local/share/text2shacl/service
+
+# Models the service may use; a job may only select a model listed here. With no provider the service
+# starts but refuses translations.
+providers:
+  - provider: databricks
+    chat: [gpt-oss-120b]
+    embedding: [databricks-qwen3-embedding-0-6b]   # the packaged Qwen3 Embedding 0.6B spec
+  # Local Hugging Face inference (needs the `local` extra and downloaded models; not verified here):
+  # - provider: huggingface
+  #   chat: [<organization>/<model>]
+# Other embedding models need their spec (dimensions, revision), e.g.:
+# embedding_specs:
+#   my-embedding-endpoint: {provider: databricks, endpoint: my-embedding-endpoint, dimensions: 1024, revision: v1}
+
+# Preinstalled ontologies are optional and never assumed. To offer the six NL2SHACL-Bench ontologies from
+# a source checkout, prepare their stores first (python -m evaluation.nl2shacl.prepare_ontologies) and declare:
+# preinstalled:
+#   manifest: /path/to/text2shacl/evaluation/nl2shacl/nl2shacl-ontologies.json   # pinned files and hashes
+#   base_dir: /path/to/text2shacl          # the manifest's paths are relative to it
+#   store_roots: [/home/CHANGE_ME/.cache/text2shacl/ontology_store]         # shared, read-only for jobs
+
+quotas:                         # concurrency and limits (null: unlimited)
+  max_active_jobs: 1
+  max_active_jobs_per_workspace: 1
+  max_queued_jobs: 32
+  max_upload_bytes: null
+  max_triples: null
+  max_terms: null
+  max_workspace_bytes: null
+rate_limit: {enabled: false}    # HTTP request limits (see remote.example.yaml)
+budget: {enabled: false}        # daily provider budget (see remote.example.yaml)
+local:
+  allow_loopback_without_capability: true   # loopback clients need no capability token
+workspace_ttl_seconds: null     # local workspaces have no automatic expiry
+expired_tombstone_days: 30      # how long revoked capabilities are remembered
+expose_docs: true               # OpenAPI docs at /docs
+workers: 1                      # one server process (the only supported value)
+# Records kept per job: minimal | standard | full (full adds the per-attempt trace; docs/http-api.md).
+persistence_level: standard

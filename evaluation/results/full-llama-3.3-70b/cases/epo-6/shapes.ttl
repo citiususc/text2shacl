@@ -1,0 +1,60 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C4, Constraint_C5
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AdminUnitShape a sh:NodeShape ;
+    rdfs:label "Administrative Unit"@en ;
+    rdfs:comment "A detailed administrative unit organized in a hierarchy."@en ;
+    sh:property shape:codePropertyShape ;
+    sh:targetClass <http://data.europa.eu/m8g/AdminUnit> .
+
+shape:codePropertyShape a sh:PropertyShape ;
+    sh:description "The classification of the administrative unit."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "code"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path <http://data.europa.eu/m8g/code> .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AbstractItemShape a sh:NodeShape ;
+    rdfs:label "Abstract Item"@en ;
+    rdfs:comment "Gathering class for the Items, Item Requests and Deliverables. Additional information: The subclasses have in common that they are related to a procurement need."@en ;
+    sh:property shape:relatedToPropertyShape ;
+    sh:targetClass epo:AbstractItem .
+
+shape:relatedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates a somehow related other document, not necessarily a legal resource. Note that citation links should use the cites property."@en ;
+    sh:maxCount 1 ;
+    sh:name "related to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path <http://data.europa.eu/eli/ontology#related_to> .
+
+
+shape:hasCalculationMethodShape a sh:NodeShape ;
+    sh:or ( shape:hasCalculationMethodNotShape shape:hasCalculationMethodOrShape ) ;
+    sh:targetSubjectsOf epo:hasCalculationMethod .
+
+shape:hasCalculationMethodMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasCalculationMethod .
+
+shape:hasCalculationMethodNotShape a sh:NodeShape ;
+    sh:not shape:hasCalculationMethodMinCountShape .
+
+shape:hasCalculationMethodOrShape a sh:NodeShape ;
+    sh:or ( shape:xsdStringShape shape:rdfLangStringShape ) .
+
+shape:rdfLangStringShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:xsdStringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+

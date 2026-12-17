@@ -1,0 +1,62 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3, Constraint_C4, Constraint_C5, Constraint_C6, Constraint_C7, Constraint_C9
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:ChemicalSaltByAnionShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltByAnion" ;
+    rdfs:comment "A grouping class for a chemical salt named by anion" ;
+    sh:property shape:ChemicalSaltByAnionHasAnionicComponentPropertyShape,
+        shape:ChemicalSaltByAnionIdPropertyShape ;
+    sh:targetClass chemrof:ChemicalSaltByAnion .
+
+shape:ChemicalSaltByAnionHasAnionicComponentPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltByAnionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    rdfs:comment "a chemical compound consisting of an ionic assembly of cations and anions." ;
+    sh:property shape:ChemicalSaltClassifiedByPropertyShape ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classified_by .
+
+
+shape:ConnectivityShape a sh:NodeShape ;
+    rdfs:label "Connectivity" ;
+    rdfs:comment "Abstract grouping for slots that related chemical entities via a connectivity relationships" ;
+    sh:property shape:ConnectivityOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:Connectivity .
+
+shape:ConnectivityOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 2 ;
+    sh:minCount 2 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+

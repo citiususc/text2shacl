@@ -1,0 +1,90 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C5, Constraint_C10
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalEmpirical_formulaPropertyShape,
+        shape:SequenceIntervalHas_sequence_representationPropertyShape,
+        shape:SequenceIntervalIUPAC_namePropertyShape,
+        shape:SequenceIntervalInchi_atom_connections_sublayerPropertyShape,
+        shape:SequenceIntervalInchi_stringPropertyShape,
+        shape:SequenceIntervalTypePropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalEmpirical_formulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:SequenceIntervalHas_sequence_representationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:SequenceIntervalIUPAC_namePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:SequenceIntervalInchi_atom_connections_sublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:SequenceIntervalInchi_stringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:SequenceIntervalTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:ChemicalElementShape a sh:NodeShape ;
+    rdfs:label "ChemicalElement" ;
+    rdfs:comment "generic form of an atom, with unspecified neutron or charge" ;
+    sh:property shape:ChemicalElementOwl_subclass_ofPropertyShape ;
+    sh:targetClass chemrof:ChemicalElement .
+
+shape:ChemicalElementOwl_subclass_ofPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SequenceIntervalSparqlConstraintShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:sparql shape:SequenceIntervalSparqlConstraintShape-sparql ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalSparqlConstraintShape-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/smiles_string> ?val . FILTER(!isLiteral(?val) || lang(?val) != \"\" || datatype(?val) != <http://www.w3.org/2001/XMLSchema#string>) }" .
+

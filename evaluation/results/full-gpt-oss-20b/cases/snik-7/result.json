@@ -1,0 +1,580 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "kind": "SUBJECTS_OF",
+          "strategy": "GLOBAL_TYPED_NODES_FALLBACK"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:each-category-is-strictly-limited-in-what-characteristics-it-can-have-a205e21ee455",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"relationships\"."
+      },
+      "gap_id": "G:C5:MISSING_TERM:C5.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C6:1",
+      "basis": {
+        "alternatives": [
+          "http://www.snik.eu/ontology/meta/isInvolvedIn",
+          "http://www.snik.eu/ontology/meta/isResponsibleForFunction",
+          "http://www.snik.eu/ontology/meta/isResponsibleForRole"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C6",
+      "decision": {
+        "term": {
+          "iri": "http://www.snik.eu/ontology/meta/isResponsibleForEntityType",
+          "mention_id": "C6.M4",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C6:MISSING_TERM:C6.M4",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap mention is not this constraint's",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: used_iris must list exactly the query's IRIs; missing ['http://www.snik.eu/ontology/meta/EntityType', 'http://www.snik.eu/ontology/meta/Function', 'http://www.snik.eu/ontology/meta/Role', 'http://www.snik.eu/ontology/meta/Top', 'http://www.w3.org/2000/01/rdf-schema#subClassOf'],…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Every top class must be categorized as exactly one of three things: an entity type, a function, or a role."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the constraint states a value type or format (\"matches\"): it constrains something, so it is GROUNDED (or a gap), never NO_CONSTRAINT",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Any top class can be linked to other concepts through exact, close, related, broader, or narrower matches."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "unknown gap kind",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "malformed_json: the reply was cut off at the output length limit (finish_reason: length) before its JSON was complete. Reply again with a shorter JSON object: only the required fields, no optional ones, compact values",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Each category is strictly limited in what characteristics it can have."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: used_iris must list exactly the query's IRIs; missing ['http://www.snik.eu/ontology/meta/ApplicationComponent', 'http://www.snik.eu/ontology/meta/Feature', 'http://www.snik.eu/ontology/meta/Function', 'http://www.snik.eu/ontology/meta/SoftwareProduct', 'http://www.w3.org/1999/02…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "An entity type must not include traits like software products, typical features, supported functions, or communication with other components."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A function may only have a label, function components, and relationships showing that it uses, updates, increases, or decreases an entity type."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C6",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression declared_properties: X13 is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 4 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A role may only have a label, role components, and details about its duties, such as being involved in a task, being responsible for another role, function, or entity type, or having the authority to approve functions and entity types."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C7",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "Any top class can be marked as a homonym."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C8",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression declared_properties: X10 is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "An entity type may only include a label, entity type components, and information about what it is based on."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    },
+    {
+      "constraint_id": "C8",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    }
+  ],
+  "id": "snik-7",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:b09d6baeaa863c7572582eaa"
+      ],
+      "comment": "The SPARQL shape only checks for exactMatch and related, but the requirement also mentions close, broader, and narrower matches. Please confirm whether this is sufficient or if additional patterns are needed, and note that this is a best‑effort draft.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b09d6baeaa863c7572582eaa"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b09d6baeaa863c7572582eaa",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:TopShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { { $this <http://www.w3.org/2004/02/skos/core#exactMatch> ?c . ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } UNION { $this <http://www.w3.org/2004/02/skos/core#related> ?c . ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "228ac09f51ac2071966026209ac6fa1211244864ab7d046bce0b23cc72f864d3",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "228ac09f51ac2071966026209ac6fa1211244864ab7d046bce0b23cc72f864d3"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"communication\". Suggestions, none selected: <http://www.snik.eu/ontology/meta/ApplicationComponent> (\"application component\"), <http://www.snik.eu/ontology/meta/EntityType> (\"Objekttyp entity type\"), <http://www.snik.eu/ontology/meta/Feature> (\"feature\"), <http://www.snik.eu/ontology/meta/Function> (\"Aufgabe Function\"), <http://www.snik.eu/ontology/meta/Method> (\"Methode method\"), <http://www.snik.eu/ontology/meta/RepresentationType> (\"Repräsentationstyp representation type\"), <http://www.snik.eu/ontology/meta/Top> (\"top class\"), skos:Collection, skos:Concept, skos:ConceptScheme (\"Concept Scheme\").",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C4",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:aeaadda85a58d083912e25bf"
+      ],
+      "comment": "The shape does not enforce \"relationships\", linked to skos:related (\"has related\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:aeaadda85a58d083912e25bf"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:aeaadda85a58d083912e25bf",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FunctionShape",
+          "text": "shape:FunctionShape a sh:NodeShape ;\n    sh:closed true ;\n    sh:ignoredProperties ( rdf:type ) ;\n    sh:property shape:DecreasesPropertyShape,\n        shape:FunctionComponentPropertyShape,\n        shape:IncreasesPropertyShape,\n        shape:PrefLabelPropertyShape,\n        shape:UpdatesPropertyShape,\n        shape:UsesPropertyShape ;\n    sh:targetClass <http://www.snik.eu/ontology/meta/Function> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": "f2308e198b5db6e8e7e48e7105b803369c748b2ea7bf23c0a7e044eae22061e1",
+        "constraint_id": "C5",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "f2308e198b5db6e8e7e48e7105b803369c748b2ea7bf23c0a7e044eae22061e1"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b09d6baeaa863c7572582eaa",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { { $this <http://www.w3.org/2004/02/skos/core#exactMatch> ?c . ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } UNION { $this <http://www.w3.org/2004/02/skos/core#related> ?c . ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-582dd522a57c-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape only checks for exactMatch and related, but the requirement also mentions close, broader, and narrower matches. Please confirm whether this is sufficient or if additional patterns are needed, and note that this is a best‑effort draft.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "228ac09f51ac2071966026209ac6fa1211244864ab7d046bce0b23cc72f864d3",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"communication\". Suggestions, none selected: <http://www.snik.eu/ontology/meta/ApplicationComponent> (\"application component\"), <http://www.snik.eu/ontology/meta/EntityType> (\"Objekttyp entity type\"), <http://www.snik.eu/ontology/meta/Feature> (\"feature\"), <http://www.snik.eu/ontology/meta/Function> (\"Aufgabe Function\"), <http://www.snik.eu/ontology/meta/Method> (\"Methode method\"), <http://www.snik.eu/ontology/meta/RepresentationType> (\"Repräsentationstyp representation type\"), <http://www.snik.eu/ontology/meta/Top> (\"top class\"), skos:Collection, skos:Concept, skos:ConceptScheme (\"Concept Scheme\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "70a3e9ff7c1a2ea6008f6fc9e5145e5e51ceed3dea638934c9a445ef9b35d31f",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.snik.eu/ontology/meta/ApplicationComponent",
+            "label": "application component"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/EntityType",
+            "label": "Objekttyp entity type"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Feature",
+            "label": "feature"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Function",
+            "label": "Aufgabe Function"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Method",
+            "label": "Methode method"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/RepresentationType",
+            "label": "Repräsentationstyp representation type"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Top",
+            "label": "top class"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#Collection",
+            "label": "Collection"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#Concept",
+            "label": "Concept"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+            "label": "Concept Scheme"
+          }
+        ],
+        "mention": {
+          "mention_id": "C4.M6",
+          "text": "communication"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:C4.M6",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C4.M6"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:aeaadda85a58d083912e25bf",
+          "blank_shape": null,
+          "constraint_id": "C5",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-582dd522a57c-C5 a sh:NodeShape ;\n    sh:closed true ;\n    sh:ignoredProperties shape:req-582dd522a57c-C5-c0-ignored-0 ;\n    sh:property shape:req-582dd522a57c-C5-c0-declared-0,\n        shape:req-582dd522a57c-C5-c0-declared-1,\n        shape:req-582dd522a57c-C5-c0-declared-2,\n        shape:req-582dd522a57c-C5-c0-declared-3,\n        shape:req-582dd522a57c-C5-c0-declared-4,\n        shape:req-582dd522a57c-C5-c0-declared-5 ;\n    sh:targetClass <http://www.snik.eu/ontology/meta/Function> .\nshape:req-582dd522a57c-C5-c0-ignored-0 rdf:first rdf:type ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-582dd522a57c-C5",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C5:1"
+      ],
+      "comment": "The shape does not enforce \"relationships\", linked to skos:related (\"has related\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "d5ec5346797a1331dcb15f8a352e1225dc4b733504584832d1ea0845703f3a6a",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "f2308e198b5db6e8e7e48e7105b803369c748b2ea7bf23c0a7e044eae22061e1",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://www.w3.org/2004/02/skos/core#related",
+          "label": "has related"
+        },
+        "mention": {
+          "mention_id": "C5.M4",
+          "text": "relationships"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C5:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C5:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C5.M4"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--snik-7",
+  "scope": "single",
+  "shape": {
+    "bytes": 3184,
+    "path": "shapes.ttl",
+    "sha256": "76cedc436029ac083d295946f634cdbc5f52aa44311106b899b99a12ac867fde"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "snik",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,42 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epo-shape: <http://data.europa.eu/a4g/data-shape#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:reference:bad2d5fbd65b7bd0> a sh:NodeShape ;
+    rdfs:label "ESPD Request" ;
+    rdfs:comment "A document issued by a Buyer defining how the Exclusion Grounds and the Selection Criteria should be addressed in an European Single Procurement Document for a specific procurement." ;
+    rdfs:isDefinedBy epo-shape:acc-shape ;
+    sh:property <urn:text2shacl:ler:reference:7b22bbde6a25a2ca>,
+        <urn:text2shacl:ler:reference:af6ab108d16c263f>,
+        <urn:text2shacl:ler:reference:dec9fc4fedbc94b7> ;
+    sh:targetClass epo:ESPDRequest .
+
+<urn:text2shacl:ler:reference:7b22bbde6a25a2ca> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:acc-shape ;
+    sh:class epo:Notice ;
+    sh:description "Reference to a Notice." ;
+    sh:name "Refers to notice" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:refersToNotice .
+
+<urn:text2shacl:ler:reference:af6ab108d16c263f> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:acc-shape ;
+    sh:class epo:ProcurementCriterion ;
+    sh:description "Relation indicating the Procurement Criterion to be used." ;
+    sh:minCount 1 ;
+    sh:name "Specifies procurement criterion" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:specifiesProcurementCriterion .
+
+<urn:text2shacl:ler:reference:dec9fc4fedbc94b7> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:acc-shape ;
+    sh:class epo:Procedure ;
+    sh:description "Relates to Procedure." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Concerns procedure" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:concernsProcedure .
+

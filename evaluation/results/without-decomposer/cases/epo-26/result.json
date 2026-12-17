@@ -1,0 +1,173 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#ProcurementDocument",
+          "mention_id": "C1.M5",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M5",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the constraint states a negation (\"no\"): it constrains something, so it is GROUNDED (or a gap), never NO_CONSTRAINT",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating a Pre Market Consultation Notice, which acts as an announcement of a pre-market consultation rather than a formal call for competition, keep in mind that no procurement documents are available at this stage and the consultation may or may not be followed by a future competition. To properly structure this notice, you may indicate what it prepares for by providing a direct link to a potential Procurement Object, thereby gathering information for the whole or a division of goods, services, or works that might eventually be procured. Furthermore, the notice can refer to involved parties by using a specific identifier URL to link to an Agent In Role, a concept that ties an agent to the specific part they play within the situational context of the procurement process."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-26",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:5d35e463ff2ec276796b326a"
+      ],
+      "comment": "The draft selects notices that involve a procurement document, but the requirement says no procurement documents are available at this stage; please verify if this condition is appropriate.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5d35e463ff2ec276796b326a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:5d35e463ff2ec276796b326a",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:PreMarketConsultationNoticeSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#involvesProcurementDocument> ?doc . }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "10655914b8e8c7027e3e8a7f680e82806c712d20ce252c5f4cc96ab519166f4b",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "10655914b8e8c7027e3e8a7f680e82806c712d20ce252c5f4cc96ab519166f4b"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5d35e463ff2ec276796b326a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#involvesProcurementDocument> ?doc . }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-792961fd935f-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The draft selects notices that involve a procurement document, but the requirement says no procurement documents are available at this stage; please verify if this condition is appropriate.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "10655914b8e8c7027e3e8a7f680e82806c712d20ce252c5f4cc96ab519166f4b",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-26",
+  "scope": "single",
+  "shape": {
+    "bytes": 1210,
+    "path": "shapes.ttl",
+    "sha256": "a9646deaf6243e6f230d33ddfdb953358ac808ca38916cee244f28c9199d8f3c"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

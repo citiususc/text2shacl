@@ -1,0 +1,7 @@
+SELECT $this WHERE {
+  $this a <http://www.w3.org/2004/02/skos/core#Concept> .
+  FILTER ( NOT EXISTS {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> )
+  } )
+}

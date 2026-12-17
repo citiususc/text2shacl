@@ -1,0 +1,37 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    sh:sparql shape:FormalOrganizationSparqlConstraintShape ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:FormalOrganizationSparqlConstraintShape a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?pc) AS ?pcCount) WHERE {
+  $this a <https://purl.org/edifact/ontology#InvoiceeRole> .
+  OPTIONAL { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc . }
+}
+GROUP BY $this
+HAVING (COUNT(?pc) != 1)""" .
+
+
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:property shape:FormalOrganizationPostalCodePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationPostalCodePropertyShape a sh:PropertyShape ;
+    rdfs:label "postalCode" ;
+    rdfs:comment "Cotains the postal code of a party involved in the invoice" ;
+    sh:datatype xsd:string ;
+    sh:description "Cotains the postal code of a party involved in the invoice" ;
+    sh:maxLength 9 ;
+    sh:minCount 1 ;
+    sh:name "postalCode"@en ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+

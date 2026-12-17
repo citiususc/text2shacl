@@ -1,0 +1,70 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ConstraintShape a sh:NodeShape ;
+    rdfs:label "Constraint"@en ;
+    rdfs:comment "Limitation applied to an Information Concept."@en ;
+    sh:property shape:LinkedToPropertyShape ;
+    sh:targetClass <http://data.europa.eu/m8g/Constraint> .
+
+shape:LinkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CriterionShape a sh:NodeShape ;
+    rdfs:label "Criterion"@en ;
+    rdfs:comment "Condition for evaluation or assessment."@en ;
+    sh:sparql shape:CriterionShapeSparql ;
+    sh:targetClass <http://data.europa.eu/m8g/Criterion> .
+
+shape:CriterionShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasFormula> ?formula .
+} GROUP BY $this HAVING (COUNT(DISTINCT ?formula) > 1)""" .
+
+
+shape:ExpressionShape a sh:NodeShape ;
+    rdfs:label "Expression"@en ;
+    rdfs:comment """The intellectual realisation of a Work in the form of identifiable immaterial objects, such as, but not limited to, text.
+
+The substance of Expression is signs.
+
+An Expression cannot exist without a physical carrier but do not depend on a specific physical carrier and can exist on one or more carriers simultaneously."""@en ;
+    sh:or ( shape:ExpressionShapeOr1 shape:ExpressionShapeOr2 ) ;
+    sh:targetClass <http://data.europa.eu/eli/ontology#Expression> .
+
+shape:ExpressionShapeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ExpressionShapeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CriterionShape2 a sh:NodeShape ;
+    rdfs:label "Criterion"@en ;
+    rdfs:comment "Condition for evaluation or assessment."@en ;
+    sh:property shape:HasWeightValueTypePropertyShape ;
+    sh:targetClass <http://data.europa.eu/m8g/Criterion> .
+
+shape:HasWeightValueTypePropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "No definition. Waiting on CCCEV alignment."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Weight Value Type"@en ;
+    sh:path epo:hasWeightValueType .
+

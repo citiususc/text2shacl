@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?dp) AS ?cnt)
+    WHERE {
+      $this <https://purl.org/edifact/ontology#hasDiscountPercentage> ?dp .
+    }
+    GROUP BY $this
+  }
+  FILTER(?cnt > 15)
+}

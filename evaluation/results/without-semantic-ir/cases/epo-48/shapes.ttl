@@ -1,0 +1,51 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "Formal Organization"@en ;
+    sh:sparql shape:FormalOrganizationSparqlConstraint ;
+    sh:targetClass org:FormalOrganization .
+
+shape:FormalOrganizationSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  $this <http://data.europa.eu/a4g/ontology#hasGrossMonetaryValue> ?val1 .
+  $this <http://data.europa.eu/a4g/ontology#providesOrganisationEmployeeQuantity> ?val2 .
+}""" .
+
+
+shape:BusinessShape a sh:NodeShape ;
+    rdfs:label "Business"@en ;
+    sh:property shape:BusinessHasBusinessSizePropertyShape,
+        shape:BusinessLinkedToPropertyShape ;
+    sh:targetClass epo:Business .
+
+shape:BusinessHasBusinessSizePropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "The category of the business depending on number of employees and turnover. Additional information: See Commission Recommendation of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Business Size"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasBusinessSize .
+
+shape:BusinessLinkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedValueShape shape:BusinessLinkedToValueShape .
+
+shape:BusinessLinkedToValueShape a sh:NodeShape ;
+    sh:class skos:Concept ;
+    sh:nodeKind sh:IRI .
+

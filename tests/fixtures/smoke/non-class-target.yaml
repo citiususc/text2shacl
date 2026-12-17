@@ -1,0 +1,23 @@
+# Text2SHACL real-model smoke scenario — non-class target (NODE)
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (non-class-target).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/non-class-target.yaml
+
+target:
+  iri: http://example.org/smoke/library#b1
+  type: node
+
+input:
+  constraint: "This book must have at least one author whose age is known."
+  ontology_file: inputs/library.ttl
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-non-class-target

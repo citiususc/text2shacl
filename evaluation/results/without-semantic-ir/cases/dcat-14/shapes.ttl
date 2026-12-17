@@ -1,0 +1,29 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:IdentifierShape a sh:NodeShape ;
+    rdfs:label "Identifier" ;
+    rdfs:comment "This class is based on the UN/CEFACT Identifier complex type defined in See Section 5.8 of Core Components Data Type Catalogue Version 3.1 (http://www.unece.org/fileadmin/DAM/cefact/codesfortrade/CCTS/CCTS-DTCatalogueVersion3p1.pdf) In RDF this is expressed using the following properties: - the content string should be provided using skos:notation, datatyped with the identifier scheme (inclduing the version number if appropriate); - use dcterms:creator to link to a class describing the agency that manages the identifier scheme or adms:schemaAgency to provide the name as a literal. Although not part of the ADMS conceptual model, it may be useful to provide further properties to the Identifier class such as dcterms:created to provide the date on which the identifier was issued." ;
+    sh:property shape:IdentifierHasCategoryCodePropertyShape ;
+    sh:targetClass adms:Identifier .
+
+shape:IdentifierHasCategoryCodeDatatypeLangStringShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:IdentifierHasCategoryCodeDatatypeStringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:IdentifierHasCategoryCodePropertyShape a sh:PropertyShape ;
+    sh:description "A Category code contained in this code set." ;
+    sh:name "hasCategoryCode" ;
+    sh:or ( shape:IdentifierHasCategoryCodeDatatypeStringShape shape:IdentifierHasCategoryCodeDatatypeLangStringShape ) ;
+    sh:path schema:hasCategoryCode .
+

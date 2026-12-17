@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?reason) AS ?cnt)
+    WHERE {
+      $this <https://purl.org/edifact/ontology#hasChargeReason> ?reason .
+    }
+    GROUP BY $this
+    HAVING (?cnt > 15)
+  }
+}

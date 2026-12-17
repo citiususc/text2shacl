@@ -1,0 +1,140 @@
+{
+  "artifact_valid": null,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:the-global-location-number-must-be-formatted-as-a-single-integer-that-is-exactly-ccee43435daf",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: designated with a Delivery Party role"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence.AND[2]: the pattern's phrase 'exactly thirteen digits in length' is not written in this constraint's own text (another constraint's words justify nothing here)",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is designated with a Delivery Party role, it is strictly required to provide exactly one Global Location Number."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"Delivery Party role\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The Global Location Number must be formatted as a single integer that is exactly thirteen digits in length."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the condition text names X2, which it does not list: every term the condition needs is an authorized term listed in mentioned_properties or mentioned_entities, and a term that is not authorized cannot be used",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is not acting in the capacity of a delivery party, the strict location number constraint is waived and the system will not require the thirteen-digit identifier."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-44",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "NOT_SHACL_EXPRESSIBLE",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": false,
+  "run_id": "without-correction--invoice-44",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

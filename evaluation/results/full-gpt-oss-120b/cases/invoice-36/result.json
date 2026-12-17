@@ -1,0 +1,159 @@
+{
+  "artifact_valid": null,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceeRole",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:if-the-organization-is-categorized-specifically-as-an-invoice-recipient-it-must--d320f623f1ed",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:this-formal-name-must-be-provided-as-a-standard-text-string-and-is-strictly-limi-d9ba1caa4c18",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "kind": "SUBJECTS_OF",
+          "strategy": "GLOBAL_TYPED_NODES_FALLBACK"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:if-the-organization-does-not-act-in-the-capacity-of-an-invoice-recipient-it-is-e-ad5a06e15833",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_backend_failure",
+          "detail": "ProviderError: Databricks API error 401: {\"error_code\":401,\"message\":\"Invalid access token. [ReqId: 04dc0231-9cd7-4f18-9abd-507876e86d42]\"}",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is categorized specifically as an invoice recipient, it must include exactly one formal name to ensure the required data element for the invoice recipient segment is properly specified and not missing."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_backend_failure",
+          "detail": "ProviderError: Databricks API error 401: {\"error_code\":401,\"message\":\"Invalid access token. [ReqId: df5db3bf-c6f4-458d-b2ec-bc7c40f77fb1]\"}",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This formal name must be provided as a standard text string and is strictly limited to a maximum length of thirty-five characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_backend_failure",
+          "detail": "ProviderError: Databricks API error 401: {\"error_code\":401,\"message\":\"Invalid access token. [ReqId: aeb85851-7605-4f9f-b3e4-9ab31374ba5e]\"}",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "backend",
+          "detail": "backend: ProviderError: Databricks API error 401: {\"error_code\":401,\"message\":\"Invalid access token. [ReqId: 2e9904dc-03da-4cd2-b285-b09b8c10f566]\"}",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization does not act in the capacity of an invoice recipient, it is exempt from this specific formal name requirement."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_backend_failure",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_backend_failure",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_backend_failure",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-36",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": false,
+  "run_id": "full-gpt-oss-120b--invoice-36",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

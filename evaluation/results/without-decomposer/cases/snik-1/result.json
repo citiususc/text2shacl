@@ -1,0 +1,455 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "alternatives": [
+          "http://www.w3.org/2004/02/skos/core#hiddenLabel",
+          "http://www.snik.eu/ontology/meta/entityTypeComponent",
+          "http://www.snik.eu/ontology/meta/softwareProduct"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/2004/02/skos/core#altLabel",
+          "mention_id": "C1.M6",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M6",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://www.snik.eu/ontology/meta/entityTypeComponent",
+          "mention_id": "C1.M3",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every entity type must have at least one human-readable label and is strictly limited to a specific set of allowed attributes. It may include entity type components and indicate what it is based on. While no arbitrary information can be added, an entity type is also permitted to use standard top-level properties and specific connections to describe what it communicates with, the functions it supports, its associated software product, and its typical features."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "snik-1",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:69c14017e6614f0cb51861f3"
+      ],
+      "comment": "This SPARQL shape is a best‑effort draft; Text2SHACL could not determine that it completely satisfies the requirement for a label and the exact allowed attribute set. Please review and confirm that the shape correctly enforces the label presence and restricts properties to the listed ones.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:69c14017e6614f0cb51861f3"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:69c14017e6614f0cb51861f3",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EntityTypeShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    # EntityType must have at least one human‑readable label (skos:prefLabel)\n    FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?lbl }\n  }\n  UNION\n  {\n    # EntityType must not use properties outside the allowed set\n    $this ?p ?o .\n    FILTER(?p NOT IN (\n      <http://www.snik.eu/ontology/meta/entityTypeComponent>,\n      <http://www.snik.eu/ontology/meta/isBasedOn>,\n      <http://www.w3.org/2004/02/skos/core#prefLabel>,\n      <http://www.w3.org/2004/02/skos/core#altLabel>,\n      <http://www.w3.org/2004/02/skos/core#related>\n    ))\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ec6450ed2f78e91ce2933b14"
+      ],
+      "comment": "<http://www.snik.eu/ontology/meta/entityTypeComponent> (\"entity type component\") was selected for \"allowed attributes\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ec6450ed2f78e91ce2933b14"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:ec6450ed2f78e91ce2933b14",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EntityTypeShapeSparql",
+          "text": "<http://www.snik.eu/ontology/meta/entityTypeComponent>,",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:e83cc3eb88e81c1dca90968a"
+      ],
+      "comment": "skos:altLabel (\"alternative label\") was selected for \"standard top-level properties\" (the closest available term, chosen automatically). Other candidates considered: skos:hiddenLabel (\"hidden label\"), <http://www.snik.eu/ontology/meta/entityTypeComponent> (\"entity type component\"), <http://www.snik.eu/ontology/meta/softwareProduct> (\"Softwareprodukt\"). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e83cc3eb88e81c1dca90968a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:e83cc3eb88e81c1dca90968a",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EntityTypeShapeSparql",
+          "text": "<http://www.w3.org/2004/02/skos/core#altLabel>,",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:69c14017e6614f0cb51861f3",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    # EntityType must have at least one human‑readable label (skos:prefLabel)\n    FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?lbl }\n  }\n  UNION\n  {\n    # EntityType must not use properties outside the allowed set\n    $this ?p ?o .\n    FILTER(?p NOT IN (\n      <http://www.snik.eu/ontology/meta/entityTypeComponent>,\n      <http://www.snik.eu/ontology/meta/isBasedOn>,\n      <http://www.w3.org/2004/02/skos/core#prefLabel>,\n      <http://www.w3.org/2004/02/skos/core#altLabel>,\n      <http://www.w3.org/2004/02/skos/core#related>\n    ))\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-2c462028b3f7-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This SPARQL shape is a best‑effort draft; Text2SHACL could not determine that it completely satisfies the requirement for a label and the exact allowed attribute set. Please review and confirm that the shape correctly enforces the label presence and restricts properties to the listed ones.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ec6450ed2f78e91ce2933b14",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "<http://www.snik.eu/ontology/meta/entityTypeComponent>,"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-2c462028b3f7-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://www.snik.eu/ontology/meta/entityTypeComponent"
+          },
+          "token": {
+            "end": 379,
+            "line": 11,
+            "occurrence": 1,
+            "start": 325,
+            "text": "<http://www.snik.eu/ontology/meta/entityTypeComponent>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "<http://www.snik.eu/ontology/meta/entityTypeComponent> (\"entity type component\") was selected for \"allowed attributes\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "7baed423c78c6d3978b21948fc65c5f671a6e529477160def57719b0f3ea1ff9",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "allowed attributes"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://www.snik.eu/ontology/meta/entityTypeComponent",
+          "label": "entity type component"
+        },
+        "selection_basis": "DRAFT_FALLBACK",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "DRAFT_FALLBACK",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:4",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "http://www.snik.eu/ontology/meta/entityTypeComponent",
+        "property",
+        "C1.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e83cc3eb88e81c1dca90968a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "<http://www.w3.org/2004/02/skos/core#altLabel>,"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-2c462028b3f7-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://www.w3.org/2004/02/skos/core#altLabel"
+          },
+          "token": {
+            "end": 540,
+            "line": 14,
+            "occurrence": 1,
+            "start": 494,
+            "text": "<http://www.w3.org/2004/02/skos/core#altLabel>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "skos:altLabel (\"alternative label\") was selected for \"standard top-level properties\" (the closest available term, chosen automatically). Other candidates considered: skos:hiddenLabel (\"hidden label\"), <http://www.snik.eu/ontology/meta/entityTypeComponent> (\"entity type component\"), <http://www.snik.eu/ontology/meta/softwareProduct> (\"Softwareprodukt\"). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "9a83244026392bf6abdf1a4604355ac18e5bb6b7157388c88f2a11aed01397b7",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "b4dc4d0819dd3993209bb8812f0728eb328f882fd1927d3f4afeba8219ffe245",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "alternatives": [
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#hiddenLabel",
+            "label": "hidden label"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/entityTypeComponent",
+            "label": "entity type component"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/softwareProduct",
+            "label": "Softwareprodukt"
+          }
+        ],
+        "mention": {
+          "mention_id": "C1.M6",
+          "text": "standard top-level properties"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://www.w3.org/2004/02/skos/core#altLabel",
+          "label": "alternative label"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "http://www.w3.org/2004/02/skos/core#altLabel",
+        "property",
+        "C1.M6"
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--snik-1",
+  "scope": "single",
+  "shape": {
+    "bytes": 1548,
+    "path": "shapes.ttl",
+    "sha256": "43b5d922774fa465ab346782f41a6632f41825f7d851309e393590d3c9e0dab5"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "snik",
+  "valid": false,
+  "warnings": []
+}

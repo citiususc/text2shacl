@@ -1,0 +1,33 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubatomicParticleOccurrenceShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticleOccurrence" ;
+    sh:property shape:SubatomicParticleOccurrenceCountPropertyShape ;
+    sh:targetClass chemrof:SubatomicParticleOccurrence .
+
+shape:SubatomicParticleOccurrenceCountPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:name "Count" ;
+    sh:path chemrof:Count .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:OwlClassShape a sh:NodeShape ;
+    rdfs:label "OwlClass" ;
+    rdfs:comment "instances of this class mixin are OWL Classes" ;
+    sh:sparql shape:OwlClassSparqlConstraint ;
+    sh:targetClass chemrof:OwlClass .
+
+shape:OwlClassSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER ( (NOT EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/chemrof/ClassificationLevelEnum#Class> . } && NOT EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/chemrof/ClassificationLevelEnum#Species> . }) || NOT EXISTS { $this <https://w3id.org/chemrof/subtype_of> ?obj . } || NOT EXISTS { $this <https://w3id.org/chemrof/subtype_of> ?obj . ?obj <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <https://w3id.org/chemrof/GroupingClass> . } ) }" .
+

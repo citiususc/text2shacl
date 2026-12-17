@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-53e4e58d7b0f-C5 a sh:NodeShape ;
+    sh:sparql shape:req-53e4e58d7b0f-C5-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-53e4e58d7b0f-C5-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this ?value WHERE {
+  $this <https://purl.org/edifact/ontology#hasChargePercentage> ?value .
+  FILTER ( STRLEN( STR(?value) ) < 1 || STRLEN( STR(?value) ) > 5 )
+}""" .
+

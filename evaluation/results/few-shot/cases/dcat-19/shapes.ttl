@@ -1,0 +1,346 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:DistributionReviewShape a sh:NodeShape ;
+    rdfs:label "Distribution"@en ;
+    rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en ;
+    sh:or ( shape:DistributionReviewShapeOr2_1 shape:DistributionReviewShapeOr2_2 ),
+        ( shape:DistributionReviewShapeOr1_1 shape:DistributionReviewShapeOr1_2 ),
+        ( shape:DistributionReviewShapeOr3_1 shape:DistributionReviewShapeOr3_2 ) ;
+    sh:property shape:DistributionAccessURLPropertyShape ;
+    sh:targetClass dcat:Distribution .
+
+shape:DistributionAccessURLNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:DistributionAccessURLPropertyShape a sh:PropertyShape ;
+    sh:description "A URL of a resource that gives access to a distribution of the dataset. E.g. landing page, feed, SPARQL endpoint. Use for all cases except a simple download link, in which case downloadURL is preferred."@en ;
+    sh:minCount 1 ;
+    sh:name "access address"@en ;
+    sh:node shape:DistributionAccessURLNodeShape ;
+    sh:path dcat:accessURL .
+
+shape:DistributionReviewShapeOr1_1 a sh:NodeShape ;
+    sh:not shape:DistributionReviewShapeOr1_1Not .
+
+shape:DistributionReviewShapeOr1_1Not a sh:NodeShape ;
+    sh:class dcat:Distribution .
+
+shape:DistributionReviewShapeOr1_2 a sh:NodeShape ;
+    sh:property shape:DistributionReviewShapeOr1_2AccessURL,
+        shape:DistributionReviewShapeOr1_2AccessURL_2 .
+
+shape:DistributionReviewShapeOr1_2AccessURL a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcat:accessURL .
+
+shape:DistributionReviewShapeOr1_2AccessURLNode a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:DistributionReviewShapeOr1_2AccessURL_2 a sh:PropertyShape ;
+    sh:node shape:DistributionReviewShapeOr1_2AccessURLNode ;
+    sh:path dcat:accessURL .
+
+shape:DistributionReviewShapeOr2_1 a sh:NodeShape ;
+    sh:not shape:DistributionReviewShapeOr2_1Not .
+
+shape:DistributionReviewShapeOr2_1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path adms:status .
+
+shape:DistributionReviewShapeOr2_2 a sh:NodeShape ;
+    sh:property shape:DistributionReviewShapeOr2_2Status,
+        shape:DistributionReviewShapeOr2_2Status_2,
+        shape:DistributionReviewShapeOr2_2Status_3,
+        shape:DistributionReviewShapeOr2_2Status_4 .
+
+shape:DistributionReviewShapeOr2_2Status a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path adms:status .
+
+shape:DistributionReviewShapeOr2_2StatusNode a sh:NodeShape ;
+    sh:property shape:DistributionReviewShapeOr2_2StatusNodeValue .
+
+shape:DistributionReviewShapeOr2_2StatusNodeValue a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:value .
+
+shape:DistributionReviewShapeOr2_2Status_2 a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:path adms:status .
+
+shape:DistributionReviewShapeOr2_2Status_3 a sh:PropertyShape ;
+    sh:nodeKind sh:IRI ;
+    sh:path adms:status .
+
+shape:DistributionReviewShapeOr2_2Status_4 a sh:PropertyShape ;
+    sh:node shape:DistributionReviewShapeOr2_2StatusNode ;
+    sh:path adms:status .
+
+shape:DistributionReviewShapeOr3_1 a sh:NodeShape ;
+    sh:not shape:DistributionReviewShapeOr3_1Not .
+
+shape:DistributionReviewShapeOr3_1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:license .
+
+shape:DistributionReviewShapeOr3_2 a sh:NodeShape ;
+    sh:property shape:DistributionReviewShapeOr3_2License,
+        shape:DistributionReviewShapeOr3_2License_2,
+        shape:DistributionReviewShapeOr3_2Rights .
+
+shape:DistributionReviewShapeOr3_2License a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:license .
+
+shape:DistributionReviewShapeOr3_2LicenseNode a sh:NodeShape ;
+    sh:class dcterms:LicenseDocument .
+
+shape:DistributionReviewShapeOr3_2License_2 a sh:PropertyShape ;
+    sh:node shape:DistributionReviewShapeOr3_2LicenseNode ;
+    sh:path dcterms:license .
+
+shape:DistributionReviewShapeOr3_2Rights a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:rights .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DistributionDraftShape a sh:NodeShape ;
+    rdfs:label "Distribution"@en ;
+    rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en ;
+    sh:sparql shape:DistributionDraftShapeSparql ;
+    sh:targetClass dcat:Distribution .
+
+shape:DistributionDraftShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { $this <http://purl.org/dc/terms/title> ?title . FILTER ( !isLiteral(?title) || ( datatype(?title) != <http://www.w3.org/2001/XMLSchema#string> && datatype(?title) != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ) ) } UNION { $this <https://schema.org/description> ?desc . FILTER ( !isLiteral(?desc) || ( datatype(?desc) != <http://www.w3.org/2001/XMLSchema#string> && datatype(?desc) != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ) ) } }" .
+
+
+shape:DistributionShape a sh:NodeShape ;
+    rdfs:label "Distribution"@en ;
+    rdfs:comment "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en ;
+    sh:or ( shape:DistributionShapeOr2_1 shape:DistributionShapeOr2_2 ),
+        ( shape:DistributionShapeOr3_1 shape:DistributionShapeOr3_2 ),
+        ( shape:DistributionShapeOr5_1 shape:DistributionShapeOr5_2 ),
+        ( shape:DistributionShapeOr1_1 shape:DistributionShapeOr1_2 ),
+        ( shape:DistributionShapeOr4_1 shape:DistributionShapeOr4_2 ) ;
+    sh:targetClass dcat:Distribution .
+
+shape:DistributionShapeOr1_1 a sh:NodeShape ;
+    sh:not shape:DistributionShapeOr1_1Not .
+
+shape:DistributionShapeOr1_1Not a sh:NodeShape ;
+    sh:or ( shape:DistributionShapeOr1_1NotOr1 shape:DistributionShapeOr1_1NotOr2 ) .
+
+shape:DistributionShapeOr1_1NotOr1 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:issued .
+
+shape:DistributionShapeOr1_1NotOr2 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:modified .
+
+shape:DistributionShapeOr1_2 a sh:NodeShape ;
+    sh:property shape:DistributionShapeOr1_2Issued,
+        shape:DistributionShapeOr1_2Issued_2,
+        shape:DistributionShapeOr1_2Modified,
+        shape:DistributionShapeOr1_2Modified_2 .
+
+shape:DistributionShapeOr1_2Issued a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:issued .
+
+shape:DistributionShapeOr1_2IssuedNode a sh:NodeShape ;
+    sh:or ( shape:DistributionShapeOr1_2IssuedNodeOr1 shape:DistributionShapeOr1_2IssuedNodeOr2 ) .
+
+shape:DistributionShapeOr1_2IssuedNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:DistributionShapeOr1_2IssuedNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:DistributionShapeOr1_2Issued_2 a sh:PropertyShape ;
+    sh:node shape:DistributionShapeOr1_2IssuedNode ;
+    sh:path dcterms:issued .
+
+shape:DistributionShapeOr1_2Modified a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:modified .
+
+shape:DistributionShapeOr1_2ModifiedNode a sh:NodeShape ;
+    sh:or ( shape:DistributionShapeOr1_2ModifiedNodeOr1 shape:DistributionShapeOr1_2ModifiedNodeOr2 ) .
+
+shape:DistributionShapeOr1_2ModifiedNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:DistributionShapeOr1_2ModifiedNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:DistributionShapeOr1_2Modified_2 a sh:PropertyShape ;
+    sh:node shape:DistributionShapeOr1_2ModifiedNode ;
+    sh:path dcterms:modified .
+
+shape:DistributionShapeOr2_1 a sh:NodeShape ;
+    sh:not shape:DistributionShapeOr2_1Not .
+
+shape:DistributionShapeOr2_1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:format .
+
+shape:DistributionShapeOr2_2 a sh:NodeShape ;
+    sh:property shape:DistributionShapeOr2_2Format,
+        shape:DistributionShapeOr2_2Format_2 .
+
+shape:DistributionShapeOr2_2Format a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:format .
+
+shape:DistributionShapeOr2_2Format_2 a sh:PropertyShape ;
+    sh:class dcterms:MediaTypeOrExtent ;
+    sh:path dcterms:format .
+
+shape:DistributionShapeOr3_1 a sh:NodeShape ;
+    sh:not shape:DistributionShapeOr3_1Not .
+
+shape:DistributionShapeOr3_1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcat:mediaType .
+
+shape:DistributionShapeOr3_2 a sh:NodeShape ;
+    sh:property shape:DistributionShapeOr3_2MediaType,
+        shape:DistributionShapeOr3_2MediaType_2 .
+
+shape:DistributionShapeOr3_2MediaType a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcat:mediaType .
+
+shape:DistributionShapeOr3_2MediaTypeNode a sh:NodeShape ;
+    sh:class dcterms:MediaTypeOrExtent .
+
+shape:DistributionShapeOr3_2MediaType_2 a sh:PropertyShape ;
+    sh:node shape:DistributionShapeOr3_2MediaTypeNode ;
+    sh:path dcat:mediaType .
+
+shape:DistributionShapeOr4_1 a sh:NodeShape ;
+    sh:not shape:DistributionShapeOr4_1Not .
+
+shape:DistributionShapeOr4_1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcat:byteSize .
+
+shape:DistributionShapeOr4_2 a sh:NodeShape ;
+    sh:property shape:DistributionShapeOr4_2ByteSize,
+        shape:DistributionShapeOr4_2ByteSize_2 .
+
+shape:DistributionShapeOr4_2ByteSize a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcat:byteSize .
+
+shape:DistributionShapeOr4_2ByteSize_2 a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:path dcat:byteSize .
+
+shape:DistributionShapeOr5_1 a sh:NodeShape ;
+    sh:not shape:DistributionShapeOr5_1Not .
+
+shape:DistributionShapeOr5_1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#checksum> .
+
+shape:DistributionShapeOr5_2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#checksum> .
+
+
+shape:FileShape a sh:NodeShape ;
+    rdfs:comment "A File represents a named sequence of information that is contained in a software package."@en ;
+    sh:or ( shape:FileShapeOr1 shape:FileShapeOr2 ) ;
+    sh:targetClass <http://spdx.org/rdf/terms#File> .
+
+shape:FileShapeOr1 a sh:NodeShape ;
+    sh:not shape:FileShapeOr1Not .
+
+shape:FileShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcat:downloadURL .
+
+shape:FileShapeOr2 a sh:PropertyShape ;
+    sh:node shape:FileShapeOr2Node ;
+    sh:path dcat:downloadURL .
+
+shape:FileShapeOr2Node a sh:NodeShape ;
+    sh:and ( shape:FileShapeOr2NodeAnd1 shape:FileShapeOr2NodeAnd2 ) .
+
+shape:FileShapeOr2NodeAnd1 a sh:NodeShape ;
+    sh:class schema:URL .
+
+shape:FileShapeOr2NodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+
+shape:StandardShape a sh:NodeShape ;
+    rdfs:label "Standard"@en ;
+    rdfs:comment "A reference point against which other things can be evaluated or compared."@en ;
+    sh:or ( shape:StandardShapeOr1 shape:StandardShapeOr2 ) ;
+    sh:targetClass dcterms:Standard .
+
+shape:StandardShapeOr1 a sh:NodeShape ;
+    sh:not shape:StandardShapeOr1Not .
+
+shape:StandardShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath dcterms:conformsTo ] .
+
+shape:StandardShapeOr2 a sh:NodeShape ;
+    sh:or ( shape:StandardShapeOr2Or1 shape:StandardShapeOr2Or2 ) .
+
+shape:StandardShapeOr2Or1 a sh:NodeShape ;
+    sh:class schema:URL .
+
+shape:StandardShapeOr2Or2 a sh:NodeShape ;
+    sh:class schema:StructuredValue .
+
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:or ( shape:ResourceShapeOr1 shape:ResourceShapeOr2 ) ;
+    sh:targetClass dcat:Resource .
+
+shape:ResourceShapeOr1 a sh:NodeShape ;
+    sh:not shape:ResourceShapeOr1Not .
+
+shape:ResourceShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:language .
+
+shape:ResourceShapeOr2 a sh:NodeShape ;
+    sh:property shape:ResourceShapeOr2Language,
+        shape:ResourceShapeOr2Page .
+
+shape:ResourceShapeOr2Language a sh:PropertyShape ;
+    sh:node shape:ResourceShapeOr2LanguageNode ;
+    sh:path dcterms:language .
+
+shape:ResourceShapeOr2LanguageNode a sh:NodeShape ;
+    sh:class dcterms:LinguisticSystem .
+
+shape:ResourceShapeOr2Page a sh:PropertyShape ;
+    sh:node shape:ResourceShapeOr2PageNode ;
+    sh:path foaf:page .
+
+shape:ResourceShapeOr2PageNode a sh:NodeShape ;
+    sh:class foaf:Document .
+

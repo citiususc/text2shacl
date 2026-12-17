@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date .
+  FILTER (
+    !isIRI(?date) ||
+    NOT EXISTS { ?date <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/time#Interval> } ||
+    ( NOT EXISTS { ?date <http://purl.org/dc/terms/extent> ?ext } && NOT EXISTS { ?date <http://www.w3.org/2006/time#hasDuration> ?dur } )
+  )
+}

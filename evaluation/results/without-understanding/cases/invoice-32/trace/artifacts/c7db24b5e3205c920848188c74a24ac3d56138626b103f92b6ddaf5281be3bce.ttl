@@ -1,0 +1,68 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1> a sh:NodeShape ;
+    sh:if <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-condition> ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> ;
+    sh:then <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-then> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-cond1> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-supPath1> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-cond2> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-supPath2> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-cond3> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-supPath3> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-condList> rdf:first <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-cond1> ;
+    rdf:rest <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-condRest1> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-condRest1> rdf:first <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-cond2> ;
+    rdf:rest <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-condRest2> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-condRest2> rdf:first <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-cond3> ;
+    rdf:rest () .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-condition> a sh:NodeShape ;
+    sh:or <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-condList> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-countryCodeProp> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:or <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-datatypeList> ;
+    sh:path <http://purl.org/cerif/frapo/hasCountryCode> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-datatypeList> rdf:first <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-stringShape> ;
+    rdf:rest <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-datatypeRest> .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-datatypeRest> rdf:first <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-langStringShape> ;
+    rdf:rest () .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-langStringShape> a sh:NodeShape ;
+    sh:datatype rdf:langString ;
+    sh:maxLength 3 .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-stringShape> a sh:NodeShape ;
+    sh:datatype xsd:string ;
+    sh:maxLength 3 .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-supPath1> a sh:PropertyShape ;
+    sh:class <https://purl.org/edifact/ontology#SupplierRole> ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> ] .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-supPath2> a sh:PropertyShape ;
+    sh:class <https://purl.org/edifact/ontology#SupplierRole> ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isProvidedBy> ] .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-supPath3> a sh:PropertyShape ;
+    sh:class <https://purl.org/edifact/ontology#SupplierRole> ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ] .
+
+<urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-then> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-8898ce49ea60-C1-countryCodeProp> .
+

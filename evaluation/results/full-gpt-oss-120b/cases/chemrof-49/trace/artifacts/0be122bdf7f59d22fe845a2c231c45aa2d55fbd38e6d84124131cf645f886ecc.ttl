@@ -1,0 +1,16 @@
+SELECT DISTINCT $this WHERE {
+  {
+    $this ?p ?o .
+    FILTER(?p NOT IN (
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>,
+      <http://www.w3.org/2000/01/rdf-schema#subClassOf>,
+      <https://w3id.org/chemrof/molecular_size>,
+      <https://w3id.org/chemrof/unit>
+    ))
+  } UNION {
+    FILTER NOT EXISTS {
+      $this <https://w3id.org/chemrof/molecular_size> ?size .
+      FILTER(?size >= 1 && ?size <= 100)
+    }
+  }
+}

@@ -1,0 +1,61 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalGroupingClassShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroupingClass" ;
+    rdfs:comment "Instances of this class represent generic chemical concepts that can be used to group more specific concepts, or to classify entities. For example \"amino acid\" is a grouping for \"serine\", \"leucine\" etc; ester is a grouping for nitroglycerin; alkane is a grouping for pentane, butane, methane, etc" ;
+    sh:property shape:ChemicalGroupingClassIdPropertyShape ;
+    sh:targetClass chemrof:ChemicalGroupingClass .
+
+shape:ChemicalGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "id" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OwlClassShape a sh:NodeShape ;
+    rdfs:label "OwlClass" ;
+    rdfs:comment "instances of this class mixin are OWL Classes" ;
+    sh:property shape:OwlClassOwlSubclassOfPropertyShape,
+        shape:OwlClassSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:OwlClass .
+
+shape:OwlClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "owl_subclass_of" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:OwlClassSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalGroupingClass ;
+    sh:description "subtype_of" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+

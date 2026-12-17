@@ -1,0 +1,60 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5, Constraint_C6, Constraint_C8, Constraint_C9, Constraint_C10, Constraint_C11, Constraint_C12, Constraint_C13
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RacemicMixtureShapeReview a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:property shape:idPropertyShapeReview ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:idPropertyShapeReview a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "id" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+shape:RacemicMixtureShape a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:property shape:IUPACNamePropertyShape,
+        shape:inchiStringPropertyShape,
+        shape:namePropertyShape,
+        shape:typePropertyShape ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:IUPACNamePropertyShape a sh:PropertyShape ;
+    sh:description "IUPAC_name" ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name ;
+    sh:pattern "^rac-" .
+
+shape:inchiStringPropertyShape a sh:PropertyShape ;
+    sh:description "inchi_string" ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:namePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:typePropertyShape a sh:PropertyShape ;
+    sh:description "type" ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

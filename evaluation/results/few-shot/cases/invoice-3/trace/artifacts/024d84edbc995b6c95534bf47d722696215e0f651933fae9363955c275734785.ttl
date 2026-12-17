@@ -1,0 +1,17 @@
+SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasDocumentType> ?v . }
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?v) AS ?cnt) WHERE {
+      $this <https://purl.org/edifact/ontology#hasDocumentType> ?v .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasDocumentType> ?v .
+    FILTER ( datatype(?v) != <http://www.w3.org/2001/XMLSchema#string> )
+  }
+}

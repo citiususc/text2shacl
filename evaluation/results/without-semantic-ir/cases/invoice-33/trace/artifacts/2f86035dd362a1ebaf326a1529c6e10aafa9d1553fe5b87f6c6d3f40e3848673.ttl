@@ -1,0 +1,38 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1> a sh:NodeShape ;
+    sh:or <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-orList1> ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-branchA> a sh:NodeShape ;
+    sh:not <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeShape> ;
+    sh:property <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-vatZeroProp> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-branchB> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeProp>,
+        <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-vatExactProp> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-orList1> rdf:first <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-branchA> ;
+    rdf:rest <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-orList2> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-orList2> rdf:first <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-branchB> ;
+    rdf:rest () .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeShape> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeProp> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-vatExactProp> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/p2p-o/organization#VATIdentifier> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-vatZeroProp> a sh:PropertyShape ;
+    sh:maxCount 0 ;
+    sh:path <https://purl.org/p2p-o/organization#VATIdentifier> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeProp> a sh:PropertyShape ;
+    sh:hasValue <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> ;
+    sh:path rdf:type .
+

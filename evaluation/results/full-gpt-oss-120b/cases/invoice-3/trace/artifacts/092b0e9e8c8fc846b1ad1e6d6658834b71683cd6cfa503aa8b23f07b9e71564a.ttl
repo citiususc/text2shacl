@@ -1,0 +1,16 @@
+SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasDocumentType> ?v . }
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasDocumentType> ?v1 .
+    $this <https://purl.org/edifact/ontology#hasDocumentType> ?v2 .
+    FILTER ( ?v1 != ?v2 )
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasDocumentType> ?v .
+    FILTER ( datatype(?v) != <http://www.w3.org/2001/XMLSchema#string> )
+  }
+}

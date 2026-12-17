@@ -1,0 +1,20 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    sh:sparql shape:FormalOrganizationSparqlConstraint ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:FormalOrganizationSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?fn) AS ?cnt) WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#formalName> ?fn .
+             FILTER (datatype(?fn) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?fn) <= 35) }
+}
+GROUP BY $this
+HAVING (COUNT(?fn) != 1)""" .
+

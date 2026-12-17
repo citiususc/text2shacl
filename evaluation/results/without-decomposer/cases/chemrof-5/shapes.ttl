@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AcidBaseConflationClassShape a sh:NodeShape ;
+    rdfs:label "AcidBaseConflationClass" ;
+    rdfs:comment "A molecule grouping class that can groups an acid together with all its conjugate bases. physiological" ;
+    sh:sparql shape:AcidBaseConflationClassSparqlConstraint ;
+    sh:targetClass chemrof:AcidBaseConflationClass .
+
+shape:AcidBaseConflationClassSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  { FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?anyId } }
+  UNION
+  { $this <https://w3id.org/chemrof/id> ?id1 . $this <https://w3id.org/chemrof/id> ?id2 . FILTER(?id1 != ?id2) }
+  UNION
+  { $this <https://w3id.org/chemrof/name> ?name1 . $this <https://w3id.org/chemrof/name> ?name2 . FILTER(?name1 != ?name2) }
+  UNION
+  { $this <https://w3id.org/chemrof/conjugate_base_of> ?base1 . $this <https://w3id.org/chemrof/conjugate_base_of> ?base2 . FILTER(?base1 != ?base2) }
+  UNION
+  { $this <https://w3id.org/chemrof/direct_conjugatated_form_of> ?acid1 . $this <https://w3id.org/chemrof/direct_conjugatated_form_of> ?acid2 . FILTER(?acid1 != ?acid2) }
+  UNION
+  { $this <https://w3id.org/chemrof/conjugate_base_of> ?base . FILTER NOT EXISTS { ?base a <https://w3id.org/chemrof/ChemicalEntity> } }
+  UNION
+  { $this <https://w3id.org/chemrof/direct_conjugatated_form_of> ?acid . FILTER NOT EXISTS { ?acid a <https://w3id.org/chemrof/ChemicalEntity> } }
+  UNION
+  { $this <https://w3id.org/chemrof/subtype_of> ?parent . FILTER NOT EXISTS { ?parent a <https://w3id.org/chemrof/MoleculeGroupingClass> } }
+  UNION
+  { $this ?p ?o . FILTER(?p NOT IN (
+      <https://w3id.org/chemrof/id>,
+      <https://w3id.org/chemrof/name>,
+      <https://w3id.org/chemrof/conjugate_base_of>,
+      <https://w3id.org/chemrof/direct_conjugatated_form_of>,
+      <https://w3id.org/chemrof/subtype_of>,
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
+    )) }
+}""" .
+

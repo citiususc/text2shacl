@@ -1,0 +1,46 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DeliveryAgreementShape a sh:NodeShape ;
+    rdfs:label "Delivery Agreement"@en ;
+    rdfs:comment "Term applying to the delivery of goods, services and works. Additional Information: Delivery terms identifier can normally be Incoterms accompanied by the description of specific conditions related to the delivery."@en ;
+    sh:property shape:DeliveryAgreementHasGeneralDeliveryTermShape ;
+    sh:targetClass epo:DeliveryAgreement .
+
+shape:DeliveryAgreementHasGeneralDeliveryTermShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Terms and conditions related to the delivery of goods. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has General Delivery Term"@en ;
+    sh:path epo:hasGeneralDeliveryTerm .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DeliveryAgreementShape2 a sh:NodeShape ;
+    rdfs:label "Delivery Agreement"@en ;
+    rdfs:comment "Term applying to the delivery of goods, services and works. Additional Information: Delivery terms identifier can normally be Incoterms accompanied by the description of specific conditions related to the delivery."@en ;
+    sh:property shape:DeliveryAgreementHasRequestedShippingPriorityShape,
+        shape:DeliveryAgreementIsPartialDeliveryAllowedShape ;
+    sh:targetClass epo:DeliveryAgreement .
+
+shape:DeliveryAgreementHasRequestedShippingPriorityShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The level of importance or sequence assigned to the delivery. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Requested Shipping Priority"@en ;
+    sh:path epo:hasRequestedShippingPriority .
+
+shape:DeliveryAgreementIsPartialDeliveryAllowedShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "An indicator to state if partial delivery is allowed or not. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Partial Delivery Allowed"@en ;
+    sh:path epo:isPartialDeliveryAllowed .
+

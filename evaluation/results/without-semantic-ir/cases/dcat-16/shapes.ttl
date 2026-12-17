@@ -1,0 +1,83 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C4, Constraint_C5, Constraint_C7, Constraint_C10, Constraint_C11, Constraint_C12
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix cmns-cls: <https://www.omg.org/spec/Commons/Classifiers/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CatalogRecordShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:CatalogRecordClassifiedByPropertyShape,
+        shape:CatalogRecordModifiedPropertyShape,
+        shape:CatalogRecordPrimaryTopicMinCountPropertyShape,
+        shape:CatalogRecordPrimaryTopicPropertyShape,
+        shape:CatalogRecordStatusPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:class dcat:Dataset ;
+    sh:minCount 1 ;
+    sh:path ( foaf:primaryTopic cmns-cls:isClassifiedBy ) .
+
+shape:CatalogRecordModifiedPropertyShape a sh:PropertyShape ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Date Modified" ;
+    sh:path dcterms:modified .
+
+shape:CatalogRecordPrimaryTopicMinCountPropertyShape a sh:PropertyShape ;
+    sh:description "The primary topic of some page or document." ;
+    sh:minCount 1 ;
+    sh:name "primary topic" ;
+    sh:path foaf:primaryTopic .
+
+shape:CatalogRecordPrimaryTopicPropertyShape a sh:PropertyShape ;
+    sh:description "The primary topic of some page or document." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "primary topic" ;
+    sh:path foaf:primaryTopic .
+
+shape:CatalogRecordStatusPropertyShape a sh:PropertyShape ;
+    sh:description "Links to the status of the Asset or Asset Distribution in the context of a particular workflow process. Since Status is defined using a skos:Concept, that is the defined range for this property." ;
+    sh:name "status" ;
+    sh:path adms:status ;
+    sh:qualifiedMaxCount 1 ;
+    sh:qualifiedValueShape shape:CatalogRecordStatusValueShape .
+
+shape:CatalogRecordStatusValueShape a sh:NodeShape ;
+    sh:class skos:Concept .
+
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:property shape:ResourceTitlePropertyShape ;
+    sh:targetClass dcat:Resource .
+
+shape:ResourceTitleLangStringShape sh:datatype rdf:langString .
+
+shape:ResourceTitleOrList rdf:first shape:ResourceTitleStringShape ;
+    rdf:rest shape:ResourceTitleOrListCell .
+
+shape:ResourceTitleOrListCell rdf:first shape:ResourceTitleLangStringShape ;
+    rdf:rest () .
+
+shape:ResourceTitlePropertyShape a sh:PropertyShape ;
+    sh:description "A name given to the resource."@en ;
+    sh:name "Title"@en ;
+    sh:or shape:ResourceTitleOrList ;
+    sh:path dcterms:title .
+
+shape:ResourceTitleStringShape sh:datatype xsd:string .
+

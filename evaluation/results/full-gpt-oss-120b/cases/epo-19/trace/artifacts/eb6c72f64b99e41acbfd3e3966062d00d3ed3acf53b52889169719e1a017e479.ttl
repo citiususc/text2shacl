@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?status) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasResponseStatus> ?status .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "artifact_valid": false,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "http://purl.org/dc/terms/Frequency",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:the-accrual-periodicity-which-describes-the-frequency-with-which-items-are-added-01c82607653f",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "http://www.w3.org/ns/prov#Entity",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:the-publisher-representing-the-entity-responsible-for-making-the-resource-availa-040364892696",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "target": {
+          "iri": "https://schema.org/CategoryCode",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C5:VACUOUS_TARGET:finally-the-theme-which-acts-as-a-main-category-for-the-resource-must-be-express-5022a072e879",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": false,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "semantic_mismatch",
+          "detail": "mismatching_axes",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement demands that the value of dcterms:accrualPeriodicity be a skos:Concept that belongs to the official frequency authority concept scheme (e.g., <http://publications.europa.eu/resource/authority/frequency>). This scheme IRI is not among the allowed_iris, and SHACL Core cannot reference…",
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The accrual periodicity, which describes the frequency with which items are added to the collection, when spesified, must be a direct link to a concept included in the official frequency authority concept scheme."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the language of the resource is provided, it must be specified via a direct link to a concept within the language authority concept scheme."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The publisher, representing the entity responsible for making the resource available, if provided, must also be a specific identifier URL pointing to a concept from the corporate body authority concept scheme."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "semantic_mismatch",
+          "detail": "mismatching_axes",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement demands that a GeoNames restriction be accepted as a valid value for dcterms:spatial, but no IRI for such a restriction is present in the allowed_iris list, and SHACL Core cannot express the needed conditional property constraints without referencing that class. Therefore the constr…",
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the spatial coverage of the resource is provided, you must provide a direct link to a concept that qualifies as either a country, a place, a continent, or a GeoNames restriction."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Finally, the theme, which acts as a main category for the resource, must be expressed as a direct link to a concept contained within the data theme authority concept scheme."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": "SEMANTIC_MISMATCH",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": "SEMANTIC_MISMATCH",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    }
+  ],
+  "id": "dcat-13",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": false,
+  "run_id": "without-semantic-ir--dcat-13",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "dcat",
+  "valid": false,
+  "warnings": []
+}

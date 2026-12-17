@@ -1,0 +1,72 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ReviewInformationShape a sh:NodeShape ;
+    rdfs:label "Review Information"@en ;
+    rdfs:comment "Information about the Review Decision or the Review Request."@en ;
+    sh:property shape:ReviewInformationLinkedToPropertyShape ;
+    sh:targetClass epo:ReviewInformation .
+
+shape:ReviewInformationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:ReviewDecision ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReviewInformationShapeReview a sh:NodeShape ;
+    rdfs:label "Review Information"@en ;
+    rdfs:comment "Information about the Review Decision or the Review Request."@en ;
+    sh:property shape:ReviewInformationIdentifierPropertyShape,
+        shape:ReviewInformationLinkedToPropertyShapeReview ;
+    sh:targetClass epo:ReviewInformation .
+
+shape:ReviewInformationIdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "adms:identifier is used to link any resource to an instance of adms:Identifier which is its range. N.B. it is not appropriate to use dcterms:identifer to link to the Identifier class as its range is rdfs:Literal. ADMS uses this to provide any identifier for the Asset."@en ;
+    sh:maxCount 1 ;
+    sh:name "identifier"@en ;
+    sh:path adms:identifier .
+
+shape:ReviewInformationLinkedToClassShape a sh:NodeShape ;
+    sh:class epo:ReviewRequest .
+
+shape:ReviewInformationLinkedToIRIShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:ReviewInformationLinkedToNodeShape a sh:NodeShape ;
+    sh:and ( shape:ReviewInformationLinkedToClassShape shape:ReviewInformationLinkedToIRIShape ) .
+
+shape:ReviewInformationLinkedToPropertyShapeReview a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:node shape:ReviewInformationLinkedToNodeShape ;
+    sh:path org:linkedTo .
+
+
+shape:NoticeShape a sh:NodeShape ;
+    rdfs:label "Notice"@en ;
+    rdfs:comment "Document published by the Buyer about market opportunities and results."@en ;
+    sh:property shape:NoticeHasElementReferencePropertyShape ;
+    sh:targetClass epo:Notice .
+
+shape:HasElementReferenceNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:NoticeHasElementReferencePropertyShape a sh:PropertyShape ;
+    sh:description "Reference to the class instance in the current notice. (epo:ReviewInformation)"@en ;
+    sh:name "has Element Reference"@en ;
+    sh:node shape:HasElementReferenceNodeShape ;
+    sh:path epo:hasElementReference .
+

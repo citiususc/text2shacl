@@ -1,0 +1,10 @@
+SELECT $this (COUNT(?code) AS ?cnt) (SAMPLE(?code) AS ?sample) WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#BuyerRole> .
+  OPTIONAL {
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?code .
+    FILTER (datatype(?code) = <http://www.w3.org/2001/XMLSchema#string>)
+  }
+}
+GROUP BY $this
+HAVING (COUNT(?code) != 1 || (COUNT(?code) = 1 && strlen(?sample) > 3))

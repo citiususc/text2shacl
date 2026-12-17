@@ -1,0 +1,55 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C6
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ProcurementCriterionShape a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:or ( shape:ProcurementCriterionShapeOr1 shape:ProcurementCriterionShapeOr2 ) ;
+    sh:property shape:ProcurementCriterionHasAdditionalInformationMaxCountPropertyShape,
+        shape:ProcurementCriterionHasAdditionalInformationNodePropertyShape,
+        shape:ProcurementCriterionHasConstraintPropertyShape ;
+    sh:targetClass epo:ProcurementCriterion .
+
+shape:ProcurementCriterionHasAdditionalInformationMaxCountPropertyShape a sh:PropertyShape ;
+    rdfs:label "has Additional Information"@en ;
+    sh:description "Supplementary data about the instance of the concept. (epo-cat:Line)"@en ;
+    sh:maxCount 1 ;
+    sh:path epo:hasAdditionalInformation .
+
+shape:ProcurementCriterionHasAdditionalInformationNodePropertyShape a sh:PropertyShape ;
+    rdfs:label "has Additional Information"@en ;
+    sh:description "Supplementary data about the instance of the concept. (epo-cat:Line)"@en ;
+    sh:node shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNode ;
+    sh:path epo:hasAdditionalInformation .
+
+shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNodeOr1 shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNodeOr2 ) .
+
+shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:ProcurementCriterionHasConstraintPropertyShape a sh:PropertyShape ;
+    rdfs:label "has Constraint"@en ;
+    sh:class <http://data.europa.eu/m8g/Constraint> ;
+    sh:description "Relation indicating that the instance of the concept has a Constraint."@en ;
+    sh:path epo:hasConstraint .
+
+shape:ProcurementCriterionShapeOr1 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path epo:hasFormula .
+
+shape:ProcurementCriterionShapeOr2 a sh:PropertyShape ;
+    sh:datatype rdf:langString ;
+    sh:path epo:hasFormula .
+

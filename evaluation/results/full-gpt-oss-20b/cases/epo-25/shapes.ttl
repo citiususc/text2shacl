@@ -1,0 +1,76 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ReviewDecisionShape a sh:NodeShape ;
+    rdfs:label "Review Decision"@en ;
+    rdfs:comment "Information about Review Decisions."@en ;
+    sh:sparql shape:ReviewDecisionSparqlConstraint ;
+    sh:targetClass epo:ReviewDecision .
+
+shape:ReviewDecisionSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#concernsReviewDecision> ?x . BIND(COUNT(DISTINCT ?x) AS ?cnt) FILTER(?cnt > 1) }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReviewRequestShape a sh:NodeShape ;
+    sh:property shape:ReviewRequestLinkedToClassPropertyShape,
+        shape:ReviewRequestLinkedToMaxCountPropertyShape,
+        shape:ReviewRequestLinkedToNodeKindPropertyShape ;
+    sh:targetClass epo:ReviewRequest .
+
+shape:ReviewRequestLinkedToClassPropertyShape a sh:PropertyShape ;
+    sh:class epo:ReviewRequest ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+shape:ReviewRequestLinkedToMaxCountPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+shape:ReviewRequestLinkedToNodeKindPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:NoticeShape a sh:NodeShape ;
+    rdfs:label "Notice"@en ;
+    rdfs:comment "Document published by the Buyer about market opportunities and results."@en ;
+    sh:sparql shape:NoticeSparqlConstraint ;
+    sh:targetClass epo:Notice .
+
+shape:NoticeSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasElementReference> ?uri . ?uri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type . ?type <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://data.europa.eu/a4g/ontology#Notice> . }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ReviewInformationShape a sh:NodeShape ;
+    sh:property shape:ReviewInformationRelatesToEFormSectionIdentifierMaxCountPropertyShape,
+        shape:ReviewInformationRelatesToEFormSectionIdentifierNodeKindPropertyShape ;
+    sh:targetClass epo:ReviewInformation .
+
+shape:ReviewInformationRelatesToEFormSectionIdentifierMaxCountPropertyShape a sh:PropertyShape ;
+    sh:description "Is about a specific eForms section."@en ;
+    sh:maxCount 1 ;
+    sh:name "relates To E Form Section Identifier"@en ;
+    sh:path epo:relatesToEFormSectionIdentifier .
+
+shape:ReviewInformationRelatesToEFormSectionIdentifierNodeKindPropertyShape a sh:PropertyShape ;
+    sh:description "Is about a specific eForms section."@en ;
+    sh:name "relates To E Form Section Identifier"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:relatesToEFormSectionIdentifier .
+

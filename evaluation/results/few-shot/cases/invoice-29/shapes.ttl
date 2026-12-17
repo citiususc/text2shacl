@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:property shape:FormalOrganizationGlobalLocationNumberPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationGlobalLocationNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The Global Location Number of a party involved in the invoice"@en ;
+    sh:maxLength 13 ;
+    sh:minLength 13 ;
+    sh:name "globalLocationNumber"@en ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> ;
+    sh:pattern "^[0-9]{13}$" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationShape2Sparql,
+        shape:FormalOrganizationShape2Sparql_2 ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role a <https://purl.org/edifact/ontology#SupplierRole> .
+  {
+    SELECT $this (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {
+      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}""" .
+
+shape:FormalOrganizationShape2Sparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS { ?rel <https://purl.org/p2p-o/organization#hasSupplier> $this }
+  $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .
+}""" .
+

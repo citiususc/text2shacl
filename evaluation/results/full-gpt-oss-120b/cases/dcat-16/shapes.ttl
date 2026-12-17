@@ -1,0 +1,176 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix cmns-cls: <https://www.omg.org/spec/Commons/Classifiers/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CatalogRecordShapeDraft a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:sparql shape:CatalogRecordShapeDraftSparql ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordShapeDraftSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <http://xmlns.com/foaf/0.1/primaryTopic> ?pt . } } UNION { $this <http://xmlns.com/foaf/0.1/primaryTopic> ?pt1 . $this <http://xmlns.com/foaf/0.1/primaryTopic> ?pt2 . FILTER(?pt1 != ?pt2) } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordShapeReview a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:CatalogRecordShapeReviewConformsToPropertyShape,
+        shape:CatalogRecordShapeReviewIssuedPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordShapeReviewConformsToPropertyShape a sh:PropertyShape ;
+    sh:description "An established standard to which the described resource conforms."@en ;
+    sh:maxCount 1 ;
+    sh:name "Conforms To"@en ;
+    sh:node shape:CatalogRecordShapeReviewConformsToPropertyShapeNode ;
+    sh:path dcterms:conformsTo .
+
+shape:CatalogRecordShapeReviewConformsToPropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:CatalogRecordShapeReviewConformsToPropertyShapeNodeAnd1 shape:CatalogRecordShapeReviewConformsToPropertyShapeNodeAnd2 ) .
+
+shape:CatalogRecordShapeReviewConformsToPropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class dcterms:Standard .
+
+shape:CatalogRecordShapeReviewConformsToPropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:BlankNodeOrIRI .
+
+shape:CatalogRecordShapeReviewIssuedPropertyShape a sh:PropertyShape ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Date Issued"@en ;
+    sh:node shape:CatalogRecordShapeReviewIssuedPropertyShapeNode ;
+    sh:path dcterms:issued .
+
+shape:CatalogRecordShapeReviewIssuedPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:CatalogRecordShapeReviewIssuedPropertyShapeNodeOr1 shape:CatalogRecordShapeReviewIssuedPropertyShapeNodeOr2 ) .
+
+shape:CatalogRecordShapeReviewIssuedPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:CatalogRecordShapeReviewIssuedPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+
+shape:CatalogRecordShapeReady a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:or ( shape:CatalogRecordShapeReadyOr1 shape:CatalogRecordShapeReadyOr2 ) ;
+    sh:property shape:CatalogRecordShapeReadyLinkRelationshipPropertyShape,
+        shape:CatalogRecordShapeReadyModifiedPropertyShape,
+        shape:CatalogRecordShapeReadyPrimaryTopicIsClassifiedByPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordShapeReadyLinkRelationshipPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path schema:linkRelationship .
+
+shape:CatalogRecordShapeReadyModifiedPropertyShape a sh:PropertyShape ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Date Modified"@en ;
+    sh:node shape:CatalogRecordShapeReadyModifiedPropertyShapeNode ;
+    sh:path dcterms:modified .
+
+shape:CatalogRecordShapeReadyModifiedPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:CatalogRecordShapeReadyModifiedPropertyShapeNodeOr1 shape:CatalogRecordShapeReadyModifiedPropertyShapeNodeOr2 ) .
+
+shape:CatalogRecordShapeReadyModifiedPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:CatalogRecordShapeReadyModifiedPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:CatalogRecordShapeReadyOr1 a sh:NodeShape ;
+    sh:not shape:CatalogRecordShapeReadyOr1Not .
+
+shape:CatalogRecordShapeReadyOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path schema:isRelatedTo .
+
+shape:CatalogRecordShapeReadyOr2 a sh:NodeShape ;
+    sh:property shape:CatalogRecordShapeReadyOr2IsRelatedTo,
+        shape:CatalogRecordShapeReadyOr2IsRelatedTo_2 .
+
+shape:CatalogRecordShapeReadyOr2IsRelatedTo a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:isRelatedTo .
+
+shape:CatalogRecordShapeReadyOr2IsRelatedToNode a sh:NodeShape ;
+    sh:class dcat:CatalogRecord .
+
+shape:CatalogRecordShapeReadyOr2IsRelatedTo_2 a sh:PropertyShape ;
+    sh:node shape:CatalogRecordShapeReadyOr2IsRelatedToNode ;
+    sh:path schema:isRelatedTo .
+
+shape:CatalogRecordShapeReadyPrimaryTopicIsClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:node shape:CatalogRecordShapeReadyPrimaryTopicIsClassifiedByPropertyShapeNode ;
+    sh:path ( foaf:primaryTopic cmns-cls:isClassifiedBy ) .
+
+shape:CatalogRecordShapeReadyPrimaryTopicIsClassifiedByPropertyShapeNode a sh:NodeShape ;
+    sh:class dcat:Dataset .
+
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:property shape:ResourceShapeModifiedPropertyShape,
+        shape:ResourceShapeTitlePropertyShape ;
+    sh:targetClass dcat:Resource .
+
+shape:ResourceShapeModifiedPropertyShape a sh:PropertyShape ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Date Modified"@en ;
+    sh:node shape:ResourceShapeModifiedPropertyShapeNode ;
+    sh:path dcterms:modified .
+
+shape:ResourceShapeModifiedPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ResourceShapeModifiedPropertyShapeNodeOr1 shape:ResourceShapeModifiedPropertyShapeNodeOr2 ) .
+
+shape:ResourceShapeModifiedPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:ResourceShapeModifiedPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:ResourceShapeTitlePropertyShape a sh:PropertyShape ;
+    sh:description "A name given to the resource."@en ;
+    sh:name "Title"@en ;
+    sh:node shape:ResourceShapeTitlePropertyShapeNode ;
+    sh:path dcterms:title .
+
+shape:ResourceShapeTitlePropertyShapeNode a sh:NodeShape ;
+    sh:nodeKind sh:Literal .
+
+
+shape:LanguageShape a sh:NodeShape ;
+    sh:property shape:LanguageShapeHasCategoryPropertyShape ;
+    sh:targetClass schema:Language .
+
+shape:LanguageShapeHasCategoryPropertyShape a sh:PropertyShape ;
+    sh:description "Used to support property parameters for the category data property"@en ;
+    sh:name "has category"@en ;
+    sh:node shape:LanguageShapeHasCategoryPropertyShapeNode ;
+    sh:path vcard:hasCategory .
+
+shape:LanguageShapeHasCategoryPropertyShapeNode a sh:NodeShape ;
+    sh:class dcterms:LinguisticSystem .
+

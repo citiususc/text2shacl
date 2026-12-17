@@ -1,0 +1,19 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:WrittenWorkShape a sh:NodeShape ;
+    rdfs:label "written work"@en ;
+    rdfs:comment "Written work is any text written to read it (e.g.: books, newspaper, articles)"@en ;
+    sh:property shape:WrittenWorkTagPropertyShape ;
+    sh:targetClass <http://dbpedia.org/ontology/WrittenWork> .
+
+shape:WrittenWorkTagPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "tag"@en ;
+    sh:path <http://dbpedia.org/ontology/tag> .
+

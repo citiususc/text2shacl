@@ -1,0 +1,34 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:6418eb5338d41b73> a sh:NodeShape ;
+    rdfs:label "Order Response Information"@en ;
+    rdfs:comment "Information about an Order Response."@en ;
+    sh:property <urn:text2shacl:ler:candidate:2bfa923d8ea994e4>,
+        <urn:text2shacl:ler:candidate:863f31f94361a127>,
+        <urn:text2shacl:ler:candidate:94ae832585a0a748> ;
+    sh:targetClass epo:OrderResponseInformation .
+
+<urn:text2shacl:ler:candidate:2bfa923d8ea994e4> a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:path ( adms:status org:linkedTo ) .
+
+<urn:text2shacl:ler:candidate:863f31f94361a127> a sh:PropertyShape ;
+    sh:class adms:Identifier ;
+    sh:description "Links to the status of the Asset or Asset Distribution in the context of a particular workflow process. Since Status is defined using a skos:Concept, that is the defined range for this property." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "status"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path adms:status .
+
+<urn:text2shacl:ler:candidate:94ae832585a0a748> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path ( adms:status org:linkedTo ) .
+

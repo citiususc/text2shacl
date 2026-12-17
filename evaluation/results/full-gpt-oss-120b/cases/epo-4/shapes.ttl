@@ -1,0 +1,25 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AuxiliaryPartyShape a sh:NodeShape ;
+    rdfs:label "Auxiliary Party"@en ;
+    rdfs:comment "Role of an Agent who may be mentioned in the information exchanged during the Procurement Process but who does not play an active part in it."@en ;
+    sh:sparql shape:AuxiliaryPartySparqlConstraint ;
+    sh:targetClass epo:AuxiliaryParty .
+
+shape:AuxiliaryPartySparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#providesDocumentation> ?doc .
+  FILTER NOT EXISTS {
+    ?id <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/adms#Identifier> ;
+        <http://www.w3.org/ns/org#linkedTo> ?doc .
+  }
+}""" .
+

@@ -1,0 +1,226 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SupramolecularPolymerClosedShape a sh:NodeShape ;
+    rdfs:label "SupramolecularPolymer" ;
+    rdfs:comment "polymeric arrays of monomeric units that are connected by reversible and highly directional secondary interactions–that is, non-covalent bonds" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:SupramolecularPolymerClosedChemicalPropertyShape,
+        shape:SupramolecularPolymerClosedHasPartPropertyShape,
+        shape:SupramolecularPolymerClosedIUPACNamePropertyShape,
+        shape:SupramolecularPolymerClosedIdPropertyShape,
+        shape:SupramolecularPolymerClosedInchiAtomConnectionsSublayerPropertyShape,
+        shape:SupramolecularPolymerClosedIsRadicalPropertyShape,
+        shape:SupramolecularPolymerClosedNamePropertyShape,
+        shape:SupramolecularPolymerClosedTypePropertyShape ;
+    sh:targetClass chemrof:SupramolecularPolymer .
+
+shape:SupramolecularPolymerClosedChemicalPropertyShape a sh:PropertyShape ;
+    sh:name "chemical_property" ;
+    sh:path chemrof:chemical_property .
+
+shape:SupramolecularPolymerClosedHasPartPropertyShape a sh:PropertyShape ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:SupramolecularPolymerClosedIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:SupramolecularPolymerClosedIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:SupramolecularPolymerClosedInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:SupramolecularPolymerClosedIsRadicalPropertyShape a sh:PropertyShape ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:SupramolecularPolymerClosedNamePropertyShape a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:SupramolecularPolymerClosedTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SupramolecularPolymerShape a sh:NodeShape ;
+    rdfs:label "SupramolecularPolymer" ;
+    rdfs:comment "polymeric arrays of monomeric units that are connected by reversible and highly directional secondary interactions–that is, non-covalent bonds" ;
+    sh:property shape:SupramolecularPolymerHasPartPropertyShape,
+        shape:SupramolecularPolymerIUPACNamePropertyShape,
+        shape:SupramolecularPolymerIdPropertyShape,
+        shape:SupramolecularPolymerInchiAtomConnectionsSublayerPropertyShape,
+        shape:SupramolecularPolymerNamePropertyShape,
+        shape:SupramolecularPolymerTypePropertyShape ;
+    sh:targetClass chemrof:SupramolecularPolymer .
+
+shape:SupramolecularPolymerHasPartPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:SupramolecularPolymerIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:SupramolecularPolymerIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:SupramolecularPolymerInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:SupramolecularPolymerNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:SupramolecularPolymerTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SupramolecularPolymerDraftShape a sh:NodeShape ;
+    rdfs:label "SupramolecularPolymer" ;
+    rdfs:comment "polymeric arrays of monomeric units that are connected by reversible and highly directional secondary interactions–that is, non-covalent bonds" ;
+    sh:sparql shape:SupramolecularPolymerDraftShapeSparql,
+        shape:SupramolecularPolymerDraftShapeSparql_2 ;
+    sh:targetClass chemrof:SupramolecularPolymer .
+
+shape:SupramolecularPolymerDraftShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    $this <https://w3id.org/chemrof/is_radical> ?val .
+    FILTER (datatype(?val) != <http://www.w3.org/2001/XMLSchema#boolean>)
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?c) WHERE {
+      $this <https://w3id.org/chemrof/is_radical> ?val .
+      FILTER (datatype(?val) = <http://www.w3.org/2001/XMLSchema#boolean>)
+    } GROUP BY $this HAVING (?c > 1)
+  }
+}""" .
+
+shape:SupramolecularPolymerDraftShapeSparql_2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/smiles_string> ?smiles . FILTER ( regex(str(?smiles), ?chiralPattern) || regex(str(?smiles), ?isoPattern) ) }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MonomolecularPolymerDraftShape a sh:NodeShape ;
+    rdfs:label "MonomolecularPolymer" ;
+    rdfs:comment "A macromolecule composed of repeating subunits. Examples: cellulose" ;
+    sh:sparql shape:MonomolecularPolymerDraftShapeSparql ;
+    sh:targetClass chemrof:MonomolecularPolymer .
+
+shape:MonomolecularPolymerDraftShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { $this <https://w3id.org/chemrof/empirical_formula> ?ef1 . $this <https://w3id.org/chemrof/empirical_formula> ?ef2 . FILTER(?ef1 != ?ef2) } UNION { $this <https://w3id.org/chemrof/empirical_formula> ?ef . FILTER ( datatype(?ef) != <http://www.w3.org/2001/XMLSchema#string> ) } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:MonomolecularPolymerReviewShape a sh:NodeShape ;
+    rdfs:label "MonomolecularPolymer" ;
+    rdfs:comment "A macromolecule composed of repeating subunits. Examples: cellulose" ;
+    sh:property shape:MonomolecularPolymerClassifiedByPropertyShape,
+        shape:MonomolecularPolymerHasChemicalRolePropertyShape,
+        shape:MonomolecularPolymerHasRepeatUnitPropertyShape,
+        shape:MonomolecularPolymerPolymerOfPropertyShape ;
+    sh:targetClass chemrof:MonomolecularPolymer .
+
+shape:ClassifiedByNestedShape a sh:NodeShape ;
+    sh:and ( shape:ClassifiedByNestedShapeAnd1 ) ;
+    sh:property shape:ClassifiedByNestedShapeOwlSubclassOf .
+
+shape:ClassifiedByNestedShapeAnd1 a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:ClassifiedByNestedShapeOwlSubclassOf a sh:PropertyShape ;
+    sh:in ( chemrof:GroupingClass chemrof:OwlClass ) ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MonomolecularPolymerClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:node shape:ClassifiedByNestedShape ;
+    sh:path chemrof:classified_by .
+
+shape:MonomolecularPolymerHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:IngredientRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:MonomolecularPolymerHasRepeatUnitPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalEntity ;
+    sh:maxCount 1 ;
+    sh:name "has_repeat_unit" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:MonomolecularPolymerPolymerOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:Macromolecule ;
+    sh:maxCount 1 ;
+    sh:name "polymer_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:polymer_of .
+
+
+shape:MonomolecularPolymerEmptyShape a sh:NodeShape ;
+    rdfs:label "MonomolecularPolymer" ;
+    rdfs:comment "A macromolecule composed of repeating subunits. Examples: cellulose" ;
+    sh:property shape:MonomolecularPolymerEmpiricalFormulaPropertyShape,
+        shape:MonomolecularPolymerIsRadicalPropertyShape ;
+    sh:targetClass chemrof:MonomolecularPolymer .
+
+shape:MonomolecularPolymerEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:MonomolecularPolymerIsRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionInchiStringPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+

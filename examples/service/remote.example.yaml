@@ -1,0 +1,54 @@
+# Text2SHACL HTTP service: remote deployment template. ILLUSTRATIVE values, not a production configuration:
+# the administrator sets every value for the actual host, users and provider contract (P15).
+#   text2shacl serve --settings remote.yaml       (needs the `api` extra)
+# A remote file must state every security and quota key explicitly; a missing one is a startup error.
+# Credentials come only from the process environment (DATABRICKS_BASE_URL, DATABRICKS_TOKEN); serve loads
+# no .env file. Terminate HTTPS at a reverse proxy you trust and list its address in trusted_proxies.
+
+deployment_mode: remote
+workflow: full                  # fixed by the administrator; clients cannot choose the workflow
+data_root: /srv/text2shacl/data # private, persistent, absolute, owned by the service user
+
+providers:                      # allowlist: remote allows Databricks only, with chat and embedding models
+  - provider: databricks
+    chat: [gpt-oss-120b]
+    embedding: [databricks-qwen3-embedding-0-6b]
+embedding_specs: {}             # specs of embedding models other than the packaged Qwen3 (revision required)
+
+preinstalled:                   # shared ontologies; manifest null offers none
+  manifest: /opt/text2shacl/evaluation/nl2shacl/nl2shacl-ontologies.json
+  base_dir: /opt/text2shacl     # the manifest's pinned paths are relative to it
+  store_roots: [/srv/text2shacl/ontology_store]   # prepared in advance, read-only for jobs
+
+quotas:
+  max_active_jobs: 2            # running jobs, whole service
+  max_active_jobs_per_workspace: 1
+  max_queued_jobs: 20
+  max_upload_bytes: 10485760    # 10 MiB per ontology upload
+  max_triples: 500000           # per uploaded ontology
+  max_terms: 100000
+  max_workspace_bytes: 104857600   # 100 MiB per workspace
+rate_limit:                     # HTTP requests per window (per client IP / per workspace) and live streams
+  enabled: true
+  window_seconds: 60.0
+  requests_per_ip: 120
+  requests_per_workspace: 120
+  max_streams_per_workspace: 2
+budget:                         # daily provider budget for the whole service; jobs stop when it is spent
+  enabled: true
+  chat_input_tokens: 20000000
+  chat_output_tokens: 2000000
+  embedding_tokens: 5000000
+  physical_attempts: 20000      # provider requests, retries included
+  reset_time: '00:00'
+  timezone: Europe/Madrid
+  reservation_ttl_seconds: 3600.0
+workspace_ttl_seconds: 604800.0 # workspaces expire after 7 days
+expired_tombstone_days: 30
+trusted_proxies: [127.0.0.1/32] # only these may set X-Forwarded-For
+cors_origins: [https://app.example.org]     # browser origins allowed (e.g. a web client)
+expose_docs: false
+workers: 1                      # the only supported value
+persistence_level: standard     # minimal | standard | full
+local:
+  allow_loopback_without_capability: false   # every client needs a capability token

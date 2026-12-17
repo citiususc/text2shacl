@@ -1,0 +1,56 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C5, Constraint_C6
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AgentShape a sh:NodeShape ;
+    rdfs:label "Agent" ;
+    rdfs:comment "An agent (eg. person, group, software or physical artifact)." ;
+    sh:not shape:AgentShapeNot ;
+    sh:property shape:AgentTypePropertyShape ;
+    sh:targetClass foaf:Agent .
+
+shape:AgentShapeNot a sh:PropertyShape ;
+    sh:node shape:AgentShapeNotNode ;
+    sh:path foaf:name .
+
+shape:AgentShapeNotNode a sh:NodeShape ;
+    sh:not shape:AgentShapeNotNodeNot .
+
+shape:AgentShapeNotNodeNot a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:AgentTypePropertyShape a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource." ;
+    sh:maxCount 1 ;
+    sh:name "Type" ;
+    sh:path dcterms:type .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AgentSPARQLShape a sh:NodeShape ;
+    rdfs:label "Agent" ;
+    rdfs:comment "An agent (eg. person, group, software or physical artifact)." ;
+    sh:sparql shape:AgentSPARQLShapeSparql ;
+    sh:targetClass foaf:Agent .
+
+shape:AgentSPARQLShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/terms/type> ?type . FILTER NOT EXISTS { ?type a <http://www.w3.org/2004/02/skos/core#Concept> } }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DCMI_AgentSPARQLShape a sh:NodeShape ;
+    rdfs:label "Agent" ;
+    rdfs:comment "A resource that acts or has the power to act." ;
+    sh:sparql shape:DCMI_AgentSPARQLShapeSparql ;
+    sh:targetClass dcterms:Agent .
+
+shape:DCMI_AgentSPARQLShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/terms/type> ?type . FILTER(?type != <http://purl.org/adms/publishertype/1.0>) }" .
+

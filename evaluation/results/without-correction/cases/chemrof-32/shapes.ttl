@@ -1,0 +1,162 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GeneralAcidBaseGroupingClass_Closed1 a sh:NodeShape ;
+    rdfs:label "GeneralAcidBaseGroupingClass" ;
+    rdfs:comment "A molecule grouping class that can groups an acid together with all its conjugate bases. physiological" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:GeneralAcidBaseGroupingClass_idProperty,
+        shape:GeneralAcidBaseGroupingClass_nameProperty,
+        shape:GeneralAcidBaseGroupingClass_owlSubclassOfProperty ;
+    sh:targetClass chemrof:GeneralAcidBaseGroupingClass .
+
+shape:GeneralAcidBaseGroupingClass_idProperty a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:GeneralAcidBaseGroupingClass_nameProperty a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:GeneralAcidBaseGroupingClass_owlSubclassOfProperty a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GeneralAcidBaseGroupingClass_Closed2 a sh:NodeShape ;
+    rdfs:label "GeneralAcidBaseGroupingClass" ;
+    rdfs:comment "A molecule grouping class that can groups an acid together with all its conjugate bases. physiological" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:GeneralAcidBaseGroupingClass_idProperty2,
+        shape:GeneralAcidBaseGroupingClass_nameProperty2,
+        shape:GeneralAcidBaseGroupingClass_owlSubclassOfProperty2 ;
+    sh:targetClass chemrof:GeneralAcidBaseGroupingClass .
+
+shape:GeneralAcidBaseGroupingClass_idProperty2 a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:GeneralAcidBaseGroupingClass_nameProperty2 a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:GeneralAcidBaseGroupingClass_owlSubclassOfProperty2 a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:GeneralAcidBaseGroupingClass_Merged a sh:NodeShape ;
+    rdfs:label "GeneralAcidBaseGroupingClass" ;
+    rdfs:comment "A molecule grouping class that can groups an acid together with all its conjugate bases. physiological" ;
+    sh:property shape:GeneralAcidBaseGroupingClass_idPropertyMerged,
+        shape:GeneralAcidBaseGroupingClass_namePropertyMerged,
+        shape:GeneralAcidBaseGroupingClass_owlSubclassOfPropertyMerged ;
+    sh:targetClass chemrof:GeneralAcidBaseGroupingClass .
+
+shape:GeneralAcidBaseGroupingClass_OwlSubclassOfBlankNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:GeneralAcidBaseGroupingClass_OwlSubclassOfClassShape a sh:NodeShape ;
+    sh:class chemrof:OwlClass .
+
+shape:GeneralAcidBaseGroupingClass_OwlSubclassOfList rdf:first shape:GeneralAcidBaseGroupingClass_OwlSubclassOfClassShape ;
+    rdf:rest shape:GeneralAcidBaseGroupingClass_OwlSubclassOfListCell .
+
+shape:GeneralAcidBaseGroupingClass_OwlSubclassOfListCell rdf:first shape:GeneralAcidBaseGroupingClass_OwlSubclassOfBlankNodeShape ;
+    rdf:rest () .
+
+shape:GeneralAcidBaseGroupingClass_OwlSubclassOfNodeShape a sh:NodeShape ;
+    sh:and shape:GeneralAcidBaseGroupingClass_OwlSubclassOfList .
+
+shape:GeneralAcidBaseGroupingClass_idPropertyMerged a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:GeneralAcidBaseGroupingClass_namePropertyMerged a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:GeneralAcidBaseGroupingClass_owlSubclassOfPropertyMerged a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:GeneralAcidBaseGroupingClass_OwlSubclassOfNodeShape ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ChemicalGroupingClass_Shape a sh:NodeShape ;
+    rdfs:label "ChemicalGroupingClass" ;
+    rdfs:comment "Instances of this class represent generic chemical concepts that can be used to group more specific concepts, or to classify entities. For example \"amino acid\" is a grouping for \"serine\", \"leucine\" etc; ester is a grouping for nitroglycerin; alkane is a grouping for pentane, butane, methane, etc" ;
+    sh:property shape:ChemicalGroupingClass_conjugateBaseOfMaxCount,
+        shape:ChemicalGroupingClass_conjugateBaseOfNodeKind ;
+    sh:targetClass chemrof:ChemicalGroupingClass .
+
+shape:ChemicalGroupingClass_conjugateBaseOfMaxCount a sh:PropertyShape ;
+    sh:description "connects the base form of an acid to an acid. Also connects the different charge states of the base. Example: the different charge states of lactate (CHEBI:24996) conjugate base of lactic acid (CHEBI:28358)" ;
+    sh:maxCount 1 ;
+    sh:name "conjugate_base_of" ;
+    sh:path chemrof:conjugate_base_of .
+
+shape:ChemicalGroupingClass_conjugateBaseOfNodeKind a sh:PropertyShape ;
+    sh:description "connects the base form of an acid to an acid. Also connects the different charge states of the base. Example: the different charge states of lactate (CHEBI:24996) conjugate base of lactic acid (CHEBI:28358)" ;
+    sh:name "conjugate_base_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:conjugate_base_of .
+
+
+shape:GroupingClass_Ready a sh:NodeShape ;
+    rdfs:label "GroupingClass" ;
+    rdfs:comment "Instances of this class represent generic  concepts that can be used to group more specific concepts, or to classify entities" ;
+    sh:property shape:GroupingClass_atomicallyConnectedToClass,
+        shape:GroupingClass_atomicallyConnectedToMaxCount,
+        shape:GroupingClass_atomicallyConnectedToNodeKind ;
+    sh:targetClass chemrof:GroupingClass .
+
+shape:GroupingClass_atomicallyConnectedToClass a sh:PropertyShape ;
+    sh:class chemrof:ChemicalEntity ;
+    sh:name "atomically_connected_to" ;
+    sh:path chemrof:atomically_connected_to .
+
+shape:GroupingClass_atomicallyConnectedToMaxCount a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "atomically_connected_to" ;
+    sh:path chemrof:atomically_connected_to .
+
+shape:GroupingClass_atomicallyConnectedToNodeKind a sh:PropertyShape ;
+    sh:name "atomically_connected_to" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:atomically_connected_to .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GroupingClass_Review a sh:NodeShape ;
+    rdfs:label "GroupingClass" ;
+    rdfs:comment "Instances of this class represent generic  concepts that can be used to group more specific concepts, or to classify entities" ;
+    sh:property shape:GroupingClass_subtypeOfProperty ;
+    sh:targetClass chemrof:GroupingClass .
+
+shape:GroupingClass_subtypeOfProperty a sh:PropertyShape ;
+    sh:class chemrof:MoleculeGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+

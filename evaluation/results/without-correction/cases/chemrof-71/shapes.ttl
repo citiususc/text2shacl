@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    rdfs:comment "A discrete, specific named entity in the domain of chemistry." ;
+    sh:property shape:DomainEntityOccurrenceOfPropertyShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntityOccurrenceOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "occurrence_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:occurrence_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubatomicParticleOccurrenceShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticleOccurrence" ;
+    sh:property shape:SubatomicParticleOccurrenceClassifiedByPropertyShape,
+        shape:SubatomicParticleOccurrenceCountPropertyShape ;
+    sh:targetClass chemrof:SubatomicParticleOccurrence .
+
+shape:SubatomicParticleOccurrenceClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classified_by .
+
+shape:SubatomicParticleOccurrenceCountPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:name "Count" ;
+    sh:path chemrof:Count .
+

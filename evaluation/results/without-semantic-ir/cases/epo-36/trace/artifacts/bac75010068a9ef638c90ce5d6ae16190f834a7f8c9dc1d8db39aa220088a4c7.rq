@@ -1,0 +1,7 @@
+SELECT $this WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#OrganisationInformationSummary> .
+  $this ?p ?v .
+  FILTER(datatype(?v) = <http://www.w3.org/2001/XMLSchema#boolean>)
+}
+GROUP BY $this
+HAVING (COUNT(?v) > 1)

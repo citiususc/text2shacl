@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    $this <https://w3id.org/chemrof/charge> ?c .
+    FILTER ( datatype(?c) != <http://www.w3.org/2001/XMLSchema#integer> )
+  } UNION {
+    $this <https://w3id.org/chemrof/charge> ?c1 .
+    $this <https://w3id.org/chemrof/charge> ?c2 .
+    FILTER ( ?c1 != ?c2 )
+  }
+}

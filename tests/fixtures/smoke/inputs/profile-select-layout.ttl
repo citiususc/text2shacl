@@ -1,0 +1,13 @@
+# Custom SHACL-for-SHACL profile for smoke test 10B: a layout rule on the text
+# of every SHACL-SPARQL query (HOW it is written, never WHAT it means): the
+# WHERE keyword starts its own line. Text2SHACL's compiled queries satisfy it; a
+# model-written single-line query does not, which exercises SHACL_PROFILE recovery.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<urn:smoke:rules#SelectLayout> a sh:NodeShape ;
+    sh:targetClass sh:SPARQLConstraint ;
+    sh:property [
+        sh:path sh:select ;
+        sh:pattern "^SELECT DISTINCT \\$this\\s*\\n\\s*WHERE" ;
+        sh:message "Write WHERE on its own line, after SELECT DISTINCT $this."
+    ] .

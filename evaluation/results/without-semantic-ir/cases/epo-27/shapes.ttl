@@ -1,0 +1,27 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ShipmentAgreementShape a sh:NodeShape ;
+    rdfs:label "Shipment Agreement"@en ;
+    rdfs:comment "The commercial agreement between the Buyer and the Seller. Additional Information: The Shipment Agreement describes the items being shipped."@en ;
+    sh:property shape:ShipmentAgreementHasRequestedShippingPriorityPropertyShape ;
+    sh:targetClass epo:ShipmentAgreement .
+
+shape:ShipmentAgreementHasRequestedShippingPriorityPropertyShape a sh:PropertyShape ;
+    sh:description "The level of importance or sequence assigned to the delivery. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Requested Shipping Priority"@en ;
+    sh:or ( shape:ShipmentAgreementHasRequestedShippingPriorityPropertyShapeOr1 shape:ShipmentAgreementHasRequestedShippingPriorityPropertyShapeOr2 ) ;
+    sh:path epo:hasRequestedShippingPriority .
+
+shape:ShipmentAgreementHasRequestedShippingPriorityPropertyShapeOr1 sh:datatype xsd:string .
+
+shape:ShipmentAgreementHasRequestedShippingPriorityPropertyShapeOr2 sh:datatype rdf:langString .
+

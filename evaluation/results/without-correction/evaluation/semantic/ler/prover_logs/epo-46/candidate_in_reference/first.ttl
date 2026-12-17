@@ -1,0 +1,53 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:0b7dc35fa5bf6beb> a sh:NodeShape ;
+    rdfs:label "Offer"@en ;
+    rdfs:comment "Document providing the Monetary Value and the details to fulfill the Requirements set out in the Procurement Documents or Request for Offer. Additional information: A quotation is considered to be an Offer in the eProcurement Ontology."@en ;
+    sh:and ( <urn:text2shacl:ler:candidate:3989553d59d220b2> <urn:text2shacl:ler:candidate:cd3c97a83674e5a6> ) ;
+    sh:property <urn:text2shacl:ler:candidate:92d8f6d96d999f6d> ;
+    sh:targetClass epo:Offer .
+
+<urn:text2shacl:ler:candidate:9098bb3f1f526dfd> a sh:NodeShape ;
+    rdfs:label "Offer Issuer"@en ;
+    rdfs:comment "The Role of an Agent that distributes an Offer."@en ;
+    sh:or ( <urn:text2shacl:ler:candidate:04ee1c8e25ca52e8> <urn:text2shacl:ler:candidate:5dbfeac160827214> ) ;
+    sh:targetClass epo:OfferIssuer .
+
+<urn:text2shacl:ler:candidate:04ee1c8e25ca52e8> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:2dd869a9f1dd8851> .
+
+<urn:text2shacl:ler:candidate:2dd869a9f1dd8851> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:3989553d59d220b2> a sh:NodeShape ;
+    sh:class epo:Document .
+
+<urn:text2shacl:ler:candidate:5dbfeac160827214> a sh:PropertyShape ;
+    sh:node <urn:text2shacl:ler:candidate:e2a1aacdca5afb6d> ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:92d8f6d96d999f6d> a sh:PropertyShape ;
+    sh:class epo:Document ;
+    sh:description "Is related to a Document."@en ;
+    sh:minCount 1 ;
+    sh:name "has Associated Document"@en ;
+    sh:path epo:hasAssociatedDocument .
+
+<urn:text2shacl:ler:candidate:b571c2d83af36522> a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+<urn:text2shacl:ler:candidate:bb246fabf11c28a9> a sh:NodeShape ;
+    sh:class epo:Offer .
+
+<urn:text2shacl:ler:candidate:cd3c97a83674e5a6> a sh:NodeShape ;
+    sh:class epo:MonetaryValue .
+
+<urn:text2shacl:ler:candidate:e2a1aacdca5afb6d> a sh:NodeShape ;
+    sh:and ( <urn:text2shacl:ler:candidate:b571c2d83af36522> <urn:text2shacl:ler:candidate:bb246fabf11c28a9> ) .
+

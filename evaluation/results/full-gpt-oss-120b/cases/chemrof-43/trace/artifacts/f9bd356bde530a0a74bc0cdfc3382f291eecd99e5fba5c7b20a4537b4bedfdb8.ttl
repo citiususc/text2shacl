@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?v1 .
+    $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?v2 .
+    FILTER(?v1 != ?v2)
+  } UNION {
+    $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?v .
+    FILTER( !( (DATATYPE(?v) = <http://www.w3.org/2001/XMLSchema#string> || DATATYPE(?v) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>) && SUBSTR(STR(?v),1,1) = "c" ) )
+  }
+}

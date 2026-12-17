@@ -1,0 +1,34 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-2c462028b3f7-C1 a sh:NodeShape ;
+    sh:sparql shape:req-2c462028b3f7-C1-sparql ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/EntityType> .
+
+shape:req-2c462028b3f7-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?label }
+  }
+  UNION
+  {
+    $this ?p ?o .
+    FILTER(?p NOT IN (
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>,
+      <http://www.w3.org/2000/01/rdf-schema#label>,
+      <http://www.w3.org/2004/02/skos/core#prefLabel>,
+      <http://www.w3.org/2004/02/skos/core#altLabel>,
+      <http://www.w3.org/2004/02/skos/core#hiddenLabel>,
+      <http://www.w3.org/2004/02/skos/core#definition>,
+      <http://www.w3.org/2004/02/skos/core#note>,
+      <http://www.w3.org/2004/02/skos/core#changeNote>,
+      <http://www.snik.eu/ontology/meta/entityTypeComponent>,
+      <http://www.snik.eu/ontology/meta/isBasedOn>,
+      <http://www.snik.eu/ontology/meta/communicatesWith>,
+      <http://www.snik.eu/ontology/meta/supports>,
+      <http://www.snik.eu/ontology/meta/softwareProduct>,
+      <http://www.snik.eu/ontology/meta/typicalFeature>
+    ))
+  }
+}""" .
+

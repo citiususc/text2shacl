@@ -1,0 +1,7 @@
+SELECT $this (COUNT(?vat) AS ?cnt) (MAX(STRLEN(STR(?vat))) AS ?maxlen) WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . }
+}
+GROUP BY $this
+HAVING ( (COUNT(?vat) != 1) || (MAX(STRLEN(STR(?vat))) > 14) )

@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ProfessionalSuitabilitySummaryShape a sh:NodeShape ;
+    rdfs:label "Professional Suitability Summary"@en ;
+    rdfs:comment "Overview of the professional ability required for the economic operator to execute the contract."@en ;
+    sh:property shape:describesProfessionRelevantLawPropertyShape ;
+    sh:targetClass epo:ProfessionalSuitabilitySummary .
+
+shape:describesProfessionRelevantLawPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Explanatory text about the law concerning the profession. (epo:ProfessionalSuitabilitySummary)"@en ;
+    sh:maxCount 1 ;
+    sh:name "describes Profession Relevant Law"@en ;
+    sh:path epo:describesProfessionRelevantLaw .
+

@@ -1,0 +1,13 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasUnlimitedDuration> ?val .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasUnlimitedDuration> ?val2 .
+    FILTER (datatype(?val2) != <http://www.w3.org/2001/XMLSchema#boolean>)
+  }
+}

@@ -1,0 +1,58 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# Constraint C5: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MoleculeGroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:property shape:MoleculeGroupingClassShape2InformationPropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassShape2InformationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 0 ;
+    sh:name "information_property" ;
+    sh:path chemrof:information_property .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MoleculeGroupingClassDefinedByAdditionOfAGroupShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClassDefinedByAdditionOfAGroup" ;
+    rdfs:comment "A grouping class defined in terms of a derivative of a molecule and the addition of a group" ;
+    sh:property shape:MoleculeGroupingClassDefinedByAdditionOfAGroupShapeIdPropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClassDefinedByAdditionOfAGroup .
+
+shape:MoleculeGroupingClassDefinedByAdditionOfAGroupShapeIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:property shape:MoleculeGroupingClassShapeNamePropertyShape,
+        shape:MoleculeGroupingClassShapeSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassShapeNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MoleculeGroupingClassShapeSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "subtype_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:subtype_of .
+

@@ -1,0 +1,18 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FundShape a sh:NodeShape ;
+    rdfs:label "Fund"@en ;
+    rdfs:comment "A financial resource used to support the Procurement. Additional Information: In the context of EU, Funds can be divided into programmes, actions and projects. Examples of EU funds are: the European Structural and Investment Funds, European Social Fund (ESF), the Connecting Europe Facility (CEF) programme, or the ISA2 programme and its actions (e.g. Action 2016.05 European Public Procurement Initiative, which supports the eProcurement Ontology under sub-action 3). Funds may change between the lot and the contract, for example in the case of an emergency crisis, a contract may be financed by a budget that was not foreseen in the call."@en ;
+    sh:sparql shape:FundSparqlConstraint ;
+    sh:targetClass epo:Fund .
+
+shape:FundSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?fp) AS ?fpCount) (COUNT(DISTINCT ?url) AS ?urlCount) WHERE { OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasFundProgramme> ?fp . } OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . } } GROUP BY $this HAVING ( ?fpCount > 1 || ?urlCount > 1 ) } }" .
+

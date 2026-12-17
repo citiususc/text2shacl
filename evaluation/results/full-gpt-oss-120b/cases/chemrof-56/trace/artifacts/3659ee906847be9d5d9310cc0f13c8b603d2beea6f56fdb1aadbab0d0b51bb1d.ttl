@@ -1,0 +1,22 @@
+SELECT DISTINCT $this WHERE {
+  # 1. Missing identifier or not exactly one
+  {
+    SELECT $this (COUNT(DISTINCT ?id) AS ?cnt) WHERE {
+      OPTIONAL { $this <https://w3id.org/chemrof/id> ?id }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+  UNION
+  # 2. Identifier value is not an xsd:string literal
+  {
+    $this <https://w3id.org/chemrof/id> ?id .
+    FILTER ( datatype(?id) != <http://www.w3.org/2001/XMLSchema#string> )
+  }
+  UNION
+  # 3. Identifier is not globally unique (appears on another individual)
+  {
+    $this <https://w3id.org/chemrof/id> ?id .
+    ?other <https://w3id.org/chemrof/id> ?id .
+    FILTER ( ?other != $this )
+  }
+}

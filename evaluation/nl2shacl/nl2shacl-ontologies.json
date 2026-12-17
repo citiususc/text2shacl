@@ -1,0 +1,138 @@
+{
+ "manifest_version": "nl2shacl-ontologies/2",
+ "dataset_commit": "1115fea0",
+ "paths_relative_to": "repository root",
+ "statuses": {
+  "verified": "usable; coverage audited with no structural gap attributable to the ontology files",
+  "usable_with_limitations": "usable; known, documented gaps (each listed); results must be read with them",
+  "blocked": "never loaded for a run: the runner refuses the dataset"
+ },
+ "imports_note": "each file is the definitive graph: imports were resolved and incorporated when it was prepared; at run time imports are not followed (imports: none) and nothing is downloaded",
+ "datasets": {
+  "dbpedia": {
+   "status": "verified",
+   "version": "DBpedia ontology 4.2-SNAPSHOT (owl:versionInfo)",
+   "provenance": "the original DBpedia ontology RDF/XML download converted to Turtle (isomorphic, 34 544 triples); not in the benchmark distribution",
+   "limitations": [
+    "11 snippet domain/range statements: 6 domains not stated by the ontology (open world, not contradictions); dbo:name and dbo:title have range rdf:langString where the snippet says xsd:string (dbpedia-7, dbpedia-10)"
+   ],
+   "documents": [
+    {
+     "path": "external/ontologies/dbpedia/ontology.ttl",
+     "format": "turtle",
+     "sha256": "476cfb0f3243f3ac6686c26e0e5e1fdd97be5349a54654a2531e2ed8f95b03d4",
+     "bytes": 1550255
+    }
+   ],
+   "imports": "none",
+   "import_map": {},
+   "unresolved_imports": "record",
+   "build_unresolved_imports": []
+  },
+  "chemrof": {
+   "status": "usable_with_limitations",
+   "version": "Chemical Reasoning Ontology (ChemROF), LinkML-generated OWL (chemrof.owl.ttl, main branch)",
+   "provenance": "https://w3id.org/chemrof/chemrof.owl.ttl (raw.githubusercontent.com/chemkg/chemrof/main/schema/owl/chemrof.owl.ttl), retrieved 2026-12-04",
+   "limitations": [
+    "coverage check: 74 cases = 1 C1 / 52 C2 / 21 C3 / 0 C4 / 0 C5; 124/124 snippet entities declared; 55/55 gold schema IRIs in the graph, 54 declared",
+    "http://semanticscience.org/resource/CHEMINF_000107 (used by the gold) is only the object of a skos:exactMatch from chemrof:IUPAC_name: a mapping, not a declaration nor an owl:equivalentProperty",
+    "264 snippet annotation differences are indeterminate (140 snippet texts are truncated with an ellipsis)"
+   ],
+   "documents": [
+    {
+     "path": "external/ontologies/chemrof/ontology.ttl",
+     "format": "turtle",
+     "sha256": "8e470989ea44fbc80d5c953feda77914b2cc00887535ef92357c6ecc2af284da",
+     "bytes": 335897
+    }
+   ],
+   "imports": "none",
+   "import_map": {},
+   "unresolved_imports": "record",
+   "build_unresolved_imports": []
+  },
+  "dcat": {
+   "status": "usable_with_limitations",
+   "version": "DCAT 3 (W3C Recommendation 2024) + its dependencies + EU controlled vocabularies",
+   "provenance": "RDF union (canonical serialization) of DCAT 3, its dependencies and the listed EU controlled vocabularies, from their official publishers or the benchmark distribution",
+   "limitations": [
+    "coverage check: 20 cases = 5 C1 / 14 C2 / 1 C3; gold values present 11/12 distinct",
+    "instance resources not incorporated: GeoNames and other open-ended instance bases; EU authority tables reduced by the general filter eu-skos-core-en/1 (SKOS core, English or untagged literals)",
+    "legacy_adms.ttl (ADMS W3C namespace document, 2015 revision) kept as distributed with DCAT; the current W3C document (2023) adds adms:schemaAgency only"
+   ],
+   "documents": [
+    {
+     "path": "external/ontologies/dcat/ontology.ttl",
+     "format": "turtle",
+     "sha256": "30b2cc892ed7667bd512ab4d21031006ab49656d37bc3f36263ab92b9fd3a410",
+     "bytes": 29108088
+    }
+   ],
+   "imports": "none",
+   "import_map": {},
+   "unresolved_imports": "record",
+   "build_unresolved_imports": []
+  },
+  "epo": {
+   "status": "usable_with_limitations",
+   "version": "eProcurement Ontology 5.2.0 (14 modules + 14 restriction modules) with all its declared imports resolved",
+   "provenance": "RDF union of the ePO 5.2.0 modules and their declared imports (ELI, OWL-Time, locn, org, person, m8g), from their official publishers",
+   "limitations": [
+    "coverage check: 50 cases = 0 C1 / 50 C2 / 0 C3; every snippet and gold schema term declared; discrepancies compatible (annotation text differences)"
+   ],
+   "documents": [
+    {
+     "path": "external/ontologies/epo/ontology.ttl",
+     "format": "turtle",
+     "sha256": "414105a37a477ce11275feb6af5ac0c2ec879f447d9f0bcfdcac0e423a0121a0",
+     "bytes": 3206400
+    }
+   ],
+   "imports": "none",
+   "import_map": {},
+   "unresolved_imports": "record",
+   "build_unresolved_imports": []
+  },
+  "invoice": {
+   "status": "verified",
+   "version": "edifact-o 1.0",
+   "provenance": "benchmark distribution, invoice-dataset/ontology/",
+   "limitations": [
+    "the 28 example.com value IRIs the snippets give as supplementary values are not ontology terms (absent); full-ontology mode supplies no snippet value"
+   ],
+   "documents": [
+    {
+     "path": "external/ontologies/invoice/ontology.ttl",
+     "format": "turtle",
+     "sha256": "8df499c3e2d47435b7723f536641df9f0bb8a31ce7d25b383a00bfcb021a39af",
+     "bytes": 201883
+    }
+   ],
+   "imports": "none",
+   "import_map": {},
+   "unresolved_imports": "record",
+   "build_unresolved_imports": []
+  },
+  "snik": {
+   "status": "usable_with_limitations",
+   "version": "SNIK meta-ontology (as distributed) + the complete W3C SKOS vocabulary",
+   "provenance": "RDF union of the SNIK ontology and SKOS (skos.rdf of the DCAT distribution, byte-identical to the W3C copy)",
+   "limitations": [
+    "coverage check: 8 cases = 7 C1 / 1 C2 (snik-7, the only C5 before, now covered by SKOS)",
+    "SKOS is an explicit extension of the available resources, not the resolution of an import declared by SNIK"
+   ],
+   "documents": [
+    {
+     "path": "external/ontologies/snik/ontology.ttl",
+     "format": "turtle",
+     "sha256": "73d0f5a19b180bbcd36a563b6140b9ba3750523e07623dda61b7200d2b7fe6a4",
+     "bytes": 89120
+    }
+   ],
+   "imports": "none",
+   "import_map": {},
+   "unresolved_imports": "record",
+   "build_unresolved_imports": []
+  }
+ }
+}

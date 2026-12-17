@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?explanatory) AS ?cnt) WHERE {
+      $this <http://purl.org/dc/terms/hasPart> ?explanatory .
+      ?explanatory <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ContextDescription> .
+      ?explanatory <http://purl.org/dc/terms/description> ?desc .
+    } GROUP BY $this
+    HAVING ( ?cnt > 1 )
+  }
+}

@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  ?role <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> $this .
+  {
+    SELECT $this (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {
+      OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln . }
+    } GROUP BY $this
+  }
+  FILTER(?cnt != 1)
+}

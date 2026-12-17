@@ -1,0 +1,21 @@
+SELECT $this WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  FILTER EXISTS {
+    ?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> ;
+          <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> $this .
+  }
+  {
+    SELECT $this (COUNT(?valid) AS ?validCount) WHERE {
+      $this <http://purl.org/cerif/frapo/hasCountryCode> ?valid .
+      FILTER ( (datatype(?valid) = <http://www.w3.org/2001/XMLSchema#string> || datatype(?valid) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>) && STRLEN(str(?valid)) <= 3 )
+    } GROUP BY $this
+    HAVING (?validCount != 1)
+  }
+  UNION
+  {
+    SELECT $this WHERE {
+      $this <http://purl.org/cerif/frapo/hasCountryCode> ?bad .
+      FILTER ( !( (datatype(?bad) = <http://www.w3.org/2001/XMLSchema#string> || datatype(?bad) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>) && STRLEN(str(?bad)) <= 3 ) )
+    }
+  }
+}

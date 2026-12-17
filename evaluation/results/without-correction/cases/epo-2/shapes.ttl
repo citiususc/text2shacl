@@ -1,0 +1,84 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C5, Constraint_C6
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ParticipationConditionsSummaryShape a sh:NodeShape ;
+    rdfs:label "Participation Conditions Summary"@en ;
+    rdfs:comment "Overview of the Participation Conditions."@en ;
+    sh:property shape:ParticipationConditionsSummaryAbstractPropertyShape,
+        shape:ParticipationConditionsSummaryDescriptionPropertyShape ;
+    sh:targetClass epo:ParticipationConditionsSummary .
+
+shape:ParticipationConditionsSummaryAbstractPropertyShape a sh:PropertyShape ;
+    sh:description "A summary of the resource."@en ;
+    sh:name "Abstract"@en ;
+    sh:node shape:ParticipationConditionsSummaryAbstractPropertyShapeNode ;
+    sh:path dcterms:abstract .
+
+shape:ParticipationConditionsSummaryAbstractPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ParticipationConditionsSummaryAbstractPropertyShapeNodeOr1 shape:ParticipationConditionsSummaryAbstractPropertyShapeNodeOr2 ) .
+
+shape:ParticipationConditionsSummaryAbstractPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ParticipationConditionsSummaryAbstractPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:ParticipationConditionsSummaryDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource."@en ;
+    sh:name "Description"@en ;
+    sh:node shape:ParticipationConditionsSummaryDescriptionPropertyShapeNode ;
+    sh:path dcterms:description .
+
+shape:ParticipationConditionsSummaryDescriptionPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ParticipationConditionsSummaryDescriptionPropertyShapeNodeOr1 shape:ParticipationConditionsSummaryDescriptionPropertyShapeNodeOr2 ) .
+
+shape:ParticipationConditionsSummaryDescriptionPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ParticipationConditionsSummaryDescriptionPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ParticipationConditionsSummaryShape2 a sh:NodeShape ;
+    rdfs:label "Participation Conditions Summary"@en ;
+    rdfs:comment "Overview of the Participation Conditions."@en ;
+    sh:property shape:ParticipationConditionsSummaryIncludedAssetPropertyShape,
+        shape:ParticipationConditionsSummaryRelatedMatchPropertyShape ;
+    sh:targetClass epo:ParticipationConditionsSummary .
+
+shape:ParticipationConditionsSummaryIncludedAssetPropertyShape a sh:PropertyShape ;
+    sh:class epo:ContextDescription ;
+    sh:description "Links to an Asset that is contained in the Asset being described, e.g. when there are several vocabularies defined in a single document."@en ;
+    sh:maxCount 1 ;
+    sh:name "included asset"@en ;
+    sh:path adms:includedAsset .
+
+shape:ParticipationConditionsSummaryRelatedMatchPropertyShape a sh:PropertyShape ;
+    sh:description "skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes."@en ;
+    sh:name "has related match"@en ;
+    sh:node shape:ParticipationConditionsSummaryRelatedMatchPropertyShapeNode ;
+    sh:path skos:relatedMatch .
+
+shape:ParticipationConditionsSummaryRelatedMatchPropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:ParticipationConditionsSummaryRelatedMatchPropertyShapeNodeAnd1 shape:ParticipationConditionsSummaryRelatedMatchPropertyShapeNodeAnd2 shape:ParticipationConditionsSummaryRelatedMatchPropertyShapeNodeAnd3 ) .
+
+shape:ParticipationConditionsSummaryRelatedMatchPropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:ParticipationConditionsSummaryRelatedMatchPropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:class epo:Term .
+
+shape:ParticipationConditionsSummaryRelatedMatchPropertyShapeNodeAnd3 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+

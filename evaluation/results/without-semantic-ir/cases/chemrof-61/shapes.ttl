@@ -1,0 +1,57 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5, Constraint_C8, Constraint_C9, Constraint_C10, Constraint_C11, Constraint_C12, Constraint_C13, Constraint_C14, Constraint_C15, Constraint_C16, Constraint_C17
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SupramolecularPolymerShape a sh:NodeShape ;
+    rdfs:label "SupramolecularPolymer" ;
+    rdfs:comment "polymeric arrays of monomeric units that are connected by reversible and highly directional secondary interactions–that is, non-covalent bonds" ;
+    sh:property shape:SupramolecularPolymerChemicalPropertyShape,
+        shape:SupramolecularPolymerEmpiricalFormulaPropertyShape,
+        shape:SupramolecularPolymerHasChemicalRolePropertyShape,
+        shape:SupramolecularPolymerIUPACNamePropertyShape,
+        shape:SupramolecularPolymerIdPropertyShape,
+        shape:SupramolecularPolymerNamePropertyShape ;
+    sh:targetClass chemrof:SupramolecularPolymer .
+
+shape:SupramolecularPolymerChemicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "chemical_property" ;
+    sh:path chemrof:chemical_property .
+
+shape:SupramolecularPolymerEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:SupramolecularPolymerHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:SupramolecularPolymerIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:SupramolecularPolymerIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:SupramolecularPolymerNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

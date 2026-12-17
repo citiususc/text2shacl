@@ -1,0 +1,8 @@
+SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?obj) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/atomically_connected_to> ?obj .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}

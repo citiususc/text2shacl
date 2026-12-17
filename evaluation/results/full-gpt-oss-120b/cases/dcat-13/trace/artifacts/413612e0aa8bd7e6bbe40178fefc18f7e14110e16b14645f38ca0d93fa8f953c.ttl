@@ -1,0 +1,4 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/publisher> ?pub .
+  FILTER ( !( ( isIRI(?pub) && EXISTS { ?pub a <http://www.w3.org/2004/02/skos/core#Concept> } ) || ( isLiteral(?pub) && datatype(?pub) = <http://www.w3.org/2001/XMLSchema#anyURI> && EXISTS { ?pub a <http://www.w3.org/2004/02/skos/core#Concept> } ) ) )
+}

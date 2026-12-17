@@ -1,0 +1,55 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C4, Constraint_C6
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AminoAcidSequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AminoAcidSequenceIntervalIdPropertyShape ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AminoAcidSequenceIntervalShape2 a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:property shape:AminoAcidSequenceIntervalIdPropertyShape2 ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalIdPropertyShape2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+shape:AminoAcidSequenceIntervalShape3 a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:property shape:AminoAcidSequenceIntervalInchiAtomConnectionsSublayerPropertyShape ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+
+shape:ChemicalRoleShape a sh:NodeShape ;
+    rdfs:label "ChemicalRole" ;
+    rdfs:comment "A characteristic of a chemical entity that is realized under particular conditions" ;
+    sh:class chemrof:EntityWithAtomsEnumerated ;
+    sh:targetClass chemrof:ChemicalRole .
+

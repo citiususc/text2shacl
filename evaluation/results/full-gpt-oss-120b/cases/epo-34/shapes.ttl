@@ -1,0 +1,49 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationLinkedToPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:CertificationLabel ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateIssuedByCertifierPropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateIssuedByCertifierPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Certifier responsible for providing the ItemCertificate. Additional Information: Certifier is a role played by an organisation."@en ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:issuedByCertifier .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CertificateShape2 a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:sparql shape:CertificateShape2SparqlConstraint ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateShape2SparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { $this <http://data.europa.eu/a4g/ontology#hasCertificationNumber> ?val . FILTER ( (DATATYPE(?val) != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>) && (DATATYPE(?val) != <http://www.w3.org/2001/XMLSchema#string>) ) } UNION { SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE { $this <http://data.europa.eu/a4g/ontology#hasCertificationNumber> ?val . } GROUP BY $this HAVING (COUNT(DISTINCT ?val) > 1) } }" .
+

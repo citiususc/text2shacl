@@ -1,0 +1,282 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "http://www.w3.org/ns/org#Organization",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-defining-review-information-which-captures-details-about-a-review-decision--953789823ab1",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "unknown gap kind",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining Review Information, which captures details about a review decision or a review request, several specific relationships and references can be established. You may provide at most one direct link to a Review Decision, representing the formal information about the decision, and up to one direct link to a Review Request, which captures the details of the request to review the procedure. To connect this information to the broader document, you can include an element reference formatted as a URI that points directly to the relevant class instance within the current notice. Additionally, you may specify at most one direct link to an identifier that relates the review information to a specific eForms section, ensuring the data is accurately mapped to the corresponding part of the electronic form."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-25",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c4d4b9f2cdda6509e46cd33a"
+      ],
+      "comment": "The shape applies to instances of org:Organization (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c4d4b9f2cdda6509e46cd33a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c4d4b9f2cdda6509e46cd33a",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:OrganizationShape",
+          "text": "shape:OrganizationShape sh:targetClass org:Organization .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "672812bd1a83dd964ac9a53c8c95364838626007219f4d88862340275576fbaf",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "672812bd1a83dd964ac9a53c8c95364838626007219f4d88862340275576fbaf"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:4522cf94beac21256e38ab38"
+      ],
+      "comment": "The SPARQL shape is a best‑effort draft generated when no approved SHACL was available; it tries to limit ReviewInformation to a single linked ReviewDecision, a single linked ReviewRequest, and a single identifier, so you should check that it correctly reflects the intended at‑most‑one constraints.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4522cf94beac21256e38ab38"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:4522cf94beac21256e38ab38",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:OrganizationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this ?rel ?ri .\n  ?ri a <http://data.europa.eu/a4g/ontology#ReviewInformation> .\n  {\n    ?ri <http://www.w3.org/ns/org#linkedTo> ?rd1 .\n    ?rd1 a <http://data.europa.eu/a4g/ontology#ReviewDecision> .\n    FILTER EXISTS {\n      ?ri <http://www.w3.org/ns/org#linkedTo> ?rd2 .\n      ?rd2 a <http://data.europa.eu/a4g/ontology#ReviewDecision> .\n      FILTER(?rd2 != ?rd1)\n    }\n  }\n  UNION\n  {\n    ?ri <http://www.w3.org/ns/org#linkedTo> ?rr1 .\n    ?rr1 a <http://data.europa.eu/a4g/ontology#ReviewRequest> .\n    FILTER EXISTS {\n      ?ri <http://www.w3.org/ns/org#linkedTo> ?rr2 .\n      ?rr2 a <http://data.europa.eu/a4g/ontology#ReviewRequest> .\n      FILTER(?rr2 != ?rr1)\n    }\n  }\n  UNION\n  {\n    ?ri <http://www.w3.org/ns/adms#identifier> ?id1 .\n    FILTER EXISTS {\n      ?ri <http://www.w3.org/ns/adms#identifier> ?id2 .\n      FILTER(?id2 != ?id1)\n    }\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "672812bd1a83dd964ac9a53c8c95364838626007219f4d88862340275576fbaf",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "672812bd1a83dd964ac9a53c8c95364838626007219f4d88862340275576fbaf"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c4d4b9f2cdda6509e46cd33a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-99050f445816-C1 a sh:NodeShape ;\n    sh:sparql shape:req-99050f445816-C1-sparql ;\n    sh:targetClass org:Organization ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-99050f445816-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "http://www.w3.org/ns/org#Organization"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape applies to instances of org:Organization (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "8d4b737d19bc5f3dd3b38324082569d1e027966a1a03b42e5e96bd75782f6a91",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "672812bd1a83dd964ac9a53c8c95364838626007219f4d88862340275576fbaf",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "ONTOLOGY_SUPPORTED",
+        "strategy": "T2",
+        "target": {
+          "iri": "http://www.w3.org/ns/org#Organization",
+          "kind": "CLASS",
+          "label": "Organization"
+        }
+      },
+      "reason_code": "T2",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "http://www.w3.org/ns/org#Organization"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4522cf94beac21256e38ab38",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this ?rel ?ri .\n  ?ri a <http://data.europa.eu/a4g/ontology#ReviewInformation> .\n  {\n    ?ri <http://www.w3.org/ns/org#linkedTo> ?rd1 .\n    ?rd1 a <http://data.europa.eu/a4g/ontology#ReviewDecision> .\n    FILTER EXISTS {\n      ?ri <http://www.w3.org/ns/org#linkedTo> ?rd2 .\n      ?rd2 a <http://data.europa.eu/a4g/ontology#ReviewDecision> .\n      FILTER(?rd2 != ?rd1)\n    }\n  }\n  UNION\n  {\n    ?ri <http://www.w3.org/ns/org#linkedTo> ?rr1 .\n    ?rr1 a <http://data.europa.eu/a4g/ontology#ReviewRequest> .\n    FILTER EXISTS {\n      ?ri <http://www.w3.org/ns/org#linkedTo> ?rr2 .\n      ?rr2 a <http://data.europa.eu/a4g/ontology#ReviewRequest> .\n      FILTER(?rr2 != ?rr1)\n    }\n  }\n  UNION\n  {\n    ?ri <http://www.w3.org/ns/adms#identifier> ?id1 .\n    FILTER EXISTS {\n      ?ri <http://www.w3.org/ns/adms#identifier> ?id2 .\n      FILTER(?id2 != ?id1)\n    }\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-99050f445816-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape is a best‑effort draft generated when no approved SHACL was available; it tries to limit ReviewInformation to a single linked ReviewDecision, a single linked ReviewRequest, and a single identifier, so you should check that it correctly reflects the intended at‑most‑one constraints.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "672812bd1a83dd964ac9a53c8c95364838626007219f4d88862340275576fbaf",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-25",
+  "scope": "single",
+  "shape": {
+    "bytes": 2312,
+    "path": "shapes.ttl",
+    "sha256": "97255f19f09451ffc797fd7d74cd1be9718fd5f0c970aba6b1b63600ceb14860"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,24 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:property shape:ConceptSchemeTitlePropertyShape ;
+    sh:targetClass skos:ConceptScheme .
+
+shape:ConceptSchemeTitlePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "A name given to the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Title"@en ;
+    sh:path dcterms:title .
+

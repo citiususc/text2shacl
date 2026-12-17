@@ -1,0 +1,51 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:691bbdb24a7121e4> a sh:NodeShape ;
+    rdfs:label "Order Line"@en ;
+    rdfs:comment "Details concerning a given unit of goods, services or works requested in the Order. Additional information: In general, an Order Line contains the Quantity and Price of the goods, services and goods requested in the Order. However, in certain cases, the Price may not be known, as the Price may fluctuate from one day to the other."@en ;
+    sh:and ( <urn:text2shacl:ler:candidate:083053981da18a7e> ) ;
+    sh:property <urn:text2shacl:ler:candidate:da4306a3a1850457> ;
+    sh:targetClass epo:OrderLine .
+
+<urn:text2shacl:ler:candidate:f87805620644d03d> a sh:NodeShape ;
+    rdfs:label "Contract Information"@en ;
+    rdfs:comment "Information about the Contract."@en ;
+    sh:property <urn:text2shacl:ler:candidate:4d22d0f4719fdaf6> ;
+    sh:targetClass epo:ContractInformation .
+
+<urn:text2shacl:ler:candidate:083053981da18a7e> a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+<urn:text2shacl:ler:candidate:3f54280b3a3bce22> a sh:NodeShape ;
+    sh:or ( <urn:text2shacl:ler:candidate:4971fdeab573e12d> <urn:text2shacl:ler:candidate:bfa356a3ecc1f66e> <urn:text2shacl:ler:candidate:466241dcbf04e96b> ) .
+
+<urn:text2shacl:ler:candidate:466241dcbf04e96b> a sh:NodeShape ;
+    sh:class <http://data.europa.eu/eli/ontology#Work> .
+
+<urn:text2shacl:ler:candidate:4971fdeab573e12d> a sh:NodeShape ;
+    sh:class epo:TransportHandlingUnit .
+
+<urn:text2shacl:ler:candidate:4d22d0f4719fdaf6> a sh:PropertyShape ;
+    sh:class epo:Contract ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:bfa356a3ecc1f66e> a sh:NodeShape ;
+    sh:class epo:GoodsItem .
+
+<urn:text2shacl:ler:candidate:da4306a3a1850457> a sh:PropertyShape ;
+    sh:description "Offers information about an instance of a concept."@en ;
+    sh:minCount 1 ;
+    sh:name "provides Information On"@en ;
+    sh:node <urn:text2shacl:ler:candidate:3f54280b3a3bce22> ;
+    sh:path epo:providesInformationOn .
+

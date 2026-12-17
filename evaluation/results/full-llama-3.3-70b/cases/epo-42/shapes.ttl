@@ -1,0 +1,71 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5, Constraint_C8
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ProcurementCriterionReviewShape a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:property shape:associatedWithPropertyShape,
+        shape:hasAdditionalInformationPropertyShape,
+        shape:hasFormulaPropertyShape,
+        shape:typePropertyShape,
+        shape:weightPropertyShape ;
+    sh:targetClass epo:ProcurementCriterion .
+
+shape:associatedWithPropertyShape a sh:PropertyShape ;
+    sh:description "The document to which a document is associated."@en ;
+    sh:name "associated With"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:associatedWith .
+
+shape:hasAdditionalInformationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has Additional Information"@en ;
+    sh:path epo:hasAdditionalInformation .
+
+shape:hasFormulaPropertyShape a sh:PropertyShape ;
+    sh:name "has Formula"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path epo:hasFormula .
+
+shape:typePropertyShape a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Type"@en ;
+    sh:path dcterms:type .
+
+shape:weightPropertyShape a sh:PropertyShape ;
+    sh:description "Relative importance of the Criterion."@en ;
+    sh:name "weight"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path <http://data.europa.eu/m8g/weight> .
+
+
+shape:ProcurementCriterionShape a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:property shape:hasAdditionalInformationPropertyShape2 ;
+    sh:targetClass epo:ProcurementCriterion .
+
+shape:hasAdditionalInformationNodeShape a sh:NodeShape ;
+    sh:or ( shape:stringNodeShape shape:langStringNodeShape ) .
+
+shape:hasAdditionalInformationPropertyShape2 a sh:PropertyShape ;
+    sh:name "has Additional Information"@en ;
+    sh:node shape:hasAdditionalInformationNodeShape ;
+    sh:path epo:hasAdditionalInformation .
+
+shape:langStringNodeShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:stringNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+

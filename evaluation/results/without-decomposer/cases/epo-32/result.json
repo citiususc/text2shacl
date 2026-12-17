@@ -1,0 +1,313 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#isSubmittedForDespatchLine",
+          "mention_id": "C1.M3",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: identifier URL"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M7",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M6",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Receipt Advice Line, which provides details concerning the fulfilment of a Despatch Line, you must provide exactly one direct link to the specific Despatch Line for which it is submitted, representing the fulfilment details of an Order Line. Additionally, the record may optionally include up to one specific identifier URL for various quantity metrics, each linking to a Quantity class that represents a counted number of non-monetary units possibly including fractions. These optional metrics consist of a received quantity to indicate the delivered amount, a rejected quantity to indicate the non-accepted amount, an oversupply quantity to indicate any surplus, and a short quantity to indicate any deficit."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "epo-32",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:2962ba0428df89d225822e83"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2962ba0428df89d225822e83"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:2962ba0428df89d225822e83",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ReceiptAdviceLineShape",
+          "text": "shape:ReceiptAdviceLineShape a sh:NodeShape ;\n    sh:property shape:ReceiptAdviceLineHasOversupplyQuantityHasURLPropertyShape,\n        shape:ReceiptAdviceLineHasOversupplyQuantityPropertyShape,\n        shape:ReceiptAdviceLineHasReceivedQuantityHasURLPropertyShape,\n        shape:ReceiptAdviceLineHasReceivedQuantityPropertyShape,\n        shape:ReceiptAdviceLineHasRejectedQuantityHasURLPropertyShape,\n        shape:ReceiptAdviceLineHasRejectedQuantityPropertyShape,\n        shape:ReceiptAdviceLineHasShortQuantityHasURLPropertyShape,\n        shape:ReceiptAdviceLineHasShortQuantityPropertyShape,\n        shape:ReceiptAdviceLineIsSubmittedForDespatchLinePropertyShape ;\n    sh:targetClass epo:ReceiptAdviceLine .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "3ba147678a7656aee8135b8a926fc15bb60e700e79de76ce662a6444433570bd",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "3ba147678a7656aee8135b8a926fc15bb60e700e79de76ce662a6444433570bd"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:2962ba0428df89d225822e83"
+      ],
+      "comment": "The review flags an unresolved missing term (the identifier URL) in the constraint; Text2SHACL could not determine which property should represent that URL. Please verify that the shape includes the correct property for the optional identifier URL.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2962ba0428df89d225822e83"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:2962ba0428df89d225822e83",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ReceiptAdviceLineShape",
+          "text": "shape:ReceiptAdviceLineShape a sh:NodeShape ;\n    sh:property shape:ReceiptAdviceLineHasOversupplyQuantityHasURLPropertyShape,\n        shape:ReceiptAdviceLineHasOversupplyQuantityPropertyShape,\n        shape:ReceiptAdviceLineHasReceivedQuantityHasURLPropertyShape,\n        shape:ReceiptAdviceLineHasReceivedQuantityPropertyShape,\n        shape:ReceiptAdviceLineHasRejectedQuantityHasURLPropertyShape,\n        shape:ReceiptAdviceLineHasRejectedQuantityPropertyShape,\n        shape:ReceiptAdviceLineHasShortQuantityHasURLPropertyShape,\n        shape:ReceiptAdviceLineHasShortQuantityPropertyShape,\n        shape:ReceiptAdviceLineIsSubmittedForDespatchLinePropertyShape ;\n    sh:targetClass epo:ReceiptAdviceLine .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "3ba147678a7656aee8135b8a926fc15bb60e700e79de76ce662a6444433570bd",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "3ba147678a7656aee8135b8a926fc15bb60e700e79de76ce662a6444433570bd"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2962ba0428df89d225822e83",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-6c9fa74e8b67-C1 a sh:NodeShape ;\n    sh:and shape:req-6c9fa74e8b67-C1-and-0 ;\n    sh:targetClass epo:ReceiptAdviceLine .\nshape:req-6c9fa74e8b67-C1-and-0 rdf:first shape:req-6c9fa74e8b67-C1-o0 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-1 .\nshape:req-6c9fa74e8b67-C1-and-1 rdf:first shape:req-6c9fa74e8b67-C1-o1 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-2 .\nshape:req-6c9fa74e8b67-C1-and-2 rdf:first shape:req-6c9fa74e8b67-C1-o2 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-3 .\nshape:req-6c9fa74e8b67-C1-and-3 rdf:first shape:req-6c9fa74e8b67-C1-o3 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-4 .\nshape:req-6c9fa74e8b67-C1-and-4 rdf:first shape:req-6c9fa74e8b67-C1-o4 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-5 .\nshape:req-6c9fa74e8b67-C1-and-5 rdf:first shape:req-6c9fa74e8b67-C1-o5 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-6 .\nshape:req-6c9fa74e8b67-C1-and-6 rdf:first shape:req-6c9fa74e8b67-C1-o6 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-7 .\nshape:req-6c9fa74e8b67-C1-and-7 rdf:first shape:req-6c9fa74e8b67-C1-o7 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-8 .\nshape:req-6c9fa74e8b67-C1-and-8 rdf:first shape:req-6c9fa74e8b67-C1-o8 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:3"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2326e2139cbfc206c82ae301ca1af5df066fadef0e7d7051394bcbbb24fa0c33",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "3ba147678a7656aee8135b8a926fc15bb60e700e79de76ce662a6444433570bd",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M6",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M6"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2962ba0428df89d225822e83",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-6c9fa74e8b67-C1 a sh:NodeShape ;\n    sh:and shape:req-6c9fa74e8b67-C1-and-0 ;\n    sh:targetClass epo:ReceiptAdviceLine .\nshape:req-6c9fa74e8b67-C1-and-0 rdf:first shape:req-6c9fa74e8b67-C1-o0 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-1 .\nshape:req-6c9fa74e8b67-C1-and-1 rdf:first shape:req-6c9fa74e8b67-C1-o1 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-2 .\nshape:req-6c9fa74e8b67-C1-and-2 rdf:first shape:req-6c9fa74e8b67-C1-o2 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-3 .\nshape:req-6c9fa74e8b67-C1-and-3 rdf:first shape:req-6c9fa74e8b67-C1-o3 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-4 .\nshape:req-6c9fa74e8b67-C1-and-4 rdf:first shape:req-6c9fa74e8b67-C1-o4 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-5 .\nshape:req-6c9fa74e8b67-C1-and-5 rdf:first shape:req-6c9fa74e8b67-C1-o5 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-6 .\nshape:req-6c9fa74e8b67-C1-and-6 rdf:first shape:req-6c9fa74e8b67-C1-o6 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-7 .\nshape:req-6c9fa74e8b67-C1-and-7 rdf:first shape:req-6c9fa74e8b67-C1-o7 ;\n    rdf:rest shape:req-6c9fa74e8b67-C1-and-8 .\nshape:req-6c9fa74e8b67-C1-and-8 rdf:first shape:req-6c9fa74e8b67-C1-o8 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The review flags an unresolved missing term (the identifier URL) in the constraint; Text2SHACL could not determine which property should represent that URL. Please verify that the shape includes the correct property for the optional identifier URL.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "3ba147678a7656aee8135b8a926fc15bb60e700e79de76ce662a6444433570bd",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-32",
+  "scope": "single",
+  "shape": {
+    "bytes": 3314,
+    "path": "shapes.ttl",
+    "sha256": "b2922db93a516b0b95ea0a11b79c48ff5971af36a9c3dceaf9f8bccf13846dce"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-1e5f8e207198-C10 a sh:NodeShape ;
+    sh:sparql shape:req-1e5f8e207198-C10-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/RNASequenceInterval> .
+
+shape:req-1e5f8e207198-C10-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?good) AS ?cntGood) (COUNT(?bad) AS ?cntBad) WHERE {
+  $this a <https://w3id.org/chemrof/RNASequenceInterval> .
+  OPTIONAL {
+    $this <https://w3id.org/chemrof/has_part> ?good .
+    FILTER(isLiteral(?good) && (datatype(?good) = <http://www.w3.org/2001/XMLSchema#string> || datatype(?good) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>))
+  }
+  OPTIONAL {
+    $this <https://w3id.org/chemrof/has_part> ?bad .
+    FILTER( !isLiteral(?bad) || (datatype(?bad) != <http://www.w3.org/2001/XMLSchema#string> && datatype(?bad) != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>) )
+  }
+}
+GROUP BY $this
+HAVING ( ?cntGood > 1 || ?cntBad > 0 )""" .
+

@@ -1,0 +1,433 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"entry\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"character\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M7",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"links directly to\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"to a Person\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining an Evaluator, the dataset must indicate who fulfills this specific function."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The played by relation is restricted to at most a single entry."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The agent assigned to this role must be provided as a specific identifier URL that links directly to a Person, strictly defined as an individual real person rather than an imaginary character."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-31",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:a8768263c337de8b7b2fccca"
+      ],
+      "comment": "The shape does not enforce \"entry\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a8768263c337de8b7b2fccca"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:a8768263c337de8b7b2fccca",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:EvaluatorShape",
+          "text": "shape:EvaluatorShape a sh:NodeShape ;\n    sh:property shape:EvaluatorPlayedByPropertyShape ;\n    sh:targetClass epo:Evaluator .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "cda0316e12430a22363ac2e22f200471087dee8045c1bb3143e6808152b4d790",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "cda0316e12430a22363ac2e22f200471087dee8045c1bb3143e6808152b4d790"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:067616c48ff41746978a9be3"
+      ],
+      "comment": "The shape does not enforce \"links directly to\", linked to org:linkedTo (\"está relacionada con\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:067616c48ff41746978a9be3"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:067616c48ff41746978a9be3",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:AgentShape",
+          "text": "shape:AgentShape a sh:NodeShape ;\n    sh:and shape:AgentShapeAndList ;\n    sh:targetClass <http://data.europa.eu/eli/ontology#Agent> .\nshape:AgentShapeAndList rdf:first shape:AgentShapeAndOperand0 ;\n    rdf:rest shape:AgentShapeAndListCell .\nshape:AgentShapeAndListCell rdf:first shape:AgentShapeAndOperand1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "90da5daff706cf86d18f6f844d46f9f04f1e354beaa8fda2354b99ee3f0806e8",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "90da5daff706cf86d18f6f844d46f9f04f1e354beaa8fda2354b99ee3f0806e8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:067616c48ff41746978a9be3"
+      ],
+      "comment": "The shape does not enforce \"character\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:067616c48ff41746978a9be3"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:067616c48ff41746978a9be3",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:AgentShape",
+          "text": "shape:AgentShape a sh:NodeShape ;\n    sh:and shape:AgentShapeAndList ;\n    sh:targetClass <http://data.europa.eu/eli/ontology#Agent> .\nshape:AgentShapeAndList rdf:first shape:AgentShapeAndOperand0 ;\n    rdf:rest shape:AgentShapeAndListCell .\nshape:AgentShapeAndListCell rdf:first shape:AgentShapeAndOperand1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "90da5daff706cf86d18f6f844d46f9f04f1e354beaa8fda2354b99ee3f0806e8",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "90da5daff706cf86d18f6f844d46f9f04f1e354beaa8fda2354b99ee3f0806e8"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a8768263c337de8b7b2fccca",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-0f3dc07dce4d-C2 a sh:NodeShape ;\n    sh:property shape:req-0f3dc07dce4d-C2-prop ;\n    sh:targetClass epo:Evaluator ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-0f3dc07dce4d-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"entry\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f3dced60cb23df0fce0f1ed81b7529bb5db83dadcfde972bef175db87e79197d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "cda0316e12430a22363ac2e22f200471087dee8045c1bb3143e6808152b4d790",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "entry"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:067616c48ff41746978a9be3",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-0f3dc07dce4d-C3 a sh:NodeShape ;\n    sh:and shape:req-0f3dc07dce4d-C3-and-0 ;\n    sh:targetClass <http://data.europa.eu/eli/ontology#Agent> .\nshape:req-0f3dc07dce4d-C3-and-0 rdf:first shape:req-0f3dc07dce4d-C3-o0 ;\n    rdf:rest shape:req-0f3dc07dce4d-C3-and-1 .\nshape:req-0f3dc07dce4d-C3-and-1 rdf:first shape:req-0f3dc07dce4d-C3-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-0f3dc07dce4d-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:2"
+      ],
+      "comment": "The shape does not enforce \"links directly to\", linked to org:linkedTo (\"está relacionada con\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "392ad8899b10942beb7771bd8ba9c90cd44e43ba592c652845af034fb2816e31",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "90da5daff706cf86d18f6f844d46f9f04f1e354beaa8fda2354b99ee3f0806e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "label": "está relacionada con"
+        },
+        "mention": {
+          "mention_id": "C3.M4",
+          "text": "links directly to"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:067616c48ff41746978a9be3",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-0f3dc07dce4d-C3 a sh:NodeShape ;\n    sh:and shape:req-0f3dc07dce4d-C3-and-0 ;\n    sh:targetClass <http://data.europa.eu/eli/ontology#Agent> .\nshape:req-0f3dc07dce4d-C3-and-0 rdf:first shape:req-0f3dc07dce4d-C3-o0 ;\n    rdf:rest shape:req-0f3dc07dce4d-C3-and-1 .\nshape:req-0f3dc07dce4d-C3-and-1 rdf:first shape:req-0f3dc07dce4d-C3-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-0f3dc07dce4d-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "The shape does not enforce \"character\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "fce5c8458421e263f5a0eea4c34c0c5317eefecb25a374551bf4616f4e3ed3b1",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "90da5daff706cf86d18f6f844d46f9f04f1e354beaa8fda2354b99ee3f0806e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M7",
+          "text": "character"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C3:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M7"
+      ]
+    }
+  ],
+  "run_id": "without-correction--epo-31",
+  "scope": "single",
+  "shape": {
+    "bytes": 1804,
+    "path": "shapes.ttl",
+    "sha256": "60775ea167edc697ca58c2961e999163adba94eb23b29e47b87d663ca2dd69f3"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the condition text names X23, which it does not list: every term the condition needs is an authorized term listed in mentioned_properties or mentioned_entities, and a term that is not authorized cannot be used",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining Contract Information to capture details about a contract, the record must include exactly one direct link to the specific Contract it concerns. This linked Contract represents the voluntary, deliberate, and legally binding agreement between competent parties and relates to the contractor. Additionally, the contract information may include direct links to specific Order Lines to capture information that is particular to one or multiple order lines. Any referenced Order Line must be provided as a specific identifier URL that details a given unit of goods, services, or works requested in the order."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-37",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:181e0aea17851754e6e50102"
+      ],
+      "comment": "The SPARQL shape was generated as a best‑effort draft because no approved artifact was found; please confirm it correctly enforces exactly one linked Contract and that any OrderLine links include a hasURL identifier as required.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:181e0aea17851754e6e50102"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:181e0aea17851754e6e50102",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ContractInformationSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?c) AS ?cnt) WHERE { $this <http://www.w3.org/ns/org#linkedTo> ?c . ?c a <http://data.europa.eu/a4g/ontology#Contract> . } GROUP BY $this HAVING ( ?cnt != 1 ) } UNION { $this <http://www.w3.org/ns/org#linkedTo> ?ol . ?ol a <http://data.europa.eu/a4g/ontology#OrderLine> . FILTER NOT EXISTS { ?ol <http://data.europa.eu/a4g/ontology#hasURL> ?url . } } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "cd303de1f9922e5f0b1d96aeadcefd89e57ba4b46ad5b8b066d20dc7ff843696",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "cd303de1f9922e5f0b1d96aeadcefd89e57ba4b46ad5b8b066d20dc7ff843696"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:181e0aea17851754e6e50102",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?c) AS ?cnt) WHERE { $this <http://www.w3.org/ns/org#linkedTo> ?c . ?c a <http://data.europa.eu/a4g/ontology#Contract> . } GROUP BY $this HAVING ( ?cnt != 1 ) } UNION { $this <http://www.w3.org/ns/org#linkedTo> ?ol . ?ol a <http://data.europa.eu/a4g/ontology#OrderLine> . FILTER NOT EXISTS { ?ol <http://data.europa.eu/a4g/ontology#hasURL> ?url . } } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-04f3cb004013-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape was generated as a best‑effort draft because no approved artifact was found; please confirm it correctly enforces exactly one linked Contract and that any OrderLine links include a hasURL identifier as required.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "cd303de1f9922e5f0b1d96aeadcefd89e57ba4b46ad5b8b066d20dc7ff843696",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-37",
+  "scope": "single",
+  "shape": {
+    "bytes": 1242,
+    "path": "shapes.ttl",
+    "sha256": "0956b7389b31282532b8125e91d7a3c00f0191f5146e9689ab62a6a67b96e307"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

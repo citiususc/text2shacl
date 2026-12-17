@@ -1,0 +1,7 @@
+SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . }
+}
+GROUP BY $this
+HAVING (COUNT(?vat) != 1)

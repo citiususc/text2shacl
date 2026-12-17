@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  {
+    FILTER NOT EXISTS { $this <http://purl.org/cerif/frapo/hasCountryCode> ?any . }
+  } UNION {
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?c1 .
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?c2 .
+    FILTER(?c1 != ?c2)
+  }
+}

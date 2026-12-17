@@ -1,0 +1,44 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:sparql shape:ItemShapeSparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#hasChargeReason> ?reason . } GROUP BY $this HAVING (COUNT(DISTINCT ?reason) > 15)" .
+
+
+shape:ItemShape2 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:or ( shape:ItemShape2Or1 shape:ItemShape2Or2 ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemShape2Or1 a sh:NodeShape ;
+    sh:not shape:ItemShape2Or1Not .
+
+shape:ItemShape2Or1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasChargeReason> .
+
+shape:ItemShape2Or2 a sh:NodeShape ;
+    sh:property shape:ItemShape2Or2HasChargeReason,
+        shape:ItemShape2Or2HasChargeReason_2 .
+
+shape:ItemShape2Or2HasChargeReason a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <https://purl.org/edifact/ontology#hasChargeReason> .
+
+shape:ItemShape2Or2HasChargeReason_2 a sh:PropertyShape ;
+    sh:minLength 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasChargeReason> .
+

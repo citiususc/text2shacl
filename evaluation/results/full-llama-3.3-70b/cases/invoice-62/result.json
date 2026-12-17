@@ -1,0 +1,516 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "mention_id": "C1.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "mention_id": "C2.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "mention_id": "C3.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#E-Invoice",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-defining-details-for-an-invoice-record-you-may-provide-a-maximum-of-one-val-849b8a9fa94c",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining details for an Invoice record, you may provide a maximum of one value date."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If a value date is included for an Invoice record, it must be formatted as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence: pattern_source.derivation must be one of LITERAL, PREFIX, SUFFIX, CONTAINS, CHARACTER_SET, FORMAT",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If a value date is included for an Invoice record, it cannot exceed eight characters in length."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-62",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:987e8c0f22aebc53a34d3b2e",
+        "A:f642efe09bb6140abf9bd77c"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:987e8c0f22aebc53a34d3b2e",
+        "A:f642efe09bb6140abf9bd77c"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:987e8c0f22aebc53a34d3b2e",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsNotShape",
+          "text": "shape:InvoiceDetailsOrShape sh:not shape:InvoiceDetailsNotShape .\nshape:InvoiceDetailsNotShape a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path <http://purl.org/dc/elements/1.1/date> .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:f642efe09bb6140abf9bd77c",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsDateShape",
+          "text": "shape:InvoiceDetailsReviewShape sh:or ( shape:InvoiceDetailsOrShape shape:InvoiceDetailsDateShape ) .\nshape:InvoiceDetailsDateShape a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:path <http://purl.org/dc/elements/1.1/date> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "3d3051ef3f8885845fcae8d2bd80c95700753095c98c28ce898d04e7c30f4e72",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "3d3051ef3f8885845fcae8d2bd80c95700753095c98c28ce898d04e7c30f4e72"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:890267082c4ac99e9768dff9"
+      ],
+      "comment": "The constraint that a value date in an Invoice record cannot exceed eight characters in length was interpreted as a best-effort draft, please confirm that the generated SPARQL shape correctly implements this requirement, specifically the filter condition on the date length.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:890267082c4ac99e9768dff9"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:890267082c4ac99e9768dff9",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER ( STRLEN(?date) > 8 ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "6f6c8d7f53534b54d2bfe3cc966ca9a15e933e55ef07d96f87078589bfe4585b",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6f6c8d7f53534b54d2bfe3cc966ca9a15e933e55ef07d96f87078589bfe4585b"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:6fcd33d9ac9b6444172c3a62"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:6fcd33d9ac9b6444172c3a62"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:6fcd33d9ac9b6444172c3a62",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER ( STRLEN(?date) > 8 ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "6f6c8d7f53534b54d2bfe3cc966ca9a15e933e55ef07d96f87078589bfe4585b",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6f6c8d7f53534b54d2bfe3cc966ca9a15e933e55ef07d96f87078589bfe4585b"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:987e8c0f22aebc53a34d3b2e",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-0d5e58df565a-C2-o0-o0 a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path <http://purl.org/dc/elements/1.1/date> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.condition",
+            "iri": "urn:text2shacl:generated-shapes:req-0d5e58df565a-C2-o0-o0",
+            "path": "<http://purl.org/dc/elements/1.1/date>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://purl.org/dc/elements/1.1/date"
+          },
+          "token": null
+        },
+        {
+          "anchor_id": "A:f642efe09bb6140abf9bd77c",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-0d5e58df565a-C2-o1 a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:path <http://purl.org/dc/elements/1.1/date> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.consequence",
+            "iri": "urn:text2shacl:generated-shapes:req-0d5e58df565a-C2-o1",
+            "path": "<http://purl.org/dc/elements/1.1/date>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://purl.org/dc/elements/1.1/date"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "84523a44882f6d51a5c7d6302845167e8db109003529efbd6b83754768053367",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "3d3051ef3f8885845fcae8d2bd80c95700753095c98c28ce898d04e7c30f4e72",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "date"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "label": "date"
+        },
+        "selection_basis": "LINKER_DEGRADED_EXACT_LABEL",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "LINKER_DEGRADED_EXACT_LABEL",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://purl.org/dc/elements/1.1/date",
+        "property",
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:890267082c4ac99e9768dff9",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER ( STRLEN(?date) > 8 ) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-0d5e58df565a-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The constraint that a value date in an Invoice record cannot exceed eight characters in length was interpreted as a best-effort draft, please confirm that the generated SPARQL shape correctly implements this requirement, specifically the filter condition on the date length.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6f6c8d7f53534b54d2bfe3cc966ca9a15e933e55ef07d96f87078589bfe4585b",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:6fcd33d9ac9b6444172c3a62",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER ( STRLEN(?date) > 8 ) }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-0d5e58df565a-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://purl.org/dc/elements/1.1/date"
+          },
+          "token": {
+            "end": 74,
+            "line": 1,
+            "occurrence": 1,
+            "start": 36,
+            "text": "<http://purl.org/dc/elements/1.1/date>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "16cce1501cd5e03d5f34fe9e7b3872a89f0a11c85b6b6ca19c2ee2866da0299c",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "6f6c8d7f53534b54d2bfe3cc966ca9a15e933e55ef07d96f87078589bfe4585b",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "date"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "label": "date"
+        },
+        "selection_basis": "LINKER_DEGRADED_EXACT_LABEL",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "LINKER_DEGRADED_EXACT_LABEL",
+      "review_id": "RV:C3:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "http://purl.org/dc/elements/1.1/date",
+        "property",
+        "C3.M1"
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--invoice-62",
+  "scope": "single",
+  "shape": {
+    "bytes": 2163,
+    "path": "shapes.ttl",
+    "sha256": "aa807f95f5590e217de6f1f8a970051c2c98fbd6637dc9ee86f5f9b5c650e269"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,37 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:ba4c6fb79b9bcced> a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:not <urn:text2shacl:ler:candidate:c12d4af6bf32f819> ;
+    sh:targetClass dcat:Resource .
+
+<urn:text2shacl:ler:candidate:127b1a4acce4b358> a sh:NodeShape ;
+    sh:and ( <urn:text2shacl:ler:candidate:3e23d963ca18cc96> ) ;
+    sh:property <urn:text2shacl:ler:candidate:88517dd23b36d498>,
+        <urn:text2shacl:ler:candidate:da88432c35638ba3> .
+
+<urn:text2shacl:ler:candidate:3e23d963ca18cc96> a sh:NodeShape ;
+    sh:class skos:ConceptScheme .
+
+<urn:text2shacl:ler:candidate:88517dd23b36d498> a sh:PropertyShape ;
+    sh:hasValue "http://sws.geonames.org" ;
+    sh:path schema:url .
+
+<urn:text2shacl:ler:candidate:aa71425a3ae7fca2> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:127b1a4acce4b358> .
+
+<urn:text2shacl:ler:candidate:c12d4af6bf32f819> a sh:PropertyShape ;
+    sh:node <urn:text2shacl:ler:candidate:aa71425a3ae7fca2> ;
+    sh:path skos:inScheme .
+
+<urn:text2shacl:ler:candidate:da88432c35638ba3> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path schema:url .
+

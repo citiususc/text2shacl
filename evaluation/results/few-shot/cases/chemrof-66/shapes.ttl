@@ -1,0 +1,101 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MaterialGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MaterialGroupingClass" ;
+    rdfs:comment "A grouping class that classifies materials" ;
+    sh:property shape:MaterialGroupingClassIdPropertyShape,
+        shape:MaterialGroupingClassNamePropertyShape,
+        shape:MaterialGroupingClassSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:MaterialGroupingClass .
+
+shape:MaterialGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MaterialGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialGroupingClassSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:MaterialGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:subtype_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialGroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "MaterialGroupingClass" ;
+    rdfs:comment "A grouping class that classifies materials" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MaterialGroupingClassClosedIdPropertyShape,
+        shape:MaterialGroupingClassClosedNamePropertyShape,
+        shape:MaterialGroupingClassClosedSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:MaterialGroupingClass .
+
+shape:MaterialGroupingClassClosedIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MaterialGroupingClassClosedNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialGroupingClassClosedSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+
+
+shape:OwlClassShape a sh:NodeShape ;
+    rdfs:label "OwlClass" ;
+    rdfs:comment "instances of this class mixin are OWL Classes" ;
+    sh:property shape:OwlClassOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:OwlClass .
+
+shape:OwlClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+shape:OwlClassShape2 a sh:NodeShape ;
+    rdfs:label "OwlClass" ;
+    rdfs:comment "instances of this class mixin are OWL Classes" ;
+    sh:or shape:OwlClassShape2OrList ;
+    sh:targetClass chemrof:OwlClass .
+
+shape:OwlClassShape2OrList rdf:first shape:OwlClassShape2OrOperandNode ;
+    rdf:rest shape:OwlClassShape2OrListCell .
+
+shape:OwlClassShape2OrListCell rdf:first shape:OwlClassShape2OrOperandProperty2 ;
+    rdf:rest () .
+
+shape:OwlClassShape2OrOperandNode a sh:NodeShape ;
+    sh:not shape:OwlClassShape2OrOperandProperty1 .
+
+shape:OwlClassShape2OrOperandProperty1 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:OwlClassShape2OrOperandProperty2 a sh:PropertyShape ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+

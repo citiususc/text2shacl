@@ -1,0 +1,29 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-fa9e466a1d02-C3 a sh:NodeShape ;
+    sh:sparql shape:req-fa9e466a1d02-C3-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-fa9e466a1d02-C3-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#Item> .
+  # missing line item amount
+  {
+    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v . }
+  }
+  UNION
+  # more than one line item amount
+  {
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v1 .
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v2 .
+    FILTER(?v1 != ?v2)
+  }
+  UNION
+  # wrong datatype or lexical length > 14
+  {
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v .
+    FILTER ( DATATYPE(?v) != <http://www.w3.org/2001/XMLSchema#decimal> || STRLEN(STR(?v)) > 14 )
+  }
+}""" .
+

@@ -1,0 +1,19 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:RoleShape a sh:NodeShape ;
+    rdfs:label "Rolle"@de,
+        "role"@en ;
+    rdfs:comment "Rollen beschreiben Personen und Personengruppen, die im Rahmen des Informationsmanagements im Krankenhaus und der Patientenbehandlung anzutreffen sind."@de ;
+    sh:sparql shape:RoleSparqlConstraint ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Role> .
+
+shape:RoleSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { ?this ?labelProp ?label . FILTER (datatype(?label) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> || ?labelProp = <http://www.w3.org/2004/02/skos/core#altLabel>) } }" .
+

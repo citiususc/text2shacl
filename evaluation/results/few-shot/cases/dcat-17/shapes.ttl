@@ -1,0 +1,74 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C8
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AgentShape a sh:NodeShape ;
+    rdfs:label "Agent" ;
+    rdfs:comment "An agent (eg. person, group, software or physical artifact)." ;
+    sh:property shape:AgentNamePropertyShape,
+        shape:AgentTypePropertyShape ;
+    sh:targetClass foaf:Agent .
+
+shape:AgentNamePropertyShape a sh:PropertyShape ;
+    sh:description "A name for some thing." ;
+    sh:minCount 1 ;
+    sh:name "name" ;
+    sh:node shape:AgentNameStringDatatypeShape,
+        shape:AgentNameStringDatatypeShape2 ;
+    sh:path foaf:name .
+
+shape:AgentNameStringDatatypeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:AgentNameStringDatatypeShape2 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:AgentTypeAndList rdf:first shape:AgentTypeURLClassShape ;
+    rdf:rest () .
+
+shape:AgentTypeComplexShape a sh:NodeShape ;
+    sh:and shape:AgentTypeAndList ;
+    sh:property shape:AgentTypeInSchemeConceptSchemeShape,
+        shape:AgentTypeInSchemeMinCountShape .
+
+shape:AgentTypeInSchemeConceptSchemeShape a sh:PropertyShape ;
+    sh:class skos:ConceptScheme ;
+    sh:path skos:inScheme .
+
+shape:AgentTypeInSchemeMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path skos:inScheme .
+
+shape:AgentTypePropertyShape a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource." ;
+    sh:maxCount 1 ;
+    sh:name "Type" ;
+    sh:node shape:AgentTypeComplexShape ;
+    sh:path dcterms:type .
+
+shape:AgentTypeURLClassShape a sh:NodeShape ;
+    sh:class schema:URL .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DCTermsAgentShape a sh:NodeShape ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "A resource that acts or has the power to act."@en ;
+    sh:sparql shape:AgentSparqlConstraintShape ;
+    sh:targetClass dcterms:Agent .
+
+shape:AgentSparqlConstraintShape a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://schema.org/additionalType> ?type .
+  FILTER ( NOT EXISTS { ?type <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/URL> } || NOT EXISTS { ?type <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } )
+}""" .
+

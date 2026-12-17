@@ -1,0 +1,30 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:4f0b3f2f77f28354> a sh:NodeShape ;
+    rdfs:label "Response"@en ;
+    rdfs:comment "An answer given to a question that is part of an ESPD Request."@en ;
+    sh:property <urn:text2shacl:ler:candidate:6db6970b71e15ca1> ;
+    sh:targetClass epo:Response .
+
+<urn:text2shacl:ler:candidate:488f7b80e9346976> a sh:NodeShape ;
+    sh:class time:Interval .
+
+<urn:text2shacl:ler:candidate:6db6970b71e15ca1> a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:node <urn:text2shacl:ler:candidate:cd18205df8cc6fbc> ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:cd18205df8cc6fbc> a sh:NodeShape ;
+    sh:and ( <urn:text2shacl:ler:candidate:488f7b80e9346976> <urn:text2shacl:ler:candidate:e3b4d7e23cce8ff8> ) .
+
+<urn:text2shacl:ler:candidate:e3b4d7e23cce8ff8> a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+

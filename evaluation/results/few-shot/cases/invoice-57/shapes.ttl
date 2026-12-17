@@ -1,0 +1,34 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:or ( shape:ItemOrderDateNotShape shape:ItemOrderDateConstraintsShape ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemOrderDateConstraintsShape a sh:NodeShape ;
+    sh:property shape:ItemOrderDateDatatypeShape,
+        shape:ItemOrderDateMaxLengthShape .
+
+shape:ItemOrderDateDatatypeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <https://purl.org/edifact/ontology#orderDate> .
+
+shape:ItemOrderDateMaxLengthShape a sh:PropertyShape ;
+    sh:maxLength 8 ;
+    sh:path <https://purl.org/edifact/ontology#orderDate> .
+
+shape:ItemOrderDateMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#orderDate> .
+
+shape:ItemOrderDateNotShape a sh:NodeShape ;
+    sh:not shape:ItemOrderDateMinCountShape .
+

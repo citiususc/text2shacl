@@ -1,0 +1,79 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "ChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, may be of known or unknown stoichiometry" ;
+    sh:datatype xsd:boolean ;
+    sh:property shape:ChemicalMixtureEmpiricalFormulaPropertyShape,
+        shape:ChemicalMixtureHasChemicalRolePropertyShape,
+        shape:ChemicalMixtureIUPACNamePropertyShape,
+        shape:ChemicalMixtureIdPropertyShape,
+        shape:ChemicalMixtureInchi2dStringPropertyShape,
+        shape:ChemicalMixtureInchiAtomConnectionsSublayerPropertyShape,
+        shape:ChemicalMixtureInchiStringPropertyShape,
+        shape:ChemicalMixtureNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalMixture .
+
+shape:ChemicalMixtureEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalMixtureHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalMixtureIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalMixtureIdPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalMixtureInchi2dStringPropertyShape a sh:PropertyShape ;
+    sh:name "inchi2d_string" ;
+    sh:path chemrof:inchi2d_string ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:ChemicalMixtureInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:ChemicalMixtureInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalMixtureNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChemicalMixtureSparqlConstraintShape a sh:NodeShape ;
+    rdfs:label "ChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, may be of known or unknown stoichiometry" ;
+    sh:sparql shape:ChemicalMixtureSparqlConstraintSparql ;
+    sh:targetClass chemrof:ChemicalMixture .
+
+shape:ChemicalMixtureSparqlConstraintSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/smiles_string> ?value . FILTER(!isLiteral(?value) || lang(?value) != \"\") }" .
+

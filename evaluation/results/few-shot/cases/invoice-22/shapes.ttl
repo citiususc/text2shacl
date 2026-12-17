@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShapeOr1 a sh:NodeShape ;
+    sh:not shape:FormalOrganizationShapeOr1Not .
+
+shape:FormalOrganizationShapeOr1Not a sh:NodeShape ;
+    sh:class <https://purl.org/edifact/ontology#BuyerRole> .
+
+shape:FormalOrganizationShapeOr2 a sh:NodeShape ;
+    sh:property shape:FormalOrganizationShapeOr2HasVATIdentifierBuyer,
+        shape:FormalOrganizationShapeOr2HasVATIdentifierBuyer_2 .
+
+shape:FormalOrganizationShapeOr2HasVATIdentifierBuyer a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasVATIdentifierBuyer> .
+
+shape:FormalOrganizationShapeOr2HasVATIdentifierBuyer_2 a sh:PropertyShape ;
+    sh:maxLength 14 ;
+    sh:path <https://purl.org/edifact/ontology#hasVATIdentifierBuyer> .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationShape2Sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#BuyerRole> .
+  FILTER NOT EXISTS {
+    $this <https://purl.org/edifact/ontology#hasVATIdentifierBuyer> ?vat .
+    FILTER ( datatype(?vat) = <http://www.w3.org/2001/XMLSchema#string> )
+  }
+}""" .
+

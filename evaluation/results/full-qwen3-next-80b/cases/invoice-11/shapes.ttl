@@ -1,0 +1,22 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:InvoiceDetailsShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:datatype xsd:string ;
+    sh:property shape:InvoiceDetailsHasDispatchDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsHasDispatchDatePropertyShape a sh:PropertyShape ;
+    sh:description "Date/time on which the goods are or are expected to be despatched or shipped" ;
+    sh:maxLength 8 ;
+    sh:name "hasDispatchDate"@en ;
+    sh:path <http://purl.org/cerif/frapo/hasDispatchDate> .
+

@@ -1,0 +1,27 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3, Constraint_C5
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ExpressionShape a sh:NodeShape ;
+    rdfs:label "Expression"@en ;
+    sh:property shape:ExpressionDescriptionPropertyShape ;
+    sh:targetClass <http://data.europa.eu/eli/ontology#Expression> .
+
+shape:ExpressionDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "An account of the resource (definition from Dubin Core), e.g a summary."@en ;
+    sh:minCount 1 ;
+    sh:name "description"@en ;
+    sh:or ( shape:ExpressionDescriptionPropertyShapeOr1 shape:ExpressionDescriptionPropertyShapeOr2 ) ;
+    sh:path <http://data.europa.eu/eli/ontology#description> .
+
+shape:ExpressionDescriptionPropertyShapeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ExpressionDescriptionPropertyShapeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+

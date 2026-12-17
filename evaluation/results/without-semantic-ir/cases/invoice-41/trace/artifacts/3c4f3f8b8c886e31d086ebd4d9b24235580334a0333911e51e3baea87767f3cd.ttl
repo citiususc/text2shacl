@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-e4997e8f58cb-C1 a sh:NodeShape ;
+    sh:sparql shape:req-e4997e8f58cb-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-e4997e8f58cb-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?city) AS ?c) WHERE {
+      $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+      OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city }
+    } GROUP BY $this
+    HAVING ( ?c = 0 || ?c > 1 )
+  }
+}""" .
+

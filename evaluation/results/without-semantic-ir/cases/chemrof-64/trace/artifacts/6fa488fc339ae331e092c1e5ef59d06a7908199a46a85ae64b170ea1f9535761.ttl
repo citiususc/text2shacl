@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-1909637d2f5f-C5 a sh:NodeShape ;
+    sh:sparql shape:req-1909637d2f5f-C5-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/GroupingClass> .
+
+shape:req-1909637d2f5f-C5-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://w3id.org/chemrof/GroupingClass> .
+  $this <https://w3id.org/chemrof/subtype_of> ?parent .
+  ?parent <https://w3id.org/chemrof/id> ?parentId .
+  FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?parentId }
+}""" .
+

@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?price) AS ?cnt) WHERE {
+      $this <https://purl.org/edifact/ontology#hasNetPriceOfItem> ?price .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}

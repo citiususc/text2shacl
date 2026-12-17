@@ -1,0 +1,19 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:GeneralizedMolecularStructureClassShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:sparql shape:GeneralizedMolecularStructureClassShapeSparql ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:GeneralizedMolecularStructureClassShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?layer) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/inchi_isotopic_layer> ?layer . } GROUP BY $this HAVING (?cnt > 1) } }" .
+

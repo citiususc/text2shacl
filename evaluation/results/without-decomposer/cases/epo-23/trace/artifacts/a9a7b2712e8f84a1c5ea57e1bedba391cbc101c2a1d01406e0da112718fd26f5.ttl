@@ -1,0 +1,18 @@
+SELECT DISTINCT $this WHERE {
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasLabelType> ?lt1 .
+    $this <http://data.europa.eu/a4g/ontology#hasLabelType> ?lt2 .
+    FILTER(?lt1 != ?lt2)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasReferenceURI> ?ref1 .
+    $this <http://data.europa.eu/a4g/ontology#hasReferenceURI> ?ref2 .
+    FILTER(?ref1 != ?ref2)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasReferenceURI> ?badRef .
+    FILTER(isLiteral(?badRef) && datatype(?badRef) != <http://www.w3.org/2001/XMLSchema#anyURI>)
+  }
+}

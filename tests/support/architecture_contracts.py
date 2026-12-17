@@ -1,0 +1,36 @@
+"""Current module ownership for architecture guards; no historical import translation."""
+import ast
+import os
+
+# Exactly the production modules covered by the semantic-core isolation contracts.
+SEMANTIC_ROOT_PATHS = frozenset(('ontology/retrieval/candidates.py', 'ontology/retrieval/combination.py', 'ontology/retrieval/hybrid.py', 'ontology/retrieval/rank_fusion.py', 'understanding/context/consultation.py', 'understanding/context/contracts.py', 'understanding/context/registry.py', 'understanding/context/retrieval.py', 'understanding/context/seed.py', 'understanding/context/service.py', 'understanding/grounding/grounder.py', 'understanding/grounding/grounding_input.py', 'understanding/linking/agent.py', 'understanding/linking/contracts.py', 'understanding/linking/decision.py', 'understanding/linking/mention_extractor.py', 'understanding/linking/result.py', 'understanding/linking/runner.py', 'understanding/linking/scope_links.py', 'understanding/ontology_contracts.py', 'understanding/target_selection/result.py', 'understanding/target_selection/runner.py', 'understanding/target_selection/selector.py'))
+# Preserve basename-scoped exclusions for the moved ontology agents and packaged ontology prompts.
+SEMANTIC_CORE_PATHS = SEMANTIC_ROOT_PATHS | frozenset(('understanding/context/node.py', 'understanding/linking/node.py', 'understanding/target_selection/node.py', 'resources/prompts/understanding/requirement_decomposer.json', 'resources/prompts/generation/direct_sparql_synthesizer.json', 'resources/prompts/generation/constraint_critic_review.json', 'resources/prompts/generation/sparql_corrector.json', 'resources/prompts/generation/hitl_draft_fallback.json', 'resources/prompts/generation/constraint_critic_cases.json', 'resources/prompts/generation/generation_guidance_resolver.json', 'resources/prompts/generation/constraint_planner_route_preference.json', 'resources/prompts/composition/review_agent.json', 'resources/prompts/composition/document_composer.json'))
+
+def semantic_core_file(path, root):
+    return os.path.relpath(path, root).replace(os.sep, "/") in SEMANTIC_CORE_PATHS
+
+
+def references_module(source, module):
+    """Recognize both absolute import forms, including imports inside a function."""
+    package, _, leaf = module.rpartition('.')
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            if any(a.name == module or a.name.startswith(module + '.') for a in node.names):
+                return True
+        if isinstance(node, ast.ImportFrom):
+            if node.module == module or (node.module == package and any(a.name == leaf for a in node.names)):
+                return True
+    return False
+
+# The production files covered by the workflow component guards, expressed in their current homes.
+WORKFLOW_COMPONENT_PATHS = ('composition/document_composer.py', 'composition/document_composition.py', 'composition/final_document_validator.py', 'composition/final_validation.py', 'composition/integrator.py', 'composition/review_agent.py', 'composition/review_records.py', 'composition/serialization.py', 'composition/serializer.py', 'generation/artifact_lineage.py', 'generation/core_generator.py', 'generation/corrector.py', 'generation/critic/agent.py', 'generation/critic/validation.py', 'generation/direct_sparql/synthesis.py', 'generation/direct_sparql/synthesizer.py', 'generation/hitl_draft_fallback.py', 'generation/planning/guidance_resolver.py', 'generation/planning/planner.py', 'generation/sparql/compiler.py', 'generation/sparql/generator.py', 'generation/sparql/inspection.py', 'generation/validation/authority.py', 'generation/validation/validator.py', 'inference/agent_io.py', 'runtime/tracing/capture.py', 'semantic_ir/models.py', 'semantic_ir/semantics.py', 'shacl/target_specs.py', 'understanding/configured_terms.py', 'understanding/context/expansion.py', 'understanding/context/initial_retrieval.py', 'understanding/context/node.py', 'understanding/grounding/factory.py', 'understanding/grounding/node.py', 'understanding/grounding/registry_classification.py', 'understanding/grounding/supplementary_values.py', 'understanding/linking/factory.py', 'understanding/linking/node.py', 'understanding/requirement_decomposer.py', 'understanding/target_selection/factory.py', 'understanding/target_selection/node.py', 'workflows/full/system_state.py', 'workflows/full/workflow.py', 'workflows/state.py')
+
+# Exactly the phase modules covered by agent/HITL isolation guards.
+PHASE_COMPONENT_PATHS = ('composition/document_composer.py', 'composition/document_composition.py', 'composition/final_document_validator.py', 'composition/final_validation.py', 'composition/integrator.py', 'composition/review_agent.py', 'composition/review_records.py', 'composition/serialization.py', 'composition/serializer.py', 'generation/artifact_lineage.py', 'generation/core_generator.py', 'generation/corrector.py', 'generation/critic/agent.py', 'generation/critic/validation.py', 'generation/direct_sparql/synthesis.py', 'generation/direct_sparql/synthesizer.py', 'generation/hitl_draft_fallback.py', 'generation/planning/guidance_resolver.py', 'generation/planning/planner.py', 'generation/sparql/compiler.py', 'generation/sparql/generator.py', 'generation/sparql/inspection.py', 'generation/validation/authority.py', 'generation/validation/validator.py', 'inference/agent_io.py', 'semantic_ir/models.py', 'semantic_ir/semantics.py', 'shacl/target_specs.py', 'understanding/configured_terms.py', 'understanding/context/expansion.py', 'understanding/context/initial_retrieval.py', 'understanding/context/node.py', 'understanding/grounding/factory.py', 'understanding/grounding/node.py', 'understanding/grounding/registry_classification.py', 'understanding/grounding/supplementary_values.py', 'understanding/linking/factory.py', 'understanding/linking/node.py', 'understanding/requirement_decomposer.py', 'understanding/target_selection/factory.py', 'understanding/target_selection/node.py')
+
+def semantic_root_file(path, root):
+    """The strict root-module scope used by the linking-result consumer guard."""
+    return os.path.relpath(path, root).replace(os.sep, "/") in SEMANTIC_ROOT_PATHS
+
+SEMANTIC_ROOT_MODULES = ('text2shacl.ontology.retrieval.candidates', 'text2shacl.ontology.retrieval.combination', 'text2shacl.ontology.retrieval.hybrid', 'text2shacl.ontology.retrieval.rank_fusion', 'text2shacl.understanding.context.consultation', 'text2shacl.understanding.context.contracts', 'text2shacl.understanding.context.registry', 'text2shacl.understanding.context.retrieval', 'text2shacl.understanding.context.seed', 'text2shacl.understanding.context.service', 'text2shacl.understanding.grounding.grounder', 'text2shacl.understanding.grounding.grounding_input', 'text2shacl.understanding.linking.agent', 'text2shacl.understanding.linking.contracts', 'text2shacl.understanding.linking.decision', 'text2shacl.understanding.linking.mention_extractor', 'text2shacl.understanding.linking.result', 'text2shacl.understanding.linking.runner', 'text2shacl.understanding.linking.scope_links', 'text2shacl.understanding.ontology_contracts', 'text2shacl.understanding.target_selection.result', 'text2shacl.understanding.target_selection.runner', 'text2shacl.understanding.target_selection.selector')

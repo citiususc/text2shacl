@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?o .
+  {
+    SELECT $this (COUNT(DISTINCT ?o) AS ?cnt) WHERE {
+      $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?o .
+    } GROUP BY $this
+  }
+  FILTER(?cnt != 1)
+}

@@ -1,0 +1,15 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C4
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape a sh:NodeShape ;
+    sh:sparql shape:FormalOrganizationSparqlShape ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:FormalOrganizationSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . FILTER (STRLEN(?vat) > 14) }" .
+

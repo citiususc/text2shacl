@@ -1,0 +1,64 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5, Constraint_C6
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:NanomaterialShape a sh:NodeShape ;
+    rdfs:label "Nanomaterial" ;
+    rdfs:comment "A material of which a single unit is sized (in at least one dimension) between 1 and 100 nm" ;
+    sh:property shape:NanomaterialIdPropertyShape ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:NanomaterialIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NanomaterialShape2 a sh:NodeShape ;
+    rdfs:label "Nanomaterial" ;
+    rdfs:comment "A material of which a single unit is sized (in at least one dimension) between 1 and 100 nm" ;
+    sh:property shape:NanomaterialNamePropertyShape ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:NanomaterialNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:NanomaterialShape3 a sh:NodeShape ;
+    rdfs:label "Nanomaterial" ;
+    rdfs:comment "A material of which a single unit is sized (in at least one dimension) between 1 and 100 nm" ;
+    sh:sparql shape:NanomaterialRepeatUnitSparqlConstraint ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:NanomaterialRepeatUnitSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/has_repeat_unit> ?unit .
+} GROUP BY $this HAVING (COUNT(DISTINCT ?unit) > 1)""" .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionClassified_byPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionClassified_byPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+

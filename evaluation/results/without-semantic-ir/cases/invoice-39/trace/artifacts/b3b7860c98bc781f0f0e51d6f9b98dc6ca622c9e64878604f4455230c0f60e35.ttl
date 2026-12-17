@@ -1,0 +1,16 @@
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-32d8f5555a48-C1 a sh:NodeShape ;
+    sh:sparql shape:req-32d8f5555a48-C1-sparql ;
+    sh:targetClass org:FormalOrganization .
+
+shape:req-32d8f5555a48-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?pc) AS ?pcCount) WHERE {
+  $this a <https://purl.org/edifact/ontology#InvoiceeRole> .
+  OPTIONAL { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc . }
+}
+GROUP BY $this
+HAVING (COUNT(?pc) != 1)""" .
+

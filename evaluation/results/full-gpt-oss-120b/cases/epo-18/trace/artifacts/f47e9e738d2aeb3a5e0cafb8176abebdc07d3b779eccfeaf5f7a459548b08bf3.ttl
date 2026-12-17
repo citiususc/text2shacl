@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?hub) AS ?cnt) WHERE {
+      ?hub <http://data.europa.eu/a4g/ontology#specifiesBuyer> $this .
+    } GROUP BY $this
+    HAVING ( ?cnt > 1 )
+  }
+}

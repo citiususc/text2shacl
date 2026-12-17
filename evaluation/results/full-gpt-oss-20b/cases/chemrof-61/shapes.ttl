@@ -1,0 +1,130 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C8, Constraint_C11, Constraint_C15, Constraint_C17
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Review
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SupramolecularPolymerShape a sh:NodeShape ;
+    rdfs:label "SupramolecularPolymer" ;
+    rdfs:comment "polymeric arrays of monomeric units that are connected by reversible and highly directional secondary interactions–that is, non-covalent bonds" ;
+    sh:property shape:SupramolecularPolymerChemicalFormulaMaxCountPropertyShape,
+        shape:SupramolecularPolymerChemicalFormulaPatternPropertyShape,
+        shape:SupramolecularPolymerEmpiricalFormulaPropertyShape,
+        shape:SupramolecularPolymerHasRepeatUnitClassPropertyShape,
+        shape:SupramolecularPolymerHasRepeatUnitMaxCountPropertyShape,
+        shape:SupramolecularPolymerIUPACNamePropertyShape,
+        shape:SupramolecularPolymerIdPropertyShape,
+        shape:SupramolecularPolymerInchiStringPropertyShape,
+        shape:SupramolecularPolymerNamePropertyShape,
+        shape:SupramolecularPolymerPolymerOfClassPropertyShape,
+        shape:SupramolecularPolymerPolymerOfMaxCountPropertyShape,
+        shape:SupramolecularPolymerTypePropertyShape ;
+    sh:targetClass chemrof:SupramolecularPolymer .
+
+shape:SupramolecularPolymerChemicalFormulaMaxCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "chemical_formula" ;
+    sh:path chemrof:chemical_formula .
+
+shape:SupramolecularPolymerChemicalFormulaPatternPropertyShape a sh:PropertyShape ;
+    sh:name "chemical_formula" ;
+    sh:path chemrof:chemical_formula ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:SupramolecularPolymerEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:SupramolecularPolymerHasRepeatUnitClassPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalEntity ;
+    sh:name "has_repeat_unit" ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:SupramolecularPolymerHasRepeatUnitMaxCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_repeat_unit" ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:SupramolecularPolymerIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:SupramolecularPolymerIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:SupramolecularPolymerInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:SupramolecularPolymerNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:SupramolecularPolymerPolymerOfClassPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:Macromolecule ;
+    sh:name "polymer_of" ;
+    sh:path chemrof:polymer_of .
+
+shape:SupramolecularPolymerPolymerOfMaxCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "polymer_of" ;
+    sh:path chemrof:polymer_of .
+
+shape:SupramolecularPolymerTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonomolecularPolymerShape a sh:NodeShape ;
+    rdfs:label "MonomolecularPolymer" ;
+    rdfs:comment "A macromolecule composed of repeating subunits. Examples: cellulose" ;
+    sh:property shape:MonomolecularPolymerChemicalPropertyPropertyShape ;
+    sh:targetClass chemrof:MonomolecularPolymer .
+
+shape:MonomolecularPolymerChemicalPropertyPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "chemical_property" ;
+    sh:path chemrof:chemical_property .
+
+
+# Draft
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SupramolecularPolymerDraftShape a sh:NodeShape ;
+    rdfs:label "SupramolecularPolymer" ;
+    rdfs:comment "polymeric arrays of monomeric units that are connected by reversible and highly directional secondary interactions–that is, non-covalent bonds" ;
+    sh:sparql shape:SupramolecularPolymerDraftSparqlConstraint ;
+    sh:targetClass chemrof:SupramolecularPolymer .
+
+shape:SupramolecularPolymerDraftSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?o) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/owl_subclass_of> ?o . } GROUP BY $this HAVING (?cnt > 1) } }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MonomolecularPolymerDraftShape a sh:NodeShape ;
+    rdfs:label "MonomolecularPolymer" ;
+    rdfs:comment "A macromolecule composed of repeating subunits. Examples: cellulose" ;
+    sh:sparql shape:MonomolecularPolymerDraftSparqlConstraint ;
+    sh:targetClass chemrof:MonomolecularPolymer .
+
+shape:MonomolecularPolymerDraftSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/empirical_formula> ?value . $this <https://w3id.org/chemrof/empirical_formula> ?value2 . FILTER(?value != ?value2) }" .
+

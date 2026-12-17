@@ -1,0 +1,66 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubatomicParticleShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticle" ;
+    rdfs:comment "A chemical entity below the granularity of an atom." ;
+    sh:property shape:SubatomicParticleIdPropertyShape,
+        shape:SubatomicParticleNamePropertyShape ;
+    sh:targetClass chemrof:SubatomicParticle .
+
+shape:SubatomicParticleIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:SubatomicParticleNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubatomicParticleShape2 a sh:NodeShape ;
+    rdfs:label "SubatomicParticle" ;
+    rdfs:comment "A chemical entity below the granularity of an atom." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:SubatomicParticleIdPropertyShape2,
+        shape:SubatomicParticleNamePropertyShape2 ;
+    sh:targetClass chemrof:SubatomicParticle .
+
+shape:SubatomicParticleIdPropertyShape2 a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:SubatomicParticleNamePropertyShape2 a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:GeneralizedMolecularStructureClassShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:property shape:GeneralizedMolecularStructureClassClassifiedByPropertyShape ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:GeneralizedMolecularStructureClassClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ClassificationLevelEnum ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+

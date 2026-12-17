@@ -1,0 +1,32 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epo-shape: <http://data.europa.eu/a4g/data-shape#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:reference:62e38970bd44ec1d> a sh:NodeShape ;
+    rdfs:label "Contract Information" ;
+    rdfs:comment "Information about the Contract." ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:property <urn:text2shacl:ler:reference:99aa8918367872d0>,
+        <urn:text2shacl:ler:reference:b90ca5d85d6c88b9> ;
+    sh:targetClass epo:ContractInformation .
+
+<urn:text2shacl:ler:reference:99aa8918367872d0> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:class epo:OrderLine ;
+    sh:description "Information that is particular to one or multiple Order Lines." ;
+    sh:name "Is specific to order line" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:isSpecificToOrderLine .
+
+<urn:text2shacl:ler:reference:b90ca5d85d6c88b9> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:class epo:Contract ;
+    sh:description "Relates to Contractor." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Concerns contract" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:concernsContract .
+

@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasDPSScope> ?v1 .
+    $this <http://data.europa.eu/a4g/ontology#hasDPSScope> ?v2 .
+    FILTER(?v1 != ?v2)
+  } UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasEstimatedDuration> ?ed .
+    $this <http://data.europa.eu/a4g/ontology#hasUnknownDuration> ?ud .
+  }
+}

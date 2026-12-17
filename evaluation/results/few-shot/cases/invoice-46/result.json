@@ -1,0 +1,687 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#DeliveryPartyRole",
+          "mention_id": "C3.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: is categorized as a Delivery Party Role"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: is categorized as a Delivery Party Role"
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#DeliveryPartyRole",
+          "mention_id": "C2.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is categorized as a Delivery Party Role, it must include exactly one formal name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is categorized as a Delivery Party Role, the formal name must be provided as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the condition text names X2, which it does not list: every term the condition needs is an authorized term listed in mentioned_properties or mentioned_entities, and a term that is not authorized cannot be used",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is categorized as a Delivery Party Role, the formal name is limited to a maximum length of 35 characters."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-46",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:efb437d4cec6980059be8f2e"
+      ],
+      "comment": "The SHACL fragment defines a shape for FormalOrganization but does not contain any term for the “Delivery Party Role” mentioned in the requirement, leaving that mapping unsettled. Please confirm which class or role should represent “Delivery Party Role” and adjust the shape accordingly.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:efb437d4cec6980059be8f2e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:efb437d4cec6980059be8f2e",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:OrgFormalOrganizationShape",
+          "text": "shape:OrgFormalOrganizationShape a sh:NodeShape ;\n    sh:sparql shape:OrgFormalOrganizationShapeSparql ;\n    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "1080b80dd430bc1bf35e3673b006e3693bf4640638bf4ebbd63c6dada253a60f",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "1080b80dd430bc1bf35e3673b006e3693bf4640638bf4ebbd63c6dada253a60f"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:1fe29d8dd7b37e54aede7c1e"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft; Text2SHACL could not derive a definitive SHACL and assumed this pattern to enforce exactly one formal name. Please verify it correctly captures the requirement that a Delivery Party Role must have exactly one formal name.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:1fe29d8dd7b37e54aede7c1e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:1fe29d8dd7b37e54aede7c1e",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:OrgFormalOrganizationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#formalName> ?fn . }\n  }\n  UNION\n  {\n    $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n    $this <https://purl.org/p2p-o/organization#formalName> ?fn1 .\n    $this <https://purl.org/p2p-o/organization#formalName> ?fn2 .\n    FILTER(?fn1 != ?fn2)\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "1080b80dd430bc1bf35e3673b006e3693bf4640638bf4ebbd63c6dada253a60f",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "1080b80dd430bc1bf35e3673b006e3693bf4640638bf4ebbd63c6dada253a60f"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:db73336446a1adf6653b887e"
+      ],
+      "comment": "The provided shape fragment shows only a generic formal organization shape with an OR clause and no constraint that a Delivery Party Role must have a formal name. Please confirm whether the missing term and its required formal name constraint should be added.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:db73336446a1adf6653b887e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:db73336446a1adf6653b887e",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape a sh:NodeShape ;\n    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "1194543c53e06069ae1663193d1fd999538806292859d8c4da6344c70595f8d6",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "1194543c53e06069ae1663193d1fd999538806292859d8c4da6344c70595f8d6"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:6e1625c9908ccdaa2e74e185"
+      ],
+      "comment": "The provided SPARQL fragment is a best‑effort draft generated when no approved artifact was found; please verify that it correctly enforces the rule that a Delivery Party Role’s formal name must not exceed 35 characters.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:6e1625c9908ccdaa2e74e185"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:6e1625c9908ccdaa2e74e185",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  $this <https://purl.org/p2p-o/organization#formalName> ?name .\n  FILTER (STRLEN(?name) > 35)\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "2bc8f355fea1a274e0394f504344c77ba36787b1455ea2c8915eb07da146418f",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "2bc8f355fea1a274e0394f504344c77ba36787b1455ea2c8915eb07da146418f"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:875126537d7dc7d0b1b78e32"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#DeliveryPartyRole> (\"DeliveryPartyRole\") was selected for \"Delivery Party Role\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:875126537d7dc7d0b1b78e32"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:875126537d7dc7d0b1b78e32",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2Sparql",
+          "text": "?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "2bc8f355fea1a274e0394f504344c77ba36787b1455ea2c8915eb07da146418f",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "2bc8f355fea1a274e0394f504344c77ba36787b1455ea2c8915eb07da146418f"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:efb437d4cec6980059be8f2e",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-46731dca6566-C1 a sh:NodeShape ;\n    sh:sparql shape:req-46731dca6566-C1-sparql ;\n    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-46731dca6566-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The SHACL fragment defines a shape for FormalOrganization but does not contain any term for the “Delivery Party Role” mentioned in the requirement, leaving that mapping unsettled. Please confirm which class or role should represent “Delivery Party Role” and adjust the shape accordingly.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "1080b80dd430bc1bf35e3673b006e3693bf4640638bf4ebbd63c6dada253a60f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:1fe29d8dd7b37e54aede7c1e",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#formalName> ?fn . }\n  }\n  UNION\n  {\n    $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n    $this <https://purl.org/p2p-o/organization#formalName> ?fn1 .\n    $this <https://purl.org/p2p-o/organization#formalName> ?fn2 .\n    FILTER(?fn1 != ?fn2)\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-46731dca6566-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft; Text2SHACL could not derive a definitive SHACL and assumed this pattern to enforce exactly one formal name. Please verify it correctly captures the requirement that a Delivery Party Role must have exactly one formal name.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "1080b80dd430bc1bf35e3673b006e3693bf4640638bf4ebbd63c6dada253a60f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:db73336446a1adf6653b887e",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-46731dca6566-C2 a sh:NodeShape ;\n    sh:or shape:req-46731dca6566-C2-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-46731dca6566-C2-or-0 rdf:first shape:req-46731dca6566-C2-o0 ;\n    rdf:rest shape:req-46731dca6566-C2-or-1 .\nshape:req-46731dca6566-C2-or-1 rdf:first shape:req-46731dca6566-C2-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-46731dca6566-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The provided shape fragment shows only a generic formal organization shape with an OR clause and no constraint that a Delivery Party Role must have a formal name. Please confirm whether the missing term and its required formal name constraint should be added.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "01f0f0c786ee5a51287e78883de0bde7895beed864a133161ab16154138b4267",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "1194543c53e06069ae1663193d1fd999538806292859d8c4da6344c70595f8d6",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:6e1625c9908ccdaa2e74e185",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  $this <https://purl.org/p2p-o/organization#formalName> ?name .\n  FILTER (STRLEN(?name) > 35)\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-46731dca6566-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The provided SPARQL fragment is a best‑effort draft generated when no approved artifact was found; please verify that it correctly enforces the rule that a Delivery Party Role’s formal name must not exceed 35 characters.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "2bc8f355fea1a274e0394f504344c77ba36787b1455ea2c8915eb07da146418f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:875126537d7dc7d0b1b78e32",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "query_line": "?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-46731dca6566-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#DeliveryPartyRole"
+          },
+          "token": {
+            "end": 212,
+            "line": 3,
+            "occurrence": 1,
+            "start": 159,
+            "text": "<https://purl.org/edifact/ontology#DeliveryPartyRole>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#DeliveryPartyRole> (\"DeliveryPartyRole\") was selected for \"Delivery Party Role\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "d6eb816e333aeafe206d4f44be6b5af8f3f7927efe3cc035faa92817c4888e38",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "2bc8f355fea1a274e0394f504344c77ba36787b1455ea2c8915eb07da146418f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M2",
+          "text": "Delivery Party Role"
+        },
+        "role": "class",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#DeliveryPartyRole",
+          "label": "DeliveryPartyRole"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C3:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:3",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#DeliveryPartyRole",
+        "class",
+        "C3.M2"
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-46",
+  "scope": "single",
+  "shape": {
+    "bytes": 3214,
+    "path": "shapes.ttl",
+    "sha256": "f5d15141c2e49d445f4cf523ec91215011f346cd89543503143c90855679ae78"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,55 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C5, Constraint_C6
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ClassificationLevelEnumClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:TypePropertyShape ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+shape:TypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:MonomericPolymericGroupingClassShapeReady a sh:NodeShape ;
+    rdfs:label "MonomericPolymericGroupingClass" ;
+    sh:property shape:NamePropertyShape,
+        shape:UnitPropertyShape ;
+    sh:targetClass chemrof:MonomericPolymericGroupingClass .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:UnitPropertyShape a sh:PropertyShape ;
+    sh:description "The unit of concentration." ;
+    sh:maxCount 1 ;
+    sh:name "unit" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:unit .
+
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:MonomericPolymericGroupingClassShapeReview a sh:NodeShape ;
+    rdfs:label "MonomericPolymericGroupingClass" ;
+    sh:property shape:SubtypeOfPropertyShape ;
+    sh:targetClass chemrof:MonomericPolymericGroupingClass .
+
+shape:SubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:in ( chemrof:subtype_of ) ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+

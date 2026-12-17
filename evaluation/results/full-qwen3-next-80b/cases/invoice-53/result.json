@@ -1,0 +1,326 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#hasProductIdentification",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"International Article Number\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining an Item record, strict identification rules apply to ensure that critical system segments are not missing, specifically the LIN segment for the EAN article number or the PIA segment for the supplier's article number."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression.OR[1] step 1: X25 is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_literals_accounted: this reply has several problems; fix them all in one reply:\n- unaccounted query literals: de, en, es, fr\n- IRIs outside allowed_iris: https://purl.org/edifact/ontology#hasAdditionalProductIdentification, https://purl.org/edifact/ontology#hasProductIdentification\n- do not r…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining an Item record, the item must provide at least one of two acceptable text-based identifiers."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The item must either include a product identification explicitly set to the exact value of International Article Number, or alternatively, it must specify a supplier item number."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.OR[2] step 1: R3 is usable only in a CLOSED shape's declared_properties",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Failing to provide at least one of these two identification methods will result in an invalid item record."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-53",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"PIA segment\".",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C1",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:e3b431215e6cf538ccab5128"
+      ],
+      "comment": "The shape does not enforce \"International Article Number\", linked to <https://purl.org/edifact/ontology#internationalArticleNumber> (\"internationalArticleNumber\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e3b431215e6cf538ccab5128"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:e3b431215e6cf538ccab5128",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C3",
+          "text": "shape:req-75af27a4cd58-C3 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C3-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C3-or-0 rdf:first shape:req-75af27a4cd58-C3-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C3-or-1 .\nshape:req-75af27a4cd58-C3-or-1 rdf:first shape:req-75af27a4cd58-C3-o1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "cc08b3cd19aabd67304cb4bbf2c1a5d0cc07682d8d0026afd7f4487ca6d70fa3",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "cc08b3cd19aabd67304cb4bbf2c1a5d0cc07682d8d0026afd7f4487ca6d70fa3"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"PIA segment\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "939b76f6644208b653363f64c8e2fba0b3ed0b78b0385091d1eb7ac34d521077",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M4",
+          "text": "PIA segment"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C1:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C1:MISSING_TERM:C1.M4",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C1.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e3b431215e6cf538ccab5128",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-75af27a4cd58-C3 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C3-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C3-or-0 rdf:first shape:req-75af27a4cd58-C3-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C3-or-1 .\nshape:req-75af27a4cd58-C3-or-1 rdf:first shape:req-75af27a4cd58-C3-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "The shape does not enforce \"International Article Number\", linked to <https://purl.org/edifact/ontology#internationalArticleNumber> (\"internationalArticleNumber\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "36a5c5088bf7fb0115e289494b988e6056547e1e4ec1437a3f6448c8c73249f5",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "cc08b3cd19aabd67304cb4bbf2c1a5d0cc07682d8d0026afd7f4487ca6d70fa3",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://purl.org/edifact/ontology#internationalArticleNumber",
+          "label": "internationalArticleNumber"
+        },
+        "mention": {
+          "mention_id": "C3.M2",
+          "text": "International Article Number"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M2"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--invoice-53",
+  "scope": "single",
+  "shape": {
+    "bytes": 1722,
+    "path": "shapes.ttl",
+    "sha256": "c969421efb56ab08937ded3e5273a2b76d86444e9acddba2312879fbd0a44676"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

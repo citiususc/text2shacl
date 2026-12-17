@@ -1,0 +1,27 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:29ca325267e3a0ef> a sh:NodeShape ;
+    rdfs:label "Goods Item"@en ;
+    rdfs:comment "An Item including its initial packaging during transportation. Additional information: For example, the Item being bought is the computer. The weight of the computer is X. The weight of the Goods Item is the weight of the computer plus the weight of the initial packaging. During transportation you have for example trace ID which is applied to the GoodsItem, rather than on the Item itself. The declared statistical value can only apply once you have a GoodsItem."@en ;
+    sh:property <urn:text2shacl:ler:candidate:ba9101e0e53384e4>,
+        <urn:text2shacl:ler:candidate:d765b1825b5fc0ea> ;
+    sh:targetClass epo:GoodsItem .
+
+<urn:text2shacl:ler:candidate:ba9101e0e53384e4> a sh:PropertyShape ;
+    sh:description "The identifier used for tracking the Goods Item. Additional information: An example is the EPC number used in RFID."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Trace ID"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasTraceID .
+
+<urn:text2shacl:ler:candidate:d765b1825b5fc0ea> a sh:PropertyShape ;
+    sh:description "Reference to a Despatch Line."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "refers To Despatch Line"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:refersToDespatchLine .
+

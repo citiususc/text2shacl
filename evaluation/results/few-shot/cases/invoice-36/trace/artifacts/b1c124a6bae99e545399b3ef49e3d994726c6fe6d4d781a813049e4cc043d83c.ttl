@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  { $this a <https://purl.org/edifact/ontology#InvoiceeRole> . }
+  UNION
+  { $this a <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> . }
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#formalName> ?fn . }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?fn) != 1)

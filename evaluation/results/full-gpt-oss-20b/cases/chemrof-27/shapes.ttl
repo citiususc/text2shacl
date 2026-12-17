@@ -1,0 +1,21 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EntityWithIsotopeSpecifiedShape a sh:NodeShape ;
+    rdfs:label "EntityWithIsotopeSpecified" ;
+    rdfs:comment "A mixin for an entity where the charge is explicitly specified (corresponding to the /q layer in InChI)" ;
+    sh:property shape:inchi_isotopic_layerPropertyShape ;
+    sh:targetClass chemrof:EntityWithIsotopeSpecified .
+
+shape:inchi_isotopic_layerPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_isotopic_layer" ;
+    sh:path chemrof:inchi_isotopic_layer .
+

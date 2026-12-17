@@ -1,0 +1,40 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChargedShape a sh:NodeShape ;
+    rdfs:label "Charged" ;
+    rdfs:comment "Applies to entities that are charged, either positive or negative" ;
+    sh:property shape:elemental_chargePropertyShape ;
+    sh:targetClass chemrof:Charged .
+
+shape:elemental_chargePropertyShape a sh:PropertyShape ;
+    sh:description "number of protons minus number of electrons" ;
+    sh:maxCount 1 ;
+    sh:name "elemental_charge" ;
+    sh:path chemrof:elemental_charge .
+
+
+shape:CationStateShape a sh:NodeShape ;
+    rdfs:label "CationState" ;
+    rdfs:comment "This mixin is applied on an entity (atom or molecule) that is positively charged" ;
+    sh:or ( shape:CationStateNotPositiveShape shape:CationStateElementalChargeIsIntegerShape ) ;
+    sh:targetClass chemrof:CationState .
+
+shape:CationStateElementalChargeIsIntegerShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:path chemrof:elemental_charge .
+
+shape:CationStateHasElementalChargeShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:elemental_charge .
+
+shape:CationStateNotPositiveShape a sh:NodeShape ;
+    sh:not shape:CationStateHasElementalChargeShape .
+

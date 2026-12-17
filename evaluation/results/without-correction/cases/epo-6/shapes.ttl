@@ -1,0 +1,102 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:EnvironmentalEmissionInformationShape a sh:NodeShape ;
+    rdfs:label "Environmental Emission Information"@en ;
+    rdfs:comment "Information about the emissions related to a product, work or service that are released into the environment."@en ;
+    sh:property shape:hasEnvironmentalEmissionCodeLinkedToPropertyShape,
+        shape:hasEnvironmentalEmissionCodePropertyShape,
+        shape:hasPartPropertyShape,
+        shape:linkedToPropertyShape ;
+    sh:targetClass epo:EnvironmentalEmissionInformation .
+
+shape:hasEnvironmentalEmissionCodeLinkedToPropertyShape a sh:PropertyShape ;
+    sh:hasValue dcterms:Standard ;
+    sh:path ( epo:hasEnvironmentalEmissionCode org:linkedTo ) .
+
+shape:hasEnvironmentalEmissionCodePropertyShape a sh:PropertyShape ;
+    sh:class adms:Identifier ;
+    sh:description "Relation indicating the Environmental Emission Code."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Environmental Emission Code"@en ;
+    sh:path epo:hasEnvironmentalEmissionCode .
+
+shape:hasPartPropertyShape a sh:PropertyShape ;
+    sh:class epo:AbstractItem ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Has Part"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:hasPart .
+
+shape:linkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:node shape:linkedToPropertyShapeNode ;
+    sh:path org:linkedTo .
+
+shape:linkedToPropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:linkedToPropertyShapeNodeAnd1 shape:linkedToPropertyShapeNodeAnd2 ) .
+
+shape:linkedToPropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class epo:Quantity .
+
+shape:linkedToPropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+
+shape:EnvironmentalEmissionInformationShape2 a sh:NodeShape ;
+    rdfs:label "Environmental Emission Information"@en ;
+    rdfs:comment "Information about the emissions related to a product, work or service that are released into the environment."@en ;
+    sh:property shape:linkedToPropertyShape2 ;
+    sh:targetClass epo:EnvironmentalEmissionInformation .
+
+shape:linkedToPropertyShape2 a sh:PropertyShape ;
+    sh:class epo:TransportMeans ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+shape:MethodOfAccrualShape a sh:NodeShape ;
+    rdfs:label "Method of Accrual"@en ;
+    rdfs:comment "A method by which resources are added to a collection."@en ;
+    sh:or ( shape:MethodOfAccrualShapeOr1 shape:MethodOfAccrualShapeOr2 ) ;
+    sh:targetClass dcterms:MethodOfAccrual .
+
+shape:MethodOfAccrualShapeOr1 a sh:NodeShape ;
+    sh:not shape:MethodOfAccrualShapeOr1Not .
+
+shape:MethodOfAccrualShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:format .
+
+shape:MethodOfAccrualShapeOr2 a sh:PropertyShape ;
+    sh:node shape:MethodOfAccrualShapeOr2Node ;
+    sh:path dcterms:format .
+
+shape:MethodOfAccrualShapeOr2Node a sh:NodeShape ;
+    sh:or ( shape:MethodOfAccrualShapeOr2NodeOr1 shape:MethodOfAccrualShapeOr2NodeOr2 ) .
+
+shape:MethodOfAccrualShapeOr2NodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:MethodOfAccrualShapeOr2NodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+

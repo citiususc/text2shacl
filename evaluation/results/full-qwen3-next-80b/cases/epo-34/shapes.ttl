@@ -1,0 +1,33 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateHasCertificationNumberPropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateHasCertificationNumberPropertyShape a sh:PropertyShape ;
+    sh:description "The unique identifier of the certificate. (epo:Certificate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Certification Number"@en ;
+    sh:path epo:hasCertificationNumber .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CertificateShape2 a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:sparql shape:CertificateShape2SparqlConstraint ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateShape2SparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/ns/org#linkedTo> ?certifier . FILTER NOT EXISTS { $this <http://www.w3.org/ns/org#linkedTo> ?otherCertifier . FILTER (?certifier != ?otherCertifier) } }" .
+

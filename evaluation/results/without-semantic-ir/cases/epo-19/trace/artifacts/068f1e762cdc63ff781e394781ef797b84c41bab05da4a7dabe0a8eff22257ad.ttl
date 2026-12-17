@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-41acfb6a3341-C3 a sh:NodeShape ;
+    sh:sparql shape:req-41acfb6a3341-C3-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#OrderResponseInformation> .
+
+shape:req-41acfb6a3341-C3-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  FILTER NOT EXISTS {
+    $this ?p ?orl .
+    ?orl a <http://data.europa.eu/a4g/ontology#OrderResponseLine> .
+  }
+}""" .
+

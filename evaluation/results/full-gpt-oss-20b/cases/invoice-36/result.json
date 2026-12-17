@@ -1,0 +1,83 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply stops before its JSON is complete (Expecting ',' delimiter: line 1 column 701 (char 700)): it was most likely cut off at the output length limit. Reply again with a shorter JSON object: only the required fields, no optional ones, compact values; one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is categorized specifically as an invoice recipient, it must include exactly one formal name to ensure the required data element for the invoice recipient segment is properly specified and not missing."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This formal name must be provided as a standard text string and is strictly limited to a maximum length of thirty-five characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "malformed_json: the reply was cut off at the output length limit (finish_reason: length) before its JSON was complete. Reply again with a shorter JSON object: only the required fields, no optional ones, compact values",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization does not act in the capacity of an invoice recipient, it is exempt from this specific formal name requirement."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-36",
+  "review_reasons": [],
+  "review_required": true,
+  "run_id": "full-gpt-oss-20b--invoice-36",
+  "scope": "single",
+  "shape": {
+    "bytes": 1039,
+    "path": "shapes.ttl",
+    "sha256": "8dac85ea1e330bee28064b592aff64dadbf4cedee2550f96fa6672e920ce5743"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

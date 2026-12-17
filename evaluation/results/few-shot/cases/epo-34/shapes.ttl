@@ -1,0 +1,74 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateHasCertificationNumberPropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateHasCertificationNumberPropertyShape a sh:PropertyShape ;
+    sh:description "The unique identifier of the certificate. (epo:Certificate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Certification Number"@en ;
+    sh:node shape:CertificateHasCertificationNumberPropertyShapeNode ;
+    sh:path epo:hasCertificationNumber .
+
+shape:CertificateHasCertificationNumberPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:CertificateHasCertificationNumberPropertyShapeNodeOr1 shape:CertificateHasCertificationNumberPropertyShapeNodeOr2 ) .
+
+shape:CertificateHasCertificationNumberPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:CertificateHasCertificationNumberPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CertificateShape2 a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateHasPartPropertyShape,
+        shape:CertificateIssuedByCertifierPropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateHasPartPropertyShape a sh:PropertyShape ;
+    sh:class epo:CertificationLabel ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Has Part"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:hasPart .
+
+shape:CertificateIssuedByCertifierPropertyShape a sh:PropertyShape ;
+    sh:class epo:Certifier ;
+    sh:description "Relation indicating the Certifier responsible for providing the ItemCertificate. Additional Information: Certifier is a role played by an organisation."@en ;
+    sh:maxCount 1 ;
+    sh:name "issued By Certifier"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:issuedByCertifier .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CertificateShape3 a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:sparql shape:CertificateShape3Sparql ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateShape3Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/ns/org#linkedTo> ?cert1 .
+  ?cert1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Certifier> .
+  $this <http://www.w3.org/ns/org#linkedTo> ?cert2 .
+  ?cert2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Certifier> .
+  FILTER(?cert1 != ?cert2)
+}""" .
+

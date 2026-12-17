@@ -1,0 +1,33 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:6c3e9fefe0638f32> a sh:NodeShape ;
+    rdfs:label "Auxiliary Party"@en ;
+    rdfs:comment "Role of an Agent who may be mentioned in the information exchanged during the Procurement Process but who does not play an active part in it."@en ;
+    sh:or ( <urn:text2shacl:ler:candidate:eeca5b1d76721628> <urn:text2shacl:ler:candidate:0c591c5596194134> ) ;
+    sh:targetClass epo:AuxiliaryParty .
+
+<urn:text2shacl:ler:candidate:0515bca8ae34d2d6> a sh:PropertyShape ;
+    sh:class epo:Documentation ;
+    sh:path ( epo:providesDocumentation org:linkedTo ) .
+
+<urn:text2shacl:ler:candidate:0c591c5596194134> a sh:NodeShape ;
+    sh:property <urn:text2shacl:ler:candidate:0515bca8ae34d2d6>,
+        <urn:text2shacl:ler:candidate:811f921878073adf> .
+
+<urn:text2shacl:ler:candidate:6b3bd932fd699e27> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:providesDocumentation .
+
+<urn:text2shacl:ler:candidate:811f921878073adf> a sh:PropertyShape ;
+    sh:class adms:Identifier ;
+    sh:path epo:providesDocumentation .
+
+<urn:text2shacl:ler:candidate:eeca5b1d76721628> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:6b3bd932fd699e27> .
+

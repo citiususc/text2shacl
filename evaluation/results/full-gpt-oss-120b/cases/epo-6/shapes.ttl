@@ -1,0 +1,150 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:EnvironmentalEmissionInformationShape a sh:NodeShape ;
+    rdfs:label "Environmental Emission Information"@en ;
+    rdfs:comment "Information about the emissions related to a product, work or service that are released into the environment."@en ;
+    sh:property shape:EnvironmentalEmissionInformationConcernsTransportMeansNodeShape,
+        shape:EnvironmentalEmissionInformationConcernsTransportMeansShape,
+        shape:EnvironmentalEmissionInformationHasCalculationMethodShape,
+        shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeNodeShape,
+        shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeShape,
+        shape:EnvironmentalEmissionInformationLinkedToNodeShape,
+        shape:EnvironmentalEmissionInformationLinkedToShape ;
+    sh:targetClass epo:EnvironmentalEmissionInformation .
+
+shape:EnvironmentalEmissionInformationConcernsTransportMeansNodeShape a sh:PropertyShape ;
+    sh:description "Relates to Transport Means."@en ;
+    sh:name "concerns Transport Means"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:concernsTransportMeans .
+
+shape:EnvironmentalEmissionInformationConcernsTransportMeansShape a sh:PropertyShape ;
+    sh:description "Relates to Transport Means."@en ;
+    sh:maxCount 1 ;
+    sh:name "concerns Transport Means"@en ;
+    sh:path epo:concernsTransportMeans .
+
+shape:EnvironmentalEmissionInformationHasCalculationMethodShape a sh:PropertyShape ;
+    sh:description "Formula for obtaining values. Additional Information: The possible values are monetary values, ranking scores, criterion weighting. (epo-cat:EnvironmentalEmissionInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Calculation Method"@en ;
+    sh:path epo:hasCalculationMethod .
+
+shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeNodeShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Environmental Emission Code."@en ;
+    sh:name "has Environmental Emission Code"@en ;
+    sh:node shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeNodeShapeNode ;
+    sh:path epo:hasEnvironmentalEmissionCode .
+
+shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeNodeShapeNode a sh:NodeShape ;
+    sh:and ( shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeNodeShapeNodeAnd1 shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeNodeShapeNodeAnd2 ) .
+
+shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeNodeShapeNodeAnd1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeNodeShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:EnvironmentalEmissionInformationHasEnvironmentalEmissionCodeShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Environmental Emission Code."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Environmental Emission Code"@en ;
+    sh:path epo:hasEnvironmentalEmissionCode .
+
+shape:EnvironmentalEmissionInformationLinkedToNodeShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:node shape:EnvironmentalEmissionInformationLinkedToNodeShapeNode ;
+    sh:path org:linkedTo .
+
+shape:EnvironmentalEmissionInformationLinkedToNodeShapeNode a sh:NodeShape ;
+    sh:and ( shape:EnvironmentalEmissionInformationLinkedToNodeShapeNodeAnd1 shape:EnvironmentalEmissionInformationLinkedToNodeShapeNodeAnd2 ) .
+
+shape:EnvironmentalEmissionInformationLinkedToNodeShapeNodeAnd1 a sh:NodeShape ;
+    sh:class epo:Quantity .
+
+shape:EnvironmentalEmissionInformationLinkedToNodeShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:EnvironmentalEmissionInformationLinkedToShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:EnvironmentalEmissionInformationShape2 a sh:NodeShape ;
+    rdfs:label "Environmental Emission Information"@en ;
+    rdfs:comment "Information about the emissions related to a product, work or service that are released into the environment."@en ;
+    sh:sparql shape:EnvironmentalEmissionInformationShape2Sparql ;
+    sh:targetClass epo:EnvironmentalEmissionInformation .
+
+shape:EnvironmentalEmissionInformationShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?item) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#isRelatedToItem> ?item .
+      ?item <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type .
+      FILTER(?type IN (
+        <http://data.europa.eu/a4g/ontology#Item>,
+        <http://data.europa.eu/a4g/ontology#ItemRequirement>,
+        <http://data.europa.eu/a4g/ontology#Deliverable>
+      ))
+    } GROUP BY $this
+    HAVING(?cnt > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#isRelatedToItem> ?item .
+    FILTER NOT EXISTS {
+      ?item <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type .
+      FILTER(?type IN (
+        <http://data.europa.eu/a4g/ontology#Item>,
+        <http://data.europa.eu/a4g/ontology#ItemRequirement>,
+        <http://data.europa.eu/a4g/ontology#Deliverable>
+      ))
+    }
+  }
+}""" .
+
+
+shape:MethodOfAccrualShape a sh:NodeShape ;
+    rdfs:label "Method of Accrual"@en ;
+    rdfs:comment "A method by which resources are added to a collection."@en ;
+    sh:or ( shape:MethodOfAccrualShapeOr1 shape:MethodOfAccrualShapeOr2 ) ;
+    sh:targetClass dcterms:MethodOfAccrual .
+
+shape:MethodOfAccrualShapeOr1 a sh:NodeShape ;
+    sh:not shape:MethodOfAccrualShapeOr1Not .
+
+shape:MethodOfAccrualShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:format .
+
+shape:MethodOfAccrualShapeOr2 a sh:PropertyShape ;
+    sh:node shape:MethodOfAccrualShapeOr2Node ;
+    sh:path dcterms:format .
+
+shape:MethodOfAccrualShapeOr2Node a sh:NodeShape ;
+    sh:or ( shape:MethodOfAccrualShapeOr2NodeOr1 shape:MethodOfAccrualShapeOr2NodeOr2 ) .
+
+shape:MethodOfAccrualShapeOr2NodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:MethodOfAccrualShapeOr2NodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+

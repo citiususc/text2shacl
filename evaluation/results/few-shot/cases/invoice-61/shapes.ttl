@@ -1,0 +1,29 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SupplierRoleShape a sh:NodeShape ;
+    rdfs:label "SupplierRole"@en ;
+    rdfs:comment "The role of the party which manufactures or otherwise has possession of goods, and consigns or makes them available in trade." ;
+    sh:property shape:SupplierRoleDatePropertyShape,
+        shape:SupplierRoleOrderDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#SupplierRole> .
+
+shape:SupplierRoleDatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "contains a date" ;
+    sh:minCount 1 ;
+    sh:name "date"@en ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+
+shape:SupplierRoleOrderDatePropertyShape a sh:PropertyShape ;
+    sh:description "Date when an order is issued." ;
+    sh:maxLength 8 ;
+    sh:name "orderDate"@en ;
+    sh:path <https://purl.org/edifact/ontology#orderDate> .
+

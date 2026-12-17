@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  ?invoice <https://purl.org/p2p-o/invoice#hasBuyer> $this .
+  {
+    SELECT (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {
+      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .
+    }
+  }
+  FILTER(?cnt != 1)
+}

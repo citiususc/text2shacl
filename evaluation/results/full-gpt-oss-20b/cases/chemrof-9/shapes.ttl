@@ -1,0 +1,74 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AtomGroupingByPeriodicTablePlacementShape a sh:NodeShape ;
+    rdfs:label "AtomGroupingByPeriodicTablePlacement" ;
+    sh:property shape:idCountPropertyShape,
+        shape:idDatatypePropertyShape,
+        shape:owlSubclassOfClassPropertyShape,
+        shape:owlSubclassOfCountPropertyShape ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTablePlacement .
+
+shape:idCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:idDatatypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:owlSubclassOfClassPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:owlSubclassOfCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+shape:AtomGroupingByPeriodicTablePlacementShape2 a sh:NodeShape ;
+    rdfs:label "AtomGroupingByPeriodicTablePlacement" ;
+    sh:property shape:subtypeOfPropertyShape ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTablePlacement .
+
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    sh:class chemrof:MoleculeGroupingClass .
+
+shape:subtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:MoleculeGroupingClassShape ;
+    sh:path chemrof:subtype_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GroupingClassShape a sh:NodeShape ;
+    rdfs:label "GroupingClass" ;
+    sh:property shape:nameCountPropertyShape,
+        shape:nameDatatypePropertyShape ;
+    sh:targetClass chemrof:GroupingClass .
+
+shape:nameCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:nameDatatypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

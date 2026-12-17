@@ -1,0 +1,82 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C7
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:OrderChangeShape a sh:NodeShape ;
+    rdfs:label "Order Change"@en ;
+    rdfs:comment "A Document providing information on the formal request from the Buyer to the Seller specifying the requested change in goods, services or works to be delivered in respect to a previous Order."@en ;
+    sh:property shape:linkedToPropertyShape ;
+    sh:targetClass epo:OrderChange .
+
+shape:linkedToPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+shape:OrderChangeConfirmationShapeReady a sh:NodeShape ;
+    rdfs:label "Order Change Confirmation"@en ;
+    rdfs:comment "A Document providing information on the acknowledgment of the Order Change."@en ;
+    sh:property shape:hasURLPropertyShape ;
+    sh:targetClass epo:OrderChangeConfirmation .
+
+shape:hasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:OrderChangeConfirmationShapeReview a sh:NodeShape ;
+    rdfs:label "Order Change Confirmation"@en ;
+    rdfs:comment "A Document providing information on the acknowledgment of the Order Change."@en ;
+    sh:property shape:specifiesSellerPropertyShape ;
+    sh:targetClass epo:OrderChangeConfirmation .
+
+shape:specifiesSellerPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating that the instance of the concept involves the Seller."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "specifies Seller"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:specifiesSeller .
+
+
+shape:OrganizationShape a sh:NodeShape ;
+    rdfs:label "Organization"@en ;
+    sh:property shape:OrganizationLinkedToPropertyShape ;
+    sh:targetClass org:Organization .
+
+shape:OrganizationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:SellerShape a sh:NodeShape ;
+    rdfs:label "Seller"@en ;
+    sh:property shape:actsOnBehalfOfPropertyShape ;
+    sh:targetClass epo:Seller .
+
+shape:actsOnBehalfOfPropertyShape a sh:PropertyShape ;
+    sh:description "Represents."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "acts On Behalf Of"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:actsOnBehalfOf .
+

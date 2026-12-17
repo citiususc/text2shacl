@@ -1,0 +1,140 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# WARNING: No usable SHACL proposal could be produced for:
+# - Constraint_C2
+# - Constraint_C3
+# - Constraint_C4
+# - Constraint_C5
+# - Constraint_C6
+# - Constraint_C13
+# See result.json for diagnostics.
+# One or more constraints require human review.
+# Document review: COMPLETION / semantic_assumption
+# Document review: LINKING / linker_degraded_no_term
+# Document review: DECOMPOSITION / unresolved_validation_candidate
+# Constraint C7: NO_CONSTRAINT (nothing to enforce)
+# Constraint C8: NO_CONSTRAINT (nothing to enforce)
+# Constraint C10: NO_CONSTRAINT (nothing to enforce)
+# ============================================================
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-bfad858b87f5-C1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties shape:req-bfad858b87f5-C1-c0-ignored-0 ;
+    sh:targetClass chemrof:Reaction .
+
+shape:req-bfad858b87f5-C1-c0-ignored-0 rdf:first rdf:type ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C9
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-bfad858b87f5-C9 a sh:NodeShape ;
+    sh:sparql shape:req-bfad858b87f5-C9-sparql ;
+    sh:targetClass chemrof:IsomeraseReaction .
+
+shape:req-bfad858b87f5-C9-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/type> ?type . FILTER (COUNT(DISTINCT ?type) > 1) }" .
+
+
+# ============================================================
+# Constraint C11
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-bfad858b87f5-C11 a sh:NodeShape ;
+    sh:or shape:req-bfad858b87f5-C11-or-0 ;
+    sh:targetClass chemrof:IsomeraseReaction .
+
+shape:req-bfad858b87f5-C11-o0 a sh:NodeShape ;
+    sh:not shape:req-bfad858b87f5-C11-o0-o0 .
+
+shape:req-bfad858b87f5-C11-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:name .
+
+shape:req-bfad858b87f5-C11-o1 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:name .
+
+shape:req-bfad858b87f5-C11-or-0 rdf:first shape:req-bfad858b87f5-C11-o0 ;
+    rdf:rest shape:req-bfad858b87f5-C11-or-1 .
+
+shape:req-bfad858b87f5-C11-or-1 rdf:first shape:req-bfad858b87f5-C11-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C12
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: LINKING
+# Review code: linker_degraded_no_term
+# Human review recommended.
+# ============================================================
+shape:req-bfad858b87f5-C12 a sh:NodeShape ;
+    sh:or shape:req-bfad858b87f5-C12-or-0 ;
+    sh:targetClass chemrof:IsomeraseReaction .
+
+shape:req-bfad858b87f5-C12-o0 a sh:NodeShape ;
+    sh:not shape:req-bfad858b87f5-C12-o0-o0 .
+
+shape:req-bfad858b87f5-C12-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:has_reaction_representation .
+
+shape:req-bfad858b87f5-C12-o1 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:has_reaction_representation .
+
+shape:req-bfad858b87f5-C12-or-0 rdf:first shape:req-bfad858b87f5-C12-o0 ;
+    rdf:rest shape:req-bfad858b87f5-C12-or-1 .
+
+shape:req-bfad858b87f5-C12-or-1 rdf:first shape:req-bfad858b87f5-C12-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C14
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: LINKING
+# Review code: linker_degraded_no_term
+# Human review recommended.
+# ============================================================
+shape:req-bfad858b87f5-C14 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties shape:req-bfad858b87f5-C14-c0-ignored-0 ;
+    sh:property shape:req-bfad858b87f5-C14-c0-declared-0,
+        shape:req-bfad858b87f5-C14-c0-declared-1,
+        shape:req-bfad858b87f5-C14-c0-declared-2 ;
+    sh:targetClass chemrof:IsomeraseReaction .
+
+shape:req-bfad858b87f5-C14-c0-declared-0 a sh:PropertyShape ;
+    sh:path chemrof:type .
+
+shape:req-bfad858b87f5-C14-c0-declared-1 a sh:PropertyShape ;
+    sh:path chemrof:name .
+
+shape:req-bfad858b87f5-C14-c0-declared-2 a sh:PropertyShape ;
+    sh:path chemrof:has_reaction_representation .
+
+shape:req-bfad858b87f5-C14-c0-ignored-0 rdf:first rdf:type ;
+    rdf:rest () .
+

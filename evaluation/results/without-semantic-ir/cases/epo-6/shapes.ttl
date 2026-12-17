@@ -1,0 +1,47 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3, Constraint_C4, Constraint_C5
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EnvironmentalEmissionInformationShape a sh:NodeShape ;
+    rdfs:label "Environmental Emission Information"@en ;
+    rdfs:comment "Information about the emissions related to a product, work or service that are released into the environment."@en ;
+    sh:property shape:EnvironmentalEmissionInformationIdentifierPropertyShape ;
+    sh:targetClass epo:EnvironmentalEmissionInformation .
+
+shape:EnvironmentalEmissionInformationIdentifierPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "An unambiguous reference to the resource within a given context."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Identifier"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:identifier .
+
+
+shape:MethodOfAccrualShape a sh:NodeShape ;
+    rdfs:label "Method of Accrual"@en ;
+    rdfs:comment "A method by which resources are added to a collection."@en ;
+    sh:property shape:MethodOfAccrualFormatPropertyShape ;
+    sh:targetClass dcterms:MethodOfAccrual .
+
+shape:MethodOfAccrualFormatPropertyShape a sh:PropertyShape ;
+    sh:description """The format of the manifestation, expressed as a custom URI.
+This field is intended to capture the format of the resource from an application or user perspective, as opposed to the "media_type" property that expresses its format from a technical point of view. This property allows to describe different XML schemas (Akoma N'toso vs. proprietary), describe different types of PDFs (scanned PDF, generated-on-the-fly PDF, signed PDF, archival PDF) or describe the paper (printed) version of the legislation.
+ELI includes a set of possible values for the most common use-cases and possible URIs values CAN also be taken from http://www.iana.org/assignments/media-types , or can de defined by the Member States."""@en ;
+    sh:minCount 1 ;
+    sh:name "format"@en ;
+    sh:or ( shape:MethodOfAccrualFormatPropertyShapeOr1 shape:MethodOfAccrualFormatPropertyShapeOr2 ) ;
+    sh:path <http://data.europa.eu/eli/ontology#format> .
+
+shape:MethodOfAccrualFormatPropertyShapeOr1 sh:datatype xsd:string .
+
+shape:MethodOfAccrualFormatPropertyShapeOr2 sh:datatype rdf:langString .
+

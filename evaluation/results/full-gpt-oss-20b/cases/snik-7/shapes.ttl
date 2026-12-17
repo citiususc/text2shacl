@@ -1,0 +1,64 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C4, Constraint_C6, Constraint_C8
+# Constraint C7: NO_CONSTRAINT (nothing to enforce)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:TopShape a sh:NodeShape ;
+    rdfs:label "top class"@en ;
+    rdfs:comment "Superclass of entity type, role and function."@en ;
+    sh:sparql shape:TopShapeSparql ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Top> .
+
+shape:TopShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { { $this <http://www.w3.org/2004/02/skos/core#exactMatch> ?c . ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } UNION { $this <http://www.w3.org/2004/02/skos/core#related> ?c . ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:FunctionShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:DecreasesPropertyShape,
+        shape:FunctionComponentPropertyShape,
+        shape:IncreasesPropertyShape,
+        shape:PrefLabelPropertyShape,
+        shape:UpdatesPropertyShape,
+        shape:UsesPropertyShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Function> .
+
+shape:DecreasesPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that decreases a measurable entity type."@en ;
+    sh:name "decreases"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/decreases> .
+
+shape:FunctionComponentPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that has another function as component (part)."@en ;
+    sh:name "function component"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/functionComponent> .
+
+shape:IncreasesPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that increases a measurable entity type."@en ;
+    sh:name "increases"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/increases> .
+
+shape:PrefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "The preferred lexical label for a resource, in a given language."@en ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel .
+
+shape:UpdatesPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that updates an entity type."@en ;
+    sh:name "updates"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/updates> .
+
+shape:UsesPropertyShape a sh:PropertyShape ;
+    sh:description "The function requires data about the entity type."@en ;
+    sh:name "uses"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/uses> .
+

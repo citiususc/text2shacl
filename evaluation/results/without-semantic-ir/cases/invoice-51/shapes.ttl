@@ -1,0 +1,29 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C5
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasGrosspriceOfItemPropertyShape ;
+    sh:sparql shape:ItemShapeSparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasGrosspriceOfItemPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "The price stated is the gross price per item to which allowances/ charges must be applied." ;
+    sh:minCount 1 ;
+    sh:name "hasGrosspriceOfItem" ;
+    sh:path <https://purl.org/edifact/ontology#hasGrosspriceOfItem> .
+
+shape:ItemShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this <https://purl.org/edifact/ontology#hasGrosspriceOfItem> ?grossPrice .
+  FILTER (STRLEN(STR(?grossPrice)) > 13)
+}""" .
+

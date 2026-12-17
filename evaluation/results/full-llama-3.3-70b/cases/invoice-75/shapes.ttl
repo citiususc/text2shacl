@@ -1,0 +1,21 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:InvoiceContentShape a sh:NodeShape ;
+    rdfs:label "Invoice Content"@en ;
+    rdfs:comment "Defined as the union of the classes Item and InvoiceDetails"@en ;
+    sh:sparql shape:InvoiceContentSparql1,
+        shape:InvoiceContentSparql2 ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceContent> .
+
+shape:InvoiceContentSparql1 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://schema.org/amount> ?amount . FILTER (COUNT(DISTINCT ?amount) > 1) }" .
+
+shape:InvoiceContentSparql2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://schema.org/amount> ?amount . FILTER ( STRLEN(?amount) > 13 ) }" .
+

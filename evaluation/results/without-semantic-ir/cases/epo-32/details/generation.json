@@ -1,0 +1,4052 @@
+{
+  "artifact_versions": [
+    {
+      "artifact": {
+        "constraint_id": "C2",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 8
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C2",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C2-ps1"
+          }
+        ]
+      },
+      "constraint_id": "C2",
+      "corrected": false,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "iri_safe": true,
+      "query_sha256": null,
+      "structurally_usable": true,
+      "validation_status": "VALID",
+      "version": 1
+    },
+    {
+      "artifact": {
+        "constraint_id": "C3",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 7
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3-hasURLShape"
+          }
+        ]
+      },
+      "constraint_id": "C3",
+      "corrected": false,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "iri_safe": true,
+      "query_sha256": null,
+      "structurally_usable": true,
+      "validation_status": "VALID",
+      "version": 1
+    },
+    {
+      "artifact": {
+        "constraint_id": "C8",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 8
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8-url"
+          }
+        ]
+      },
+      "constraint_id": "C8",
+      "corrected": false,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "iri_safe": true,
+      "query_sha256": null,
+      "structurally_usable": true,
+      "validation_status": "VALID",
+      "version": 1
+    }
+  ],
+  "constraint_corrections": [
+    {
+      "artifact": {
+        "constraint_id": "C3",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 14
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3-b6fa67bf7171d"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3-hasURLShape"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3-urlValueShape"
+          }
+        ]
+      },
+      "assumptions": [],
+      "change_summary": "Replaced sh:class Quantity with a node shape that requires the hasURL IRI to be a subclass of Quantity (sh:node with rdfs:subClassOf check). Added sh:minCount 1 and sh:maxCount 1 to enforce mandatory single URL. Updated existence condition to MUST_EXIST and vacuity semantics to NO_VALUE_VIOLATES. Adjusted interpretation accordingly.",
+      "constraint_id": "C3",
+      "detail": "The requirement demands that each hasURL value links to a Quantity class that specifically represents a counted number of non‑monetary units and may include fractions. The allowed vocabulary does not provide any property or class to express the 'non‑monetary' nature or the allowance of fractional values, and SHACL Core cannot encode such domain‑specific semantic constraints with the given IRIs. Therefore the constraint cannot be correctly implemented in SHACL Core using only the authorized terms.",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "IDENTITY_NOT_APPLICABLE"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MUST_EXIST",
+            "role": "url"
+          }
+        ],
+        "implementation_notes": [
+          "Uses sh:minCount 1 to require presence of hasURL, sh:node with a nested shape that checks the IRI is a subclass of epo:Quantity via rdfs:subClassOf."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "identifier URL",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasURL"
+              }
+            ],
+            "role": "url"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "FORALL",
+            "n": null,
+            "role": "url"
+          }
+        ],
+        "semantic_summary": "For each ReceiptAdviceLine, every hasURL value must be an IRI that denotes a class which is a subclass of epo:Quantity.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "NO_VALUE_VIOLATES"
+        }
+      },
+      "reason_code": "not_expressible_in_shacl",
+      "route": "WITHOUT_IR",
+      "status": "FAILED",
+      "supporting_fact_ids": [],
+      "trace": {
+        "attempt_count": 1,
+        "correction_round": 2,
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "input_sha256": "d27ee180477ebfb28c5f31f72eba3cc9cac1eca764ba3dfee9aea38033fc54ef",
+        "lineage": [
+          null,
+          null
+        ],
+        "model": "_DatabricksChatRunnable",
+        "motivated_by": {
+          "critique_category": "SEMANTIC_MISMATCH",
+          "validation_failures": [],
+          "validation_status": "VALID"
+        },
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-corrector-prompt/3",
+        "semantic_authority": "CONSTRAINT_TEXT"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL"
+      ]
+    },
+    {
+      "artifact": {
+        "constraint_id": "C8",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 15
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8-url"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8-urlLink"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8-urlNode"
+          }
+        ]
+      },
+      "assumptions": [],
+      "change_summary": "Removed sh:datatype and added sh:nodeKind sh:IRI for the URL property; moved the org:linkedTo requirement into a nested node shape (urlNode) so the link is applied to the URL IRI, not directly to the ReceiptAdviceLine. Updated existence condition for url_link to MAY_BE_ABSENT and adjusted interpretation accordingly.",
+      "constraint_id": "C8",
+      "detail": null,
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "IDENTITY_NOT_APPLICABLE"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "url"
+          },
+          {
+            "detail": "required only when a URL is present",
+            "requirement": "MAY_BE_ABSENT",
+            "role": "url_link"
+          }
+        ],
+        "implementation_notes": [
+          "Optional identifier URL (max 1) represented as an IRI; when present it must have an org:linkedTo relationship to a Quantity."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "identifier URL IRI",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasURL"
+              }
+            ],
+            "role": "url"
+          },
+          {
+            "meaning": "link from the URL IRI to a Quantity",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://www.w3.org/ns/org#linkedTo"
+              }
+            ],
+            "role": "url_link"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "url"
+          },
+          {
+            "detail": null,
+            "kind": "AT_LEAST_N",
+            "n": 1,
+            "role": "url_link"
+          }
+        ],
+        "semantic_summary": "A ReceiptAdviceLine may optionally have at most one identifier URL (as an IRI); when present the URL must be linked via org:linkedTo to a Quantity instance.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "VACUOUSLY_SATISFIED"
+        }
+      },
+      "reason_code": null,
+      "route": "WITHOUT_IR",
+      "status": "CORRECTED",
+      "supporting_fact_ids": [],
+      "trace": {
+        "attempt_count": 1,
+        "correction_round": 5,
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "input_sha256": "9f64980209f589a3798c35d2cceef003733120ac873d71ffe4e43e9c74177f8f",
+        "lineage": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "model": "_DatabricksChatRunnable",
+        "motivated_by": {
+          "critique_category": "IMPLEMENTATION_DEFECT",
+          "validation_failures": [],
+          "validation_status": "VALID"
+        },
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-corrector-prompt/3",
+        "semantic_authority": "CONSTRAINT_TEXT"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/ns/org#linkedTo"
+      ]
+    }
+  ],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C1",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    },
+    {
+      "axis_reviews": [
+        {
+          "axis": "TARGET",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "PATHS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VALUES",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "DIRECTION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "QUANTIFICATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EXISTENCE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VACUITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EQUALITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "NEGATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "LOGICAL_SCOPE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "ADDED_CONDITIONS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "CONDITION_COVERAGE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        }
+      ],
+      "case_results": [
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "data_triples": [
+            "<urn:text2shacl:critic:c985daabb992fecf:case-1:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "no identifier URL present",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "ABSENCE"
+          ]
+        },
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-2",
+          "data_triples": [
+            "<urn:text2shacl:critic:c985daabb992fecf:case-2:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/id\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:c985daabb992fecf:case-2:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "exactly one identifier URL (boundary)",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "SATISFYING",
+            "BOUNDARY"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-3",
+          "data_triples": [
+            "<urn:text2shacl:critic:c985daabb992fecf:case-3:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/id1\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:c985daabb992fecf:case-3:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/id2\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:c985daabb992fecf:case-3:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "two identifier URLs (exceeds max 1)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING"
+          ]
+        },
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "TARGET",
+            "PATHS"
+          ],
+          "case_id": "case-4",
+          "data_triples": [
+            "<urn:text2shacl:critic:c985daabb992fecf:case-4:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/id\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:c985daabb992fecf:case-4:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> .",
+            "<urn:text2shacl:critic:c985daabb992fecf:case-4:q1> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/qid\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:c985daabb992fecf:case-4:q1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Quantity> ."
+          ],
+          "description": "identifier URL also attached to a Quantity (should not affect receipt line)",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "DISCRIMINATING",
+            "MIXED"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "VALUES"
+          ],
+          "case_id": "case-5",
+          "data_triples": [
+            "<urn:text2shacl:critic:c985daabb992fecf:case-5:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"not-a-url\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:c985daabb992fecf:case-5:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "identifier URL with non‑URI literal (type mismatch)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "DISCRIMINATING"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "no identifier URL present",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "ABSENCE"
+          ],
+          "triples": []
+        },
+        {
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-2",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "exactly one identifier URL (boundary)",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING",
+            "BOUNDARY"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/id"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-3",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "two identifier URLs (exceeds max 1)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/id1"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/id2"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "TARGET",
+            "PATHS"
+          ],
+          "case_id": "case-4",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "identifier URL also attached to a Quantity (should not affect receipt line)",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "DISCRIMINATING",
+            "MIXED"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/id"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "iri": "http://data.europa.eu/a4g/ontology#Quantity"
+              },
+              "predicate_iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "subject": "q1"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/qid"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "q1"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "VALUES"
+          ],
+          "case_id": "case-5",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "identifier URL with non‑URI literal (type mismatch)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "DISCRIMINATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "not-a-url"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            }
+          ]
+        }
+      ],
+      "category": null,
+      "constraint_id": "C2",
+      "detail": "5 distinct cases met; every axis MATCH or NOT_APPLICABLE",
+      "reason_code": null,
+      "retrieval_request": null,
+      "status": "APPROVED",
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "origin": "INHERITED_SCOPE"
+      },
+      "trace": {
+        "axis_verdicts": {
+          "ADDED_CONDITIONS": "MATCH",
+          "CONDITION_COVERAGE": "MATCH",
+          "DIRECTION": "MATCH",
+          "EQUALITY": "MATCH",
+          "EXISTENCE": "MATCH",
+          "LOGICAL_SCOPE": "MATCH",
+          "NEGATION": "MATCH",
+          "PATHS": "MATCH",
+          "QUANTIFICATION": "MATCH",
+          "TARGET": "MATCH",
+          "VACUITY": "MATCH",
+          "VALUES": "MATCH"
+        },
+        "case_ids": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "case_phase": {
+          "attempt_count": 1,
+          "input_sha256": "c985daabb992fecf6ee1f235a9b0cba56a37d13ec60848514e715e32d186b027",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "33ac654883a605120317ee856bac8602de357c4face04cf3568e8a7823fe20a2"
+        },
+        "coverage_roles": [
+          "ABSENCE",
+          "SATISFYING",
+          "VIOLATING",
+          "DISCRIMINATING",
+          "BOUNDARY",
+          "MIXED"
+        ],
+        "execution_summary": {
+          "executed": 5,
+          "failed": 0,
+          "passed": 5,
+          "unmaterializable": 0
+        },
+        "reevaluated_query_sha256": null,
+        "review_phase": {
+          "attempt_count": 1,
+          "input_sha256": "66c11da11c0ae22771c5727080538cc089ea4ef13917c18b5febf9fdf066ab90",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "84ffb87d8f534539cba59014c7d4ef655de1e73fbacc80eb26ed1444acd0713c"
+        },
+        "review_scope": {
+          "direct_feature": null,
+          "generation_mode": "GENERATED_WITHOUT_IR",
+          "prompt_versions": {
+            "cases": "constraint-critic-cases-prompt/2",
+            "review": "constraint-critic-review-prompt/2"
+          },
+          "reviewed_query_sha256": null,
+          "semantic_authority": "CONSTRAINT_TEXT",
+          "validation_assurance": "STRUCTURALLY_VERIFIED",
+          "validation_status": "VALID",
+          "why": "a validated GENERATED_WITHOUT_IR artifact (ablation workflow) without a deterministic semantic oracle"
+        }
+      }
+    },
+    {
+      "axis_reviews": [
+        {
+          "axis": "TARGET",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "PATHS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VALUES",
+          "detail": "The implementation only checks that the IRI denoted by hasURL is a subclass of epo:Quantity. The requirement also demands that the class represents a counted number of non‑monetary units and may include fractions, which the implementation does not enforce.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        },
+        {
+          "axis": "DIRECTION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "QUANTIFICATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EXISTENCE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VACUITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EQUALITY",
+          "detail": "The requirement does not involve any equality comparison; therefore the equality axis is not applicable.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "NOT_APPLICABLE"
+        },
+        {
+          "axis": "NEGATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "LOGICAL_SCOPE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "ADDED_CONDITIONS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "CONDITION_COVERAGE",
+          "detail": "The implementation covers the subclass‑of‑Quantity requirement but does not address the parts of the requirement about representing a counted number of non‑monetary units and the possibility of fractions, so the full condition is not covered.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        }
+      ],
+      "case_results": [
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-1",
+          "data_triples": [
+            "<urn:text2shacl:critic:6745a01bae433b82:case-1:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://data.europa.eu/a4g/ontology#Quantity\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:6745a01bae433b82:case-1:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> .",
+            "<urn:text2shacl:critic:6745a01bae433b82:case-1:q1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Quantity> ."
+          ],
+          "description": "URL literal points to a Quantity class",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": false,
+          "problem": null,
+          "roles": [
+            "SATISFYING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-2",
+          "data_triples": [
+            "<urn:text2shacl:critic:6745a01bae433b82:case-2:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://data.europa.eu/a4g/ontology#ReceiptAdviceLine\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:6745a01bae433b82:case-2:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> .",
+            "<urn:text2shacl:critic:6745a01bae433b82:case-2:r1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "URL literal points to a non‑Quantity class (ReceiptAdviceLine)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-3",
+          "data_triples": [
+            "<urn:text2shacl:critic:6745a01bae433b82:case-3:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "missing identifier URL",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "ABSENCE"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "VALUES",
+            "NEGATION"
+          ],
+          "case_id": "case-4",
+          "data_triples": [
+            "<urn:text2shacl:critic:6745a01bae433b82:case-4:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://data.europa.eu/a4g/ontology#Quantity\" .",
+            "<urn:text2shacl:critic:6745a01bae433b82:case-4:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> .",
+            "<urn:text2shacl:critic:6745a01bae433b82:case-4:q2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Quantity> ."
+          ],
+          "description": "URL literal without anyURI datatype (plain literal)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "DISCRIMINATING"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-1",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "URL literal points to a Quantity class",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://data.europa.eu/a4g/ontology#Quantity"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "iri": "http://data.europa.eu/a4g/ontology#Quantity"
+              },
+              "predicate_iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "subject": "q1"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-2",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "URL literal points to a non‑Quantity class (ReceiptAdviceLine)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine"
+              },
+              "predicate_iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "subject": "r1"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-3",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "missing identifier URL",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "ABSENCE"
+          ],
+          "triples": []
+        },
+        {
+          "axes": [
+            "VALUES",
+            "NEGATION"
+          ],
+          "case_id": "case-4",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "URL literal without anyURI datatype (plain literal)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "DISCRIMINATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": null,
+                  "language": null,
+                  "lexical_form": "http://data.europa.eu/a4g/ontology#Quantity"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "iri": "http://data.europa.eu/a4g/ontology#Quantity"
+              },
+              "predicate_iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "subject": "q2"
+            }
+          ]
+        }
+      ],
+      "category": "SEMANTIC_MISMATCH",
+      "constraint_id": "C3",
+      "detail": "axes in MISMATCH: VALUES, CONDITION_COVERAGE",
+      "reason_code": "mismatching_axes",
+      "retrieval_request": null,
+      "status": "REJECTED",
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "origin": "INHERITED_SCOPE"
+      },
+      "trace": {
+        "axis_verdicts": {
+          "ADDED_CONDITIONS": "MATCH",
+          "CONDITION_COVERAGE": "MISMATCH",
+          "DIRECTION": "MATCH",
+          "EQUALITY": "NOT_APPLICABLE",
+          "EXISTENCE": "MATCH",
+          "LOGICAL_SCOPE": "MATCH",
+          "NEGATION": "MATCH",
+          "PATHS": "MATCH",
+          "QUANTIFICATION": "MATCH",
+          "TARGET": "MATCH",
+          "VACUITY": "MATCH",
+          "VALUES": "MISMATCH"
+        },
+        "case_ids": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4"
+        ],
+        "case_phase": {
+          "attempt_count": 2,
+          "input_sha256": "6745a01bae433b82469101ef22af6c452260ef9b1f51ad9e1aa23f1705d2f716",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [
+            "unauthorized_iri"
+          ],
+          "prompt_sha256": "33ac654883a605120317ee856bac8602de357c4face04cf3568e8a7823fe20a2"
+        },
+        "coverage_roles": [
+          "ABSENCE",
+          "SATISFYING",
+          "VIOLATING",
+          "DISCRIMINATING"
+        ],
+        "execution_summary": {
+          "executed": 4,
+          "failed": 1,
+          "passed": 3,
+          "unmaterializable": 0
+        },
+        "reevaluated_correction_version": "bea4f67686f57c6f6873e9c9e4e708a0425f6961d4b2cacf26f3955fa929c295",
+        "reevaluated_query_sha256": null,
+        "review_phase": {
+          "attempt_count": 2,
+          "input_sha256": "7e3399b43abc895a979b24fa76ac8fc439d8234d30cef083828b7c4844ef7621",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [
+            "invalid_axis_review"
+          ],
+          "prompt_sha256": "84ffb87d8f534539cba59014c7d4ef655de1e73fbacc80eb26ed1444acd0713c"
+        },
+        "review_scope": {
+          "direct_feature": null,
+          "generation_mode": "GENERATED_WITHOUT_IR",
+          "prompt_versions": {
+            "cases": "constraint-critic-cases-prompt/2",
+            "review": "constraint-critic-review-prompt/2"
+          },
+          "reviewed_query_sha256": null,
+          "semantic_authority": "CONSTRAINT_TEXT",
+          "validation_assurance": "STRUCTURALLY_VERIFIED",
+          "validation_status": "VALID",
+          "why": "a validated GENERATED_WITHOUT_IR artifact (ablation workflow) without a deterministic semantic oracle"
+        }
+      }
+    },
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C4",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    },
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C5",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    },
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C6",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    },
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C7",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    },
+    {
+      "axis_reviews": [
+        {
+          "axis": "TARGET",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "PATHS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VALUES",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "DIRECTION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "QUANTIFICATION",
+          "detail": "The interpretation quantifies the link (url_link) with AT_LEAST_N 1 unconditionally, while the requirement only requires a link when an identifier URL is present. The required conditional cardinality is not expressed.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        },
+        {
+          "axis": "EXISTENCE",
+          "detail": "Because the link is quantified as AT_LEAST_N 1, the implementation would demand a link even when no URL is present, contradicting the requirement’s optional nature. The existence condition should be conditional on the presence of the URL.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        },
+        {
+          "axis": "VACUITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EQUALITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "NEGATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "LOGICAL_SCOPE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "ADDED_CONDITIONS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "CONDITION_COVERAGE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        }
+      ],
+      "case_results": [
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "data_triples": [
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-1:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "no identifier URL present",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "ABSENCE"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "PATHS",
+            "VALUES",
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-2",
+          "data_triples": [
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-2:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/qty1\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-2:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "single valid identifier URL",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": false,
+          "problem": null,
+          "roles": [
+            "SATISFYING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-3",
+          "data_triples": [
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-3:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/qty1\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-3:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/qty2\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-3:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "two identifier URLs (exceeds max 1)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "VALUES"
+          ],
+          "case_id": "case-4",
+          "data_triples": [
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-4:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"not-a-url\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-4:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "single identifier URL with wrong datatype (string instead of anyURI)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "DISCRIMINATING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-5",
+          "data_triples": [
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-5:focus> <http://data.europa.eu/a4g/ontology#hasURL> \"http://example.org/qty-boundary\"^^<http://www.w3.org/2001/XMLSchema#anyURI> .",
+            "<urn:text2shacl:critic:17f9bd7c5f5089d8:case-5:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ReceiptAdviceLine> ."
+          ],
+          "description": "exactly one URL – boundary of max cardinality",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": false,
+          "problem": null,
+          "roles": [
+            "BOUNDARY"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "no identifier URL present",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "ABSENCE"
+          ],
+          "triples": []
+        },
+        {
+          "axes": [
+            "PATHS",
+            "VALUES",
+            "QUANTIFICATION"
+          ],
+          "case_id": "case-2",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "single valid identifier URL",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/qty1"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-3",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "two identifier URLs (exceeds max 1)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/qty1"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/qty2"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "VALUES"
+          ],
+          "case_id": "case-4",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "single identifier URL with wrong datatype (string instead of anyURI)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "DISCRIMINATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "not-a-url"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-5",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "exactly one URL – boundary of max cardinality",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "BOUNDARY"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#anyURI",
+                  "language": null,
+                  "lexical_form": "http://example.org/qty-boundary"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasURL",
+              "subject": "focus"
+            }
+          ]
+        }
+      ],
+      "category": "SEMANTIC_MISMATCH",
+      "constraint_id": "C8",
+      "detail": "axes in MISMATCH: QUANTIFICATION, EXISTENCE",
+      "reason_code": "mismatching_axes",
+      "retrieval_request": null,
+      "status": "REJECTED",
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "origin": "INHERITED_SCOPE"
+      },
+      "trace": {
+        "axis_verdicts": {
+          "ADDED_CONDITIONS": "MATCH",
+          "CONDITION_COVERAGE": "MATCH",
+          "DIRECTION": "MATCH",
+          "EQUALITY": "MATCH",
+          "EXISTENCE": "MISMATCH",
+          "LOGICAL_SCOPE": "MATCH",
+          "NEGATION": "MATCH",
+          "PATHS": "MATCH",
+          "QUANTIFICATION": "MISMATCH",
+          "TARGET": "MATCH",
+          "VACUITY": "MATCH",
+          "VALUES": "MATCH"
+        },
+        "case_ids": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "case_phase": {
+          "attempt_count": 1,
+          "input_sha256": "17f9bd7c5f5089d8c2438c639bf7d9b8288c3d4af984a5291c91b34e5d2ce0ab",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "33ac654883a605120317ee856bac8602de357c4face04cf3568e8a7823fe20a2"
+        },
+        "coverage_roles": [
+          "ABSENCE",
+          "SATISFYING",
+          "VIOLATING",
+          "DISCRIMINATING",
+          "BOUNDARY"
+        ],
+        "execution_summary": {
+          "executed": 5,
+          "failed": 2,
+          "passed": 3,
+          "unmaterializable": 0
+        },
+        "reevaluated_correction_version": "830442eb3137c9dff34c5cb47197c563c572bdea1b135e1e281ceded60b8af01",
+        "reevaluated_query_sha256": null,
+        "review_phase": {
+          "attempt_count": 1,
+          "input_sha256": "890c699c27cac1bbc1c670e1d4580892c987f05157eeef5dde56b44f1ebeb4ab",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "84ffb87d8f534539cba59014c7d4ef655de1e73fbacc80eb26ed1444acd0713c"
+        },
+        "review_scope": {
+          "direct_feature": null,
+          "generation_mode": "GENERATED_WITHOUT_IR",
+          "prompt_versions": {
+            "cases": "constraint-critic-cases-prompt/2",
+            "review": "constraint-critic-review-prompt/2"
+          },
+          "reviewed_query_sha256": null,
+          "semantic_authority": "CONSTRAINT_TEXT",
+          "validation_assurance": "STRUCTURALLY_VERIFIED",
+          "validation_status": "VALID",
+          "why": "a validated GENERATED_WITHOUT_IR artifact (ablation workflow) without a deterministic semantic oracle"
+        }
+      }
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C1",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "not_expressible_in_shacl",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    },
+    {
+      "admitted_direct_feature": null,
+      "approved": true,
+      "artifact_digest": "c0aa75c41c8282d20028fac2c578337a8d16dca3520b5d0d9028d76f318be1c3",
+      "constraint_id": "C2",
+      "contribution_status": "READY",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "APPROVED_ARTIFACT_EXISTS"
+      },
+      "emitted": true,
+      "execution_failure": null,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": null,
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": "approved_generated_without_ir",
+      "selection_source": "NORMAL_PATH"
+    },
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C3",
+      "contribution_status": "FAILED",
+      "corrected": true,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "semantic_mismatch",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    },
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C4",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "insufficient_evidence",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    },
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C5",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "not_expressible_in_shacl",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    },
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C6",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "not_expressible_in_shacl",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    },
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C7",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "not_expressible_in_shacl",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    },
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C8",
+      "contribution_status": "FAILED",
+      "corrected": true,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "semantic_mismatch",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_strategies": [
+    {
+      "constraint_id": "C1",
+      "implementation": "CORE",
+      "rationale": "The requirement maps directly to a cardinality 1 restriction on the property epo:isSubmittedForDespatchLine with range epo:DespatchLine, which can be expressed using SHACL Core sh:minCount 1, sh:maxCount 1 and sh:class.",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "219306e924371e159663d9a9306e0d9486cb26f9b0cac532a5d289ebbb8b32e6",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    },
+    {
+      "constraint_id": "C2",
+      "implementation": "CORE",
+      "rationale": "The requirement can be captured with a SHACL Core property shape on epo:ReceiptAdviceLine that makes epo:hasURL optional (minCount 0) and limits it to at most one value (maxCount 1) with datatype xsd:anyURI, which exactly matches the stated intent.",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "81f64ca6373e0d122c9d110e8ec3c49b55ffe7ff1709bf3b610cdcbef0211271",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    },
+    {
+      "constraint_id": "C3",
+      "implementation": "CORE",
+      "rationale": "A SHACL Core property shape can require that each epo:hasURL value is an IRI (sh:nodeKind sh:IRI) and that the IRI denotes an instance of epo:Quantity (sh:class epo:Quantity), satisfying the requirement without needing SPARQL.",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "0bccdcbdc182372ceae7151474f1acc9d602feb8ced36eacaab321e677b1d4fc",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    },
+    {
+      "constraint_id": "C4",
+      "implementation": null,
+      "rationale": "The requirement refers to specific metric properties (received, rejected, oversupply, short quantities) that are not present in the provided ontology facts, so neither SHACL Core nor SHACL-SPARQL can be formulated with the available evidence.",
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "e73b2c33334425ce154fe27e7c5ccddd35b27f8b1245953fb9941325487dfa0d",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    },
+    {
+      "constraint_id": "C5",
+      "implementation": "CORE",
+      "rationale": "The optional single identifier URL can be expressed with a SHACL Core property shape using a path (epo:hasReceivedQuantity / epo:hasURL) with sh:minCount 0 and sh:maxCount 1 (and sh:datatype xsd:anyURI).",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "41850e13a45f157f1a53afbf0789be616f2e34d77c82b875445a08faa68b48e0",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    },
+    {
+      "constraint_id": "C6",
+      "implementation": "CORE",
+      "rationale": "The optional single identifier URL can be modelled as an optional hasURL (maxCount 1, datatype xsd:anyURI) on the Quantity reached via the hasRejectedQuantity object property, using a nested sh:node shape, which is expressible in SHACL Core.",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "a44270da4458f87ea27d9b1019eddb3ab8664767d0927f24b127365d591eb97f",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    },
+    {
+      "constraint_id": "C7",
+      "implementation": "CORE",
+      "rationale": "The optional single URL can be enforced with a property shape on hasOversupplyQuantity (maxCount 1) and a nested node shape on the Quantity value restricting hasURL to maxCount 1 and datatype xsd:anyURI, all expressible in SHACL Core.",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "c0db0c1d1a2a06a6298cbb0255eb25f529c9b1847fbfdae514f14b256352e204",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    },
+    {
+      "constraint_id": "C8",
+      "implementation": "CORE",
+      "rationale": "The requirement only needs an optional datatype property (hasURL) with at most one value of type xsd:anyURI on ReceiptAdviceLine, which can be expressed with sh:minCount 0, sh:maxCount 1 and sh:datatype in SHACL Core.",
+      "reason_code": null,
+      "status": "PLANNED",
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "b9b0b3b6955e7da5cd258a9afca1aa619e3d2327ab33ab3b01254b86cc676f13",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "constraint-strategy-planner-prompt/1"
+      }
+    }
+  ],
+  "constraint_validations": [
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C1",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "artifact_digest": "c0aa75c41c8282d20028fac2c578337a8d16dca3520b5d0d9028d76f318be1c3",
+      "artifact_query_sha256": null,
+      "assurance": "STRUCTURALLY_VERIFIED",
+      "checks": [
+        {
+          "code": "non_empty_graph",
+          "detail": "8 triples",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_in_graph",
+          "detail": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C2",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_is_node_shape",
+          "detail": "the root is a sh:NodeShape",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "single_target",
+          "detail": "one sh:targetClass, on the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "blank_nodes_in_paths",
+          "detail": "0 blank nodes, all building property paths",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "subjects_reachable",
+          "detail": "every subject is reachable from the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "turtle_roundtrip",
+          "detail": "serialised as Turtle and parsed back unchanged",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "meta_shacl",
+          "detail": "the shapes graph conforms to SHACL-SHACL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "no_sparql_constraint",
+          "detail": "a Core artifact without SHACL-SPARQL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "origin_consistent",
+          "detail": "an IR-free generation: a GENERATED result, its authority and no ConstraintPlan",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "generation_mode_consistent",
+          "detail": "GENERATED_WITHOUT_IR produces CORE, as its result says",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "implementation_matches_strategy",
+          "detail": "CORE, the planned strategy",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "target_matches_origin",
+          "detail": "sh:targetClass http://data.europa.eu/a4g/ontology#ReceiptAdviceLine, an authorized target",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "artifact_result_linkage",
+          "detail": "the artifact is its IR-free generation result's",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "plan_comparison",
+          "detail": "no ConstraintPlan by design",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "exact_regeneration",
+          "detail": "GENERATED_WITHOUT_IR: nothing to regenerate",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "root_in_shape_namespace",
+          "detail": "the root is in urn:text2shacl:generated-shapes:req-6c9fa74e8b67-*",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "unauthorized_iri",
+          "detail": "15 IRIs: the constraint's, the artifact's own shapes, RDF/RDFS/SHACL/XSD",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "constraint_id_consistent",
+          "detail": "one constraint id C2",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "used_iris_consistent",
+          "detail": "used_iris are exactly the artifact's 2 domain IRIs",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "supporting_facts_exist",
+          "detail": "every supporting fact is in the context",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "interpretation_iris_allowed",
+          "detail": "the interpretation names only the target and authorized terms",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_nodes_resolve",
+          "detail": "2 shape nodes, each an IR node and a shape here",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_iri_paths_consistent",
+          "detail": "each shape implements one IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shapes_mapped",
+          "detail": "every shape is mapped to an IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "profile_conforms",
+          "detail": "artifact conforms to generic:shacl-shacl.ttl",
+          "layer": "SHACL_PROFILE",
+          "status": "PASS"
+        }
+      ],
+      "constraint_id": "C2",
+      "correction_version": null,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "implementation": "CORE",
+      "issues": [],
+      "profile_validation": {
+        "profile_ids": [
+          "generic:shacl-shacl.ttl"
+        ],
+        "scope": "ARTIFACT",
+        "status": "PASS",
+        "violations": [],
+        "warnings": []
+      },
+      "reason": null,
+      "status": "VALID"
+    },
+    {
+      "artifact_digest": "219f6b81c1f94d1d1bada230a2922bffc9157ddb6539a76a2bf5081f60813059",
+      "artifact_query_sha256": null,
+      "assurance": "STRUCTURALLY_VERIFIED",
+      "checks": [
+        {
+          "code": "non_empty_graph",
+          "detail": "14 triples",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_in_graph",
+          "detail": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_is_node_shape",
+          "detail": "the root is a sh:NodeShape",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "single_target",
+          "detail": "one sh:targetClass, on the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "blank_nodes_in_paths",
+          "detail": "0 blank nodes, all building property paths",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "subjects_reachable",
+          "detail": "every subject is reachable from the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "turtle_roundtrip",
+          "detail": "serialised as Turtle and parsed back unchanged",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "meta_shacl",
+          "detail": "the shapes graph conforms to SHACL-SHACL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "no_sparql_constraint",
+          "detail": "a Core artifact without SHACL-SPARQL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "origin_consistent",
+          "detail": "an IR-free generation: a GENERATED result, its authority and no ConstraintPlan",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "generation_mode_consistent",
+          "detail": "GENERATED_WITHOUT_IR produces CORE, as its result says",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "implementation_matches_strategy",
+          "detail": "CORE, the planned strategy",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "target_matches_origin",
+          "detail": "sh:targetClass http://data.europa.eu/a4g/ontology#ReceiptAdviceLine, an authorized target",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "artifact_result_linkage",
+          "detail": "the artifact is its IR-free generation result's",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "plan_comparison",
+          "detail": "no ConstraintPlan by design",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "exact_regeneration",
+          "detail": "GENERATED_WITHOUT_IR: nothing to regenerate",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "root_in_shape_namespace",
+          "detail": "the root is in urn:text2shacl:generated-shapes:req-6c9fa74e8b67-*",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "unauthorized_iri",
+          "detail": "21 IRIs: the constraint's, the artifact's own shapes, RDF/RDFS/SHACL/XSD",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "constraint_id_consistent",
+          "detail": "one constraint id C3",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "used_iris_consistent",
+          "detail": "used_iris are exactly the artifact's 3 domain IRIs",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "supporting_facts_exist",
+          "detail": "every supporting fact is in the context",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "interpretation_iris_allowed",
+          "detail": "the interpretation names only the target and authorized terms",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_nodes_resolve",
+          "detail": "4 shape nodes, each an IR node and a shape here",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_iri_paths_consistent",
+          "detail": "each shape implements one IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shapes_mapped",
+          "detail": "every shape is mapped to an IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        }
+      ],
+      "constraint_id": "C3",
+      "correction_version": "bea4f67686f57c6f6873e9c9e4e708a0425f6961d4b2cacf26f3955fa929c295",
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "implementation": "CORE",
+      "issues": [],
+      "reason": null,
+      "status": "VALID"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C4",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C5",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C6",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C7",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "artifact_digest": "823fa3b1e20663ba24d20d776734842933cadd7e3f4f468c030a6e9f69d9fe24",
+      "artifact_query_sha256": null,
+      "assurance": "STRUCTURALLY_VERIFIED",
+      "checks": [
+        {
+          "code": "non_empty_graph",
+          "detail": "15 triples",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_in_graph",
+          "detail": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_is_node_shape",
+          "detail": "the root is a sh:NodeShape",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "single_target",
+          "detail": "one sh:targetClass, on the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "blank_nodes_in_paths",
+          "detail": "0 blank nodes, all building property paths",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "subjects_reachable",
+          "detail": "every subject is reachable from the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "turtle_roundtrip",
+          "detail": "serialised as Turtle and parsed back unchanged",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "meta_shacl",
+          "detail": "the shapes graph conforms to SHACL-SHACL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "no_sparql_constraint",
+          "detail": "a Core artifact without SHACL-SPARQL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "origin_consistent",
+          "detail": "an IR-free generation: a GENERATED result, its authority and no ConstraintPlan",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "generation_mode_consistent",
+          "detail": "GENERATED_WITHOUT_IR produces CORE, as its result says",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "implementation_matches_strategy",
+          "detail": "CORE, the planned strategy",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "target_matches_origin",
+          "detail": "sh:targetClass http://data.europa.eu/a4g/ontology#ReceiptAdviceLine, an authorized target",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "artifact_result_linkage",
+          "detail": "the artifact is its IR-free generation result's",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "plan_comparison",
+          "detail": "no ConstraintPlan by design",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "exact_regeneration",
+          "detail": "GENERATED_WITHOUT_IR: nothing to regenerate",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "root_in_shape_namespace",
+          "detail": "the root is in urn:text2shacl:generated-shapes:req-6c9fa74e8b67-*",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "unauthorized_iri",
+          "detail": "21 IRIs: the constraint's, the artifact's own shapes, RDF/RDFS/SHACL/XSD",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "constraint_id_consistent",
+          "detail": "one constraint id C8",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "used_iris_consistent",
+          "detail": "used_iris are exactly the artifact's 4 domain IRIs",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "supporting_facts_exist",
+          "detail": "every supporting fact is in the context",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "interpretation_iris_allowed",
+          "detail": "the interpretation names only the target and authorized terms",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_nodes_resolve",
+          "detail": "4 shape nodes, each an IR node and a shape here",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_iri_paths_consistent",
+          "detail": "each shape implements one IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shapes_mapped",
+          "detail": "every shape is mapped to an IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        }
+      ],
+      "constraint_id": "C8",
+      "correction_version": "830442eb3137c9dff34c5cb47197c563c572bdea1b135e1e281ceded60b8af01",
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "implementation": "CORE",
+      "issues": [],
+      "reason": null,
+      "status": "VALID"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    },
+    {
+      "constraint_id": "C2",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": null,
+      "reason": "APPROVED_ARTIFACT_EXISTS",
+      "stage": "hitl_draft_fallback"
+    },
+    {
+      "constraint_id": "C3",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "correction_exhausted",
+        "stage": "CORRECTOR"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    },
+    {
+      "constraint_id": "C4",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    },
+    {
+      "constraint_id": "C5",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    },
+    {
+      "constraint_id": "C6",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    },
+    {
+      "constraint_id": "C7",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    },
+    {
+      "constraint_id": "C8",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "correction_exhausted",
+        "stage": "CORRECTOR"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+          "kind": "Class",
+          "mention_id": "C1.M1",
+          "text": "Receipt Advice Line"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#DespatchLine",
+          "kind": "Class",
+          "mention_id": "C1.M3",
+          "text": "Despatch Line"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#DespatchLine",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "mention_id": "C1.M1",
+        "origin": "EXPLICIT_MENTION",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#DespatchLine",
+          "kind": "Class",
+          "qname": "epo:DespatchLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+          "kind": "Class",
+          "qname": "epo:ReceiptAdviceLine"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#DespatchLine",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C1.M2",
+          "text": "direct link"
+        }
+      ]
+    },
+    {
+      "constraint_id": "C2",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "mention_id": "C2.M2",
+          "text": "identifier URL"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C2.M3",
+          "text": "quantity metrics"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "mention_id": null,
+        "origin": "INHERITED_SCOPE",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "qname": "epo:Quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+          "kind": "Class",
+          "qname": "epo:ReceiptAdviceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasURL"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C2.M1",
+          "text": "record"
+        }
+      ]
+    },
+    {
+      "constraint_id": "C3",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "mention_id": "C3.M1",
+          "text": "identifier URL"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C3.M2",
+          "text": "Quantity class"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C3.M3",
+          "text": "counted number"
+        },
+        {
+          "iri": "http://www.w3.org/2006/time#TemporalUnit",
+          "kind": "Class",
+          "mention_id": "C3.M4",
+          "text": "non-monetary units"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/2006/time#TemporalUnit"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "mention_id": null,
+        "origin": "INHERITED_SCOPE",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "qname": "epo:Quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+          "kind": "Class",
+          "qname": "epo:ReceiptAdviceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasURL"
+        },
+        {
+          "iri": "http://www.w3.org/2006/time#TemporalUnit",
+          "kind": "Class",
+          "qname": "time:TemporalUnit"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/2006/time#TemporalUnit"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C3.M5",
+          "text": "fractions"
+        }
+      ]
+    },
+    {
+      "constraint_id": "C4",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#DimensionInformation",
+          "kind": "Class",
+          "mention_id": "C4.M1",
+          "text": "optional metrics"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C4.M2",
+          "text": "received quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C4.M3",
+          "text": "delivered amount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C4.M4",
+          "text": "rejected quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C4.M5",
+          "text": "non-accepted amount"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C4.M6",
+          "text": "oversupply quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C4.M7",
+          "text": "surplus"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C4.M8",
+          "text": "short quantity"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#DimensionInformation",
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#DimensionInformation",
+        "kind": "CLASS",
+        "mention_id": "C4.M1",
+        "origin": "EXPLICIT_MENTION",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#DimensionInformation",
+          "kind": "Class",
+          "qname": "epo:DimensionInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "qname": "epo:Quantity"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#DimensionInformation",
+        "http://data.europa.eu/a4g/ontology#Quantity"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C4.M9",
+          "text": "deficit"
+        }
+      ]
+    },
+    {
+      "constraint_id": "C5",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "mention_id": "C5.M2",
+          "text": "identifier URL"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "mention_id": "C5.M4",
+          "text": "linking to"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C5.M5",
+          "text": "Quantity class"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/ns/org#linkedTo"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "mention_id": null,
+        "origin": "INHERITED_SCOPE",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "qname": "epo:Quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+          "kind": "Class",
+          "qname": "epo:ReceiptAdviceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasURL"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "qname": "org:linkedTo"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/ns/org#linkedTo"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C5.M1",
+          "text": "record"
+        },
+        {
+          "mention_id": "C5.M3",
+          "text": "received quantity metric"
+        }
+      ]
+    },
+    {
+      "constraint_id": "C6",
+      "mentions": [
+        {
+          "iri": "http://www.w3.org/ns/adms#includedAsset",
+          "kind": "ObjectProperty",
+          "mention_id": "C6.M2",
+          "text": "include"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "mention_id": "C6.M3",
+          "text": "identifier URL"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "mention_id": "C6.M5",
+          "text": "linking to"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C6.M6",
+          "text": "Quantity class"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/ns/adms#includedAsset",
+        "http://www.w3.org/ns/org#linkedTo"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "mention_id": null,
+        "origin": "INHERITED_SCOPE",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "qname": "epo:Quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+          "kind": "Class",
+          "qname": "epo:ReceiptAdviceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasURL"
+        },
+        {
+          "iri": "http://www.w3.org/ns/adms#includedAsset",
+          "kind": "ObjectProperty",
+          "qname": "adms:includedAsset"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "qname": "org:linkedTo"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/ns/adms#includedAsset",
+        "http://www.w3.org/ns/org#linkedTo"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C6.M1",
+          "text": "record"
+        },
+        {
+          "mention_id": "C6.M4",
+          "text": "rejected quantity metric"
+        }
+      ]
+    },
+    {
+      "constraint_id": "C7",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "mention_id": "C7.M2",
+          "text": "identifier URL"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C7.M4",
+          "text": "Quantity"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "mention_id": null,
+        "origin": "INHERITED_SCOPE",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "qname": "epo:Quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+          "kind": "Class",
+          "qname": "epo:ReceiptAdviceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasURL"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C7.M1",
+          "text": "record"
+        },
+        {
+          "mention_id": "C7.M3",
+          "text": "oversupply quantity metric"
+        }
+      ]
+    },
+    {
+      "constraint_id": "C8",
+      "mentions": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "mention_id": "C8.M2",
+          "text": "identifier URL"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C8.M3",
+          "text": "short quantity metric"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "mention_id": "C8.M4",
+          "text": "linking to"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "mention_id": "C8.M5",
+          "text": "Quantity class"
+        }
+      ],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/ns/org#linkedTo"
+      ],
+      "retrieval": null,
+      "source": "grounding_input",
+      "target": {
+        "configured_term": null,
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS",
+        "mention_id": null,
+        "origin": "INHERITED_SCOPE",
+        "supporting_fact_ids": []
+      },
+      "target_candidates": [],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+          "kind": "Class",
+          "qname": "epo:Quantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+          "kind": "Class",
+          "qname": "epo:ReceiptAdviceLine"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasURL"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "qname": "org:linkedTo"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL",
+        "http://www.w3.org/ns/org#linkedTo"
+      ],
+      "unresolved": [
+        {
+          "mention_id": "C8.M1",
+          "text": "record"
+        }
+      ]
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": null,
+      "constraint_id": "C1",
+      "detail": "The required property epo:isSubmittedForDespatchLine is not among the allowed IRIs, so the cardinality constraint cannot be expressed using SHACL Core with the permitted terms.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 2,
+        "input_sha256": "f8d0c2b2ca0f84c7335bba276fc717b01236b2e95d2f1dec3b2a10ecea5bdab9",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [
+          "unauthorized_iri"
+        ],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    },
+    {
+      "artifact": {
+        "constraint_id": "C2",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 8
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C2",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C2-ps1"
+          }
+        ]
+      },
+      "constraint_id": "C2",
+      "detail": null,
+      "implementation": "CORE",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "IDENTITY_NOT_APPLICABLE"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "url"
+          }
+        ],
+        "implementation_notes": [
+          "Implemented as optional property shape with maxCount 1 and datatype anyURI."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "specific identifier URL",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasURL"
+              }
+            ],
+            "role": "url"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "url"
+          }
+        ],
+        "semantic_summary": "Each ReceiptAdviceLine may have at most one hasURL value, which if present must be an anyURI.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "VACUOUSLY_SATISFIED"
+        }
+      },
+      "reason_code": null,
+      "status": "GENERATED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [
+        "C2.F1",
+        "C2.F2"
+      ],
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS"
+      },
+      "target_origin": "INHERITED_SCOPE",
+      "trace": {
+        "artifact_query_sha256": null,
+        "attempt_count": 1,
+        "input_sha256": "9c520a91d73bab6a293c8e38ad1a2c5ba166e2ef9f5a126f25a179eae8f1f48f",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL"
+      ]
+    },
+    {
+      "artifact": {
+        "constraint_id": "C3",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 7
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C3-hasURLShape"
+          }
+        ]
+      },
+      "constraint_id": "C3",
+      "detail": null,
+      "implementation": "CORE",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "IDENTITY_NOT_APPLICABLE"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "url"
+          }
+        ],
+        "implementation_notes": [
+          "Uses sh:class to require that each hasURL value is an instance of epo:Quantity and sh:nodeKind sh:IRI to ensure it is an IRI."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "identifier URL",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasURL"
+              }
+            ],
+            "role": "url"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "FORALL",
+            "n": null,
+            "role": "url"
+          }
+        ],
+        "semantic_summary": "For each ReceiptAdviceLine, any epo:hasURL value must be an IRI that identifies an instance of epo:Quantity.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "VACUOUSLY_SATISFIED"
+        }
+      },
+      "reason_code": null,
+      "status": "GENERATED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [],
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS"
+      },
+      "target_origin": "INHERITED_SCOPE",
+      "trace": {
+        "artifact_query_sha256": null,
+        "attempt_count": 1,
+        "input_sha256": "74051ea7a500aeddf2181706a03d4c234d5da38a61fa361f1a270665cb6c1d72",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#Quantity",
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL"
+      ]
+    },
+    {
+      "artifact": null,
+      "constraint_id": "C4",
+      "detail": "no implementation strategy was planned",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED",
+      "strategy": null,
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": null,
+      "used_iris": []
+    },
+    {
+      "artifact": null,
+      "constraint_id": "C5",
+      "detail": "The requirement needs the property epo:hasReceivedQuantity in the path (epo:hasReceivedQuantity / epo:hasURL), but epo:hasReceivedQuantity is not among the allowed IRIs, so the constraint cannot be expressed using only the permitted terms.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "72f2bbe0529877c5046a8143ca2d513844f2b677cd952dcd969f9d0d112e554d",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    },
+    {
+      "artifact": null,
+      "constraint_id": "C6",
+      "detail": "The required property http://data.europa.eu/a4g/ontology#hasRejectedQuantity is not listed in allowed_iris, so the constraint cannot be expressed using only permitted IRIs.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "013b041ceeced054802898fc5f81fee7c3ccc29334225d7738e4a50f548992f6",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    },
+    {
+      "artifact": null,
+      "constraint_id": "C7",
+      "detail": "The constraint requires referencing the property <http://data.europa.eu/a4g/ontology#hasOversupplyQuantity>, which is not listed in the allowed_iris. SHACL Core shapes may only use IRIs from allowed_iris (plus RDF/RDFS/SHACL/XSD vocabularies and the chosen target). Therefore the requirement cannot be expressed within the permitted terms.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "67d41cdf82f07b8b4b4bcd5dfd86a4ca3cafd3d999c96b863c334b15ff048b65",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    },
+    {
+      "artifact": {
+        "constraint_id": "C8",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 8
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-6c9fa74e8b67-C8-url"
+          }
+        ]
+      },
+      "constraint_id": "C8",
+      "detail": null,
+      "implementation": "CORE",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "IDENTITY_NOT_APPLICABLE"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "url"
+          }
+        ],
+        "implementation_notes": [
+          "Uses sh:minCount 0 and sh:maxCount 1 with datatype xsd:anyURI on hasURL."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "identifier URL",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasURL"
+              }
+            ],
+            "role": "url"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "url"
+          }
+        ],
+        "semantic_summary": "A ReceiptAdviceLine may optionally have a single hasURL value, which must be an anyURI.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "VACUOUSLY_SATISFIED"
+        }
+      },
+      "reason_code": null,
+      "status": "GENERATED",
+      "strategy": "CORE",
+      "supporting_fact_ids": [
+        "C8.F2"
+      ],
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "kind": "CLASS"
+      },
+      "target_origin": "INHERITED_SCOPE",
+      "trace": {
+        "artifact_query_sha256": null,
+        "attempt_count": 1,
+        "input_sha256": "3dc61bb95adf1f2aacd4e5e105449fc43a0db59122b0a76385ef880ec07e3da4",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#ReceiptAdviceLine",
+        "http://data.europa.eu/a4g/ontology#hasURL"
+      ]
+    }
+  ],
+  "recovery": {
+    "attempts": [
+      {
+        "constraint_id": "C3",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 1,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "FAILED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C8",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 1,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C3",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 2,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "FAILED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C8",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 2,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C3",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 3,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C8",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 3,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C3",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 4,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "FAILED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C8",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 4,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C3",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 5,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "FAILED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C8",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 5,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      }
+    ],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [
+    {
+      "constraint_id": "C3",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 1,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "FAILED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C8",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 1,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C3",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 2,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "FAILED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C8",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 2,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C3",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 3,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C8",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 3,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C3",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 4,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "FAILED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C8",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 4,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C3",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 5,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "FAILED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C8",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 5,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    }
+  ],
+  "route_history": [],
+  "sparql_artifacts": []
+}

@@ -1,0 +1,29 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ContractInformationShape a sh:NodeShape ;
+    rdfs:label "Contract Information"@en ;
+    rdfs:comment "Information about the Contract."@en ;
+    sh:property shape:ContractInformationConcernsContractPropertyShape,
+        shape:ContractInformationRefersToOrderLinePropertyShape ;
+    sh:targetClass epo:ContractInformation .
+
+shape:ContractInformationConcernsContractPropertyShape a sh:PropertyShape ;
+    sh:description "Relates to Contractor."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "concerns Contract"@en ;
+    sh:path epo:concernsContract .
+
+shape:ContractInformationRefersToOrderLinePropertyShape a sh:PropertyShape ;
+    sh:description "Reference to an Order Line."@en ;
+    sh:name "refers To Order Line"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:refersToOrderLine .
+

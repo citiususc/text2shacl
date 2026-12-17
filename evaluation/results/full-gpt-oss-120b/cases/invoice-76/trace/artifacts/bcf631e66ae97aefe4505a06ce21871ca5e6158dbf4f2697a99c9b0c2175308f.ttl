@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+      $this <https://purl.org/edifact/ontology#hasChargePercentage> ?val .
+    } GROUP BY $this
+    HAVING ( ?cnt > 15 )
+  }
+}

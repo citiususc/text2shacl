@@ -1,0 +1,289 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#hasChargeReason",
+          "mention_id": "C1.M3",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "An item can have up to fifteen of these charge reasons associated with it."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Whenever a charge reason is provided, it must be formatted as a valid text string containing at least one character."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-70",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:03d1d647feb9fa1cec890418"
+      ],
+      "comment": null,
+      "constraint_id": "C1",
+      "failure_reason": "VALIDATION_FAILED",
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": null,
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "ed600ee6192cb8bc44066cd8f558fc6ce281581e1620335a2c72345437f1b88e",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "ed600ee6192cb8bc44066cd8f558fc6ce281581e1620335a2c72345437f1b88e"
+      },
+      "status": "UNAVAILABLE"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f6d7c886a0248c3bb5b8157c"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#hasChargeReason> (\"hasChargeReason\") was selected for \"associated with\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f6d7c886a0248c3bb5b8157c"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:f6d7c886a0248c3bb5b8157c",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?cr) AS ?cnt) WHERE { $this <https://purl.org/edifact/ontology#hasChargeReason> ?cr . } GROUP BY $this HAVING (?cnt > 15) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "ed600ee6192cb8bc44066cd8f558fc6ce281581e1620335a2c72345437f1b88e",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "ed600ee6192cb8bc44066cd8f558fc6ce281581e1620335a2c72345437f1b88e"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:03d1d647feb9fa1cec890418",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?cr) AS ?cnt) WHERE { $this <https://purl.org/edifact/ontology#hasChargeReason> ?cr . } GROUP BY $this HAVING (?cnt > 15) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-a4aef924d383-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This shape is a best-effort draft written when the normal path produced none; check it against the requirement before use.",
+      "comment_source": "FALLBACK",
+      "constraint_id": "C1",
+      "fallback_reason": "VALIDATION_FAILED",
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "ed600ee6192cb8bc44066cd8f558fc6ce281581e1620335a2c72345437f1b88e",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f6d7c886a0248c3bb5b8157c",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?cr) AS ?cnt) WHERE { $this <https://purl.org/edifact/ontology#hasChargeReason> ?cr . } GROUP BY $this HAVING (?cnt > 15) } }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-a4aef924d383-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#hasChargeReason"
+          },
+          "token": {
+            "end": 140,
+            "line": 1,
+            "occurrence": 1,
+            "start": 89,
+            "text": "<https://purl.org/edifact/ontology#hasChargeReason>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#hasChargeReason> (\"hasChargeReason\") was selected for \"associated with\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "96b0895de7c344f977c686e3876db133fe49657b0833917cdc03c60c86053bce",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "ed600ee6192cb8bc44066cd8f558fc6ce281581e1620335a2c72345437f1b88e",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "associated with"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#hasChargeReason",
+          "label": "hasChargeReason"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#hasChargeReason",
+        "property",
+        "C1.M3"
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-70",
+  "scope": "single",
+  "shape": {
+    "bytes": 1472,
+    "path": "shapes.ttl",
+    "sha256": "b55f87e2c28d29af42ad8f05cf2f8ffb55b041aadcffcaebc86fac9853d16227"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

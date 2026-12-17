@@ -1,0 +1,5 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> .
+  OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city . }
+} GROUP BY $this
+HAVING(COUNT(DISTINCT ?city) != 1)

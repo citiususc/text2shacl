@@ -1,0 +1,46 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C6
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ProcurementProcessInformationShape a sh:NodeShape ;
+    rdfs:label "Procurement Process Information"@en ;
+    rdfs:comment "Information about the temporal unfolding or succession of Procurement Objects."@en ;
+    sh:property shape:hasProcedureTypePropertyShape,
+        shape:isToBeRelaunchedPropertyShape ;
+    sh:targetClass epo:ProcurementProcessInformation .
+
+shape:hasProcedureTypePropertyShape a sh:PropertyShape ;
+    sh:description "Identification of the Procedure used."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Procedure Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasProcedureType .
+
+shape:isToBeRelaunchedPropertyShape a sh:PropertyShape ;
+    sh:description "Indicator of whether the procurement object is to be relaunched. Additional information: This can be instantiated in the post award phase. (epo:ProcurementProcessInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is To Be Relaunched"@en ;
+    sh:path epo:isToBeRelaunched .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReviewProcurementProcessInformationShape a sh:NodeShape ;
+    rdfs:label "Procurement Process Information"@en ;
+    rdfs:comment "Information about the temporal unfolding or succession of Procurement Objects."@en ;
+    sh:property shape:linkedToPropertyShape ;
+    sh:targetClass epo:ProcurementProcessInformation .
+
+shape:linkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+

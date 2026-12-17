@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <https://purl.org/edifact/ontology#hasChargeAmount> ?charge .
+    FILTER ( datatype(?charge) = <http://www.w3.org/2001/XMLSchema#float> )
+  }
+  FILTER NOT EXISTS {
+    $this <https://purl.org/edifact/ontology#hasDiscountAmount> ?discount .
+    FILTER ( datatype(?discount) = <http://www.w3.org/2001/XMLSchema#float> )
+  }
+}

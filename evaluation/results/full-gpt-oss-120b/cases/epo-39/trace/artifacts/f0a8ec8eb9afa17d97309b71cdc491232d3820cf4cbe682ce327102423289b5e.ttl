@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  OPTIONAL {
+    $this <http://data.europa.eu/a4g/ontology#providesEvidence> ?evidence .
+    ?evidence <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/m8g/Evidence> .
+  }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?evidence) != 1)

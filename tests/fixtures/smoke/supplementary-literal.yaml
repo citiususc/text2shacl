@@ -1,0 +1,22 @@
+# Text2SHACL real-model smoke scenario — supplementary value resolved as a literal
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (supplementary-literal).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/supplementary-literal.yaml
+
+input:
+  constraint: "Every book must have the registered status."
+  ontology_file: inputs/library.ttl
+  supplementary_values:
+    - value: "on-shelf"
+      rdf_term_kind: AMBIGUOUS
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-supplementary-literal

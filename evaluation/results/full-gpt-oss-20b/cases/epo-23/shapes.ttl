@@ -1,0 +1,34 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CertificationLabelShape a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:property shape:CertificationLabelHasReferenceURIPropertyShape ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:CertificationLabelHasReferenceURIPropertyShape a sh:PropertyShape ;
+    sh:description "A reference to where the label specification (norms, expectations, standards and policies) can be found. (epo:CertificationLabel)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Reference URI"@en ;
+    sh:path epo:hasReferenceURI .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CertificationLabelShape2 a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:sparql shape:CertificationLabelHasReferenceURISparqlConstraint ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:CertificationLabelHasReferenceURISparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { $this <http://data.europa.eu/a4g/ontology#hasReferenceURI> ?uri . FILTER NOT EXISTS { ?uri <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/Policy> . } } UNION { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasReferenceURI> ?uri . } } }" .
+

@@ -1,0 +1,136 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+# Constraint C9: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MonomericPolymericGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MonomericPolymericGroupingClass" ;
+    sh:property shape:MonomericPolymericGroupingClassIdPropertyShape,
+        shape:MonomericPolymericGroupingClassNamePropertyShape,
+        shape:MonomericPolymericGroupingClassSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:MonomericPolymericGroupingClass .
+
+shape:MonomericPolymericGroupingClassIdPropertyShape a sh:PropertyShape ;
+    rdfs:label "id" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path chemrof:id .
+
+shape:MonomericPolymericGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MonomericPolymericGroupingClassSubtypeOfNodeShape a sh:NodeShape ;
+    sh:and ( shape:MonomericPolymericGroupingClassSubtypeOfNodeShapeAnd1 shape:MonomericPolymericGroupingClassSubtypeOfNodeShapeAnd2 ) .
+
+shape:MonomericPolymericGroupingClassSubtypeOfNodeShapeAnd1 a sh:NodeShape ;
+    sh:class chemrof:GroupingClass .
+
+shape:MonomericPolymericGroupingClassSubtypeOfNodeShapeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:MonomericPolymericGroupingClassSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:MonomericPolymericGroupingClassSubtypeOfNodeShape ;
+    sh:path chemrof:subtype_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonomericPolymericGroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "MonomericPolymericGroupingClass" ;
+    sh:property shape:MonomericPolymericGroupingClassHasRepeatUnitPropertyShape,
+        shape:MonomericPolymericGroupingClassOwlSubclassOfPropertyShape,
+        shape:MonomericPolymericGroupingClassSubtypeOfPropertyShape2 ;
+    sh:targetClass chemrof:MonomericPolymericGroupingClass .
+
+shape:MonomericPolymericGroupingClassHasRepeatUnitPropertyShape a sh:PropertyShape ;
+    rdfs:label "has_repeat_unit" ;
+    sh:class chemrof:ChemicalEntity ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:MonomericPolymericGroupingClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MonomericPolymericGroupingClassSubtypeOfPropertyShape2 a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+
+
+shape:MonomericPolymericGroupingClassShape3 a sh:NodeShape ;
+    rdfs:label "MonomericPolymericGroupingClass" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MonomericPolymericGroupingClassClassificationRelationshipPropertyShape,
+        shape:MonomericPolymericGroupingClassClassifiedByPropertyShape,
+        shape:MonomericPolymericGroupingClassDirectConjugatatedFormOfPropertyShape,
+        shape:MonomericPolymericGroupingClassHasRepeatUnitPropertyShape2,
+        shape:MonomericPolymericGroupingClassHasSubtypePropertyShape,
+        shape:MonomericPolymericGroupingClassIdPropertyShape2,
+        shape:MonomericPolymericGroupingClassInformationPropertyShape,
+        shape:MonomericPolymericGroupingClassNamePropertyShape2,
+        shape:MonomericPolymericGroupingClassOwlSubclassOfPropertyShape2,
+        shape:MonomericPolymericGroupingClassSubtypeOfPropertyShape3 ;
+    sh:targetClass chemrof:MonomericPolymericGroupingClass .
+
+shape:MonomericPolymericGroupingClassClassificationRelationshipPropertyShape a sh:PropertyShape ;
+    rdfs:label "classification_relationship" ;
+    sh:path chemrof:classification_relationship .
+
+shape:MonomericPolymericGroupingClassClassifiedByPropertyShape a sh:PropertyShape ;
+    rdfs:label "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:MonomericPolymericGroupingClassDirectConjugatatedFormOfPropertyShape a sh:PropertyShape ;
+    rdfs:label "direct_conjugatated_form_of" ;
+    sh:path chemrof:direct_conjugatated_form_of .
+
+shape:MonomericPolymericGroupingClassHasRepeatUnitPropertyShape2 a sh:PropertyShape ;
+    rdfs:label "has_repeat_unit" ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:MonomericPolymericGroupingClassHasSubtypePropertyShape a sh:PropertyShape ;
+    rdfs:label "has_subtype" ;
+    sh:path chemrof:has_subtype .
+
+shape:MonomericPolymericGroupingClassIdPropertyShape2 a sh:PropertyShape ;
+    rdfs:label "id" ;
+    sh:path chemrof:id .
+
+shape:MonomericPolymericGroupingClassInformationPropertyShape a sh:PropertyShape ;
+    rdfs:label "information_property" ;
+    sh:path chemrof:information_property .
+
+shape:MonomericPolymericGroupingClassNamePropertyShape2 a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MonomericPolymericGroupingClassOwlSubclassOfPropertyShape2 a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MonomericPolymericGroupingClassSubtypeOfPropertyShape3 a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+

@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?e) AS ?cnt) WHERE {
+      $this ?p ?e .
+      ?e a <http://data.europa.eu/m8g/Evidence> .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}

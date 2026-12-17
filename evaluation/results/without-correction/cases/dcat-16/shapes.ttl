@@ -1,0 +1,106 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C7, Constraint_C10
+
+@prefix cmns-cls: <https://www.omg.org/spec/Commons/Classifiers/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CatalogRecordShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    sh:property shape:IssuedPropertyShape,
+        shape:LinkRelationshipPropertyShape,
+        shape:PrimaryTopicIsClassifiedByPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:IssuedDateShape a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:IssuedDateTimeShape a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:IssuedOrShape a sh:NodeShape ;
+    sh:or ( shape:IssuedDateShape shape:IssuedDateTimeShape ) .
+
+shape:IssuedPropertyShape a sh:PropertyShape ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:name "Date Issued"@en ;
+    sh:node shape:IssuedOrShape ;
+    sh:path dcterms:issued .
+
+shape:LinkRelationshipPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path schema:linkRelationship .
+
+shape:PrimaryTopicIsClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:class dcat:Dataset ;
+    sh:path ( foaf:primaryTopic cmns-cls:isClassifiedBy ) .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordShape2 a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    sh:property shape:ConformsToPropertyShape,
+        shape:IssuedReviewPropertyShape,
+        shape:ModifiedPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:ConformsToPropertyShape a sh:PropertyShape ;
+    sh:description "An established standard to which the described resource conforms."@en ;
+    sh:maxCount 1 ;
+    sh:name "Conforms To"@en ;
+    sh:path dcterms:conformsTo .
+
+shape:IssuedReviewPropertyShape a sh:PropertyShape ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Date Issued"@en ;
+    sh:path dcterms:issued .
+
+shape:ModifiedPropertyShape a sh:PropertyShape ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Date Modified"@en ;
+    sh:path dcterms:modified .
+
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    sh:property shape:TitlePropertyShape ;
+    sh:targetClass dcat:Resource .
+
+shape:TitlePropertyShape a sh:PropertyShape ;
+    sh:description "A name given to the resource."@en ;
+    sh:name "Title"@en ;
+    sh:node shape:TitleValueShape ;
+    sh:path dcterms:title .
+
+shape:TitleValueShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+
+shape:LanguageShape a sh:NodeShape ;
+    rdfs:label "Language" ;
+    sh:property shape:HasCategoryPropertyShape ;
+    sh:targetClass schema:Language .
+
+shape:CategoryValueShape a sh:NodeShape ;
+    sh:class dcterms:LinguisticSystem .
+
+shape:HasCategoryPropertyShape a sh:PropertyShape ;
+    sh:description "Used to support property parameters for the category data property"@en ;
+    sh:name "has category"@en ;
+    sh:node shape:CategoryValueShape ;
+    sh:path vcard:hasCategory .
+

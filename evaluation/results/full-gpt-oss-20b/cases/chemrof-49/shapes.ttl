@@ -1,0 +1,56 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C6, Constraint_C7
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NanomaterialShape a sh:NodeShape ;
+    rdfs:label "Nanomaterial" ;
+    rdfs:comment "A material of which a single unit is sized (in at least one dimension) between 1 and 100 nm" ;
+    sh:property shape:NanomaterialIdPropertyShape,
+        shape:NanomaterialNamePropertyShape ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:NanomaterialIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:NanomaterialNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:NanomaterialShape2 a sh:NodeShape ;
+    rdfs:label "Nanomaterial" ;
+    rdfs:comment "A material of which a single unit is sized (in at least one dimension) between 1 and 100 nm" ;
+    sh:sparql shape:NanomaterialGroupingConstraint,
+        shape:NanomaterialRepeatUnitConstraint ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:NanomaterialGroupingConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/has_part> ?gp .
+  ?gp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .
+  {
+    SELECT $this (COUNT(DISTINCT ?gp) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/has_part> ?gp .
+      ?gp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .
+    } GROUP BY $this HAVING (?cnt > 1)
+  }
+}""" .
+
+shape:NanomaterialRepeatUnitConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/has_repeat_unit> ?unit . } GROUP BY $this HAVING (COUNT(DISTINCT ?unit) > 1)" .
+

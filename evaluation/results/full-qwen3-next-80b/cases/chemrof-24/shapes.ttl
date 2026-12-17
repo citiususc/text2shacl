@@ -1,0 +1,28 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChiralityCenterShape1 a sh:NodeShape ;
+    rdfs:label "ChiralityCenter" ;
+    rdfs:comment "a stereocenter consisting of an atom holding a set of ligands (atoms or groups of atoms) in a spatial arrangement which is not superimposable on its mirror image." ;
+    sh:sparql shape:ChiralityCenterSparqlConstraint ;
+    sh:targetClass chemrof:ChiralityCenter .
+
+shape:ChiralityCenterSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this a <https://w3id.org/chemrof/Stereocenter> } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChiralityCenterShape2 a sh:NodeShape ;
+    rdfs:label "ChiralityCenter" ;
+    rdfs:comment "a stereocenter consisting of an atom holding a set of ligands (atoms or groups of atoms) in a spatial arrangement which is not superimposable on its mirror image." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:ChiralityCenter .
+

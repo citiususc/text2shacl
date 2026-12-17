@@ -1,0 +1,66 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DeliveryAgreementShape a sh:NodeShape ;
+    rdfs:label "Delivery Agreement"@en ;
+    rdfs:comment "Term applying to the delivery of goods, services and works. Additional Information: Delivery terms identifier can normally be Incoterms accompanied by the description of specific conditions related to the delivery."@en ;
+    sh:sparql shape:DeliveryAgreementShapeSparql ;
+    sh:targetClass epo:DeliveryAgreement .
+
+shape:DeliveryAgreementShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?term) AS ?cnt) WHERE {
+      $this <http://purl.org/dc/terms/hasPart> ?term .
+      ?term a <http://data.europa.eu/a4g/ontology#ContractTerm> .
+    }
+    GROUP BY $this
+    HAVING (COUNT(DISTINCT ?term) > 1)
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DeliveryAgreementShape2 a sh:NodeShape ;
+    rdfs:label "Delivery Agreement"@en ;
+    rdfs:comment "Term applying to the delivery of goods, services and works. Additional Information: Delivery terms identifier can normally be Incoterms accompanied by the description of specific conditions related to the delivery."@en ;
+    sh:property shape:DeliveryAgreementIsPartialDeliveryAllowedPropertyShape,
+        shape:DeliveryAgreementSpecifiesDeliveryAgreementLocationPropertyShape ;
+    sh:targetClass epo:DeliveryAgreement .
+
+shape:DeliveryAgreementIsPartialDeliveryAllowedPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "An indicator to state if partial delivery is allowed or not. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Partial Delivery Allowed"@en ;
+    sh:path epo:isPartialDeliveryAllowed .
+
+shape:DeliveryAgreementSpecifiesDeliveryAgreementLocationPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Location from the Delivery Agreement."@en ;
+    sh:maxCount 1 ;
+    sh:name "specifies Delivery Agreement Location"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:specifiesDeliveryAgreementLocation .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ContractShape a sh:NodeShape ;
+    rdfs:label "Contract"@en ;
+    rdfs:comment "A voluntary, deliberate, and legally binding agreement between two or more competent parties."@en ;
+    sh:property shape:ContractHasRequestedShippingPriorityPropertyShape ;
+    sh:targetClass epo:Contract .
+
+shape:ContractHasRequestedShippingPriorityPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The level of importance or sequence assigned to the delivery. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Requested Shipping Priority"@en ;
+    sh:path epo:hasRequestedShippingPriority .
+

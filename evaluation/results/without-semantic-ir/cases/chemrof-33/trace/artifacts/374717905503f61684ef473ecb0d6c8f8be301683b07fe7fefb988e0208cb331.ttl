@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-1f7376c0e448-C12 a sh:NodeShape ;
+    sh:sparql shape:req-1f7376c0e448-C12-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/GeneralizedMolecularStructureClass> .
+
+shape:req-1f7376c0e448-C12-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this ?p ?obj .
+  ?obj a <https://w3id.org/chemrof/StandardInchiObject> .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?obj) > 1)""" .
+

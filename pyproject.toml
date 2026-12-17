@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text2shacl"
+version = "2.0.0"
+description = "Ontology-guided translation of natural-language data requirements into SHACL shapes"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Adrián Martínez Balea", email = "adrianmartinez.balea@usc.es" },
+  { name = "David Chaves Fraga" },
+]
+maintainers = [
+  { name = "Adrián Martínez Balea", email = "adrianmartinez.balea@usc.es" },
+]
+keywords = ["SHACL", "RDF", "OWL", "data constraints", "knowledge graphs"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "httpx==0.28.1",
+  "langchain-core==1.7.3",
+  "langgraph==1.2.18",
+  "numpy==2.4.6",
+  "openai==3.41.0",
+  "pydantic==2.14.2",
+  "python-dotenv==1.2.4",
+  "pyshacl==0.40.2",
+  "pyparsing==3.3.3",
+  "PyYAML==6.0.3",
+  "rdflib==7.6.0",
+]
+
+[project.optional-dependencies]
+# Local Hugging Face inference (inference.backend: hugging_face, local embeddings). Not needed for Databricks.
+local = [
+  "accelerate",
+  "huggingface-hub",
+  "sentence-transformers",
+  "torch",
+  "tqdm",
+  "transformers",
+]
+# Development: what `python scripts/run_tests.py` needs beyond the runtime (compileall is in the standard library;
+# the suites are self-contained scripts, not pytest tests).
+dev = [
+  "pyflakes==4.1.0",
+]
+
+# The HTTP service (``text2shacl serve``); optional for a library/CLI installation. Versions pinned as verified.
+api = ["fastapi==0.165.2", "uvicorn==0.56.0", "python-multipart==0.0.34"]
+
+[project.urls]
+Homepage = "https://github.com/citiususc/text2shacl"
+Repository = "https://github.com/citiususc/text2shacl"
+
+[project.scripts]
+text2shacl = "text2shacl.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+text2shacl = [
+  "resources/registries/*.yaml",
+  "resources/guidance/*.txt",
+  "resources/prompts/*/*.json",
+  "resources/validation/*.ttl",
+]
+
+[tool.setuptools.data-files]
+"share/doc/text2shacl" = [
+  ".env.example",
+  "README.md",
+  "CITATION.cff",
+]

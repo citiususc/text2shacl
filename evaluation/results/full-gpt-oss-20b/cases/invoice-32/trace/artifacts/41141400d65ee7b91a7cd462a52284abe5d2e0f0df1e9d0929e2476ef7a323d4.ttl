@@ -1,0 +1,12 @@
+SELECT DISTINCT $this WHERE {
+  ?br <https://purl.org/p2p-o/organization#hasSupplier> $this .
+  {
+    FILTER NOT EXISTS { $this <http://purl.org/cerif/frapo/hasCountryCode> ?cc }
+  }
+  UNION
+  {
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?cc1 .
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?cc2 .
+    FILTER(?cc1 != ?cc2)
+  }
+}

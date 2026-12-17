@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the condition text names X2, which it does not list: every term the condition needs is an authorized term listed in mentioned_properties or mentioned_entities, and a term that is not authorized cannot be used",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating a Formal Organization record, specific validation rules apply to its address details based on its designated role. If the organization is classified as a Delivery Party Role, it must include exactly one city specification for the delivery address to ensure compliance with data element 3164 of the NAD+DP segment. This required city value must be provided as a standard text string and is strictly limited to a maximum length of 35 characters. If the organization does not serve as a delivery party, it is exempt from this specific city requirement."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-41",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:fd16efc7e5e8ab4af281f681"
+      ],
+      "comment": "This SPARQL fragment is a best‑effort draft; Text2SHACL could not fully verify that it captures the rule “exactly one city of up to 35 characters for Delivery Party Role and none otherwise”, so please check that the query matches the intended requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:fd16efc7e5e8ab4af281f681"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:fd16efc7e5e8ab4af281f681",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  {\n    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasCity> ?anyCity }\n  } UNION {\n    $this <https://purl.org/edifact/ontology#hasCity> ?c1 .\n    $this <https://purl.org/edifact/ontology#hasCity> ?c2 .\n    FILTER(?c1 != ?c2)\n  } UNION {\n    $this <https://purl.org/edifact/ontology#hasCity> ?city .\n    FILTER(STRLEN(?city) > 35)\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "fea52a568c1e7cd13b2d2357d823d3a9123b560affa1e1275d69eae3e2bfe63a",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "fea52a568c1e7cd13b2d2357d823d3a9123b560affa1e1275d69eae3e2bfe63a"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:fd16efc7e5e8ab4af281f681",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  {\n    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasCity> ?anyCity }\n  } UNION {\n    $this <https://purl.org/edifact/ontology#hasCity> ?c1 .\n    $this <https://purl.org/edifact/ontology#hasCity> ?c2 .\n    FILTER(?c1 != ?c2)\n  } UNION {\n    $this <https://purl.org/edifact/ontology#hasCity> ?city .\n    FILTER(STRLEN(?city) > 35)\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-e4997e8f58cb-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This SPARQL fragment is a best‑effort draft; Text2SHACL could not fully verify that it captures the rule “exactly one city of up to 35 characters for Delivery Party Role and none otherwise”, so please check that the query matches the intended requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "fea52a568c1e7cd13b2d2357d823d3a9123b560affa1e1275d69eae3e2bfe63a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--invoice-41",
+  "scope": "single",
+  "shape": {
+    "bytes": 1424,
+    "path": "shapes.ttl",
+    "sha256": "64845b9eb921ee46646f17f1634b08d0f91fff55838c635a5200f8acf6ff96e7"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

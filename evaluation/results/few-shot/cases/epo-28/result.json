@@ -1,0 +1,316 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C5:MISSING_TERM:C5.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record must specify exactly one amount value, formatted as a decimal number."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record must include exactly one currency, provided as a specific identifier URL linking to a concept that identifies the currency according to a standard code list."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may optionally include a currency code list agency ID, which must be expressed as either a standard or language-tagged string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may optionally include a currency code list agency name, which must be expressed as either a standard or language-tagged string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record may optionally include a currency code list ID, which must be expressed as either a standard or language-tagged string."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "epo-28",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"currency\". Suggestions, none selected: epo:Asset, epo:Carrier, epo:MonetaryValue (\"Monetary Value\"), epo:Price, epo:Purpose, epo:Quantity, <http://data.europa.eu/eli/ontology#FormatType> (\"Format type\"), <http://data.europa.eu/eli/ontology#ResourceType> (\"Resource type\"), dcterms:Frequency, time:TemporalUnit (\"Temporal unit unidad de tiempo\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c99ca2b0f1760e06bfe1ca03"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c99ca2b0f1760e06bfe1ca03"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c99ca2b0f1760e06bfe1ca03",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MonetaryValueShape",
+          "text": "shape:MonetaryValueShape a sh:NodeShape ;\n    sh:property shape:MonetaryValueHasCurrencyCodeListIDPropertyShape ;\n    sh:targetClass epo:MonetaryValue .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": "5606db39eb0c60c809dd9a01850bfc8001c92969b5df7891c277fb8478b54f0a",
+        "constraint_id": "C5",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "5606db39eb0c60c809dd9a01850bfc8001c92969b5df7891c277fb8478b54f0a"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"currency\". Suggestions, none selected: epo:Asset, epo:Carrier, epo:MonetaryValue (\"Monetary Value\"), epo:Price, epo:Purpose, epo:Quantity, <http://data.europa.eu/eli/ontology#FormatType> (\"Format type\"), <http://data.europa.eu/eli/ontology#ResourceType> (\"Resource type\"), dcterms:Frequency, time:TemporalUnit (\"Temporal unit unidad de tiempo\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "48da916ac585808754c1d36f8020933c3521ab6a6a13afb93e92143e4003106a",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Asset",
+            "label": "Asset"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Carrier",
+            "label": "Carrier"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#MonetaryValue",
+            "label": "Monetary Value"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Price",
+            "label": "Price"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Purpose",
+            "label": "Purpose"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Quantity",
+            "label": "Quantity"
+          },
+          {
+            "iri": "http://data.europa.eu/eli/ontology#FormatType",
+            "label": "Format type"
+          },
+          {
+            "iri": "http://data.europa.eu/eli/ontology#ResourceType",
+            "label": "Resource type"
+          },
+          {
+            "iri": "http://purl.org/dc/terms/Frequency",
+            "label": "Frequency"
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#TemporalUnit",
+            "label": "Temporal unit unidad de tiempo"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M5",
+          "text": "currency"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M5",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M5"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c99ca2b0f1760e06bfe1ca03",
+          "blank_shape": null,
+          "constraint_id": "C5",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-1f6ac20da5af-C5 a sh:NodeShape ;\n    sh:property shape:req-1f6ac20da5af-C5-prop ;\n    sh:targetClass epo:MonetaryValue ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-1f6ac20da5af-C5",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C5:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "048073ac0d8c2890a085ebe8a2a7aedbe56d27607d7f33642eda599ebe7d5acd",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "5606db39eb0c60c809dd9a01850bfc8001c92969b5df7891c277fb8478b54f0a",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C5.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C5:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C5:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C5.M1"
+      ]
+    }
+  ],
+  "run_id": "few-shot--epo-28",
+  "scope": "single",
+  "shape": {
+    "bytes": 4240,
+    "path": "shapes.ttl",
+    "sha256": "09c451dbf57ec04dc7ae47e4156039434bd99152ea437541b1ecb3d395fb6a7e"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

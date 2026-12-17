@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting ',' delimiter: line 1 column 561 (char 560)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Fund, which represents a financial resource used to support a procurement process, you must adhere to specific structural guidelines. In the context of the EU, these funds can be divided into programmes, actions, and projects, such as the European Social Fund or the Connecting Europe Facility, and the funding source may even change between the lot and the contract during an unforeseen emergency. To accurately capture this information, you may provide at most one fund programme to indicate the specific EU programme used for funding, which must be formatted as a specific identifier URL linking to a standardized concept. Furthermore, you may specify at most one resource URL, formatted as a valid web address, to provide a direct link to related online systems, such as portals for accessing procurement documents, submitting tenders, or facilitating communication between the buyer and economic operators."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-7",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:295d56576aeecfcd5deb8961"
+      ],
+      "comment": "Text2SHACL could not derive a definitive SHACL and produced this best‑effort SPARQL draft; please check that it correctly enforces the rule of at most one fund programme and at most one resource URL as described.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:295d56576aeecfcd5deb8961"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:295d56576aeecfcd5deb8961",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FundSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?fp) AS ?fpCount) (COUNT(DISTINCT ?url) AS ?urlCount) WHERE { OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasFundProgramme> ?fp . } OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . } } GROUP BY $this HAVING ( ?fpCount > 1 || ?urlCount > 1 ) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "c1a6a98d8929802e3aab1e1b0737acdb01494fe10c7660dc4623e7d4d8df571b",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "c1a6a98d8929802e3aab1e1b0737acdb01494fe10c7660dc4623e7d4d8df571b"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:295d56576aeecfcd5deb8961",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?fp) AS ?fpCount) (COUNT(DISTINCT ?url) AS ?urlCount) WHERE { OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasFundProgramme> ?fp . } OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . } } GROUP BY $this HAVING ( ?fpCount > 1 || ?urlCount > 1 ) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-f0f07237c6d2-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Text2SHACL could not derive a definitive SHACL and produced this best‑effort SPARQL draft; please check that it correctly enforces the rule of at most one fund programme and at most one resource URL as described.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "c1a6a98d8929802e3aab1e1b0737acdb01494fe10c7660dc4623e7d4d8df571b",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-7",
+  "scope": "single",
+  "shape": {
+    "bytes": 1696,
+    "path": "shapes.ttl",
+    "sha256": "38c845ab9823656fd52970478eeb4917ae534ad6aa4c24c278799ed81c1f535e"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

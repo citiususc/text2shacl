@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?desc) AS ?cnt) WHERE {
+      $this <http://purl.org/dc/terms/hasPart> ?desc .
+      ?desc a <http://data.europa.eu/a4g/ontology#ContextDescription> .
+    } GROUP BY $this
+    HAVING ( ?cnt > 1 )
+  }
+}

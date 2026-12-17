@@ -1,0 +1,35 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?idVal) AS ?idCount) WHERE {
+      $this <https://w3id.org/chemrof/id> ?idVal .
+    } GROUP BY $this HAVING (?idCount != 1)
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?nameVal) AS ?nameCount) WHERE {
+      $this <https://w3id.org/chemrof/name> ?nameVal .
+    } GROUP BY $this HAVING (?nameCount > 1)
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?typeVal) AS ?typeCount) WHERE {
+      $this <https://w3id.org/chemrof/subatomic_particle_type> ?typeVal .
+    } GROUP BY $this HAVING (?typeCount > 1)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/subatomic_particle_type> ?typeVal .
+    FILTER(?typeVal != <http://purl.obolibrary.org/obo/CHEBI_36342>)
+  }
+  UNION
+  {
+    $this ?p ?o .
+    FILTER(?p NOT IN (
+      <https://w3id.org/chemrof/id>,
+      <https://w3id.org/chemrof/name>,
+      <https://w3id.org/chemrof/subatomic_particle_type>,
+      <https://w3id.org/chemrof/classification_relationship>,
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
+    ))
+  }
+}

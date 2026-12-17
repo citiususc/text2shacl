@@ -1,0 +1,82 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3, Constraint_C4, Constraint_C6, Constraint_C7, Constraint_C10, Constraint_C11, Constraint_C12, Constraint_C13, Constraint_C15
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:PolyatomicEntityShape a sh:NodeShape ;
+    rdfs:label "PolyatomicEntity" ;
+    rdfs:comment "Any chemical entity consisting of more than one atom." ;
+    sh:property shape:PolyatomicEntityEmpiricalFormulaDatatypePropertyShape,
+        shape:PolyatomicEntityEmpiricalFormulaMaxCountPropertyShape,
+        shape:PolyatomicEntityIUPACNamePropertyShape ;
+    sh:targetClass chemrof:PolyatomicEntity .
+
+shape:PolyatomicEntityEmpiricalFormulaDatatypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:PolyatomicEntityEmpiricalFormulaMaxCountPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:PolyatomicEntityIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionChemicalRepresentationPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionChemicalRepresentationPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "chemical_representation" ;
+    sh:path chemrof:chemical_representation ;
+    sh:pattern "^[^@\\[\\]]*$" .
+
+
+shape:PolyatomicEntityShape2 a sh:NodeShape ;
+    rdfs:label "PolyatomicEntity" ;
+    rdfs:comment "Any chemical entity consisting of more than one atom." ;
+    sh:property shape:req-d56c56903951-C17-prop ;
+    sh:targetClass chemrof:PolyatomicEntity .
+
+shape:req-d56c56903951-C17-prop a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part ;
+    sh:qualifiedMaxCount 1 ;
+    sh:qualifiedValueShape shape:req-d56c56903951-C17-qual ;
+    sh:qualifiedValueShapesDisjoint true .
+
+shape:req-d56c56903951-C17-qual a sh:NodeShape ;
+    sh:class chemrof:StandardInchiObject .
+

@@ -1,0 +1,21 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:InvoiceDetailsShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:property shape:InvoiceDetailsHasInvoiceDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsHasInvoiceDatePropertyShape a sh:PropertyShape ;
+    sh:description "Date when a Commercial Invoice is issued" ;
+    sh:maxCount 1 ;
+    sh:maxLength 8 ;
+    sh:name "hasInvoiceDate"@en ;
+    sh:path <http://purl.org/cerif/frapo/hasInvoiceDate> .
+

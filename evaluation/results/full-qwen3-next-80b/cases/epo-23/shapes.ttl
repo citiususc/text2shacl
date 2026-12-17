@@ -1,0 +1,35 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CertificationLabelShape a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:property shape:CertificationLabelHasReferenceURIPropertyShape ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:CertificationLabelHasReferenceURIPropertyShape a sh:PropertyShape ;
+    sh:description "A reference to where the label specification (norms, expectations, standards and policies) can be found. (epo:CertificationLabel)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Reference URI"@en ;
+    sh:path epo:hasReferenceURI .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CertificationLabelShape2 a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:property shape:CertificationLabelHasLabelTypePropertyShape ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:CertificationLabelHasLabelTypePropertyShape a sh:PropertyShape ;
+    sh:description "The label type such environmental, quality, social etc."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Label Type"@en ;
+    sh:path epo:hasLabelType .
+

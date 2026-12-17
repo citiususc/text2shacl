@@ -1,0 +1,95 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C7, Constraint_C8, Constraint_C12
+# Constraint C9: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChemicalGroupShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroup" ;
+    sh:property shape:ChemicalGroupIUPACNamePropertyShape,
+        shape:ChemicalGroupInchiStringPropertyShape,
+        shape:ChemicalGroupIsRadicalPropertyShape,
+        shape:ChemicalGroupTypePropertyShape ;
+    sh:targetClass chemrof:ChemicalGroup .
+
+shape:ChemicalGroupIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalGroupInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalGroupIsRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:ChemicalGroupTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalGroupReviewShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroup" ;
+    sh:property shape:ChemicalGroupIdPropertyShape,
+        shape:ChemicalGroupInchiChemicalSublayerPropertyShape,
+        shape:ChemicalGroupOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:ChemicalGroup .
+
+shape:ChemicalGroupIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalGroupInchiChemicalSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:maxCount 1 ;
+    sh:minLength 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:ChemicalGroupOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChemicalGroupDraftShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroup" ;
+    sh:sparql shape:ChemicalGroupEmpiricalFormulaSparqlConstraint ;
+    sh:targetClass chemrof:ChemicalGroup .
+
+shape:ChemicalGroupEmpiricalFormulaSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/empirical_formula> ?f1 . $this <https://w3id.org/chemrof/empirical_formula> ?f2 . FILTER(?f1 != ?f2) }" .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

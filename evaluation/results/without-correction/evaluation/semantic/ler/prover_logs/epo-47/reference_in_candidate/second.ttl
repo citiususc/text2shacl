@@ -1,0 +1,35 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:fe26df66b068e883> a sh:NodeShape ;
+    rdfs:label "ESPD"@en ;
+    rdfs:comment "A self-declaration of an economic operator, stating that it does not fall under the Exclusion Grounds and that it meets the Selection Criteria for a specific procurement."@en ;
+    sh:property <urn:text2shacl:ler:candidate:14b5af22e9c775ca>,
+        <urn:text2shacl:ler:candidate:37bd355a4e8dcd83> ;
+    sh:targetClass epo:ESPD .
+
+<urn:text2shacl:ler:candidate:14b5af22e9c775ca> a sh:PropertyShape ;
+    sh:description "Is about an European Single Procurement Document (ESPD) Request."@en ;
+    sh:maxCount 1 ;
+    sh:name "relates To ESPD Request"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:relatesToESPDRequest .
+
+<urn:text2shacl:ler:candidate:37bd355a4e8dcd83> a sh:PropertyShape ;
+    sh:class epo:ESPDRequest ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en,
+        "Relación arbitraria entre dos organizaciones. Las especializaciones de esta relación se pueden utilizar para denotar relaciones de financiación o suministro, entre otras."@es,
+        "Indique une relation arbitraire entre deux Organisations. Des spécialisations peuvent être utilisées pour, par exemple, qualifier une relation de fournisseur ou de financeur."@fr,
+        "Indica una relazione arbitraria tra due organizzazioni. Ad esempio, specializzazioni di questa proprietà possono essere usate per denotare relazioni particolari tipo il finanziamento o la fornitura."@it,
+        "2つの組織の任意の関係を示します。"@ja ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en,
+        "está relacionada con"@es,
+        "relié à"@fr,
+        "collegato a"@it ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+

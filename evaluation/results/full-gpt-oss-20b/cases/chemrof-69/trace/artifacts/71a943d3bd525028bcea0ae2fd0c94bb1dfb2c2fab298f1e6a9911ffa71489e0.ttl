@@ -1,0 +1,11 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/subatomic_particle_type> ?type .
+  {
+    SELECT $this (COUNT(DISTINCT ?type) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/subatomic_particle_type> ?type .
+    } GROUP BY $this
+  }
+  FILTER (?cnt > 1)
+  ?type a ?class .
+  ?class <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <https://w3id.org/chemrof/SubatomicParticleEnum> .
+}

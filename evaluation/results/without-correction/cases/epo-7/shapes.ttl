@@ -1,0 +1,61 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:FundShape a sh:NodeShape ;
+    rdfs:label "Fund"@en ;
+    rdfs:comment "A financial resource used to support the Procurement. Additional Information: In the context of EU, Funds can be divided into programmes, actions and projects. Examples of EU funds are: the European Structural and Investment Funds, European Social Fund (ESF), the Connecting Europe Facility (CEF) programme, or the ISA2 programme and its actions (e.g. Action 2016.05 European Public Procurement Initiative, which supports the eProcurement Ontology under sub-action 3). Funds may change between the lot and the contract, for example in the case of an emergency crisis, a contract may be financed by a budget that was not foreseen in the call."@en ;
+    sh:property shape:FundHasFundProgrammePropertyShape,
+        shape:FundHasURLPropertyShape ;
+    sh:targetClass epo:Fund .
+
+shape:FundHasFundProgrammePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the EU programme used for funding."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Fund Programme"@en ;
+    sh:path epo:hasFundProgramme .
+
+shape:FundHasURLPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasURL .
+
+
+shape:FundShape2 a sh:NodeShape ;
+    rdfs:label "Fund"@en ;
+    rdfs:comment "A financial resource used to support the Procurement. Additional Information: In the context of EU, Funds can be divided into programmes, actions and projects. Examples of EU funds are: the European Structural and Investment Funds, European Social Fund (ESF), the Connecting Europe Facility (CEF) programme, or the ISA2 programme and its actions (e.g. Action 2016.05 European Public Procurement Initiative, which supports the eProcurement Ontology under sub-action 3). Funds may change between the lot and the contract, for example in the case of an emergency crisis, a contract may be financed by a budget that was not foreseen in the call."@en ;
+    sh:property shape:FundHasFundProgrammeNodePropertyShape ;
+    sh:targetClass epo:Fund .
+
+shape:FundHasFundProgrammeIRIShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:FundHasFundProgrammeIdentifierShape a sh:NodeShape ;
+    sh:class adms:Identifier .
+
+shape:FundHasFundProgrammeLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class dcterms:Standard ;
+    sh:path org:linkedTo .
+
+shape:FundHasFundProgrammeNodePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the EU programme used for funding."@en ;
+    sh:name "has Fund Programme"@en ;
+    sh:node shape:FundHasFundProgrammeNodeShape ;
+    sh:path epo:hasFundProgramme .
+
+shape:FundHasFundProgrammeNodeShape a sh:NodeShape ;
+    sh:and ( shape:FundHasFundProgrammeIdentifierShape shape:FundHasFundProgrammeIRIShape ) ;
+    sh:property shape:FundHasFundProgrammeLinkedToPropertyShape .
+

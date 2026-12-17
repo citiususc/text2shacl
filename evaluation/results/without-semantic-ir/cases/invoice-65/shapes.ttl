@@ -1,0 +1,22 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EDIFACT-StructureShape a sh:NodeShape ;
+    rdfs:label "EDIFACT-Structure" ;
+    rdfs:comment "Contains all the information which are necessary for the invoice to be a valid EDIFACT Invoice" ;
+    sh:property shape:EDIFACT-StructureHasTaxableAmountPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#EDIFACT-Structure> .
+
+shape:EDIFACT-StructureHasTaxableAmountPropertyShape a sh:PropertyShape ;
+    sh:description "Amount for tax calculation" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "hasTaxableAmount" ;
+    sh:path <https://purl.org/edifact/ontology#hasTaxableAmount> .
+

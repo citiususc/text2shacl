@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:GeneralizedMolecularStructureClassShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:property shape:InchiAtomConnectionsSublayerPropertyShape ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:InchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+
+shape:MolecularSubsequenceShape a sh:NodeShape ;
+    rdfs:label "MolecularSubsequence" ;
+    sh:property shape:ChemicalFormulaPropertyShape ;
+    sh:targetClass chemrof:MolecularSubsequence .
+
+shape:ChemicalFormulaPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "A generic grouping for molecular formulae and empirical formulae" ;
+    sh:minCount 1 ;
+    sh:name "chemical_formula" ;
+    sh:path chemrof:chemical_formula ;
+    sh:pattern "^c.*" .
+

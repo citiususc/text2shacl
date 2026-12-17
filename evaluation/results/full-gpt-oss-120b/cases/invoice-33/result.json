@@ -1,0 +1,460 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:this-mandatory-vat-identifier-must-be-formatted-as-a-value-no-longer-than-fourte-f7de9c32135d",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: is classified as an invoice recipient"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: invoice recipient"
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+          "mention_id": "C3.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:3",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole",
+          "mention_id": "C3.M4",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:serve-as-the-invoice-recipient-c195d3abbeaf",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is classified as an invoice recipient, it must be assigned exactly one VAT identifier to ensure the required tax reference segments are properly populated and not missing."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This mandatory VAT identifier must be formatted as a value no longer than fourteen characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: CONDITION_OR_EXCEPTION: 'If'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization does not serve as the invoice recipient, it is entirely exempt from this specific VAT identifier requirement."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-33",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:4e78cdc6753221f5410f1e6b"
+      ],
+      "comment": null,
+      "constraint_id": "C1",
+      "failure_reason": "VALIDATION_FAILED",
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": null,
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "6f86db7e271f075262b1d9837b584095c6ba823bba3b904cb96a439e3a2a5672",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6f86db7e271f075262b1d9837b584095c6ba823bba3b904cb96a439e3a2a5672"
+      },
+      "status": "UNAVAILABLE"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:cd4c637173efc460c2556c6d"
+      ],
+      "comment": "The SPARQL query attempts to enforce that an organization classified as an invoice recipient has exactly one VAT identifier; please confirm that this captures the requirement correctly.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:cd4c637173efc460c2556c6d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:cd4c637173efc460c2556c6d",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { $this a <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> . OPTIONAL { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . } } GROUP BY $this HAVING (COUNT(DISTINCT ?vat) != 1)",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "6f86db7e271f075262b1d9837b584095c6ba823bba3b904cb96a439e3a2a5672",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6f86db7e271f075262b1d9837b584095c6ba823bba3b904cb96a439e3a2a5672"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"VAT identifier requirement\". Suggestions, none selected: <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#InvoicingPartyRole> (\"InvoicingPartyRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#RegulatorRole> (\"RegulatorRole\"), <https://purl.org/p2p-o/document#E-Invoice> (\"E-Invoice\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4e78cdc6753221f5410f1e6b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-db8c1fa2d29c-C1 a sh:NodeShape ;\n    sh:sparql shape:req-db8c1fa2d29c-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "An uncertainty about this constraint (a missing term) was never settled; check the shape against the requirement.",
+      "comment_source": "FALLBACK",
+      "constraint_id": "C1",
+      "fallback_reason": "VALIDATION_FAILED",
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6f86db7e271f075262b1d9837b584095c6ba823bba3b904cb96a439e3a2a5672",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:cd4c637173efc460c2556c6d",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this a <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> . OPTIONAL { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . } } GROUP BY $this HAVING (COUNT(DISTINCT ?vat) != 1)"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL query attempts to enforce that an organization classified as an invoice recipient has exactly one VAT identifier; please confirm that this captures the requirement correctly.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6f86db7e271f075262b1d9837b584095c6ba823bba3b904cb96a439e3a2a5672",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"VAT identifier requirement\". Suggestions, none selected: <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#InvoicingPartyRole> (\"InvoicingPartyRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#RegulatorRole> (\"RegulatorRole\"), <https://purl.org/p2p-o/document#E-Invoice> (\"E-Invoice\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "90f8bdfc7f63417cca50a93284c6e158f06caf06fbd4890621eb9dd7c6aa4a1e",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice",
+            "label": "E-Invoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+            "label": "InvoiceDetails"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoicingPartyRole",
+            "label": "InvoicingPartyRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+            "label": "RecipientOfInvoiceRegulationRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RegulatorRole",
+            "label": "RegulatorRole"
+          },
+          {
+            "iri": "https://purl.org/p2p-o/document#E-Invoice",
+            "label": "E-Invoice"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M3",
+          "text": "VAT identifier requirement"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M3"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-33",
+  "scope": "single",
+  "shape": {
+    "bytes": 1883,
+    "path": "shapes.ttl",
+    "sha256": "4a03b37d1e787e5e38faf7ed27753fc92251b8ea8cd5c3bf4f07630fc44f2b80"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

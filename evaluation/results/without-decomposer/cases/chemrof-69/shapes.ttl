@@ -1,0 +1,52 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SubatomicParticleShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticle" ;
+    rdfs:comment "A chemical entity below the granularity of an atom." ;
+    sh:sparql shape:SubatomicParticleShapeSparql ;
+    sh:targetClass chemrof:SubatomicParticle .
+
+shape:SubatomicParticleShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?idVal) AS ?idCount) WHERE {
+      $this <https://w3id.org/chemrof/id> ?idVal .
+    } GROUP BY $this HAVING (?idCount != 1)
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?nameVal) AS ?nameCount) WHERE {
+      $this <https://w3id.org/chemrof/name> ?nameVal .
+    } GROUP BY $this HAVING (?nameCount > 1)
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?typeVal) AS ?typeCount) WHERE {
+      $this <https://w3id.org/chemrof/subatomic_particle_type> ?typeVal .
+    } GROUP BY $this HAVING (?typeCount > 1)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/subatomic_particle_type> ?typeVal .
+    FILTER(?typeVal != <http://purl.obolibrary.org/obo/CHEBI_36342>)
+  }
+  UNION
+  {
+    $this ?p ?o .
+    FILTER(?p NOT IN (
+      <https://w3id.org/chemrof/id>,
+      <https://w3id.org/chemrof/name>,
+      <https://w3id.org/chemrof/subatomic_particle_type>,
+      <https://w3id.org/chemrof/classification_relationship>,
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
+    ))
+  }
+}""" .
+

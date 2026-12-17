@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?amount) AS ?cnt) WHERE {
+      $this <https://purl.org/edifact/ontology#hasInvoiceAmount> ?amount .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}

@@ -1,0 +1,39 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShapeOr1 a sh:NodeShape ;
+    sh:not shape:FormalOrganizationShapeOr1Not .
+
+shape:FormalOrganizationShapeOr1Not a sh:NodeShape ;
+    sh:property shape:FormalOrganizationShapeOr1NotType .
+
+shape:FormalOrganizationShapeOr1NotType a sh:PropertyShape ;
+    sh:hasValue <https://purl.org/edifact/ontology#RecipientRole> ;
+    sh:path rdf:type .
+
+shape:FormalOrganizationShapeOr2 a sh:NodeShape ;
+    sh:property shape:FormalOrganizationShapeOr2FormalName,
+        shape:FormalOrganizationShapeOr2Type .
+
+shape:FormalOrganizationShapeOr2FormalName a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 35 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/p2p-o/organization#formalName> .
+
+shape:FormalOrganizationShapeOr2Type a sh:PropertyShape ;
+    sh:hasValue <https://purl.org/edifact/ontology#RecipientRole> ;
+    sh:path rdf:type .
+

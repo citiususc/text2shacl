@@ -1,0 +1,49 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:QualityTargetInformationShape a sh:NodeShape ;
+    rdfs:label "Quality Target Information"@en ;
+    rdfs:comment "Information about a specific performance goal."@en ;
+    sh:property shape:QualityTargetInformationConcernsContractTermPropertyShape,
+        shape:QualityTargetInformationHasQualityTargetCodePropertyShape,
+        shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShape ;
+    sh:targetClass epo:QualityTargetInformation .
+
+shape:HasQualityTargetDescriptionLangStringShape sh:datatype rdf:langString .
+
+shape:HasQualityTargetDescriptionOrList rdf:first shape:HasQualityTargetDescriptionStringShape ;
+    rdf:rest shape:HasQualityTargetDescriptionOrListCell .
+
+shape:HasQualityTargetDescriptionOrListCell rdf:first shape:HasQualityTargetDescriptionLangStringShape ;
+    rdf:rest () .
+
+shape:HasQualityTargetDescriptionStringShape sh:datatype xsd:string .
+
+shape:QualityTargetInformationConcernsContractTermPropertyShape a sh:PropertyShape ;
+    sh:description "Relates to Contract Term."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "concerns Contract Term"@en ;
+    sh:path epo:concernsContractTerm .
+
+shape:QualityTargetInformationHasQualityTargetCodePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the type of performance goal."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Quality Target Code"@en ;
+    sh:path epo:hasQualityTargetCode .
+
+shape:QualityTargetInformationHasQualityTargetDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "Explanatory text about the performance goal. (epo:QualityTargetInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Quality Target Description"@en ;
+    sh:or shape:HasQualityTargetDescriptionOrList ;
+    sh:path epo:hasQualityTargetDescription .
+

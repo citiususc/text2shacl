@@ -1,0 +1,59 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:38a5f849f9c7425a> a sh:NodeShape ;
+    rdfs:label "ESPD Request"@en ;
+    rdfs:comment "A document issued by a Buyer defining how the Exclusion Grounds and the Selection Criteria should be addressed in an European Single Procurement Document for a specific procurement."@en ;
+    sh:property <urn:text2shacl:ler:candidate:833953fc060f4e06>,
+        <urn:text2shacl:ler:candidate:f71ee79509bbbc87> ;
+    sh:targetClass epo:ESPDRequest .
+
+<urn:text2shacl:ler:candidate:7282f52fa874569a> a sh:NodeShape ;
+    rdfs:label "Procedure"@en ;
+    rdfs:comment "A legally defined set of administrative activities conducted to conclude one or more Contracts. Additional Information The Procedure is categorised in the law according to different rules determining whether the Procedure is Open, Restricted, Negotiated with or without publicity, etc. (see Procedure Type)."@en ;
+    sh:property <urn:text2shacl:ler:candidate:fdebc721759100fc> ;
+    sh:targetClass epo:Procedure .
+
+<urn:text2shacl:ler:candidate:ca0f0c649b0b9981> a sh:NodeShape ;
+    rdfs:label "Item Relation"@en ;
+    rdfs:comment "Connection between two Items."@en ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass epo:ItemRelation .
+
+<urn:text2shacl:ler:candidate:cd7d7476cc89f67c> a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:property <urn:text2shacl:ler:candidate:9b79c347fdfd1ed4> ;
+    sh:targetClass epo:ProcurementCriterion .
+
+<urn:text2shacl:ler:candidate:833953fc060f4e06> a sh:PropertyShape ;
+    sh:description "Relation indicating the Procurement Criterion to be used."@en ;
+    sh:minCount 1 ;
+    sh:name "specifies Procurement Criterion"@en ;
+    sh:path epo:specifiesProcurementCriterion .
+
+<urn:text2shacl:ler:candidate:9b79c347fdfd1ed4> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+<urn:text2shacl:ler:candidate:f71ee79509bbbc87> a sh:PropertyShape ;
+    sh:class epo:Procedure ;
+    sh:description "Relates to Procedure."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "concerns Procedure"@en ;
+    sh:path epo:concernsProcedure .
+
+<urn:text2shacl:ler:candidate:fdebc721759100fc> a sh:PropertyShape ;
+    sh:class adms:Identifier ;
+    sh:description "A related resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Relation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:relation .
+

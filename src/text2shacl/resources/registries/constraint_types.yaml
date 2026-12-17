@@ -1,0 +1,1103 @@
+metadata:
+  name: General semantic constraint type registry for ontology-grounded SHACL authoring
+  version: '1.0'
+  design_principle: Decompose into atomic constraints whenever they can be validated independently without changing meaning;
+    preserve a composite constraint when its logical operator is semantically indispensable.
+  semantic_scope: Domain-independent. Constraint types describe validation semantics, not domain-specific vocabulary and not
+    the final SHACL implementation.
+  shacl_baseline: SHACL 1.0 W3C Recommendation (2017) for stable Core mappings; types that require more expressivity may use
+    sh:sparql. The semantic taxonomy is intentionally broader than SHACL Core.
+  domain_context: Free-text Domain Context is supplied at runtime and may add domain-specific ontology conventions or predicates.
+    Such predicates are intentionally not hardcoded in this registry.
+  generation_guidance: Free-text SHACL Generation Guidance is supplied at runtime and influences planning/generation, not
+    the semantic meaning of the constraint type.
+constraint_types:
+  minimum-cardinality:
+    family: cardinality
+    kind: atomic
+    description: A property/path must have at least a given number of values.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    context_policy: direct
+    possible_shacl:
+    - sh:minCount
+  maximum-cardinality:
+    family: cardinality
+    kind: atomic
+    description: A property/path must have at most a given number of values.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    context_policy: direct
+    possible_shacl:
+    - sh:maxCount
+  exact-cardinality:
+    family: cardinality
+    kind: atomic
+    description: A property/path must have exactly a given number of values.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    context_policy: direct
+    possible_shacl:
+    - sh:minCount
+    - sh:maxCount
+  qualified-minimum-cardinality:
+    family: cardinality
+    kind: atomic
+    description: At least a given number of values must satisfy an additional qualification.
+    required_fields:
+    - value
+    - qualifier
+    optional_fields:
+    - disjoint_qualifiers
+    context_profiles:
+    - PROPERTY_BASIC
+    - CLASS_HIERARCHY
+    - OWL_RESTRICTIONS
+    context_policy: direct
+    possible_shacl:
+    - sh:qualifiedValueShape
+    - sh:qualifiedMinCount
+    - sh:qualifiedValueShapesDisjoint
+  qualified-maximum-cardinality:
+    family: cardinality
+    kind: atomic
+    description: At most a given number of values may satisfy an additional qualification.
+    required_fields:
+    - value
+    - qualifier
+    optional_fields:
+    - disjoint_qualifiers
+    context_profiles:
+    - PROPERTY_BASIC
+    - CLASS_HIERARCHY
+    - OWL_RESTRICTIONS
+    context_policy: direct
+    possible_shacl:
+    - sh:qualifiedValueShape
+    - sh:qualifiedMaxCount
+    - sh:qualifiedValueShapesDisjoint
+  qualified-exact-cardinality:
+    family: cardinality
+    kind: atomic
+    description: Exactly a given number of values must satisfy an additional qualification.
+    required_fields:
+    - value
+    - qualifier
+    optional_fields:
+    - disjoint_qualifiers
+    context_profiles:
+    - PROPERTY_BASIC
+    - CLASS_HIERARCHY
+    - OWL_RESTRICTIONS
+    context_policy: direct
+    possible_shacl:
+    - sh:qualifiedValueShape
+    - sh:qualifiedMinCount
+    - sh:qualifiedMaxCount
+    - sh:qualifiedValueShapesDisjoint
+  datatype:
+    family: value-type
+    kind: atomic
+    description: Each value must have a specified RDF datatype.
+    required_fields:
+    - datatype
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:datatype
+  node-kind:
+    family: value-type
+    kind: atomic
+    description: Each value must have a specified RDF node kind such as IRI, literal or blank node.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    context_policy: direct
+    possible_shacl:
+    - sh:nodeKind
+  class-membership:
+    family: value-type
+    kind: atomic
+    description: Each value must be an instance of a specified class.
+    required_fields:
+    - class
+    context_profiles:
+    - PROPERTY_BASIC
+    - CLASS_HIERARCHY
+    context_policy: direct
+    possible_shacl:
+    - sh:class
+  shape-conformance:
+    family: value-type
+    kind: composite
+    description: Each value must conform to another node shape or semantic subconstraint.
+    required_fields:
+    - constraint
+    context_profiles:
+    - PROPERTY_BASIC
+    - CLASS_HIERARCHY
+    - OWL_RESTRICTIONS
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:node
+  minimum-inclusive:
+    family: value-range
+    kind: atomic
+    description: Each comparable value must be greater than or equal to a lower bound.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:minInclusive
+  maximum-inclusive:
+    family: value-range
+    kind: atomic
+    description: Each comparable value must be less than or equal to an upper bound.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:maxInclusive
+  minimum-exclusive:
+    family: value-range
+    kind: atomic
+    description: Each comparable value must be strictly greater than a lower bound.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:minExclusive
+  maximum-exclusive:
+    family: value-range
+    kind: atomic
+    description: Each comparable value must be strictly less than an upper bound.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:maxExclusive
+  minimum-length:
+    family: string
+    kind: atomic
+    description: The string representation of each value must have at least a given length.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:minLength
+  maximum-length:
+    family: string
+    kind: atomic
+    description: The string representation of each value must have at most a given length.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:maxLength
+  pattern:
+    family: string
+    kind: atomic
+    description: The string representation of each value must match a regular expression.
+    required_fields:
+    - pattern
+    optional_fields:
+    - flags
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:pattern
+    - sh:flags
+  string-prefix:
+    family: string
+    kind: atomic
+    description: The string representation of each value must start with a specified prefix.
+    required_fields:
+    - value
+    optional_fields:
+    - case_sensitive
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:pattern
+  string-suffix:
+    family: string
+    kind: atomic
+    description: The string representation of each value must end with a specified suffix.
+    required_fields:
+    - value
+    optional_fields:
+    - case_sensitive
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:pattern
+  string-contains:
+    family: string
+    kind: atomic
+    description: The string representation of each value must contain a specified substring.
+    required_fields:
+    - value
+    optional_fields:
+    - case_sensitive
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:pattern
+  allowed-languages:
+    family: language
+    kind: atomic
+    description: Language-tagged values may only use languages from an allowed set.
+    required_fields:
+    - languages
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:languageIn
+  unique-language:
+    family: language
+    kind: atomic
+    description: There may be at most one value for each language tag.
+    required_fields: []
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:uniqueLang
+  required-language:
+    family: language
+    kind: atomic
+    description: At least one value in a specified language must be present when the constraint applies.
+    required_fields:
+    - language
+    optional_fields:
+    - minimum_count
+    context_profiles:
+    - PROPERTY_BASIC
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:qualifiedValueShape
+    - sh:qualifiedMinCount
+    - sh:sparql
+  explicit-enumeration:
+    family: value-set
+    kind: atomic
+    description: Each value must belong to an explicitly enumerated finite set.
+    required_fields:
+    - values
+    context_profiles:
+    - PROPERTY_BASIC
+    - VALUE_SET_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:in
+  required-value:
+    family: value-set
+    kind: atomic
+    description: A specified value must occur among the values of a property/path.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - VALUE_SET_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:hasValue
+  prohibited-value:
+    family: value-set
+    kind: atomic
+    description: A specified value must not occur among the values of a property/path.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - VALUE_SET_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:not
+    - sh:hasValue
+  controlled-vocabulary-membership:
+    family: value-set
+    kind: atomic
+    description: Each value must belong to a controlled vocabulary, code list, concept scheme or equivalent domain-defined
+      value set.
+    required_fields: []
+    optional_fields:
+    - scheme
+    - membership_relation
+    context_profiles:
+    - PROPERTY_BASIC
+    - VOCABULARY_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:in
+    - sh:sparql
+  dynamic-set-membership:
+    family: value-set
+    kind: atomic
+    description: Each value must belong to a set that is defined dynamically by graph structure rather than by an explicit
+      fixed list.
+    required_fields:
+    - set_definition
+    context_profiles:
+    - PROPERTY_BASIC
+    - VALUE_SET_CONTEXT
+    - GRAPH_NEIGHBORHOOD
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  property-equality:
+    family: property-relation
+    kind: atomic
+    description: The set of values of one property/path must equal the set of values of another property.
+    required_fields:
+    - other_property
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:equals
+  property-disjointness:
+    family: property-relation
+    kind: atomic
+    description: Two properties/paths must not share any value.
+    required_fields:
+    - other_property
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:disjoint
+  property-less-than:
+    family: property-relation
+    kind: atomic
+    description: Each value of one property/path must be less than each relevant value of another property.
+    required_fields:
+    - other_property
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:lessThan
+  property-less-than-or-equal:
+    family: property-relation
+    kind: atomic
+    description: Each value of one property/path must be less than or equal to each relevant value of another property.
+    required_fields:
+    - other_property
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:lessThanOrEquals
+  property-greater-than:
+    family: property-relation
+    kind: atomic
+    description: Values of one property/path must be greater than values of another property/path.
+    required_fields:
+    - other_property
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:lessThan
+    - sh:sparql
+    notes: May be implemented by reversing the comparison orientation when that preserves the intended focus/path semantics.
+  property-greater-than-or-equal:
+    family: property-relation
+    kind: atomic
+    description: Values of one property/path must be greater than or equal to values of another property/path.
+    required_fields:
+    - other_property
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:lessThanOrEquals
+    - sh:sparql
+  property-not-equal:
+    family: property-relation
+    kind: atomic
+    description: Values of two properties/paths must satisfy an inequality relation that is not equivalent to set disjointness.
+    required_fields:
+    - other_property
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  property-subset:
+    family: property-relation
+    kind: atomic
+    description: All values of one property/path must also occur among the values of another property/path.
+    required_fields:
+    - other_property
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+    notes: The current SHACL 1.2 Working Draft introduces sh:subsetOf; SHACL 1.0 implementations require another expression
+      such as SPARQL.
+  negation:
+    family: logical
+    kind: composite
+    description: The nested constraint must not hold.
+    required_fields:
+    - constraint
+    context_profiles: []
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:not
+  conjunction:
+    family: logical
+    kind: composite
+    description: All nested constraints must hold as one logically grouped condition.
+    required_fields:
+    - constraints
+    context_profiles: []
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:and
+    notes: The decomposer should normally split ordinary independent AND conditions into separate atomic constraints; use
+      this type only when preserving the grouping is semantically necessary.
+  disjunction:
+    family: logical
+    kind: composite
+    description: At least one of the nested constraints must hold.
+    required_fields:
+    - constraints
+    context_profiles: []
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:or
+  exclusive-disjunction:
+    family: logical
+    kind: composite
+    description: Exactly one of the nested constraints must hold.
+    required_fields:
+    - constraints
+    context_profiles: []
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:xone
+  conditional-constraint:
+    family: logical
+    kind: composite
+    description: If a condition holds, a consequence constraint must hold.
+    required_fields:
+    - condition
+    - consequence
+    optional_fields:
+    - else_constraint
+    context_profiles:
+    - RELATED_PROPERTIES
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:not
+    - sh:or
+    - sh:sparql
+  biconditional-constraint:
+    family: logical
+    kind: composite
+    description: 'Two conditions must be equivalent: each one holds if and only if the other holds.'
+    required_fields:
+    - left
+    - right
+    context_profiles:
+    - RELATED_PROPERTIES
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:and
+    - sh:or
+    - sh:not
+    - sh:sparql
+  closed-shape:
+    family: structural
+    kind: atomic
+    description: Only explicitly allowed properties may occur on the constrained node, optionally with specified exceptions.
+    required_fields: []
+    optional_fields:
+    - ignored_properties
+    context_profiles:
+    - CLASS_PROPERTIES
+    - ONTOLOGY_SCHEMA_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:closed
+    - sh:ignoredProperties
+  nested-property-constraint:
+    family: structural
+    kind: composite
+    description: A value node must itself satisfy one or more constraints on one of its properties.
+    required_fields:
+    - property
+    - constraint
+    context_profiles:
+    - PROPERTY_BASIC
+    - CLASS_PROPERTIES
+    - OWL_RESTRICTIONS
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:property
+  list-member-conformance:
+    family: list
+    kind: composite
+    description: Every member of an RDF list must satisfy a constraint.
+    required_fields:
+    - constraint
+    context_profiles:
+    - PROPERTY_BASIC
+    - LIST_CONTEXT
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:sparql
+    notes: SHACL 1.2 Working Draft introduces sh:memberShape.
+  minimum-list-length:
+    family: list
+    kind: atomic
+    description: An RDF list must contain at least a given number of members.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - LIST_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+    notes: SHACL 1.2 Working Draft introduces sh:minListLength.
+  maximum-list-length:
+    family: list
+    kind: atomic
+    description: An RDF list must contain at most a given number of members.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - LIST_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+    notes: SHACL 1.2 Working Draft introduces sh:maxListLength.
+  exact-list-length:
+    family: list
+    kind: atomic
+    description: An RDF list must contain exactly a given number of members.
+    required_fields:
+    - value
+    context_profiles:
+    - PROPERTY_BASIC
+    - LIST_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  unique-list-members:
+    family: list
+    kind: atomic
+    description: An RDF list must not contain duplicate members.
+    required_fields: []
+    context_profiles:
+    - PROPERTY_BASIC
+    - LIST_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+    notes: SHACL 1.2 Working Draft introduces sh:uniqueMembers.
+  required-list-member:
+    family: list
+    kind: atomic
+    description: An RDF list must contain a specified member or a member conforming to a specified condition.
+    required_fields:
+    - member_or_constraint
+    context_profiles:
+    - PROPERTY_BASIC
+    - LIST_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  property-dependency:
+    family: dependency
+    kind: composite
+    description: The presence of one property/value condition requires another property or constraint to be satisfied.
+    required_fields:
+    - trigger
+    - required
+    context_profiles:
+    - PROPERTY_BASIC
+    - RELATED_PROPERTIES
+    - OWL_RESTRICTIONS
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:or
+    - sh:not
+    - sh:sparql
+  mutually-exclusive-properties:
+    family: dependency
+    kind: atomic
+    description: A specified group of properties or conditions must not occur together.
+    required_fields:
+    - members
+    optional_fields:
+    - maximum_present
+    context_profiles:
+    - RELATED_PROPERTIES
+    - CLASS_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:xone
+    - sh:not
+    - sh:or
+    - sh:sparql
+  at-least-one-property:
+    family: dependency
+    kind: atomic
+    description: At least one property or condition from a specified group must be present/satisfied.
+    required_fields:
+    - members
+    context_profiles:
+    - RELATED_PROPERTIES
+    - CLASS_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:or
+  exactly-one-property:
+    family: dependency
+    kind: atomic
+    description: Exactly one property or condition from a specified group must be present/satisfied.
+    required_fields:
+    - members
+    context_profiles:
+    - RELATED_PROPERTIES
+    - CLASS_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:xone
+  related-node-value-equality:
+    family: cross-node
+    kind: atomic
+    description: Values reached through a relationship/path must equal corresponding values on another related node.
+    required_fields:
+    - relation_path
+    - left_value
+    - right_value
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  related-node-value-inequality:
+    family: cross-node
+    kind: atomic
+    description: Values reached through a relationship/path must differ from corresponding values on another related node.
+    required_fields:
+    - relation_path
+    - left_value
+    - right_value
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  related-node-value-comparison:
+    family: cross-node
+    kind: atomic
+    description: Values on related nodes must satisfy an ordering or other comparison relation.
+    required_fields:
+    - relation_path
+    - left_value
+    - operator
+    - right_value
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  cross-node-consistency:
+    family: cross-node
+    kind: composite
+    description: Multiple related nodes must satisfy a consistency condition involving one or more values or paths.
+    required_fields:
+    - relation_path
+    - condition
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:sparql
+  global-uniqueness:
+    family: cross-node
+    kind: atomic
+    description: A value or tuple of values must be unique across all nodes in the relevant target population.
+    required_fields:
+    - keys
+    optional_fields:
+    - scope
+    context_profiles:
+    - CLASS_PROPERTIES
+    - RELATED_PROPERTIES
+    - ONTOLOGY_SCHEMA_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  related-node-uniqueness:
+    family: cross-node
+    kind: atomic
+    description: Values must be unique within a set of nodes related through a specified path or grouping relation.
+    required_fields:
+    - relation_path
+    - keys
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  inverse-relation-consistency:
+    family: cross-node
+    kind: atomic
+    description: A relationship must be mirrored by a specified inverse relationship.
+    required_fields:
+    - property
+    - inverse_property
+    context_profiles:
+    - PROPERTY_HIERARCHY
+    - GRAPH_NEIGHBORHOOD
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  graph-reachability:
+    family: cross-node
+    kind: atomic
+    description: A required node/value must be reachable through a specified graph path or path pattern.
+    required_fields:
+    - path_condition
+    context_profiles:
+    - PATH_CONTEXT
+    - GRAPH_NEIGHBORHOOD
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  graph-acyclicity:
+    family: cross-node
+    kind: atomic
+    description: A relationship/path must not form a cycle according to a specified reachability semantics.
+    required_fields:
+    - path
+    context_profiles:
+    - PATH_CONTEXT
+    - GRAPH_NEIGHBORHOOD
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  aggregate-count:
+    family: aggregation
+    kind: atomic
+    description: A count computed over matching values or related nodes must satisfy a comparison against a threshold.
+    required_fields:
+    - selection
+    - operator
+    - threshold
+    optional_fields:
+    - group_by
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  aggregate-sum:
+    family: aggregation
+    kind: atomic
+    description: A sum over matching values must satisfy a comparison against a threshold or expression.
+    required_fields:
+    - selection
+    - operator
+    - threshold_or_expression
+    optional_fields:
+    - group_by
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  aggregate-average:
+    family: aggregation
+    kind: atomic
+    description: An average over matching values must satisfy a comparison against a threshold or expression.
+    required_fields:
+    - selection
+    - operator
+    - threshold_or_expression
+    optional_fields:
+    - group_by
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  aggregate-minimum:
+    family: aggregation
+    kind: atomic
+    description: The minimum of a selected set of values must satisfy a comparison.
+    required_fields:
+    - selection
+    - operator
+    - threshold_or_expression
+    optional_fields:
+    - group_by
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  aggregate-maximum:
+    family: aggregation
+    kind: atomic
+    description: The maximum of a selected set of values must satisfy a comparison.
+    required_fields:
+    - selection
+    - operator
+    - threshold_or_expression
+    optional_fields:
+    - group_by
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  arithmetic-relation:
+    family: arithmetic
+    kind: atomic
+    description: Two or more property/path values must satisfy an arithmetic expression or equation.
+    required_fields:
+    - expression
+    context_profiles:
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  spatial-topological-relation:
+    family: spatial
+    kind: atomic
+    description: Geospatial values or geometries must satisfy a topological spatial relation such as within, contains, intersects
+      or disjoint.
+    required_fields:
+    - relation
+    optional_fields:
+    - reference_geometry
+    - other_property
+    context_profiles:
+    - SPATIAL_CONTEXT
+    - RELATED_PROPERTIES
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  spatial-distance:
+    family: spatial
+    kind: atomic
+    description: The spatial distance between geometries/coordinates must satisfy a minimum or maximum threshold.
+    required_fields:
+    - operator
+    - distance
+    optional_fields:
+    - unit
+    - reference_geometry
+    - other_property
+    context_profiles:
+    - SPATIAL_CONTEXT
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  temporal-relation:
+    family: temporal
+    kind: atomic
+    description: Temporal values or intervals must satisfy a relation such as before, after, during, overlaps or meets.
+    required_fields:
+    - relation
+    optional_fields:
+    - other_property
+    - reference_value
+    context_profiles:
+    - TEMPORAL_CONTEXT
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:lessThan
+    - sh:lessThanOrEquals
+    - sh:sparql
+  temporal-duration:
+    family: temporal
+    kind: atomic
+    description: A temporal duration derived from two instants or an interval must satisfy a range/comparison constraint.
+    required_fields:
+    - operator
+    - duration
+    optional_fields:
+    - unit
+    context_profiles:
+    - TEMPORAL_CONTEXT
+    - RELATED_PROPERTIES
+    - DATATYPE_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  ontology-term-existence:
+    family: ontology-quality
+    kind: atomic
+    description: A referenced vocabulary term must be defined in the applicable ontology/schema graph.
+    required_fields: []
+    optional_fields:
+    - allowed_term_kinds
+    context_profiles:
+    - ONTOLOGY_SCHEMA_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  ontology-term-kind:
+    family: ontology-quality
+    kind: atomic
+    description: A referenced vocabulary term must be declared as an expected kind, such as class or property.
+    required_fields:
+    - term_kind
+    context_profiles:
+    - ONTOLOGY_SCHEMA_CONTEXT
+    - CLASS_HIERARCHY
+    - PROPERTY_HIERARCHY
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  deprecated-term-prohibition:
+    family: ontology-quality
+    kind: atomic
+    description: Deprecated ontology/vocabulary terms must not be used.
+    required_fields: []
+    optional_fields:
+    - replacement_relation
+    context_profiles:
+    - ONTOLOGY_SCHEMA_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  reification-conformance:
+    family: reification
+    kind: composite
+    description: Reifiers/statement annotations associated with a value must conform to a specified constraint.
+    required_fields:
+    - constraint
+    context_profiles:
+    - REIFICATION_CONTEXT
+    - PROPERTY_BASIC
+    context_policy: inherit-operands
+    possible_shacl:
+    - sh:sparql
+    notes: SHACL 1.2 Working Draft adds dedicated reifier-shape features; SHACL 1.0 requires another mechanism such as SPARQL.
+  reification-required:
+    family: reification
+    kind: atomic
+    description: A statement/value occurrence must have at least one qualifying reifier/statement annotation.
+    required_fields: []
+    context_profiles:
+    - REIFICATION_CONTEXT
+    - PROPERTY_BASIC
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+  complex-graph-condition:
+    family: other
+    kind: atomic
+    description: Fallback for a graph-validation condition whose semantics cannot be faithfully represented by any more specific
+      registered type. Use only when no specific type applies; preserve a structured natural-language/semantic description
+      of the condition.
+    required_fields:
+    - condition
+    optional_fields:
+    - mentioned_entities
+    - mentioned_properties
+    context_profiles:
+    - GRAPH_NEIGHBORHOOD
+    - PATH_CONTEXT
+    - RELATED_PROPERTIES
+    - ONTOLOGY_SCHEMA_CONTEXT
+    context_policy: direct
+    possible_shacl:
+    - sh:sparql
+    notes: This fallback is necessary because arbitrary SHACL-SPARQL constraints are open-ended; it must not replace a more
+      specific semanticConstraint.type when one is available.

@@ -1,0 +1,51 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:7ca740b51bd7d48b> a sh:NodeShape ;
+    rdfs:label "Subcontractor"@en ;
+    rdfs:comment "A Role of an Agent that has an agreement to perform part or all of the obligations of another Agents's Contract. Additional information For some Procedures, the Subcontractor signs as well the Contract between the Buyer and the Contractor. At tendering time, entities relied upon by the Economic Operators can be Subcontractors or not. When modelling ESPD we will analyze whether we need or not a Role named \"relied upon\"."@en ;
+    sh:property <urn:text2shacl:ler:candidate:9dfcaf5cbef079bc> ;
+    sh:targetClass epo:Subcontractor .
+
+<urn:text2shacl:ler:candidate:9404375e13d28dfc> a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:property <urn:text2shacl:ler:candidate:649509fd57faa8f1> ;
+    sh:targetClass epo:Contractor .
+
+<urn:text2shacl:ler:candidate:e04b51c7b9917b17> a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:property <urn:text2shacl:ler:candidate:b62a16e58635f2f5> ;
+    sh:targetClass epo:Contractor .
+
+<urn:text2shacl:ler:candidate:2e9df1bb6ada72d7> a sh:NodeShape ;
+    sh:and ( <urn:text2shacl:ler:candidate:429f5e7915d73253> <urn:text2shacl:ler:candidate:7cdc6ccf8376d442> ) .
+
+<urn:text2shacl:ler:candidate:429f5e7915d73253> a sh:NodeShape ;
+    sh:class epo:Subcontractor .
+
+<urn:text2shacl:ler:candidate:649509fd57faa8f1> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+<urn:text2shacl:ler:candidate:7cdc6ccf8376d442> a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+<urn:text2shacl:ler:candidate:9dfcaf5cbef079bc> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+<urn:text2shacl:ler:candidate:b62a16e58635f2f5> a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:node <urn:text2shacl:ler:candidate:2e9df1bb6ada72d7> ;
+    sh:path org:linkedTo .
+

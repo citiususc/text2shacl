@@ -1,0 +1,86 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DatasetShape a sh:NodeShape ;
+    rdfs:label "Dataset"@en ;
+    sh:property shape:DatasetLanguagePropertyShape ;
+    sh:targetClass dcat:Dataset .
+
+shape:DatasetLanguagePropertyShape a sh:PropertyShape ;
+    sh:name "Language"@en ;
+    sh:node shape:DatasetLanguagePropertyShapeNode ;
+    sh:path dcterms:language .
+
+shape:DatasetLanguagePropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:DatasetLanguagePropertyShapeNodeAnd1 ) ;
+    sh:property shape:DatasetLanguagePropertyShapeNodeInScheme .
+
+shape:DatasetLanguagePropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:DatasetLanguagePropertyShapeNodeInScheme a sh:PropertyShape ;
+    sh:hasValue skos:ConceptScheme ;
+    sh:path skos:inScheme .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DatasetShape1 a sh:NodeShape ;
+    rdfs:label "Dataset"@en ;
+    sh:or ( shape:DatasetShape1Or1 shape:DatasetShape1Or2 ) ;
+    sh:targetClass dcat:Dataset .
+
+shape:DatasetShape1Or1 a sh:NodeShape ;
+    sh:not shape:DatasetShape1Or1Not .
+
+shape:DatasetShape1Or1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:accrualPeriodicity .
+
+shape:DatasetShape1Or2 a sh:PropertyShape ;
+    sh:node shape:DatasetShape1Or2Node ;
+    sh:path dcterms:accrualPeriodicity .
+
+shape:DatasetShape1Or2Node a sh:NodeShape ;
+    sh:and ( shape:DatasetShape1Or2NodeAnd1 ) ;
+    sh:property shape:DatasetShape1Or2NodeInScheme .
+
+shape:DatasetShape1Or2NodeAnd1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:DatasetShape1Or2NodeInScheme a sh:PropertyShape ;
+    sh:hasValue skos:ConceptScheme ;
+    sh:path skos:inScheme .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DatasetShape2 a sh:NodeShape ;
+    rdfs:label "Dataset"@en ;
+    sh:sparql shape:DatasetShape2Sparql,
+        shape:DatasetShape2Sparql_2 ;
+    sh:targetClass dcat:Dataset .
+
+shape:DatasetShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  OPTIONAL { $this <http://purl.org/dc/terms/publisher> ?pub . }
+  FILTER ( BOUND(?pub) && ( !isIRI(?pub) || ( isLiteral(?pub) && DATATYPE(?pub) != <http://www.w3.org/2001/XMLSchema#anyURI> ) ) )
+}""" .
+
+shape:DatasetShape2Sparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/ns/dcat#theme> ?theme .
+  FILTER NOT EXISTS {
+    ?theme a <http://www.w3.org/2004/02/skos/core#Concept> .
+    ?theme <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme .
+    ?scheme a <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+  }
+}""" .
+

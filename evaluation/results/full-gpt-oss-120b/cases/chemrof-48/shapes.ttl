@@ -1,0 +1,184 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C8
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonomerClosedShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MonomerClosedShape_classifiedByPropertyShape,
+        shape:MonomerClosedShape_descriptionPropertyShape,
+        shape:MonomerClosedShape_hasPartPropertyShape,
+        shape:MonomerClosedShape_idPropertyShape,
+        shape:MonomerClosedShape_inchiAtomConnectionsSublayerPropertyShape,
+        shape:MonomerClosedShape_inchiChemicalSublayerPropertyShape,
+        shape:MonomerClosedShape_inchiStringPropertyShape,
+        shape:MonomerClosedShape_isRadicalPropertyShape,
+        shape:MonomerClosedShape_owlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:Monomer .
+
+shape:MonomerClosedShape_classifiedByPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:MonomerClosedShape_descriptionPropertyShape a sh:PropertyShape ;
+    sh:name "description" ;
+    sh:path chemrof:description .
+
+shape:MonomerClosedShape_hasPartPropertyShape a sh:PropertyShape ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:MonomerClosedShape_idPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MonomerClosedShape_inchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:MonomerClosedShape_inchiChemicalSublayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:MonomerClosedShape_inchiStringPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:MonomerClosedShape_isRadicalPropertyShape a sh:PropertyShape ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:MonomerClosedShape_owlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+shape:MonomerShape a sh:NodeShape ;
+    sh:property shape:MonomerShape_idPropertyShape,
+        shape:MonomerShape_inchiAtomConnectionsSublayerPropertyShape,
+        shape:MonomerShape_inchiChemicalSublayerPropertyShape,
+        shape:MonomerShape_isRadicalPropertyShape,
+        shape:MonomerShape_owlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:Monomer .
+
+shape:MonomerShape_idPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MonomerShape_inchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:MonomerShape_inchiChemicalSublayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9\\\\.]+$" .
+
+shape:MonomerShape_isRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:MonomerShape_owlSubclassOfNodeShape a sh:NodeShape ;
+    sh:or ( shape:MonomerShape_owlSubclassOfNodeShapeOr1 shape:MonomerShape_owlSubclassOfNodeShapeOr2 ) .
+
+shape:MonomerShape_owlSubclassOfNodeShapeOr1 a sh:NodeShape ;
+    sh:class chemrof:GroupingClass .
+
+shape:MonomerShape_owlSubclassOfNodeShapeOr2 a sh:NodeShape ;
+    sh:class chemrof:OwlClass .
+
+shape:MonomerShape_owlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:MonomerShape_owlSubclassOfNodeShape ;
+    sh:path chemrof:owl_subclass_of .
+
+
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    rdfs:comment "A discrete, specific named entity in the domain of chemistry." ;
+    sh:property shape:DomainEntityShape_IUPACNamePropertyShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntityShape_IUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityShape_IUPACNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShape_IUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalInformationShape a sh:NodeShape ;
+    rdfs:label "ChemicalInformation" ;
+    sh:property shape:ChemicalInformationShape_empiricalFormulaPropertyShape ;
+    sh:targetClass chemrof:ChemicalInformation .
+
+shape:ChemicalInformationShape_empiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonomerReviewShape a sh:NodeShape ;
+    sh:property shape:MonomerReviewShape_classifiedByPropertyShape,
+        shape:MonomerReviewShape_inchiStringPropertyShape ;
+    sh:targetClass chemrof:Monomer .
+
+shape:MonomerReviewShape_classifiedByPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classified_by .
+
+shape:MonomerReviewShape_inchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MonomerDraftShape a sh:NodeShape ;
+    sh:sparql shape:MonomerDraftShapeSparql ;
+    sh:targetClass chemrof:Monomer .
+
+shape:MonomerDraftShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?type) AS ?cnt) WHERE {
+      $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type .
+      ?type <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}""" .
+

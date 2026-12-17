@@ -1,0 +1,24 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type rdfs:subClassOf chemrof:entities chemrof:classification_relationship chemrof:classifies chemrof:classified_by ) ;
+    sh:property shape:CollectionEntitiesPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionEntitiesPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:DomainEntity ;
+    sh:minCount 0 ;
+    sh:name "entities" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:entities .
+

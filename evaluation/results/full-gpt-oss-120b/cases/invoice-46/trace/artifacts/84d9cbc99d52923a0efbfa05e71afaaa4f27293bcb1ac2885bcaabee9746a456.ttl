@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  FILTER NOT EXISTS {
+    $this ?p ?o .
+    FILTER ( isLiteral(?o) && datatype(?o) = <http://www.w3.org/2001/XMLSchema#string> )
+  }
+}

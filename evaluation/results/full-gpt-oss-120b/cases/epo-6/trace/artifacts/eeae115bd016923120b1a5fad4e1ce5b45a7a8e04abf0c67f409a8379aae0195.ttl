@@ -1,0 +1,26 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?item) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#isRelatedToItem> ?item .
+      ?item <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type .
+      FILTER(?type IN (
+        <http://data.europa.eu/a4g/ontology#Item>,
+        <http://data.europa.eu/a4g/ontology#ItemRequirement>,
+        <http://data.europa.eu/a4g/ontology#Deliverable>
+      ))
+    } GROUP BY $this
+    HAVING(?cnt > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#isRelatedToItem> ?item .
+    FILTER NOT EXISTS {
+      ?item <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type .
+      FILTER(?type IN (
+        <http://data.europa.eu/a4g/ontology#Item>,
+        <http://data.europa.eu/a4g/ontology#ItemRequirement>,
+        <http://data.europa.eu/a4g/ontology#Deliverable>
+      ))
+    }
+  }
+}

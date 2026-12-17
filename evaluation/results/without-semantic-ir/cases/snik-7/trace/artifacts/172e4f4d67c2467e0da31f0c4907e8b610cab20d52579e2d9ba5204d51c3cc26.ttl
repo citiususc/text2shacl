@@ -1,0 +1,19 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-582dd522a57c-C3 a sh:NodeShape ;
+    sh:sparql shape:req-582dd522a57c-C3-sparql ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/EntityType> .
+
+shape:req-582dd522a57c-C3-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this ?p ?o WHERE {
+  $this ?p ?o .
+  ?o a ?c .
+  FILTER(?c IN (
+    <http://www.snik.eu/ontology/meta/SoftwareProduct>,
+    <http://www.snik.eu/ontology/meta/Feature>,
+    <http://www.snik.eu/ontology/meta/Function>,
+    <http://www.snik.eu/ontology/meta/ApplicationComponent>
+  ))
+}""" .
+

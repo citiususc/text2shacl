@@ -1,0 +1,40 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ResponseShape a sh:NodeShape ;
+    rdfs:label "Response"@en ;
+    rdfs:comment "An answer given to a question that is part of an ESPD Request."@en ;
+    sh:property shape:ResponseHasValidityPeriodPropertyShape ;
+    sh:targetClass epo:Response .
+
+shape:ResponseHasValidityPeriodPropertyShape a sh:PropertyShape ;
+    sh:class time:Interval ;
+    sh:description "The relation indicating until when a given instance of a concept is applicable."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Validity Period"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasValidityPeriod .
+
+
+shape:ResponseShape2 a sh:NodeShape ;
+    rdfs:label "Response"@en ;
+    rdfs:comment "An answer given to a question that is part of an ESPD Request."@en ;
+    sh:property shape:ResponseRefersToApplicablePeriodPropertyShape ;
+    sh:targetClass epo:Response .
+
+shape:ResponseRefersToApplicablePeriodPropertyShape a sh:PropertyShape ;
+    sh:class time:Interval ;
+    sh:description "Relation indicating the period to which the Response shall apply."@en ;
+    sh:maxCount 1 ;
+    sh:name "refers To Applicable Period"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:refersToApplicablePeriod .
+

@@ -1,0 +1,7 @@
+SELECT DISTINCT $this WHERE {
+  { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc .
+    FILTER ( !isLiteral(?pc) || datatype(?pc) != <http://www.w3.org/2001/XMLSchema#string> )
+  } UNION {
+    FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?any }
+  }
+}

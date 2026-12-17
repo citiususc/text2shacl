@@ -1,0 +1,143 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C9
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogLanguagePropertyShape,
+        shape:CatalogSpatialPropertyShape,
+        shape:CatalogSpatialXonePropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogLanguagePropertyShape a sh:PropertyShape ;
+    sh:description "A language of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Language"@en ;
+    sh:node shape:CatalogLanguagePropertyShapeNode ;
+    sh:path dcterms:language .
+
+shape:CatalogLanguagePropertyShapeNode a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:CatalogSpatialPropertyShape a sh:PropertyShape ;
+    sh:description "Spatial characteristics of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Spatial Coverage"@en ;
+    sh:node shape:CatalogSpatialPropertyShapeNode ;
+    sh:path dcterms:spatial .
+
+shape:CatalogSpatialPropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:CatalogSpatialPropertyShapeNodeAnd1 shape:CatalogSpatialPropertyShapeNodeAnd2 ) .
+
+shape:CatalogSpatialPropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class schema:URL .
+
+shape:CatalogSpatialPropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:CatalogSpatialXonePropertyShape a sh:PropertyShape ;
+    sh:description "Spatial characteristics of the resource."@en ;
+    sh:name "Spatial Coverage"@en ;
+    sh:node shape:CatalogSpatialXonePropertyShapeNode ;
+    sh:path dcterms:spatial .
+
+shape:CatalogSpatialXonePropertyShapeNode a sh:NodeShape ;
+    sh:xone ( shape:CatalogSpatialXonePropertyShapeNodeXone1 shape:CatalogSpatialXonePropertyShapeNodeXone2 shape:CatalogSpatialXonePropertyShapeNodeXone3 shape:CatalogSpatialXonePropertyShapeNodeXone4 ) .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone1 a sh:NodeShape ;
+    sh:and ( shape:CatalogSpatialXonePropertyShapeNodeXone1And1 shape:CatalogSpatialXonePropertyShapeNodeXone1And2 ) .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone1And1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone1And2 a sh:NodeShape ;
+    sh:class schema:Country .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone2 a sh:NodeShape ;
+    sh:and ( shape:CatalogSpatialXonePropertyShapeNodeXone2And1 shape:CatalogSpatialXonePropertyShapeNodeXone2And2 ) .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone2And1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone2And2 a sh:NodeShape ;
+    sh:class schema:Place .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone3 a sh:NodeShape ;
+    sh:and ( shape:CatalogSpatialXonePropertyShapeNodeXone3And1 shape:CatalogSpatialXonePropertyShapeNodeXone3And2 ) .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone3And1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone3And2 a sh:NodeShape ;
+    sh:class schema:Continent .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone4 a sh:NodeShape ;
+    sh:and ( shape:CatalogSpatialXonePropertyShapeNodeXone4And1 shape:CatalogSpatialXonePropertyShapeNodeXone4And2 ) .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone4And1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:CatalogSpatialXonePropertyShapeNodeXone4And2 a sh:NodeShape ;
+    sh:class schema:DefinedRegion .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CatalogShape2 a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:sparql shape:CatalogShape2Sparql,
+        shape:CatalogShape2Sparql_2,
+        shape:CatalogShape2Sparql_3 ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/identifier> ?id .
+  FILTER ( ! ( isLiteral(?id) && datatype(?id) = <http://www.w3.org/2001/XMLSchema#anyURI> ) )
+}""" .
+
+shape:CatalogShape2Sparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/language> ?lang .
+  ?lang <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+  FILTER NOT EXISTS {
+    ?lang <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme .
+    # The expected scheme IRI is <http://publications.europa.eu/resource/authority/language>,
+    # which is not present in the allowed IRIs list; the check for exact match is therefore omitted.
+  }
+}""" .
+
+shape:CatalogShape2Sparql_3 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/ns/dcat#themeTaxonomy> ?tax . ?tax <http://purl.org/dc/terms/identifier> ?id . FILTER ( datatype(?id) = <http://www.w3.org/2001/XMLSchema#anyURI> ) } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogShape3 a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogPublisherInSchemePropertyShape,
+        shape:CatalogPublisherPropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogPublisherInSchemePropertyShape a sh:PropertyShape ;
+    sh:hasValue <http://publications.europa.eu/resource/authority/corporate-body> ;
+    sh:path ( dcterms:publisher skos:inScheme ) .
+
+shape:CatalogPublisherPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "An entity responsible for making the resource available."@en ;
+    sh:minCount 1 ;
+    sh:name "Publisher"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:publisher .
+

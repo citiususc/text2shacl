@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:OrderAgreementLineShape a sh:NodeShape ;
+    rdfs:label "Order Agreement Line"@en ;
+    rdfs:comment "Details concerning a given unit of goods, services or works mentioned in the Order Agreement."@en ;
+    sh:sparql shape:OrderAgreementLineSparqlConstraint ;
+    sh:targetClass epo:OrderAgreementLine .
+
+shape:OrderAgreementLineSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> )
+  }
+}""" .
+

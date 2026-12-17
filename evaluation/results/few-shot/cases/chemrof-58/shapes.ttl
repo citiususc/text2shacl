@@ -1,0 +1,112 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C10
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:StandardInchiObjectShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:StandardInchiObject .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionEmpiricalFormulaPropertyShape,
+        shape:CollectionIdPropertyShape,
+        shape:CollectionInchiAtomConnectionsSublayerPropertyShape,
+        shape:CollectionNamePropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:CollectionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:CollectionInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:CollectionNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CollectionShape2 a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:RacemicMixtureShape a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:property shape:RacemicMixtureChemicalFormulaPropertyShape,
+        shape:RacemicMixtureHasIngredientRolePropertyShape,
+        shape:RacemicMixtureIUPACNamePropertyShape,
+        shape:RacemicMixtureInchiStringPropertyShape,
+        shape:RacemicMixtureTypePropertyShape ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:RacemicMixtureChemicalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A generic grouping for molecular formulae and empirical formulae" ;
+    sh:maxCount 1 ;
+    sh:name "chemical_formula" ;
+    sh:path chemrof:chemical_formula ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:RacemicMixtureHasIngredientRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:IngredientRole ;
+    sh:description "The role that an ingredient plays in a mixture." ;
+    sh:maxCount 1 ;
+    sh:name "has_ingredient_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_ingredient_role .
+
+shape:RacemicMixtureIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name ;
+    sh:pattern "^rac-" .
+
+shape:RacemicMixtureInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:RacemicMixtureTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

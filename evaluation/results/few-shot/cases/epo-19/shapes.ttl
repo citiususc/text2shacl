@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationHasStatusPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationHasStatusPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the status."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Status"@en ;
+    sh:path epo:hasStatus .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft, GENERATION/no_artifact
+shape:OrderResponseInformationShape a sh:NodeShape ;
+    rdfs:label "Order Response Information"@en ;
+    rdfs:comment "Information about an Order Response."@en ;
+    sh:sparql shape:OrderResponseInformationShapeSparql,
+        shape:OrderResponseInformationShapeSparql_2 ;
+    sh:targetClass epo:OrderResponseInformation .
+
+shape:OrderResponseInformationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasResponseStatus> ?status . }
+  }
+  UNION
+  {
+    FILTER NOT EXISTS {
+      $this <http://data.europa.eu/a4g/ontology#hasResponseStatus> ?status .
+      ?status <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+      FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> )
+    }
+  }
+}""" .
+
+shape:OrderResponseInformationShapeSparql_2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#comprisesOrderResponseLine> ?orl . } }" .
+

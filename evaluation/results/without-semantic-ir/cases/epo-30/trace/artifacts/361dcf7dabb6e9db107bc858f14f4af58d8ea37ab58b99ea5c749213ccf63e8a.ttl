@@ -1,0 +1,16 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-ddce1a7e2796-C6 a sh:NodeShape ;
+    sh:sparql shape:req-ddce1a7e2796-C6-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#Documentation> .
+
+shape:req-ddce1a7e2796-C6-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?ct) AS ?count) WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Documentation> .
+  $this ?p ?ct .
+  ?ct <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ContractTerm> .
+}
+GROUP BY $this
+HAVING (COUNT(?ct) != 1)""" .
+

@@ -1,0 +1,508 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#hasDocumentFunction",
+          "mention_id": "C3.M13",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:mandatory-classification-e03f96df4fba",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining details for an Invoice record, you must specify exactly one document function."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "target_type_test: do not require $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#InvoiceDetails>: $this is already each focus node of the target, which includes instances of its subclasses that are not typed with <https://purl.org/edifact/ontology#InvoiceD…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This mandatory classification must be provided as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting ',' delimiter: line 1 column 747 (char 746)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "This mandatory classification is strictly limited to one of the following approved English or German terms: Cancellation, Replacement, Duplicate, Original, Copy, Additional transfer, Stornierung, Ersatz, Duplikat, Original, Kopie, or Zusaetzliche Uebertragung."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-10",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:6aeb9c06d0c47faf061a913f"
+      ],
+      "comment": "The SPARQL shape is a best‑effort draft created when no approved artifact was available; please confirm it correctly enforces exactly one document function for an Invoice record.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:6aeb9c06d0c47faf061a913f"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:6aeb9c06d0c47faf061a913f",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsFunctionCountSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?func) AS ?cnt) WHERE {\n      OPTIONAL { $this <https://purl.org/edifact/ontology#hasDocumentFunction> ?func . }\n    } GROUP BY $this\n    HAVING (?cnt != 1)\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "f1d56307a32666c789c356220aa6714ecfe02da71e8f763362ac49af5db07615",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "f1d56307a32666c789c356220aa6714ecfe02da71e8f763362ac49af5db07615"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"classification\".",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:b7a87279619b0502690b2108"
+      ],
+      "comment": "The SPARQL shape was generated as a best‑effort draft; please verify that the filter list exactly matches the approved English and German terms required.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b7a87279619b0502690b2108"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b7a87279619b0502690b2108",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsFunctionAllowedValuesSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#hasDocumentFunction> ?val . FILTER ( ! ( ?val IN ( \"Cancellation\", \"Replacement\", \"Duplicate\", \"Original\", \"Copy\", \"Additional transfer\", \"Stornierung\", \"Ersatz\", \"Duplikat\", \"Kopie\", \"Zusaetzliche Uebertragung\" ) ) ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "4d89616b3570042e438bb1a6a70889b1dd4094282dc0bbed2828bbf46d130d2a",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4d89616b3570042e438bb1a6a70889b1dd4094282dc0bbed2828bbf46d130d2a"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f495e360f7ae5dac1eeef324"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#hasDocumentFunction> (\"hasDocumentFunction\") was selected for \"mandatory classification\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f495e360f7ae5dac1eeef324"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:f495e360f7ae5dac1eeef324",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsFunctionAllowedValuesSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#hasDocumentFunction> ?val . FILTER ( ! ( ?val IN ( \"Cancellation\", \"Replacement\", \"Duplicate\", \"Original\", \"Copy\", \"Additional transfer\", \"Stornierung\", \"Ersatz\", \"Duplikat\", \"Kopie\", \"Zusaetzliche Uebertragung\" ) ) ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "4d89616b3570042e438bb1a6a70889b1dd4094282dc0bbed2828bbf46d130d2a",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4d89616b3570042e438bb1a6a70889b1dd4094282dc0bbed2828bbf46d130d2a"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:6aeb9c06d0c47faf061a913f",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?func) AS ?cnt) WHERE {\n      OPTIONAL { $this <https://purl.org/edifact/ontology#hasDocumentFunction> ?func . }\n    } GROUP BY $this\n    HAVING (?cnt != 1)\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-f12ddec416c2-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape is a best‑effort draft created when no approved artifact was available; please confirm it correctly enforces exactly one document function for an Invoice record.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "f1d56307a32666c789c356220aa6714ecfe02da71e8f763362ac49af5db07615",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"classification\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "classification"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b7a87279619b0502690b2108",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#hasDocumentFunction> ?val . FILTER ( ! ( ?val IN ( \"Cancellation\", \"Replacement\", \"Duplicate\", \"Original\", \"Copy\", \"Additional transfer\", \"Stornierung\", \"Ersatz\", \"Duplikat\", \"Kopie\", \"Zusaetzliche Uebertragung\" ) ) ) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-f12ddec416c2-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape was generated as a best‑effort draft; please verify that the filter list exactly matches the approved English and German terms required.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "4d89616b3570042e438bb1a6a70889b1dd4094282dc0bbed2828bbf46d130d2a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f495e360f7ae5dac1eeef324",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#hasDocumentFunction> ?val . FILTER ( ! ( ?val IN ( \"Cancellation\", \"Replacement\", \"Duplicate\", \"Original\", \"Copy\", \"Additional transfer\", \"Stornierung\", \"Ersatz\", \"Duplikat\", \"Kopie\", \"Zusaetzliche Uebertragung\" ) ) ) }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-f12ddec416c2-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#hasDocumentFunction"
+          },
+          "token": {
+            "end": 91,
+            "line": 1,
+            "occurrence": 1,
+            "start": 36,
+            "text": "<https://purl.org/edifact/ontology#hasDocumentFunction>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#hasDocumentFunction> (\"hasDocumentFunction\") was selected for \"mandatory classification\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "2eaa925e9aa43ca78b700f7aac8a81c6c0690bb41114f3031b3c3f5116157f59",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "4d89616b3570042e438bb1a6a70889b1dd4094282dc0bbed2828bbf46d130d2a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M13",
+          "text": "mandatory classification"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#hasDocumentFunction",
+          "label": "hasDocumentFunction"
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C3:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#hasDocumentFunction",
+        "property",
+        "C3.M13"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-10",
+  "scope": "single",
+  "shape": {
+    "bytes": 1547,
+    "path": "shapes.ttl",
+    "sha256": "ffbe1f64e4ec1965b51dfe8489bb33bec43d7ba9e5088532085029138a63e43a"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,56 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or ( shape:FormalOrganizationNotDeliveryPartyRoleShape shape:FormalOrganizationHasGLNShape ) ;
+    sh:property shape:FormalOrganizationGlobalLocationNumberPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationGlobalLocationNumberPropertyShape a sh:PropertyShape ;
+    sh:description "The Global Location Number of a party involved in the invoice"@en ;
+    sh:maxLength 13 ;
+    sh:minLength 13 ;
+    sh:name "globalLocationNumber"@en ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> .
+
+shape:FormalOrganizationHasGLNShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> .
+
+shape:FormalOrganizationNotDeliveryPartyRolePropertyShape a sh:PropertyShape ;
+    sh:in ( <https://purl.org/edifact/ontology#DeliveryPartyRole> ) ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> .
+
+shape:FormalOrganizationNotDeliveryPartyRoleShape a sh:NodeShape ;
+    sh:not shape:FormalOrganizationNotDeliveryPartyRolePropertyShape .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or ( shape:FormalOrganizationNotDeliveryPartyRoleShape2 shape:FormalOrganizationHasNoGLNShape ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationHasNoGLNShape a sh:PropertyShape ;
+    sh:maxCount 0 ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> .
+
+shape:FormalOrganizationNotDeliveryPartyRolePropertyShape2 a sh:PropertyShape ;
+    sh:in ( <https://purl.org/edifact/ontology#DeliveryPartyRole> ) ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> .
+
+shape:FormalOrganizationNotDeliveryPartyRoleShape2 a sh:NodeShape ;
+    sh:not shape:FormalOrganizationNotDeliveryPartyRoleShape3 .
+
+shape:FormalOrganizationNotDeliveryPartyRoleShape3 a sh:NodeShape ;
+    sh:not shape:FormalOrganizationNotDeliveryPartyRolePropertyShape2 .
+

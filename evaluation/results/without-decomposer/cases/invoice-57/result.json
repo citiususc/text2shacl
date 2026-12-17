@@ -1,0 +1,237 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "mention_id": "C1.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining an item record, any recorded date for the buyer's order number must be formatted as a text string that does not exceed eight characters in length. Enforcing this strict character limit ensures proper data formatting and prevents validation errors that would otherwise flag the date of the supplier's order number, commonly referenced as RFF+ON within the item details, as being too long for the system to process."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "invoice-57",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:e02c98eae9d17523c329bd1c",
+        "A:109f89c4aa2a0e9756fcb24e"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e02c98eae9d17523c329bd1c",
+        "A:109f89c4aa2a0e9756fcb24e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:e02c98eae9d17523c329bd1c",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemDatePropertyShape",
+          "text": "shape:ItemShape sh:property shape:ItemDatePropertyShape .\nshape:ItemDatePropertyShape a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:maxLength 8 ;\n    sh:path <http://purl.org/dc/elements/1.1/date> .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:109f89c4aa2a0e9756fcb24e",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemDatePropertyShape",
+          "text": "shape:ItemShape sh:property shape:ItemDatePropertyShape .\nshape:ItemDatePropertyShape a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:maxLength 8 ;\n    sh:path <http://purl.org/dc/elements/1.1/date> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "a3f35cb8abfedcde1ff83b514102950448a41d12036d6d7703d3dbfb2899b0f2",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "a3f35cb8abfedcde1ff83b514102950448a41d12036d6d7703d3dbfb2899b0f2"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e02c98eae9d17523c329bd1c",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-3fd9a8e44b4d-C1-o0 a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:path <http://purl.org/dc/elements/1.1/date> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[0]",
+            "iri": "urn:text2shacl:generated-shapes:req-3fd9a8e44b4d-C1-o0",
+            "path": "<http://purl.org/dc/elements/1.1/date>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://purl.org/dc/elements/1.1/date"
+          },
+          "token": null
+        },
+        {
+          "anchor_id": "A:109f89c4aa2a0e9756fcb24e",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-3fd9a8e44b4d-C1-o1 a sh:PropertyShape ;\n    sh:maxLength 8 ;\n    sh:path <http://purl.org/dc/elements/1.1/date> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[1]",
+            "iri": "urn:text2shacl:generated-shapes:req-3fd9a8e44b4d-C1-o1",
+            "path": "<http://purl.org/dc/elements/1.1/date>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://purl.org/dc/elements/1.1/date"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "05c844d78e34410682ad3c4661d5ae5c7d07496ad6f3c62f5161eb4897179637",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "a3f35cb8abfedcde1ff83b514102950448a41d12036d6d7703d3dbfb2899b0f2",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "date"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "label": "date"
+        },
+        "selection_basis": "LINKER_DEGRADED_EXACT_LABEL",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "LINKER_DEGRADED_EXACT_LABEL",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://purl.org/dc/elements/1.1/date",
+        "property",
+        "C1.M2"
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--invoice-57",
+  "scope": "single",
+  "shape": {
+    "bytes": 863,
+    "path": "shapes.ttl",
+    "sha256": "7d81d4e433871e7e1a505ac5151ce14d1f5d08561f601245b7f635e54733d1be"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

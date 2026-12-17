@@ -1,0 +1,39 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:EvidenceInformationShape a sh:NodeShape ;
+    rdfs:label "Evidence Information"@en ;
+    rdfs:comment "Information about a Certificate."@en ;
+    sh:property shape:SpecifiesEvidencePropertyShape ;
+    sh:targetClass epo:EvidenceInformation .
+
+shape:SpecifiesEvidencePropertyShape a sh:PropertyShape ;
+    sh:class <http://data.europa.eu/m8g/Evidence> ;
+    sh:description "Relation indicating the Evidence."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "specifies Evidence"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:specifiesEvidence .
+
+
+shape:EvidenceInformationShape2 a sh:NodeShape ;
+    rdfs:label "Evidence Information"@en ;
+    rdfs:comment "Information about a Certificate."@en ;
+    sh:property shape:CoversAllSelectionCriteriaPropertyShape ;
+    sh:targetClass epo:EvidenceInformation .
+
+shape:CoversAllSelectionCriteriaPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicator that the Certificate proves whether the Organization fulfils all Selection Criteria. (epo-sub:EvidenceInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "covers All Selection Criteria"@en ;
+    sh:path epo:coversAllSelectionCriteria .
+

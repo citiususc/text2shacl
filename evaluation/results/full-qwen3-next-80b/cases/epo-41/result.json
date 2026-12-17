@@ -1,0 +1,332 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/m8g/value",
+          "mention_id": "C3.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#isSubcontractingValueKnown",
+          "mention_id": "C5.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C5:MISSING_TERM:C5.M2",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C6:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C6",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#hasSubjectMatter",
+          "mention_id": "C6.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C6:MISSING_TERM:C6.M1",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C6:2",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C6",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#hasSubcontracting",
+          "mention_id": "C6.M4",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C6:MISSING_TERM:C6.M4",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining a Subcontracting Estimate, you may specify at most one estimated percentage, formatted as a decimal number, to represent the estimated proportion foreseen to be subcontracted."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap mention is not this constraint's",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: http://data.europa.eu/a4g/ontology#isSubcontractingPercentageKnown",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "To clarify the status of this ratio, you can include a single true or false value indicating whether the subcontracting percentage is known."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "You may provide at most one subcontracting estimated value to represent the estimated financial value of a single subcontract."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "term_refs: 'X27' is no authorized term: the context answers questions about authorized terms (A refs) only; a term you do not have is SEMANTIC_GAP MISSING_TERM",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: http://data.europa.eu/a4g/ontology#hasSubcontractingEstimatedValue",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This must be provided as a specific identifier URL linking to a Monetary Value record, which specifies the amount in a given currency."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To confirm the status of this amount, a single true or false value may be used to indicate whether the subcontracting value is known."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C6",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the datatype STRING: this constraint's own text ('You can describe the subject matter to detail the share of the contract that is to be subcontracted, which may be an aggregate of several subcontracts.') does not state it; a datatype comes from the constraint itself, never from another clause of th…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "You can describe the subject matter to detail the share of the contract that is to be subcontracted, which may be an aggregate of several subcontracts."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This description must be formatted as either a standard text string or a language-specific text string."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-41",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ef46ef46a83d5de40958fa64"
+      ],
+      "comment": "<http://data.europa.eu/m8g/value> (\"value\") was selected for \"value\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ef46ef46a83d5de40958fa64"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ef46ef46a83d5de40958fa64",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:SubcontractingEstimateValuePropertyShape",
+          "text": "shape:SubcontractingEstimateShape_Review sh:property shape:SubcontractingEstimateValuePropertyShape .\nshape:SubcontractingEstimateValuePropertyShape a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:path <http://data.europa.eu/m8g/value> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "58bf95df87b6a44afccc49a0f3a93731f8c61793e382e174505acab34ec27ec3",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "58bf95df87b6a44afccc49a0f3a93731f8c61793e382e174505acab34ec27ec3"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ef46ef46a83d5de40958fa64",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5f809fa8c9d6-C3-prop a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:path <http://data.europa.eu/m8g/value> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5f809fa8c9d6-C3-prop",
+            "path": "<http://data.europa.eu/m8g/value>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/m8g/value"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "<http://data.europa.eu/m8g/value> (\"value\") was selected for \"value\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "0eaf5fd6b38ec119af2a0f5a346936f78bc62087201e65bf81bcfd734f075f87",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "58bf95df87b6a44afccc49a0f3a93731f8c61793e382e174505acab34ec27ec3",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "value"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://data.europa.eu/m8g/value",
+          "label": "value"
+        },
+        "selection_basis": "LINKER_DEGRADED_EXACT_LABEL",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "LINKER_DEGRADED_EXACT_LABEL",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://data.europa.eu/m8g/value",
+        "property",
+        "C3.M1"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--epo-41",
+  "scope": "single",
+  "shape": {
+    "bytes": 2377,
+    "path": "shapes.ttl",
+    "sha256": "fca3e2fcecdf000b1e699603589daaab0b894176e83afaf06d9bde673c5fc628"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

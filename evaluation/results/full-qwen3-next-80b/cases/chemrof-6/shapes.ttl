@@ -1,0 +1,97 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C6, Constraint_C8, Constraint_C9, Constraint_C13, Constraint_C14
+# Constraint C4: NO_CONSTRAINT (nothing to enforce)
+# Constraint C5: NO_CONSTRAINT (nothing to enforce)
+# Constraint C11: NO_CONSTRAINT (nothing to enforce)
+# Constraint C12: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AminoAcidSequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AminoAcidSequenceIntervalEmpiricalFormulaPropertyShape,
+        shape:AminoAcidSequenceIntervalHasSequenceRepresentationPropertyShape,
+        shape:AminoAcidSequenceIntervalIUPACNamePropertyShape,
+        shape:AminoAcidSequenceIntervalIdPropertyShape ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:AminoAcidSequenceIntervalHasSequenceRepresentationPropertyShape a sh:PropertyShape ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:AminoAcidSequenceIntervalIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:AminoAcidSequenceIntervalIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+shape:AminoAcidSequenceIntervalShape2 a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AminoAcidSequenceIntervalEmpiricalFormulaPropertyShape2,
+        shape:AminoAcidSequenceIntervalHasSequenceRepresentationPropertyShape2,
+        shape:AminoAcidSequenceIntervalIUPACNamePropertyShape2,
+        shape:AminoAcidSequenceIntervalIdPropertyShape2 ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalEmpiricalFormulaPropertyShape2 a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:AminoAcidSequenceIntervalHasSequenceRepresentationPropertyShape2 a sh:PropertyShape ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:AminoAcidSequenceIntervalIUPACNamePropertyShape2 a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:AminoAcidSequenceIntervalIdPropertyShape2 a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AminoAcidSequenceIntervalIdPropertyShape3 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "id" ;
+            sh:path chemrof:id ] ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, LINKING/linker_degraded_no_term
+shape:AminoAcidSequenceIntervalInChIStringPropertyShape a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:name "inchi_string" ;
+            sh:path chemrof:inchi_string ;
+            sh:pattern "^[A-Z0-9.]+$" ] ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AminoAcidSequenceIntervalSparqlConstraint a sh:NodeShape ;
+    sh:sparql shape:AminoAcidSequenceIntervalSparqlConstraintSparql ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalSparqlConstraintSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/empirical_formula> ?value . FILTER (!isLiteral(?value) || lang(?value) != \"\" || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }" .
+

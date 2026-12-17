@@ -1,0 +1,37 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:5a9ab215085f10c9> a sh:NodeShape ;
+    rdfs:label "Evaluator"@en ;
+    rdfs:comment "A Role of an Agent that asses the Tender submitted for a Lot."@en ;
+    sh:property <urn:text2shacl:ler:candidate:198bb8805e60792d> ;
+    sh:targetClass epo:Evaluator .
+
+<urn:text2shacl:ler:candidate:cec7a95672252250> a sh:NodeShape ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "Individual people or groups of people, like an institution with a legal recognition, who have the potential to perform intentional actions for which they can be held responsible."@en ;
+    sh:and shape:AgentShapeAndList ;
+    sh:targetClass <http://data.europa.eu/eli/ontology#Agent> .
+
+shape:AgentShapeAndList rdf:first <urn:text2shacl:ler:candidate:5444074df6c5e05a> ;
+    rdf:rest shape:AgentShapeAndListCell .
+
+shape:AgentShapeAndListCell rdf:first <urn:text2shacl:ler:candidate:90d4f15361d6186f> ;
+    rdf:rest () .
+
+<urn:text2shacl:ler:candidate:198bb8805e60792d> a sh:PropertyShape ;
+    sh:description "Relation indicating the Agent that fulfills the function of the instance of the concept."@en ;
+    sh:maxCount 1 ;
+    sh:name "played By"@en ;
+    sh:path epo:playedBy .
+
+<urn:text2shacl:ler:candidate:5444074df6c5e05a> a sh:NodeShape ;
+    sh:class <http://data.europa.eu/eli/ontology#Person> .
+
+<urn:text2shacl:ler:candidate:90d4f15361d6186f> a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+

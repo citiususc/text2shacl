@@ -1,0 +1,32 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ConstraintShape a sh:NodeShape ;
+    rdfs:label "Constraint"@en ;
+    rdfs:comment "Limitation applied to an Information Concept."@en ;
+    sh:property shape:ConstraintCoversAllSelectionCriteriaPropertyShape,
+        shape:ConstraintLinkedToPropertyShape ;
+    sh:targetClass <http://data.europa.eu/m8g/Constraint> .
+
+shape:ConstraintCoversAllSelectionCriteriaPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicator that the Certificate proves whether the Organization fulfils all Selection Criteria. (epo-sub:EvidenceInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "covers All Selection Criteria"@en ;
+    sh:path epo:coversAllSelectionCriteria .
+
+shape:ConstraintLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class <http://data.europa.eu/m8g/Evidence> ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+

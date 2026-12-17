@@ -1,0 +1,20 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-f105806bebb3-C1 a sh:NodeShape ;
+    sh:sparql shape:req-f105806bebb3-C1-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#Contract> .
+
+shape:req-f105806bebb3-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Contract> .
+  FILTER EXISTS {
+    $this ?awardPred ?award .
+    ?award a <http://data.europa.eu/a4g/ontology#AwardOutcome> .
+  }
+  FILTER NOT EXISTS {
+    $this <http://www.w3.org/ns/org#linkedTo> ?lot .
+    ?lot a <http://data.europa.eu/a4g/ontology#LotAwardOutcome> .
+  }
+}""" .
+

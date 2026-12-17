@@ -1,0 +1,440 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/subatomic_particle_type",
+          "mention_id": "C2.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/ChargeState",
+          "mention_id": "C2.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the datatype INTEGER: this constraint's own text ('Within this structure, you may specify at most one elemental charge.') does not state it; a datatype comes from the constraint itself, never from another clause of the requirement or an ontology range",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Within this structure, you may specify at most one elemental charge."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unsupported_semantics_not_realizable",
+          "detail": "The constraint requires computing an integer net difference (protons minus electrons) for the value of chemrof:subatomic_particle_type, which involves arithmetic not expressible with the allowed SHACL-SPARQL query forms and the available ontology terms.",
+          "stage": "SYNTHESIS"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If this property is included, it must be recorded as a whole number integer that represents the net difference calculated by subtracting the number of electrons from the number of protons."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "unsupported_semantics_not_realizable",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-13",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:f9753e67257de83e33cf0b9b"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft because the normal inference path produced no approved artifact; please confirm that this query correctly enforces “at most one elemental charge” for the structure.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f9753e67257de83e33cf0b9b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:f9753e67257de83e33cf0b9b",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:GeneralizedMolecularStructureClassShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://w3id.org/chemrof/elemental_charge> ?val .\n}\nGROUP BY $this\nHAVING (COUNT(DISTINCT ?val) > 1)",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "e7d1f97186cc1676c54191fcc2cb84773f3c03118fbb556c1b9f981a6133879b",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "e7d1f97186cc1676c54191fcc2cb84773f3c03118fbb556c1b9f981a6133879b"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:30722664158aa04912225f4d"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft; it assumes the property must be an integer literal but cannot confirm it captures the net‑difference semantics, so please verify that this fragment correctly enforces the whole‑number integer requirement.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:30722664158aa04912225f4d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:30722664158aa04912225f4d",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargedShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/subatomic_particle_type> ?val . FILTER ( !isLiteral(?val) || datatype(?val) != <http://www.w3.org/2001/XMLSchema#integer> ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "120c6e24b65656cd949b60a1bd565273500d488f3ddf2ae90e92d56a40f4fdb2",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "120c6e24b65656cd949b60a1bd565273500d488f3ddf2ae90e92d56a40f4fdb2"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:1992d8535e5cfcd5ce4e11c5"
+      ],
+      "comment": "chemrof:subatomic_particle_type was selected for \"property\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:1992d8535e5cfcd5ce4e11c5"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:1992d8535e5cfcd5ce4e11c5",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargedShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/subatomic_particle_type> ?val . FILTER ( !isLiteral(?val) || datatype(?val) != <http://www.w3.org/2001/XMLSchema#integer> ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "120c6e24b65656cd949b60a1bd565273500d488f3ddf2ae90e92d56a40f4fdb2",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "120c6e24b65656cd949b60a1bd565273500d488f3ddf2ae90e92d56a40f4fdb2"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f9753e67257de83e33cf0b9b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://w3id.org/chemrof/elemental_charge> ?val .\n}\nGROUP BY $this\nHAVING (COUNT(DISTINCT ?val) > 1)"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft because the normal inference path produced no approved artifact; please confirm that this query correctly enforces “at most one elemental charge” for the structure.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "e7d1f97186cc1676c54191fcc2cb84773f3c03118fbb556c1b9f981a6133879b",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:30722664158aa04912225f4d",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/subatomic_particle_type> ?val . FILTER ( !isLiteral(?val) || datatype(?val) != <http://www.w3.org/2001/XMLSchema#integer> ) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft; it assumes the property must be an integer literal but cannot confirm it captures the net‑difference semantics, so please verify that this fragment correctly enforces the whole‑number integer requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "120c6e24b65656cd949b60a1bd565273500d488f3ddf2ae90e92d56a40f4fdb2",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "DIRECT_SYNTHESIS_REQUIRED"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:1992d8535e5cfcd5ce4e11c5",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/subatomic_particle_type> ?val . FILTER ( !isLiteral(?val) || datatype(?val) != <http://www.w3.org/2001/XMLSchema#integer> ) }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-77ec83e7781c-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/subatomic_particle_type"
+          },
+          "token": {
+            "end": 86,
+            "line": 1,
+            "occurrence": 1,
+            "start": 36,
+            "text": "<https://w3id.org/chemrof/subatomic_particle_type>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "chemrof:subatomic_particle_type was selected for \"property\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "9b957dd59c0c876e43dc99cf153cc1834a13e84a226f8f28366539e03d6e3b00",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "120c6e24b65656cd949b60a1bd565273500d488f3ddf2ae90e92d56a40f4fdb2",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "DIRECT_SYNTHESIS_REQUIRED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "property"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/subatomic_particle_type",
+          "label": "subatomic_particle_type"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/subatomic_particle_type",
+        "property",
+        "C2.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--chemrof-13",
+  "scope": "single",
+  "shape": {
+    "bytes": 1908,
+    "path": "shapes.ttl",
+    "sha256": "bbfcde887a591a7a00db0b68c0a4b5b65d6119c751b1c62ed74e51b01acd9ae9"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating an entity with stereochemistry specified, which serves as a mixin for chemical records where stereochemical details are explicitly declared corresponding to the /t, /m, and /s layers in an InChI string, the data model is open and permits the inclusion of additional unlisted properties. Within this structure, curators may optionally define three specific text-based sublayers, each limited to a maximum of one entry per record. If an InChI stereochemical double bond sublayer is specified, the text string must strictly begin with the letter 'b'. If an InChI tetrahedral stereochemical sublayer is included, the string must start with either 't' or 'm'. Finally, any provided InChI stereochemical type sublayer must be formatted as a text string that begins with the letter 's'."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-29",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:f2e30ccb3896c0e363a42078"
+      ],
+      "comment": "This draft SPARQL shape was generated because no approved artifact existed; verify that it correctly enforces the single‑value limit and the required starting letters (b, t/m, s) for the three stereochemical sublayers.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f2e30ccb3896c0e363a42078"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:f2e30ccb3896c0e363a42078",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EntityWithStereochemistrySpecifiedSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE {\n  { $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl . FILTER (!STRSTARTS(STR(?dbl), \"b\")) }\n  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl1 . $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl2 . FILTER (?dbl1 != ?dbl2) }\n  UNION { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet . FILTER (! (STRSTARTS(STR(?tet), \"t\") || STRSTARTS(STR(?tet), \"m\"))) }\n  UNION { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet1 . $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet2 . FILTER (?tet1 != ?tet2) }\n  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type . FILTER (!STRSTARTS(STR(?type), \"s\")) }\n  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type1 . $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type2 . FILTER (?type1 != ?type2) }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "b8e8835a260c0c50b9759003f5ef664889ea00fa5ef90357f2ab28ae381935bf",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b8e8835a260c0c50b9759003f5ef664889ea00fa5ef90357f2ab28ae381935bf"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f2e30ccb3896c0e363a42078",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  { $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl . FILTER (!STRSTARTS(STR(?dbl), \"b\")) }\n  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl1 . $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl2 . FILTER (?dbl1 != ?dbl2) }\n  UNION { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet . FILTER (! (STRSTARTS(STR(?tet), \"t\") || STRSTARTS(STR(?tet), \"m\"))) }\n  UNION { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet1 . $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet2 . FILTER (?tet1 != ?tet2) }\n  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type . FILTER (!STRSTARTS(STR(?type), \"s\")) }\n  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type1 . $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type2 . FILTER (?type1 != ?type2) }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-6f9003f68425-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This draft SPARQL shape was generated because no approved artifact existed; verify that it correctly enforces the single‑value limit and the required starting letters (b, t/m, s) for the three stereochemical sublayers.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "b8e8835a260c0c50b9759003f5ef664889ea00fa5ef90357f2ab28ae381935bf",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--chemrof-29",
+  "scope": "single",
+  "shape": {
+    "bytes": 2021,
+    "path": "shapes.ttl",
+    "sha256": "a0f4aaa8d75f7bc1ea6d32384e6432fcc27b87f4451469047c6bdd2ec811c034"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

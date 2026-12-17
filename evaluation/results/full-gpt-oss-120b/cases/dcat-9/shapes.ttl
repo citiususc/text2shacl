@@ -1,0 +1,55 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DefinedTermSetShape a sh:NodeShape ;
+    rdfs:label "DefinedTermSet" ;
+    sh:sparql shape:DefinedTermSetShapeSparql ;
+    sh:targetClass schema:DefinedTermSet .
+
+shape:DefinedTermSetShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://schema.org/inDefinedTermSet> ?v . } }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    sh:sparql shape:ConceptSchemeShapeSparql ;
+    sh:targetClass skos:ConceptScheme .
+
+shape:ConceptSchemeShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://schema.org/linkRelationship> ?link . } }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SpdxElementShape a sh:NodeShape ;
+    rdfs:comment "An SpdxElement is any thing described in SPDX, either a document or an SpdxItem. SpdxElements can be related to other SpdxElements."@en ;
+    sh:sparql shape:SpdxElementShapeSparql ;
+    sh:targetClass <http://spdx.org/rdf/terms#SpdxElement> .
+
+shape:SpdxElementShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://spdx.org/rdf/terms#relationship> ?rel . FILTER NOT EXISTS { ?rel a <http://www.w3.org/2004/02/skos/core#ConceptScheme> } }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:RelationshipShape a sh:NodeShape ;
+    rdfs:label "Relationship"@en ;
+    rdfs:comment "An association class for attaching additional information to a relationship between DCAT Resources."@en ;
+    sh:sparql shape:RelationshipShapeSparql ;
+    sh:targetClass dcat:Relationship .
+
+shape:RelationshipShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <http://purl.org/dc/terms/identifier> ?id .
+    FILTER ( ?id = "http://publications.europa.eu/resource/authority/country" )
+  }
+}""" .
+

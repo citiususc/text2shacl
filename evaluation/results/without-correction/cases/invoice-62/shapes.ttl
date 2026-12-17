@@ -1,0 +1,34 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:InvoiceDetailsShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:or ( shape:InvoiceDetailsShapeOr1 shape:InvoiceDetailsShapeOr2 ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsShapeOr1 a sh:NodeShape ;
+    sh:not shape:InvoiceDetailsShapeOr1Not .
+
+shape:InvoiceDetailsShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+
+shape:InvoiceDetailsShapeOr2 a sh:NodeShape ;
+    sh:property shape:InvoiceDetailsShapeOr2Date,
+        shape:InvoiceDetailsShapeOr2Date_2 .
+
+shape:InvoiceDetailsShapeOr2Date a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+
+shape:InvoiceDetailsShapeOr2Date_2 a sh:PropertyShape ;
+    sh:maxLength 8 ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+

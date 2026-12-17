@@ -1,0 +1,63 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CreditTransferInformationShape a sh:NodeShape ;
+    rdfs:label "Credit Transfer Information"@en ;
+    rdfs:comment "Information about a direct payment of money from one bank account into another."@en ;
+    sh:property shape:HasPaymentAccountIdentifierPropertyShape,
+        shape:HasPaymentAccountNamePropertyShape,
+        shape:HasPaymentServiceProviderIdentifierPropertyShape ;
+    sh:targetClass epo:CreditTransferInformation .
+
+shape:HasPaymentAccountIdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "A unique identifier of the financial payment account, at a payment service provider, to which payment should be made."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Payment Account Identifier"@en ;
+    sh:node shape:HasPaymentAccountIdentifierPropertyShapeNode ;
+    sh:path epo:hasPaymentAccountIdentifier .
+
+shape:HasPaymentAccountIdentifierPropertyShapeNode a sh:NodeShape ;
+    sh:property shape:HasPaymentAccountIdentifierPropertyShapeNodeHasURL .
+
+shape:HasPaymentAccountIdentifierPropertyShapeNodeHasURL a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:path epo:hasURL .
+
+shape:HasPaymentAccountNamePropertyShape a sh:PropertyShape ;
+    sh:description "The name of the account that can send and receive payments to and from a payment service provider. (epo-inv:CreditTransferInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Payment Account Name"@en ;
+    sh:node shape:HasPaymentAccountNamePropertyShapeNode ;
+    sh:path epo:hasPaymentAccountName .
+
+shape:HasPaymentAccountNamePropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:HasPaymentAccountNamePropertyShapeNodeOr1 shape:HasPaymentAccountNamePropertyShapeNodeOr2 ) .
+
+shape:HasPaymentAccountNamePropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:HasPaymentAccountNamePropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:HasPaymentServiceProviderIdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "An identifier for the payment service provider where a payment account is located."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Payment Service Provider Identifier"@en ;
+    sh:node shape:HasPaymentServiceProviderIdentifierPropertyShapeNode ;
+    sh:path epo:hasPaymentServiceProviderIdentifier .
+
+shape:HasPaymentServiceProviderIdentifierPropertyShapeNode a sh:NodeShape ;
+    sh:property shape:HasPaymentServiceProviderIdentifierPropertyShapeNodeHasURL .
+
+shape:HasPaymentServiceProviderIdentifierPropertyShapeNodeHasURL a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:path epo:hasURL .
+

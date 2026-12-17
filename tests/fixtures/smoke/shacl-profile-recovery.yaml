@@ -1,0 +1,28 @@
+# Text2SHACL real-model smoke scenario — custom SHACL-for-SHACL profile driving recovery
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (shacl-profile-recovery).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/shacl-profile-recovery.yaml
+
+system:
+  recovery:
+    max_retries: 3
+
+input:
+  constraint: "At least one author of every book must be older than 18; younger authors are also allowed."
+  ontology_file: inputs/library.ttl
+
+validation:
+  generic_shacl_for_shacl: true
+  custom_shacl_for_shacl:
+    - inputs/profile-select-layout.ttl
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-shacl-profile-recovery

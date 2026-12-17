@@ -1,0 +1,19 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    sh:sparql shape:FormalOrganizationShapeSparql ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:FormalOrganizationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#BuyerRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gl . }
+}
+GROUP BY $this
+HAVING (COUNT(?gl) != 1)""" .
+

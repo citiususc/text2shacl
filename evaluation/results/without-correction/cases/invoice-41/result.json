@@ -1,0 +1,283 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: is classified as a Delivery Party Role"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence: unknown expression kind 'AND'",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is classified as a Delivery Party Role, it must include exactly one city specification for the delivery address to ensure compliance with data element 3164 of the NAD+DP segment."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The required city value must be provided as a standard text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The required city value is strictly limited to a maximum length of 35 characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization does not serve as a delivery party, it is exempt from this specific city requirement."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-41",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"city\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#DeliveryPartyRole> (\"DeliveryPartyRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RecipientRole> (\"RecipientRole\"), <https://purl.org/p2p-o/item#Item> (\"Item\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [],
+      "comment": "The requirement mentions “does not serve as a delivery party”, but no SHACL term was generated for that phrase; please clarify which property or class this refers to so a shape can be created.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C4",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"city\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#DeliveryPartyRole> (\"DeliveryPartyRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RecipientRole> (\"RecipientRole\"), <https://purl.org/p2p-o/item#Item> (\"Item\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.w3.org/ns/org#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#DeliveryPartyRole",
+            "label": "DeliveryPartyRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice",
+            "label": "E-Invoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+            "label": "InvoiceDetails"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#Item",
+            "label": "Item"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientRole",
+            "label": "RecipientRole"
+          },
+          {
+            "iri": "https://purl.org/p2p-o/item#Item",
+            "label": "Item"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "city"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "The requirement mentions “does not serve as a delivery party”, but no SHACL term was generated for that phrase; please clarify which property or class this refers to so a shape can be created.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "c8d9438cf800128be7ef472cfa3026e6383ab70aadd6e2b2be7f2eebcc58455b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "phrase": "does not serve as a delivery party",
+        "reason": "OPEN_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "OPEN_GAP",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:does-not-serve-as-a-delivery-party-5034285cd7be",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "OPEN_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        "does not serve as a delivery party",
+        "G:C4:MISSING_TERM:does-not-serve-as-a-delivery-party-5034285cd7be"
+      ]
+    }
+  ],
+  "run_id": "without-correction--invoice-41",
+  "scope": "single",
+  "shape": {
+    "bytes": 1028,
+    "path": "shapes.ttl",
+    "sha256": "84958a72ede8ee87468e919ead2a08deeaa5eb115fa3d7e4281ff5571f18ae76"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

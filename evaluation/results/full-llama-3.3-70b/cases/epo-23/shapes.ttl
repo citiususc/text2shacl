@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:CertificationLabelShapeReview a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:property shape:hasLabelTypePropertyShape ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:hasLabelTypePropertyShape a sh:PropertyShape ;
+    sh:description "The label type such environmental, quality, social etc."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Label Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasLabelType .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CertificationLabelShapeDraft a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:sparql shape:CertificationLabelSparqlShape ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:CertificationLabelSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/terms/type> ?type . FILTER NOT EXISTS { ?type <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } }" .
+
+
+shape:CertificationLabelShape a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:property shape:typePropertyShape ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:typePropertyShape a sh:PropertyShape ;
+    sh:description "The nature or genre of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:type .
+

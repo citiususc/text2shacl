@@ -1,0 +1,49 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C5
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:NumberShape a sh:NodeShape ;
+    sh:property shape:NumberPropertyShape ;
+    sh:targetSubjectsOf <http://data.europa.eu/eli/ontology#number> .
+
+shape:NumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "An identifier or other disambiguating feature for a work or expression. This can be the number of a legislation, the number of an article, or the issue number of an official journal."@en ;
+    sh:maxCount 1 ;
+    sh:name "number"@en ;
+    sh:path <http://data.europa.eu/eli/ontology#number> .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:StandardShape a sh:NodeShape ;
+    rdfs:label "Standard"@en ;
+    rdfs:comment "A reference point against which other things can be evaluated or compared."@en ;
+    sh:or ( shape:StringShape shape:LangStringShape ) ;
+    sh:targetClass dcterms:Standard .
+
+shape:LangStringShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:StringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificationNumberPropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificationNumberPropertyShape a sh:PropertyShape ;
+    sh:description "The unique identifier of the certificate. (epo:Certificate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Certification Number"@en ;
+    sh:path epo:hasCertificationNumber .
+

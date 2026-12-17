@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/composed_of> ?comp .
+  {
+    FILTER NOT EXISTS { $this a <https://w3id.org/chemrof/PhysicochemicalEntity> }
+  } UNION {
+    $this ?p ?o .
+    FILTER(?p NOT IN (<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, <https://w3id.org/chemrof/composed_of>))
+  }
+}

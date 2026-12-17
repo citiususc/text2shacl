@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_phrase_without_feature] DIRECT: \"at most one foreseen subcontractor\" states no QUALIFIED_VALUE_COUNT — a bounded count of the values that satisfy a condition beside values that need not, with a bound of one or more (more than N >= 1, at least N >= 2, at most N >= 1, exactly N >= 1, fewer th…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Contractor, which represents the role of an agent that has signed a contract with a buyer, specific data constraints apply to its relationships. A contractor record may include a direct link to at most one foreseen subcontractor, indicating that the organization plans to utilize a subcontractor. This distinction is particularly important in result notices to clearly associate the proposed subcontractor with the specific organization rather than the tenderer as a whole. Additionally, the contractor may provide a specific identifier URL to at most one actual subcontractor, which is an agent that has an agreement to perform part or all of the contract obligations. Finally, to enforce the business rule that a contractor must be a winner, the record may include a direct link to at most one winner entity, representing the role of the agent to whom a lot has been awarded."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-12",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:f0c93b7627086cd3cc869df7"
+      ],
+      "comment": "The shape is a best‑effort draft generated because no approved SHACL was available; please verify that the SPARQL correctly enforces the at‑most‑one constraints for foreseen subcontractor, subcontractor URL, and winner as intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f0c93b7627086cd3cc869df7"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:f0c93b7627086cd3cc869df7",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ContractorSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?foreseen) AS ?cnt) WHERE { $this <http://www.w3.org/ns/org#linkedTo> ?foreseen . ?foreseen <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Subcontractor> . } GROUP BY $this HAVING (COUNT(DISTINCT ?foreseen) > 1) } UNION { SELECT $this (COUNT(DISTINCT ?url) AS ?cnt) WHERE { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . } GROUP BY $this HAVING (COUNT(DISTINCT ?url) > 1) } UNION { SELECT $this (COUNT(DISTINCT ?winner) AS ?cnt) WHERE { $this <http://www.w3.org/ns/org#linkedTo> ?winner . ?winner <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Winner> . } GROUP BY $this HAVING (COUNT(DISTINCT ?winner) > 1) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "d53428f31c8e9577476f2433548567a91c1c677d0677f5a50f45ae755ddcd7f1",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "d53428f31c8e9577476f2433548567a91c1c677d0677f5a50f45ae755ddcd7f1"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f0c93b7627086cd3cc869df7",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?foreseen) AS ?cnt) WHERE { $this <http://www.w3.org/ns/org#linkedTo> ?foreseen . ?foreseen <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Subcontractor> . } GROUP BY $this HAVING (COUNT(DISTINCT ?foreseen) > 1) } UNION { SELECT $this (COUNT(DISTINCT ?url) AS ?cnt) WHERE { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . } GROUP BY $this HAVING (COUNT(DISTINCT ?url) > 1) } UNION { SELECT $this (COUNT(DISTINCT ?winner) AS ?cnt) WHERE { $this <http://www.w3.org/ns/org#linkedTo> ?winner . ?winner <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Winner> . } GROUP BY $this HAVING (COUNT(DISTINCT ?winner) > 1) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-736e3b25348f-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The shape is a best‑effort draft generated because no approved SHACL was available; please verify that the SPARQL correctly enforces the at‑most‑one constraints for foreseen subcontractor, subcontractor URL, and winner as intended.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "d53428f31c8e9577476f2433548567a91c1c677d0677f5a50f45ae755ddcd7f1",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-12",
+  "scope": "single",
+  "shape": {
+    "bytes": 1573,
+    "path": "shapes.ttl",
+    "sha256": "afb4db99365e30215e9b966ccd8353b6ddcfddad47aa16be86d93280840c49c8"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

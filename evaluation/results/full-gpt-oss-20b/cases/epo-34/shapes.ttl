@@ -1,0 +1,33 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateAttestedByLabelPropertyShape,
+        shape:CertificateProvidesEvidencePropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateAttestedByLabelPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating which label the certificate is about."@en ;
+    sh:maxCount 1 ;
+    sh:name "attested By Label"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:attestedByLabel .
+
+shape:CertificateProvidesEvidencePropertyShape a sh:PropertyShape ;
+    sh:class epo:Certifier ;
+    sh:description "Makes available the Evidence."@en ;
+    sh:maxCount 1 ;
+    sh:name "provides Evidence"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:providesEvidence .
+

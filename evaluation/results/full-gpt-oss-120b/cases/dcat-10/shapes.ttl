@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ConceptShape a sh:NodeShape ;
+    rdfs:label "Concept",
+        "Concept"@en ;
+    rdfs:comment "An idea or notion; a unit of thought." ;
+    sh:sparql shape:ConceptSparqlConstraintShape ;
+    sh:targetClass skos:Concept .
+
+shape:ConceptSparqlConstraintShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?pl . } }" .
+
+
+shape:ConceptShape2 a sh:NodeShape ;
+    rdfs:label "Concept",
+        "Concept"@en ;
+    rdfs:comment "An idea or notion; a unit of thought." ;
+    sh:property shape:ConceptPrefLabelPropertyShape ;
+    sh:targetClass skos:Concept .
+
+shape:ConceptPrefLabelLiteralShape a sh:NodeShape ;
+    sh:nodeKind sh:Literal .
+
+shape:ConceptPrefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "The preferred lexical label for a resource, in a given language." ;
+    sh:name "preferred label"@en ;
+    sh:node shape:ConceptPrefLabelLiteralShape ;
+    sh:path skos:prefLabel .
+

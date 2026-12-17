@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C4, Constraint_C6
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SubcontractingEstimateShape a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:property shape:SubcontractingEstimateHasEstimatedPercentagePropertyShape,
+        shape:SubcontractingEstimateIsSubcontractingValueKnownPropertyShape ;
+    sh:targetClass epo:SubcontractingEstimate .
+
+shape:SubcontractingEstimateHasEstimatedPercentagePropertyShape a sh:PropertyShape ;
+    sh:description "The estimated proportion foreseen to be subcontracted. (epo:SubcontractingEstimate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Percentage"@en ;
+    sh:path epo:hasEstimatedPercentage .
+
+shape:SubcontractingEstimateIsSubcontractingValueKnownPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicates whether the amount of the Subcontracting Estimate is defined. (epo:SubcontractingEstimate)"@en ;
+    sh:name "is Subcontracting Value Known"@en ;
+    sh:path epo:isSubcontractingValueKnown .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:SubcontractingEstimateShape_Review a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:property shape:SubcontractingEstimateValuePropertyShape ;
+    sh:targetClass epo:SubcontractingEstimate .
+
+shape:SubcontractingEstimateValuePropertyShape a sh:PropertyShape ;
+    sh:description "Value for the Information Concept that the Evidence supports."@en ;
+    sh:maxCount 1 ;
+    sh:name "value"@en ;
+    sh:path <http://data.europa.eu/m8g/value> .
+
+
+shape:SubcontractingEstimateLiteralShape a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:nodeKind sh:Literal ;
+    sh:targetClass epo:SubcontractingEstimate .
+

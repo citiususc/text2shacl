@@ -1,0 +1,11 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?type) AS ?typeCount)
+    WHERE {
+      $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type .
+      FILTER(?type IN (<https://w3id.org/chemrof/ClassificationLevelEnum#Class>, <https://w3id.org/chemrof/ClassificationLevelEnum#Species>))
+    }
+    GROUP BY $this
+    HAVING(?typeCount > 1)
+  }
+}

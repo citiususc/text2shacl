@@ -1,0 +1,282 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "http://dbpedia.org/ontology/Hotel",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:a-film-s-rating-must-be-an-integer-between-1-and-5-3090d94e3863",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A film's rating must be an integer between 1 and 5."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "dbpedia-6",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:77b8b4db675752de002cf456"
+      ],
+      "comment": "The shape applies to instances of <http://dbpedia.org/ontology/Hotel> (\"호텔\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:77b8b4db675752de002cf456"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:77b8b4db675752de002cf456",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:HotelShape",
+          "text": "shape:HotelShape sh:targetClass <http://dbpedia.org/ontology/Hotel> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "c79a3c6c3b1306c911766304f78945b0556d6a994d9ad1852d3d8ff65ef43e68",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "c79a3c6c3b1306c911766304f78945b0556d6a994d9ad1852d3d8ff65ef43e68"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:e75a6f532c9cf5eef83ebced"
+      ],
+      "comment": "The fragment uses a SPARQL query to enforce the rating range, but as a best‑effort draft it may not fully capture the intended semantics. Please verify that the property and datatype checks align with the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e75a6f532c9cf5eef83ebced"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:e75a6f532c9cf5eef83ebced",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:HotelStarRatingSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://dbpedia.org/ontology/starRating> ?value . FILTER(?value >= 1 && ?value <= 5 && datatype(?value) = <http://www.w3.org/2001/XMLSchema#integer> && floor(?value) = ?value) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "c79a3c6c3b1306c911766304f78945b0556d6a994d9ad1852d3d8ff65ef43e68",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "c79a3c6c3b1306c911766304f78945b0556d6a994d9ad1852d3d8ff65ef43e68"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:77b8b4db675752de002cf456",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-24420ce35597-C1 a sh:NodeShape ;\n    sh:sparql shape:req-24420ce35597-C1-sparql ;\n    sh:targetClass <http://dbpedia.org/ontology/Hotel> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-24420ce35597-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "http://dbpedia.org/ontology/Hotel"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape applies to instances of <http://dbpedia.org/ontology/Hotel> (\"호텔\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "76c6a3d19b74491de2f2347a95385e8bba6b1525fcab52bde10a17170d4cba40",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "c79a3c6c3b1306c911766304f78945b0556d6a994d9ad1852d3d8ff65ef43e68",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "ONTOLOGY_SUPPORTED",
+        "strategy": "T2",
+        "target": {
+          "iri": "http://dbpedia.org/ontology/Hotel",
+          "kind": "CLASS",
+          "label": "호텔"
+        }
+      },
+      "reason_code": "T2",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "http://dbpedia.org/ontology/Hotel"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e75a6f532c9cf5eef83ebced",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://dbpedia.org/ontology/starRating> ?value . FILTER(?value >= 1 && ?value <= 5 && datatype(?value) = <http://www.w3.org/2001/XMLSchema#integer> && floor(?value) = ?value) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-24420ce35597-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The fragment uses a SPARQL query to enforce the rating range, but as a best‑effort draft it may not fully capture the intended semantics. Please verify that the property and datatype checks align with the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "c79a3c6c3b1306c911766304f78945b0556d6a994d9ad1852d3d8ff65ef43e68",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--dbpedia-6",
+  "scope": "single",
+  "shape": {
+    "bytes": 930,
+    "path": "shapes.ttl",
+    "sha256": "e8d67563c3497ab392bf7083e1688560a51c66098eadd552791792d7ceda7164"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dbpedia",
+  "valid": false,
+  "warnings": []
+}

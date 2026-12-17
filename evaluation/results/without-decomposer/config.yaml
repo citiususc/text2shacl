@@ -1,0 +1,108 @@
+text2shacl:
+  system:
+    name: without_decomposer
+    interaction_mode: automatic
+    review_sensitivity: 0.0
+    context_rounds:
+      grounding: 2
+      direct: 1
+      critic: 1
+    recovery:
+      max_retries: 5
+  target: {}
+  generation:
+    shape_namespace: null
+    shape_prefix: null
+    prefixes: {}
+  inference:
+    backend: databricks
+    model: gpt-oss-120b
+    temperature: 0.0
+    max_new_tokens: 25000
+    timeouts:
+      connect_seconds: 60
+      read_seconds: 1800
+      model_seconds: 1800
+    retries:
+      max_retries: 6
+      initial_delay_seconds: 10.0
+      backoff_multiplier: 2.0
+      max_delay_seconds: 60.0
+      respect_retry_after: true
+      jitter_fraction: 0.0
+      coordinate_cooldown: false
+    agents:
+      decomposer: {}
+      ontology_mention_extractor: {}
+      ontology_linker: {}
+      ontology_target_selector: {}
+      grounder: {}
+      direct_synthesizer: {}
+      critic_cases:
+        max_new_tokens: 25000
+      critic_review: {}
+      corrector: {}
+      review_agent: {}
+      guidance_resolver: {}
+      planner: {}
+      document_composer:
+        max_new_tokens: 25000
+    rate_limit:
+      enabled: false
+      scope: null
+      output_tokens_per_minute: 15000
+      input_tokens_per_minute: null
+      requests_per_minute: null
+      requests_per_second: 2
+      safety_fraction: 0.9
+      max_wait_seconds: 600.0
+      lock_timeout_seconds: 5.0
+      state_dir: null
+      on_state_error: fail
+  ontology_linker:
+    semantic:
+      enabled: true
+      source: vector_index
+    hybrid:
+      candidate_limit: 10
+      depth: 50
+      rrf_k: 0
+      vector_fusion: flat
+    non_hybrid_lexical:
+      limit: 5
+      min_score: 0.0
+    ontology_context:
+      enabled: true
+      record_evidence: true
+  ontology_context:
+    enabled: true
+    record_evidence: true
+  budgets:
+    run:
+      model_calls: 5000
+      context_calls: null
+    constraint:
+      model_calls: null
+      context_calls: null
+  validation:
+    generic_shacl_for_shacl: true
+    custom_shacl_for_shacl: []
+  tracing:
+    mode: FULL
+    capture_model_io: true
+benchmark:
+  name: nl2shacl
+  protocol: paper
+  input_protocol: text2shacl-native
+  ontology_source: full
+  ontology_manifest: evaluation/nl2shacl/nl2shacl-ontologies.json
+  system_label: text2shacl-full-ontology-gpt-oss-120b-25k-without_decomposer
+  structural:
+    normalize_rdf_lists: true
+  aser:
+    scale: 10
+    batch_size: 100
+    seed: 20261016
+  ler:
+    prover_time_limit_seconds: 60
+    process_timeout_seconds: 300

@@ -1,0 +1,7 @@
+SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    { $this <https://schema.org/relatedLink> ?link . FILTER( STRSTARTS( STR(?link), "http://purl.org/adms/licencetype/1.0" ) ) }
+    UNION
+    { $this <http://purl.org/dc/terms/isPartOf> ?link . FILTER( STRSTARTS( STR(?link), "http://purl.org/adms/licencetype/1.0" ) ) }
+  }
+}

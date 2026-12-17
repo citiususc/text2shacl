@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C5, Constraint_C6
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ReactionShape a sh:NodeShape ;
+    rdfs:label "Reaction" ;
+    rdfs:comment "Reaction" ;
+    sh:property shape:ReactionIdPropertyShape,
+        shape:ReactionNamePropertyShape,
+        shape:ReactionRateCoefficientPropertyShape,
+        shape:ReactionRatePropertyShape ;
+    sh:targetClass chemrof:Reaction .
+
+shape:ReactionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ReactionNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ReactionRateCoefficientPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "a proportionality constant that relates the reaction rate to reactant concentrations." ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "reaction_rate_coefficient" ;
+    sh:path chemrof:reaction_rate_coefficient .
+
+shape:ReactionRatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "the overall speed of a reaction, typically measured in concentration change per unit time" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "reaction_rate" ;
+    sh:path chemrof:reaction_rate .
+

@@ -1,0 +1,575 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"despatched quantity\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"services\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M7",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"details\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#hasOutstandingQuantityReason",
+          "mention_id": "C4.M3",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M3",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"include\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "You must provide exactly one direct link to a Quantity record that represents the despatched quantity, indicating the counted number of non-monetary units that have been sent."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The despatch line must include exactly one specific identifier URL linking to the Order Line it refers to, connecting it to the details of the requested unit of goods, services, or works."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may optionally specify a single outstanding quantity, provided as a direct link to a Quantity record that accounts for any non-despatched goods items."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If applicable, you can also include at most one text explanation detailing the reason for this outstanding quantity that is still to be despatched."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "epo-43",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:285468732e4bc2ff3ecb1493"
+      ],
+      "comment": "The shape does not enforce \"despatched quantity\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:285468732e4bc2ff3ecb1493"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:285468732e4bc2ff3ecb1493",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:DespatchLineShape",
+          "text": "shape:DespatchLineShape a sh:NodeShape ;\n    sh:property shape:DespatchLineLinkedToPropertyShape ;\n    sh:targetClass epo:DespatchLine .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "bf27de0acb8d41342b0d8d30398fbd02b052390e9ce90d71b9ac75ccfc8c1fac",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "bf27de0acb8d41342b0d8d30398fbd02b052390e9ce90d71b9ac75ccfc8c1fac"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c4bf4aaf6ed4692ce4f9af80"
+      ],
+      "comment": "The shape does not enforce \"details\", linked to epo:hasSpecificationInformation, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c4bf4aaf6ed4692ce4f9af80"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c4bf4aaf6ed4692ce4f9af80",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:DespatchLineShape",
+          "text": "shape:DespatchLineShape a sh:NodeShape ;\n    sh:property shape:DespatchLineHasURLPropertyShape ;\n    sh:targetClass epo:DespatchLine .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "1ec2b6b9030702dfb51d3a2c4ba3b40e8d8ff0206b7ea6d54a9ee5973ba2b423",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "1ec2b6b9030702dfb51d3a2c4ba3b40e8d8ff0206b7ea6d54a9ee5973ba2b423"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c4bf4aaf6ed4692ce4f9af80"
+      ],
+      "comment": "The shape does not enforce \"services\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c4bf4aaf6ed4692ce4f9af80"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c4bf4aaf6ed4692ce4f9af80",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:DespatchLineShape",
+          "text": "shape:DespatchLineShape a sh:NodeShape ;\n    sh:property shape:DespatchLineHasURLPropertyShape ;\n    sh:targetClass epo:DespatchLine .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "1ec2b6b9030702dfb51d3a2c4ba3b40e8d8ff0206b7ea6d54a9ee5973ba2b423",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "1ec2b6b9030702dfb51d3a2c4ba3b40e8d8ff0206b7ea6d54a9ee5973ba2b423"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:59650cc2b36fa1bc282789f9"
+      ],
+      "comment": "The shape does not enforce \"include\", linked to adms:includedAsset (\"included asset\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:59650cc2b36fa1bc282789f9"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:59650cc2b36fa1bc282789f9",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:DespatchLineShape",
+          "text": "shape:DespatchLineShape a sh:NodeShape ;\n    sh:property shape:DespatchLineHasOutstandingQuantityReasonPropertyShape ;\n    sh:targetClass epo:DespatchLine .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "12c0f625ad529826367c9c385d26f1ef96a57ec3787c4858c7005c0d22badd3c",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "12c0f625ad529826367c9c385d26f1ef96a57ec3787c4858c7005c0d22badd3c"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:285468732e4bc2ff3ecb1493",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5c1932c0c0d6-C1 a sh:NodeShape ;\n    sh:and shape:req-5c1932c0c0d6-C1-and-0 ;\n    sh:targetClass epo:DespatchLine .\nshape:req-5c1932c0c0d6-C1-and-0 rdf:first shape:req-5c1932c0c0d6-C1-o0 ;\n    rdf:rest shape:req-5c1932c0c0d6-C1-and-1 .\nshape:req-5c1932c0c0d6-C1-and-1 rdf:first shape:req-5c1932c0c0d6-C1-o1 ;\n    rdf:rest shape:req-5c1932c0c0d6-C1-and-2 .\nshape:req-5c1932c0c0d6-C1-and-2 rdf:first shape:req-5c1932c0c0d6-C1-o2 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5c1932c0c0d6-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"despatched quantity\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "338158b965762f20546bde9c756fd669d85e23efda3a5a5e592c9900742ffe03",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "bf27de0acb8d41342b0d8d30398fbd02b052390e9ce90d71b9ac75ccfc8c1fac",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "despatched quantity"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c4bf4aaf6ed4692ce4f9af80",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5c1932c0c0d6-C2 a sh:NodeShape ;\n    sh:property shape:req-5c1932c0c0d6-C2-prop ;\n    sh:targetClass epo:DespatchLine ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5c1932c0c0d6-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"details\", linked to epo:hasSpecificationInformation, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "3dd1c5f95fd6f8a8355df6a0ac1185a310f91d1f52a6e467118ac172b7cb9bc7",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "1ec2b6b9030702dfb51d3a2c4ba3b40e8d8ff0206b7ea6d54a9ee5973ba2b423",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#hasSpecificationInformation",
+          "label": null
+        },
+        "mention": {
+          "mention_id": "C2.M4",
+          "text": "details"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c4bf4aaf6ed4692ce4f9af80",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5c1932c0c0d6-C2 a sh:NodeShape ;\n    sh:property shape:req-5c1932c0c0d6-C2-prop ;\n    sh:targetClass epo:DespatchLine ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5c1932c0c0d6-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"services\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "5f722a3508d6caee7aa72a1e2b0294eaa8fb0463d15becaafb89c5ee14e14122",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "1ec2b6b9030702dfb51d3a2c4ba3b40e8d8ff0206b7ea6d54a9ee5973ba2b423",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M7",
+          "text": "services"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M7"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:59650cc2b36fa1bc282789f9",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5c1932c0c0d6-C4 a sh:NodeShape ;\n    sh:property shape:req-5c1932c0c0d6-C4-prop ;\n    sh:targetClass epo:DespatchLine ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5c1932c0c0d6-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:2"
+      ],
+      "comment": "The shape does not enforce \"include\", linked to adms:includedAsset (\"included asset\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "7a64b6442b8eaeda9b4a522b5e5609b1fd6139a2b6facb76273f383bbd0a2c1d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "12c0f625ad529826367c9c385d26f1ef96a57ec3787c4858c7005c0d22badd3c",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://www.w3.org/ns/adms#includedAsset",
+          "label": "included asset"
+        },
+        "mention": {
+          "mention_id": "C4.M1",
+          "text": "include"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--epo-43",
+  "scope": "single",
+  "shape": {
+    "bytes": 3516,
+    "path": "shapes.ttl",
+    "sha256": "1d6c7608fbbc9311d80918cd64a6f7941d854d2ded6924614d367b385ec3350f"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

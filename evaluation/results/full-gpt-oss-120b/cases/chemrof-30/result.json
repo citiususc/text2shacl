@@ -1,0 +1,457 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/AtomOccurrence",
+          "mention_id": "C1.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/ChemicalEntity",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-classifying-a-chemical-entity-as-fully-covalently-bonded-the-core-structura-32f9680163df",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "insufficient_verified_evidence",
+          "detail": "The constraint requires linking a ChemicalEntity (when classified as FullyCovalentlyBonded) to its AtomOccurrence members, but the verified evidence provides no property or path connecting ChemicalEntity to AtomOccurrence. Without such a linking property, the required pairwise transitive connectivi…",
+          "stage": "SYNTHESIS"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When classifying a chemical entity as fully covalently bonded, the core structural requirement is that every pair of atoms within the entity must be transitively connected to one another through covalent bonds."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "insufficient_verified_evidence",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-30",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:979e1f89c04b0154868a108a"
+      ],
+      "comment": "The shape applies to instances of chemrof:ChemicalEntity (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:979e1f89c04b0154868a108a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:979e1f89c04b0154868a108a",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalEntityShape",
+          "text": "shape:ChemicalEntityShape sh:targetClass chemrof:ChemicalEntity .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:a22b710d8ca9b3980e9fc1ee"
+      ],
+      "comment": "The SPARQL query generated as a best‑effort draft checks that no pair of atoms lacks a transitive covalent connection; please verify it captures the requirement that every pair of atoms in a fully covalently bonded entity must be transitively connected.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a22b710d8ca9b3980e9fc1ee"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:a22b710d8ca9b3980e9fc1ee",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalEntitySparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/FullyCovalentlyBonded> .\n  ?atom1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/AtomOccurrence> .\n  ?atom2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/AtomOccurrence> .\n  FILTER(?atom1 != ?atom2) .\n  FILTER NOT EXISTS { ?atom1 (<https://w3id.org/chemrof/atomically_connected_to>)+ ?atom2 }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f9ce8af50574948421c197b5",
+        "A:dcc07580f9d3cfad3b09572b"
+      ],
+      "comment": "chemrof:AtomOccurrence was selected for \"pair of atoms\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f9ce8af50574948421c197b5",
+        "A:dcc07580f9d3cfad3b09572b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:f9ce8af50574948421c197b5",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalEntitySparqlConstraint",
+          "text": "?atom1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/AtomOccurrence> .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:dcc07580f9d3cfad3b09572b",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalEntitySparqlConstraint",
+          "text": "?atom2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/AtomOccurrence> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:979e1f89c04b0154868a108a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-087790eab638-C1 a sh:NodeShape ;\n    sh:sparql shape:req-087790eab638-C1-sparql ;\n    sh:targetClass chemrof:ChemicalEntity ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-087790eab638-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/ChemicalEntity"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:3"
+      ],
+      "comment": "The shape applies to instances of chemrof:ChemicalEntity (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "b5a5d1d69705f63dd93de04459900f12a2626b428dca519d55ac73c790408d33",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "DIRECT_SYNTHESIS_REQUIRED"
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T1",
+        "target": {
+          "iri": "https://w3id.org/chemrof/ChemicalEntity",
+          "kind": "CLASS",
+          "label": "ChemicalEntity"
+        }
+      },
+      "reason_code": "T1",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://w3id.org/chemrof/ChemicalEntity"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a22b710d8ca9b3980e9fc1ee",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/FullyCovalentlyBonded> .\n  ?atom1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/AtomOccurrence> .\n  ?atom2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/AtomOccurrence> .\n  FILTER(?atom1 != ?atom2) .\n  FILTER NOT EXISTS { ?atom1 (<https://w3id.org/chemrof/atomically_connected_to>)+ ?atom2 }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-087790eab638-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL query generated as a best‑effort draft checks that no pair of atoms lacks a transitive covalent connection; please verify it captures the requirement that every pair of atoms in a fully covalently bonded entity must be transitively connected.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "DIRECT_SYNTHESIS_REQUIRED"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f9ce8af50574948421c197b5",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "?atom1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/AtomOccurrence> ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-087790eab638-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/AtomOccurrence"
+          },
+          "token": {
+            "end": 239,
+            "line": 3,
+            "occurrence": 1,
+            "start": 198,
+            "text": "<https://w3id.org/chemrof/AtomOccurrence>"
+          }
+        },
+        {
+          "anchor_id": "A:dcc07580f9d3cfad3b09572b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "?atom2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/AtomOccurrence> ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-087790eab638-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/AtomOccurrence"
+          },
+          "token": {
+            "end": 342,
+            "line": 4,
+            "occurrence": 2,
+            "start": 301,
+            "text": "<https://w3id.org/chemrof/AtomOccurrence>"
+          }
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "chemrof:AtomOccurrence was selected for \"pair of atoms\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "b2afdab642ec894a40f0c89f8c6a8b55586c29e25e18650caff8c66ab8ac6057",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "4e6f8aa56cef0d34024c4dc5c8997aad826deec75a03bdac78e11227f3fc1861",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "DIRECT_SYNTHESIS_REQUIRED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "pair of atoms"
+        },
+        "role": "class",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/AtomOccurrence",
+          "label": "AtomOccurrence"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/AtomOccurrence",
+        "class",
+        "C1.M2"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--chemrof-30",
+  "scope": "single",
+  "shape": {
+    "bytes": 1332,
+    "path": "shapes.ttl",
+    "sha256": "6fac9b627d1dfbdad32c9854a63cc4ba7bfd0367bc11ea0c367ff66be7854e56"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

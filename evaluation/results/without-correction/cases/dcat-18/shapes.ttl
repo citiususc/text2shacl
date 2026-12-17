@@ -1,0 +1,24 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3, Constraint_C4, Constraint_C5
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogIdentifierPropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogIdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier property represents any kind of identifier for any kind of [[Thing]], such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See [background notes](/docs/datamodel.html#identifierBg) for more details." ;
+    sh:node shape:CatalogIdentifierPropertyShapeNode ;
+    sh:path schema:identifier .
+
+shape:CatalogIdentifierPropertyShapeNode a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+

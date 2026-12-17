@@ -1,0 +1,212 @@
+/* Text2SHACL documentation: a sober palette on top of the MkDocs "readthedocs" theme.
+   Mostly white, black and greys; orange for sidebar section headings and discreet accents; blue for links and
+   informative notes; green only for real confirmations; red only for genuine warnings and errors.
+   Contrast ratios are against the background each colour is used on (WCAG AA: 4.5:1 for normal text). */
+
+:root {
+  --t2s-ink: #1F1F1F;          /* text and sidebar */
+  --t2s-text: #333333;         /* body text, 12.6:1 on white */
+  --t2s-white: #FFFFFF;
+  --t2s-nav: #E5E5E5;          /* sidebar links, 13.0:1 on the sidebar */
+  --t2s-surface: #F3F2F2;      /* neutral secondary background */
+  --t2s-border: #DDDBDB;
+  --t2s-accent: #DF8E3B;       /* sidebar section headings, discreet accents (6.3:1 on the sidebar) */
+  --t2s-link: #38699D;         /* links on white, 5.7:1 */
+  --t2s-info: #5B8CC0;         /* informative details: borders and rules only (3.5:1, not used for text) */
+  --t2s-info-bg: #F0F5FA;      /* informative background; links on it 5.2:1 */
+  --t2s-ok: #28754A;           /* real confirmations, 5.6:1 on white */
+  --t2s-warn: #B3261E;         /* genuine warnings and errors only, 6.5:1 on white */
+  --t2s-warn-bg: #FCF1F0;
+  --t2s-sidebar: 290px;
+}
+
+body,
+.wy-body-for-nav {
+  background: var(--t2s-white);
+  color: var(--t2s-text);
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.rst-content .toctree-wrapper > p.caption {
+  font-family: inherit;
+  color: var(--t2s-ink);
+}
+
+/* Sidebar */
+.wy-nav-side,
+.wy-side-nav-search {
+  background: var(--t2s-ink);
+  width: var(--t2s-sidebar);
+}
+.wy-side-scroll { width: calc(var(--t2s-sidebar) + 20px); }
+.wy-menu-vertical { width: var(--t2s-sidebar); }
+.wy-side-nav-search img.logo {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0.25rem auto 0.5rem;
+  background: transparent;
+  padding: 0;
+}
+.wy-side-nav-search input[type=text] { border-color: #6B6B6B; }
+.wy-menu-vertical p.caption,
+.wy-menu-vertical header {
+  color: var(--t2s-accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.wy-menu-vertical a,
+.wy-menu-vertical a:visited { color: var(--t2s-nav); }
+.wy-menu-vertical a:hover { background: #2E2E2E; color: var(--t2s-white); }
+/* The current page: light surface, dark text and a left rule, so it does not depend on colour alone. */
+.wy-menu-vertical li.current { background: var(--t2s-surface); }
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.current a:visited { color: var(--t2s-ink); border-color: transparent; }
+.wy-menu-vertical li.current a:hover { background: var(--t2s-nav); color: var(--t2s-ink); }
+.wy-menu-vertical li.toctree-l1.current > a {
+  border-left: 4px solid var(--t2s-accent);
+  font-weight: 700;
+}
+.wy-menu-vertical li.current > a.current,
+.wy-menu-vertical a.current { font-weight: 700; }
+
+/* Content: use the available width (no grey band), keep lines readable */
+.wy-nav-content-wrap {
+  margin-left: var(--t2s-sidebar);
+  background: var(--t2s-white);
+}
+.wy-nav-content {
+  background: var(--t2s-white);
+  max-width: none;
+  padding: 1.6rem 3rem;
+}
+.rst-content {
+  max-width: 1200px;
+  line-height: 1.6;
+}
+.wy-nav-top { background: var(--t2s-ink); }
+.wy-nav-top a { color: var(--t2s-white); }
+
+/* Links: accessible blue, underlined on hover; a visible focus ring everywhere */
+.wy-nav-content a,
+.wy-nav-content a:visited { color: var(--t2s-link); }   /* scoped: the sidebar keeps its own colours */
+.rst-content a:hover { color: var(--t2s-ink); text-decoration: underline; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--t2s-link);
+  outline-offset: 2px;
+}
+.wy-nav-side a:focus-visible,
+.wy-nav-top a:focus-visible,
+.rst-versions a:focus-visible { outline-color: var(--t2s-accent); }
+.wy-menu-vertical li.current a:focus-visible { outline-color: var(--t2s-link); }   /* 5.1:1 on the light current section */
+
+/* Notes: informative boxes (note, info, tip, ...) are blue and quiet: light background, thin left rule, dark title,
+   no icon. Genuine warnings keep a restrained red; nothing else is red. */
+.rst-content .admonition {
+  background: var(--t2s-info-bg);
+  border-left: 3px solid var(--t2s-info);
+  border-radius: 2px;
+  padding: 0.9rem 1.1rem;
+  color: var(--t2s-text);
+}
+.rst-content .admonition .admonition-title {
+  background: transparent;
+  color: var(--t2s-ink);
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+.rst-content .admonition .admonition-title::before { content: none; display: none; }
+.rst-content .admonition > :last-child { margin-bottom: 0; }
+.rst-content .admonition code { background: var(--t2s-white); }
+.rst-content .admonition.warning,
+.rst-content .admonition.danger,
+.rst-content .admonition.error,
+.rst-content .admonition.caution,
+.rst-content .admonition.attention {
+  background: var(--t2s-warn-bg);
+  border-left-color: var(--t2s-warn);
+}
+.rst-content .admonition.warning .admonition-title,
+.rst-content .admonition.danger .admonition-title,
+.rst-content .admonition.error .admonition-title,
+.rst-content .admonition.caution .admonition-title,
+.rst-content .admonition.attention .admonition-title { color: var(--t2s-warn); }
+
+/* A temporary review marker for passages that describe the final release (removed when the release is made). */
+.t2s-planned {
+  display: inline-block;
+  font-size: 0.78em;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--t2s-ink);
+  background: var(--t2s-surface);
+  border: 1px solid var(--t2s-border);
+  border-radius: 3px;
+  padding: 0 0.4em;
+  white-space: nowrap;
+  vertical-align: 0.08em;
+}
+
+/* The version / navigation bar at the bottom of the sidebar */
+.rst-versions { width: var(--t2s-sidebar); background: var(--t2s-ink); }
+.rst-versions .rst-current-version { background: var(--t2s-ink); color: var(--t2s-white); }
+
+/* Code, tables and figures stay inside the content column */
+.rst-content pre,
+.rst-content code {
+  background: var(--t2s-surface);
+  border-color: var(--t2s-border);
+  color: var(--t2s-ink);
+}
+.rst-content pre { overflow-x: auto; }
+.rst-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.rst-content table th { background: var(--t2s-surface); color: var(--t2s-ink); }
+.rst-content table td,
+.rst-content table th { white-space: normal; vertical-align: top; }
+.rst-content table code { white-space: normal; overflow-wrap: anywhere; }
+.rst-content :not(pre) > code { white-space: normal; overflow-wrap: break-word; }  /* long inline paths wrap on phones */
+.rst-content img { max-width: 100%; height: auto; }
+figure.t2s-figure { margin: 1.5rem 0; }
+figure.t2s-figure img { width: 100%; border: 1px solid var(--t2s-border); }
+figure.t2s-figure figcaption { color: #5E5B63; font-size: 0.9em; margin-top: 0.4rem; } /* 6.7:1 */
+
+/* Institutional logos at the end of the Introduction: one centred row, similar visual height, never distorted.
+   The selector is specific enough to override the general ".rst-content img" rule above. */
+.rst-content .t2s-partners,
+.rst-content .t2s-partners > p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 28px;
+  margin: 2.5rem 0 0.5rem;
+}
+.rst-content .t2s-partners > p { margin: 0; }
+.rst-content .t2s-partners img {
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+  margin: 0;
+  object-fit: contain;
+}
+.rst-content .t2s-partners img.t2s-usc { height: 52px; }  /* the USC artwork has more internal space */
+
+@media screen and (max-width: 768px) {
+  .wy-nav-content-wrap { margin-left: 0; }
+  .wy-nav-content { padding: 1rem; }
+  .wy-nav-side { width: var(--t2s-sidebar); }
+  .rst-content .t2s-partners,
+  .rst-content .t2s-partners > p { gap: 0.75rem 24px; }
+  .rst-content .t2s-partners img { height: 36px; }
+  .rst-content .t2s-partners img.t2s-usc { height: 42px; }
+}

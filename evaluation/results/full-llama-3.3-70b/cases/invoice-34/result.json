@@ -1,0 +1,268 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "kind": "SUBJECTS_OF",
+          "strategy": "GLOBAL_TYPED_NODES_FALLBACK"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-curating-a-formal-organization-record-specific-constraints-apply-depending--2325896b86bf",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/2006/vcard/ns#postalCode",
+          "mention_id": "C4.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:supplier-postal-code-d92002e686ef",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"supplier\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "invalid_schema: invalid assumed value",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When curating a Formal Organization record, specific constraints apply depending on its designated role."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.condition step 1: R1 is usable only in a CLOSED shape's declared_properties",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "target_type_test: do not require $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/org#FormalOrganization>: $this is already each focus node of the target, which includes instances of its subclasses that are not typed with <http://www.w3.org/ns/org#FormalOrganization> it…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is explicitly categorized as a supplier, it is strictly required to provide exactly one postal code to satisfy the business requirement for data element 3251 within the NAD+SU segment."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This supplier postal code must be recorded as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "linker_degraded_no_term",
+          "detail": null,
+          "stage": "LINKING"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "This supplier postal code cannot exceed a maximum length of nine characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-34",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:226be7977fc7c9c13934811e"
+      ],
+      "comment": "<http://www.w3.org/2006/vcard/ns#postalCode> (\"postalCode\") was selected for \"supplier postal code\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:226be7977fc7c9c13934811e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:226be7977fc7c9c13934811e",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:postalCodePropertyShapeReview",
+          "text": "shape:FormalOrganizationShapeReview sh:property shape:postalCodePropertyShapeReview .\nshape:postalCodePropertyShapeReview a sh:PropertyShape ;\n    sh:maxLength 9 ;\n    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "3f8429e6c68803c8210cd35a544f7a0f05415e4649bbc20a7cd711f5824fb59e",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "3f8429e6c68803c8210cd35a544f7a0f05415e4649bbc20a7cd711f5824fb59e"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:226be7977fc7c9c13934811e",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e77fe8a3485f-C4-prop a sh:PropertyShape ;\n    sh:maxLength 9 ;\n    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-e77fe8a3485f-C4-prop",
+            "path": "<http://www.w3.org/2006/vcard/ns#postalCode>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://www.w3.org/2006/vcard/ns#postalCode"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "<http://www.w3.org/2006/vcard/ns#postalCode> (\"postalCode\") was selected for \"supplier postal code\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "9a4d395c124a13d9b4c424c65cf426c750dff7da2e77c182f8c1e038c493672b",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "3f8429e6c68803c8210cd35a544f7a0f05415e4649bbc20a7cd711f5824fb59e",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M1",
+          "text": "supplier postal code"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://www.w3.org/2006/vcard/ns#postalCode",
+          "label": "postalCode"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://www.w3.org/2006/vcard/ns#postalCode",
+        "property",
+        "C4.M1"
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--invoice-34",
+  "scope": "single",
+  "shape": {
+    "bytes": 1294,
+    "path": "shapes.ttl",
+    "sha256": "45761d98d691b74319e35553d175608e0f604b11a3dd0abd1ba039972b3e3785"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

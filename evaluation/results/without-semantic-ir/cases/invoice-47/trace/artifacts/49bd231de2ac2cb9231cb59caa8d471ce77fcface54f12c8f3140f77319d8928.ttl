@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-92a994c4f6e2-C1 a sh:NodeShape ;
+    sh:sparql shape:req-92a994c4f6e2-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-92a994c4f6e2-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?code) AS ?cnt) (MAX(strlen(?code)) AS ?maxlen) WHERE {
+      $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+      $this a <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> .
+      OPTIONAL {
+        $this <http://purl.org/cerif/frapo/hasCountryCode> ?code .
+        FILTER (datatype(?code) = <http://www.w3.org/2001/XMLSchema#string>)
+      }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 || ?maxlen > 3 )
+  }
+}""" .
+

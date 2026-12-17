@@ -1,0 +1,33 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epo-shape: <http://data.europa.eu/a4g/data-shape#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:reference:8f927a668557dd20> a sh:NodeShape ;
+    rdfs:label "Technique" ;
+    rdfs:comment "Method used for conducting Procurement Procedures. Several Techniques can be combined in one single Procurement Procedure (e.g. eAuction can be carried out in a Framework Agreement or DPS)." ;
+    rdfs:isDefinedBy epo-shape:core-shape ;
+    sh:property <urn:text2shacl:ler:reference:4aaeac17b722db08>,
+        <urn:text2shacl:ler:reference:7b8253127454089e> ;
+    sh:targetClass epo:Technique .
+
+<urn:text2shacl:ler:reference:4aaeac17b722db08> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:core-shape ;
+    sh:class time:Interval ;
+    sh:description "Relation indicating the time range in which the instance of the concept is valid." ;
+    sh:maxCount 1 ;
+    sh:name "Has estimated validity period" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasEstimatedValidityPeriod .
+
+<urn:text2shacl:ler:reference:7b8253127454089e> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:core-shape ;
+    sh:class time:Interval ;
+    sh:description "The relation indicating until when a given instance of a concept is applicable." ;
+    sh:maxCount 1 ;
+    sh:name "Has validity period" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasValidityPeriod .
+

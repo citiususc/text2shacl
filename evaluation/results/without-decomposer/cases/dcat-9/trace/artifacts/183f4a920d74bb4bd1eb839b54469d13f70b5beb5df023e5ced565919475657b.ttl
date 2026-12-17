@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme .
+    ?scheme <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+    ?scheme <http://purl.org/dc/terms/identifier> ?id .
+    FILTER ( ?id = "http://publications.europa.eu/resource/authority/country" )
+  }
+}

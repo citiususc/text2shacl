@@ -1,0 +1,9 @@
+SELECT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  {
+    SELECT $this (COUNT(?city) AS ?c) WHERE {
+      OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city }
+    } GROUP BY $this
+    HAVING (?c != 1)
+  }
+}

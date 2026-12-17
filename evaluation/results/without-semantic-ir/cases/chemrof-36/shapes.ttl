@@ -1,0 +1,64 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C6
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:GroupingClassForAcidsOrBasesShape a sh:NodeShape ;
+    rdfs:label "GroupingClassForAcidsOrBases" ;
+    sh:property shape:GroupingClassForAcidsOrBasesDirectConjugatedFormOfPropertyShape,
+        shape:GroupingClassForAcidsOrBasesHasPartPropertyShape,
+        shape:GroupingClassForAcidsOrBasesIdPropertyShape,
+        shape:GroupingClassForAcidsOrBasesNamePropertyShape ;
+    sh:targetClass chemrof:GroupingClassForAcidsOrBases .
+
+shape:GroupingClassForAcidsOrBasesDirectConjugatedFormOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "direct_conjugatated_form_of" ;
+    sh:path chemrof:direct_conjugatated_form_of .
+
+shape:GroupingClassForAcidsOrBasesHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:node shape:GroupingClassForAcidsOrBasesHasPartPropertyShapeNode ;
+    sh:path chemrof:has_part .
+
+shape:GroupingClassForAcidsOrBasesHasPartPropertyShapeNode a sh:NodeShape ;
+    sh:property shape:HasPartNestedSubtypeOfPropertyShape .
+
+shape:GroupingClassForAcidsOrBasesIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:GroupingClassForAcidsOrBasesNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:HasPartNestedSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:subtype_of .
+
+
+shape:ClassificationLevelEnumClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    sh:property shape:ClassificationLevelEnumAlternateFormOfPropertyShape ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+shape:ClassificationLevelEnumAlternateFormOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:AcidAnionGroupingClass ;
+    sh:description "A relationship between two entities of the same type" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "alternate_form_of" ;
+    sh:path chemrof:alternate_form_of .
+

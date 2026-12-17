@@ -1,0 +1,22 @@
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-fbbadb1e7658-C1 a sh:NodeShape ;
+    sh:sparql shape:req-fbbadb1e7658-C1-sparql ;
+    sh:targetClass org:FormalOrganization .
+
+shape:req-fbbadb1e7658-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#SupplierRole> .
+  {
+    SELECT $this (COUNT(?gln) AS ?cnt) WHERE {
+      OPTIONAL {
+        $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .
+        FILTER ( datatype(?gln) = <http://www.w3.org/2001/XMLSchema#integer> && strLen(str(?gln)) = 13 )
+      }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}""" .
+

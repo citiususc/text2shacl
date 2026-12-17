@@ -1,0 +1,17 @@
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-fcb166f52a3e-C2 a sh:NodeShape ;
+    sh:sparql shape:req-fcb166f52a3e-C2-sparql ;
+    sh:targetClass org:FormalOrganization .
+
+shape:req-fcb166f52a3e-C2-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  { $this <http://data.europa.eu/a4g/ontology#hasGrossMonetaryValue> ?val } UNION
+  { $this <http://data.europa.eu/a4g/ontology#providesOrganisationEmployeeQuantity> ?val }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?val) > 1)""" .
+

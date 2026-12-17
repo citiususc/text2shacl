@@ -1,0 +1,23 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:1b2b95910612642f> a sh:NodeShape ;
+    rdfs:label "Order Agreement"@en ;
+    rdfs:comment "A Document sent from the Seller to Buyer specifying the goods, services or works to be delivered concerning a specific Order."@en ;
+    sh:property <urn:text2shacl:ler:candidate:12d5e7c9fad28f30>,
+        <urn:text2shacl:ler:candidate:cf03ed5a44f289ff> ;
+    sh:targetClass epo:OrderAgreement .
+
+<urn:text2shacl:ler:candidate:12d5e7c9fad28f30> a sh:PropertyShape ;
+    sh:class adms:Identifier ;
+    sh:path ( epo:comprisesOrderAgreementLine dcterms:references ) .
+
+<urn:text2shacl:ler:candidate:cf03ed5a44f289ff> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path ( epo:comprisesOrderAgreementLine dcterms:references ) .
+

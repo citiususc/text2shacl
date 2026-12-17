@@ -1,0 +1,19 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BookShape a sh:NodeShape ;
+    rdfs:label "book"@en ;
+    sh:property shape:BookIsbnPropertyShape ;
+    sh:targetClass <http://dbpedia.org/ontology/Book> .
+
+shape:BookIsbnPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The International Standard Book Number (ISBN) is a unique numeric commercial book identifier based upon the 9-digit Standard Book Numbering (SBN) code."@en ;
+    sh:name "ISBN"@en ;
+    sh:path <http://dbpedia.org/ontology/isbn> .
+

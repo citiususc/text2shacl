@@ -1,0 +1,9 @@
+SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?p) AS ?cnt) WHERE {
+      $this ?p ?obj .
+      ?obj a <https://w3id.org/chemrof/PolymerRepeatUnit> .
+    } GROUP BY $this
+    HAVING (COUNT(?p) > 1)
+  }
+}

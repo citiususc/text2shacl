@@ -1,0 +1,154 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C11, Constraint_C13
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RacemicMixtureShape a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:property shape:RacemicMixtureShapeEmpiricalFormulaPropertyShape,
+        shape:RacemicMixtureShapeIUPACNamePropertyShape,
+        shape:RacemicMixtureShapeIdPropertyShape,
+        shape:RacemicMixtureShapeNamePropertyShape,
+        shape:RacemicMixtureShapeTypePropertyShape ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:RacemicMixtureShapeEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:RacemicMixtureShapeIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name ;
+    sh:pattern "^rac-" .
+
+shape:RacemicMixtureShapeIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:RacemicMixtureShapeNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:RacemicMixtureShapeTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RacemicMixtureClosedShape a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:RacemicMixtureClosedShapeEmpiricalFormulaPropertyShape,
+        shape:RacemicMixtureClosedShapeHasPartPropertyShape,
+        shape:RacemicMixtureClosedShapeHasProportionalPartsPropertyShape,
+        shape:RacemicMixtureClosedShapeIUPACNamePropertyShape,
+        shape:RacemicMixtureClosedShapeIdPropertyShape,
+        shape:RacemicMixtureClosedShapeInchiStringPropertyShape,
+        shape:RacemicMixtureClosedShapeNamePropertyShape,
+        shape:RacemicMixtureClosedShapeTypePropertyShape ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:RacemicMixtureClosedShapeEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:RacemicMixtureClosedShapeHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:RacemicMixtureClosedShapeHasProportionalPartsPropertyShape a sh:PropertyShape ;
+    sh:description "Relationship between a complex mixture and its parts" ;
+    sh:name "has_proportional_parts" ;
+    sh:path chemrof:has_proportional_parts .
+
+shape:RacemicMixtureClosedShapeIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:RacemicMixtureClosedShapeIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:RacemicMixtureClosedShapeInchiStringPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:RacemicMixtureClosedShapeNamePropertyShape a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:RacemicMixtureClosedShapeTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:RacemicMixtureShape2 a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:property shape:RacemicMixtureShape2InchiStringPropertyShape ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:RacemicMixtureShape2InchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:AtomicBondShape a sh:NodeShape ;
+    rdfs:label "AtomicBond" ;
+    rdfs:comment "A connection between two atoms. Note this is the reified form of 'atomically connected to'. " ;
+    sh:property shape:AtomicBondShapeInchiAtomConnectionsSublayerPropertyShape ;
+    sh:targetClass chemrof:AtomicBond .
+
+shape:AtomicBondShapeInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "ChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, may be of known or unknown stoichiometry" ;
+    sh:property shape:ChemicalMixtureShapeClassifiedByPropertyShape,
+        shape:ChemicalMixtureShapeHasChemicalRolePropertyShape ;
+    sh:targetClass chemrof:ChemicalMixture .
+
+shape:ChemicalMixtureShapeClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classified_by .
+
+shape:ChemicalMixtureShapeHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+

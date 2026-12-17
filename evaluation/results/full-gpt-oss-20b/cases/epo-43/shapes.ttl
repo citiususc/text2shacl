@@ -1,0 +1,49 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DespatchLineShape a sh:NodeShape ;
+    rdfs:label "Despatch Line"@en ;
+    rdfs:comment "Details concerning the fulfilment of an Order Line."@en ;
+    sh:property shape:DespatchLineHasOutstandingQuantityPropertyShape ;
+    sh:targetClass epo:DespatchLine .
+
+shape:DespatchLineHasOutstandingQuantityPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "The Quantity of non-despatched Goods Items."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Outstanding Quantity"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasOutstandingQuantity .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DespatchLineShape2 a sh:NodeShape ;
+    rdfs:label "Despatch Line"@en ;
+    rdfs:comment "Details concerning the fulfilment of an Order Line."@en ;
+    sh:property shape:DespatchLineHasDespatchedQuantityPropertyShape,
+        shape:DespatchLineHasJustificationPropertyShape ;
+    sh:targetClass epo:DespatchLine .
+
+shape:DespatchLineHasDespatchedQuantityPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "The Quantity that has been sent."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Despatched Quantity"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasDespatchedQuantity .
+
+shape:DespatchLineHasJustificationPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "An explanation about the reasons for using the concept. (epo:DirectAwardTerm)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Justification"@en ;
+    sh:path epo:hasJustification .
+

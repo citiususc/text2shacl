@@ -1,0 +1,41 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ESPDShape a sh:NodeShape ;
+    rdfs:label "ESPD"@en ;
+    rdfs:comment "A self-declaration of an economic operator, stating that it does not fall under the Exclusion Grounds and that it meets the Selection Criteria for a specific procurement."@en ;
+    sh:property shape:ESPDLinkedToPropertyShape,
+        shape:ESPDRelatesToESPDRequestPropertyShape ;
+    sh:targetClass epo:ESPD .
+
+shape:ESPDLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:ESPDRequest ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en,
+        "Relación arbitraria entre dos organizaciones. Las especializaciones de esta relación se pueden utilizar para denotar relaciones de financiación o suministro, entre otras."@es,
+        "Indique une relation arbitraire entre deux Organisations. Des spécialisations peuvent être utilisées pour, par exemple, qualifier une relation de fournisseur ou de financeur."@fr,
+        "Indica una relazione arbitraria tra due organizzazioni. Ad esempio, specializzazioni di questa proprietà possono essere usate per denotare relazioni particolari tipo il finanziamento o la fornitura."@it,
+        "2つの組織の任意の関係を示します。"@ja ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en,
+        "está relacionada con"@es,
+        "relié à"@fr,
+        "collegato a"@it ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+shape:ESPDRelatesToESPDRequestPropertyShape a sh:PropertyShape ;
+    sh:description "Is about an European Single Procurement Document (ESPD) Request."@en ;
+    sh:maxCount 1 ;
+    sh:name "relates To ESPD Request"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:relatesToESPDRequest .
+

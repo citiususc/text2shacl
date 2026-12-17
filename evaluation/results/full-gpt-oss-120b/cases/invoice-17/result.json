@@ -1,0 +1,290 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#BuyerRole",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:if-the-organization-is-specifically-designated-as-a-buyer-it-must-include-exactl-ab302bf21597",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "unknown gap kind",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is specifically designated as a Buyer, it must include exactly one formal name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This formal name must be provided as a text string and is strictly limited to a maximum length of 35 characters."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-17",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:a4ed3610330de8ea837a0516"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#BuyerRole> (\"BuyerRole\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a4ed3610330de8ea837a0516"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:a4ed3610330de8ea837a0516",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:BuyerRoleShape",
+          "text": "shape:BuyerRoleShape sh:targetClass <https://purl.org/edifact/ontology#BuyerRole> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "8a7f63112c6feb5ab0ee9520ecdaaf10d56d4fa485fef9dde31510035950d06a",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "8a7f63112c6feb5ab0ee9520ecdaaf10d56d4fa485fef9dde31510035950d06a"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:aa75416e147aa2ff5d19efb4"
+      ],
+      "comment": "The SPARQL fragment is a best‑effort draft; Text2SHACL could not confirm it fully matches the requirement that a designated Buyer has exactly one formal name. Please review the query to ensure it enforces a single formalName as intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:aa75416e147aa2ff5d19efb4"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:aa75416e147aa2ff5d19efb4",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:BuyerRoleSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?fn) AS ?cnt) WHERE {\n      OPTIONAL { $this <https://purl.org/p2p-o/organization#formalName> ?fn . }\n    } GROUP BY $this\n    HAVING ( ?cnt != 1 )\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "8a7f63112c6feb5ab0ee9520ecdaaf10d56d4fa485fef9dde31510035950d06a",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "8a7f63112c6feb5ab0ee9520ecdaaf10d56d4fa485fef9dde31510035950d06a"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a4ed3610330de8ea837a0516",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-c3584e94cdaa-C1 a sh:NodeShape ;\n    sh:sparql shape:req-c3584e94cdaa-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#BuyerRole> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-c3584e94cdaa-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#BuyerRole"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#BuyerRole> (\"BuyerRole\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "c55dbbd61e97438d1bf83f076049ce0658da3eee4f35deeda72e738f1b3577dc",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "8a7f63112c6feb5ab0ee9520ecdaaf10d56d4fa485fef9dde31510035950d06a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T1",
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#BuyerRole",
+          "kind": "CLASS",
+          "label": "BuyerRole"
+        }
+      },
+      "reason_code": "T1",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://purl.org/edifact/ontology#BuyerRole"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:aa75416e147aa2ff5d19efb4",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?fn) AS ?cnt) WHERE {\n      OPTIONAL { $this <https://purl.org/p2p-o/organization#formalName> ?fn . }\n    } GROUP BY $this\n    HAVING ( ?cnt != 1 )\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-c3584e94cdaa-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment is a best‑effort draft; Text2SHACL could not confirm it fully matches the requirement that a designated Buyer has exactly one formal name. Please review the query to ensure it enforces a single formalName as intended.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "8a7f63112c6feb5ab0ee9520ecdaaf10d56d4fa485fef9dde31510035950d06a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-17",
+  "scope": "single",
+  "shape": {
+    "bytes": 2248,
+    "path": "shapes.ttl",
+    "sha256": "584dcc3336058f50aeb70b36b5ade41ea4fe8a62b1489361f63c6d1cbf0ff58e"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

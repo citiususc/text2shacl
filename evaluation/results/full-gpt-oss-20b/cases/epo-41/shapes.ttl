@@ -1,0 +1,56 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C5, Constraint_C6
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SubcontractingEstimateShape a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:property shape:hasEstimatedPercentagePropertyShape,
+        shape:isSubcontractingPercentageKnownPropertyShape ;
+    sh:targetClass epo:SubcontractingEstimate .
+
+shape:hasEstimatedPercentagePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "The estimated proportion foreseen to be subcontracted. (epo:SubcontractingEstimate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Percentage"@en ;
+    sh:path epo:hasEstimatedPercentage .
+
+shape:isSubcontractingPercentageKnownPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicates whether the ratio of the Subcontracting Estimate is defined. (epo:SubcontractingEstimate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Subcontracting Percentage Known"@en ;
+    sh:path epo:isSubcontractingPercentageKnown .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SubcontractingEstimateShapeDraft a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:sparql shape:SubcontractingEstimateSparqlConstraint ;
+    sh:targetClass epo:SubcontractingEstimate .
+
+shape:SubcontractingEstimateSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/eli/ontology#description> ?desc . FILTER(isLiteral(?desc) && (datatype(?desc) != <http://www.w3.org/2001/XMLSchema#string> || lang(?desc) != \"\")) }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:Subcontract-D81Shape a sh:NodeShape ;
+    rdfs:label "Subcontract- D81"@en ;
+    rdfs:comment "Subcontract Notice under Directive 81."@en ;
+    sh:property shape:hasSubcontractingEstimatedValuePropertyShape ;
+    sh:targetClass epo:Subcontract-D81 .
+
+shape:hasSubcontractingEstimatedValuePropertyShape a sh:PropertyShape ;
+    sh:description "The estimated value of a single subcontract."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Subcontracting Estimated Value"@en ;
+    sh:path epo:hasSubcontractingEstimatedValue .
+

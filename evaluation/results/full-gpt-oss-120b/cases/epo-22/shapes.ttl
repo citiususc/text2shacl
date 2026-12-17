@@ -1,0 +1,63 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:LineShape2 a sh:NodeShape ;
+    rdfs:label "Line"@en ;
+    rdfs:comment "Component of a document providing specific information."@en ;
+    sh:sparql shape:LineSparqlConstraint ;
+    sh:targetClass epo:Line .
+
+shape:LineSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?url) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER (datatype(?url) != <http://www.w3.org/2001/XMLSchema#anyURI>)
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:LineShape a sh:NodeShape ;
+    rdfs:label "Line"@en ;
+    rdfs:comment "Component of a document providing specific information."@en ;
+    sh:property shape:LineHasAdditionalInformationPropertyShape,
+        shape:LineHasAssociatedDocumentPropertyShape ;
+    sh:targetClass epo:Line .
+
+shape:LangStringValueShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:LineHasAdditionalInformationPropertyShape a sh:PropertyShape ;
+    sh:description "Supplementary data about the instance of the concept. (epo-cat:Line)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Additional Information"@en ;
+    sh:node shape:LineHasAdditionalInformationValueShape ;
+    sh:path epo:hasAdditionalInformation .
+
+shape:LineHasAdditionalInformationValueShape a sh:NodeShape ;
+    sh:or ( shape:StringValueShape shape:LangStringValueShape ) .
+
+shape:LineHasAssociatedDocumentPropertyShape a sh:PropertyShape ;
+    sh:description "Is related to a Document."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Associated Document"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasAssociatedDocument .
+
+shape:StringValueShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+

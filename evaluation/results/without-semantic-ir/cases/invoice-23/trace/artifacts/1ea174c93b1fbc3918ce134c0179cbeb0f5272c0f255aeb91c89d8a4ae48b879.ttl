@@ -1,0 +1,16 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-7105d231c1d5-C1 a sh:NodeShape ;
+    sh:sparql shape:req-7105d231c1d5-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-7105d231c1d5-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?code) AS ?codeCount) WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#FormalOrganization> .
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .
+  OPTIONAL { $this <http://purl.org/cerif/frapo/hasCountryCode> ?code }
+}
+GROUP BY $this
+HAVING (COUNT(?code) != 1)""" .
+

@@ -1,0 +1,989 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:each-charge-percentage-value-directly-corresponds-to-data-element-5245-or-5482-i-bb97e58a7d9a",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C4:VACUOUS_TARGET:every-provided-charge-percentage-must-be-strictly-constrained-to-a-length-of-bet-e57ec9bf5078",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating an Item record, you may specify up to fifteen charge percentage values."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Each charge percentage value directly corresponds to data element 5245 or 5482 in the PCD segment."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every provided charge percentage must be formatted as a floating-point decimal number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every provided charge percentage must be strictly constrained to a length of between one and five characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-76",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:c6006a8e3bac5b15c8c38a9a"
+      ],
+      "comment": "Text2SHACL could not derive a standard SHACL pattern and produced this best‑effort SPARQL draft; please confirm that the query correctly enforces the limit of fifteen charge percentage values for each Item.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c6006a8e3bac5b15c8c38a9a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:c6006a8e3bac5b15c8c38a9a",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {\n      $this <https://purl.org/edifact/ontology#hasChargePercentage> ?val .\n    } GROUP BY $this\n    HAVING ( ?cnt > 15 )\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "d626f46823a13bdcc14b5e23599386824f466a258574d713ba285736cdfadadb",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "d626f46823a13bdcc14b5e23599386824f466a258574d713ba285736cdfadadb"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"charge percentage value\". Suggestions, none selected: <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CentralRegulatorRole> (\"CentralRegulatorRole\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#InvoiceeRole> (\"InvoiceeRole\"), <https://purl.org/edifact/ontology#PayeeRole> (\"PayeeRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#RecipientRole> (\"RecipientRole\"), <https://purl.org/edifact/ontology#RegulatorRole> (\"RegulatorRole\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"data element\". Suggestions, none selected: <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CalculateDeliverToRole> (\"CalculateDeliverToRole\"), <https://purl.org/edifact/ontology#DeliveryPartyRole> (\"DeliveryPartyRole\"), <https://purl.org/edifact/ontology#DespatchPartyRole> (\"DespatchPartyRole\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#RecipientRole> (\"RecipientRole\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"PCD segment\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#CentralRegulatorRole> (\"CentralRegulatorRole\"), <https://purl.org/edifact/ontology#DespatchPartyRole> (\"DespatchPartyRole\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FinalConsigneeRole> (\"FinalConsigneeRole\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RecipientRole> (\"RecipientRole\"), <https://purl.org/edifact/ontology#SalesAgentRole> (\"SalesAgentRole\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:3",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"directly corresponds to\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#isItemOf> (\"isItemOf\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> (\"isPerformedBy\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> (\"performsAgentRole\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#belongsToProcess> (\"belongsToProcess\"), <https://purl.org/edifact/ontology#hasItem> (\"hasItem\"), <https://purl.org/edifact/ontology#originatorReference> (\"originatorReference\"), <https://purl.org/edifact/ontology#priceCurrency> (\"priceCurrency\"), <https://purl.org/edifact/ontology#relatedDocumentNumber> (\"relatedDocumentNumber\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:4",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:45fd3bbe06694f5c65f7da56"
+      ],
+      "comment": "The SPARQL draft assumes that a valid charge percentage has datatype xsd:float, but the requirement only says it must be a floating‑point decimal number; please confirm that using the float datatype matches the intended format or adjust the shape accordingly.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:45fd3bbe06694f5c65f7da56"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:45fd3bbe06694f5c65f7da56",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShapeSparql_2",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://purl.org/edifact/ontology#hasChargePercentage> ?val .\n  FILTER ( ! ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#float> ) )\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "6462d863540401d3ee23612da78e4a3c57333654e78ed0f7acd3443b7ebf04f1",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6462d863540401d3ee23612da78e4a3c57333654e78ed0f7acd3443b7ebf04f1"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:abdb721364775d10f238bc65"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#Item> (\"Item\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:abdb721364775d10f238bc65"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:abdb721364775d10f238bc65",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShape",
+          "text": "shape:ItemShape sh:targetClass <https://purl.org/edifact/ontology#Item> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "28551a28a960ff372fba16cb26c9c63b66aa7d245307297662bf65f190571d12",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "28551a28a960ff372fba16cb26c9c63b66aa7d245307297662bf65f190571d12"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:a086de8c3b5310fb9acd85d3"
+      ],
+      "comment": "The SPARQL fragment is a best‑effort draft; Text2SHACL could not confirm that the FILTER correctly enforces a length of one to five characters, so you should verify that the FILTER expression matches the requirement.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a086de8c3b5310fb9acd85d3"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:a086de8c3b5310fb9acd85d3",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShapeSparql_3",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://purl.org/edifact/ontology#hasChargePercentage> ?val .\n  FILTER ( STRLEN(STR(?val)) < 1 || STRLEN(STR(?val)) > 5 )\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "28551a28a960ff372fba16cb26c9c63b66aa7d245307297662bf65f190571d12",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "28551a28a960ff372fba16cb26c9c63b66aa7d245307297662bf65f190571d12"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c6006a8e3bac5b15c8c38a9a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {\n      $this <https://purl.org/edifact/ontology#hasChargePercentage> ?val .\n    } GROUP BY $this\n    HAVING ( ?cnt > 15 )\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-53e4e58d7b0f-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Text2SHACL could not derive a standard SHACL pattern and produced this best‑effort SPARQL draft; please confirm that the query correctly enforces the limit of fifteen charge percentage values for each Item.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "d626f46823a13bdcc14b5e23599386824f466a258574d713ba285736cdfadadb",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"charge percentage value\". Suggestions, none selected: <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CentralRegulatorRole> (\"CentralRegulatorRole\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#InvoiceeRole> (\"InvoiceeRole\"), <https://purl.org/edifact/ontology#PayeeRole> (\"PayeeRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#RecipientRole> (\"RecipientRole\"), <https://purl.org/edifact/ontology#RegulatorRole> (\"RegulatorRole\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#CentralRegulatorRole",
+            "label": "CentralRegulatorRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+            "label": "InvoiceDetails"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceeRole",
+            "label": "InvoiceeRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#PayeeRole",
+            "label": "PayeeRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+            "label": "RecipientOfInvoiceRegulationRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientRole",
+            "label": "RecipientRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RegulatorRole",
+            "label": "RegulatorRole"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "charge percentage value"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"data element\". Suggestions, none selected: <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CalculateDeliverToRole> (\"CalculateDeliverToRole\"), <https://purl.org/edifact/ontology#DeliveryPartyRole> (\"DeliveryPartyRole\"), <https://purl.org/edifact/ontology#DespatchPartyRole> (\"DespatchPartyRole\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#RecipientRole> (\"RecipientRole\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "0eb2717134b76cdfacf1d76748cee7a164f053dc0da7a0e203ec5cd6bcabd8cc",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#CalculateDeliverToRole",
+            "label": "CalculateDeliverToRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#DeliveryPartyRole",
+            "label": "DeliveryPartyRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#DespatchPartyRole",
+            "label": "DespatchPartyRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#Item",
+            "label": "Item"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+            "label": "RecipientOfInvoiceRegulationRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientRole",
+            "label": "RecipientRole"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M3",
+          "text": "data element"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:2",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M3"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"PCD segment\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#CentralRegulatorRole> (\"CentralRegulatorRole\"), <https://purl.org/edifact/ontology#DespatchPartyRole> (\"DespatchPartyRole\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FinalConsigneeRole> (\"FinalConsigneeRole\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RecipientRole> (\"RecipientRole\"), <https://purl.org/edifact/ontology#SalesAgentRole> (\"SalesAgentRole\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "3dd1c5f95fd6f8a8355df6a0ac1185a310f91d1f52a6e467118ac172b7cb9bc7",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.w3.org/ns/org#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#CentralRegulatorRole",
+            "label": "CentralRegulatorRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#DespatchPartyRole",
+            "label": "DespatchPartyRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FinalConsigneeRole",
+            "label": "FinalConsigneeRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#Item",
+            "label": "Item"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientRole",
+            "label": "RecipientRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#SalesAgentRole",
+            "label": "SalesAgentRole"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M4",
+          "text": "PCD segment"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:3",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M4",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M4"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"directly corresponds to\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#isItemOf> (\"isItemOf\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> (\"isPerformedBy\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> (\"performsAgentRole\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#belongsToProcess> (\"belongsToProcess\"), <https://purl.org/edifact/ontology#hasItem> (\"hasItem\"), <https://purl.org/edifact/ontology#originatorReference> (\"originatorReference\"), <https://purl.org/edifact/ontology#priceCurrency> (\"priceCurrency\"), <https://purl.org/edifact/ontology#relatedDocumentNumber> (\"relatedDocumentNumber\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f3dced60cb23df0fce0f1ed81b7529bb5db83dadcfde972bef175db87e79197d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+            "label": "hasAdditionalProductIdentification"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#isItemOf",
+            "label": "isItemOf"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy",
+            "label": "isPerformedBy"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole",
+            "label": "performsAgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#belongsToProcess",
+            "label": "belongsToProcess"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasItem",
+            "label": "hasItem"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#originatorReference",
+            "label": "originatorReference"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#priceCurrency",
+            "label": "priceCurrency"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#relatedDocumentNumber",
+            "label": "relatedDocumentNumber"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "directly corresponds to"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:4",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:45fd3bbe06694f5c65f7da56",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://purl.org/edifact/ontology#hasChargePercentage> ?val .\n  FILTER ( ! ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#float> ) )\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-53e4e58d7b0f-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL draft assumes that a valid charge percentage has datatype xsd:float, but the requirement only says it must be a floating‑point decimal number; please confirm that using the float datatype matches the intended format or adjust the shape accordingly.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6462d863540401d3ee23612da78e4a3c57333654e78ed0f7acd3443b7ebf04f1",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:abdb721364775d10f238bc65",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-53e4e58d7b0f-C4 a sh:NodeShape ;\n    sh:sparql shape:req-53e4e58d7b0f-C4-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-53e4e58d7b0f-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#Item"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#Item> (\"Item\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "8af300607b9e5b1332d8aa2ee6b6dfdfdfc5e63fccdd02dc2edb256013564876",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "28551a28a960ff372fba16cb26c9c63b66aa7d245307297662bf65f190571d12",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T1",
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "kind": "CLASS",
+          "label": "Item"
+        }
+      },
+      "reason_code": "T1",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://purl.org/edifact/ontology#Item"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a086de8c3b5310fb9acd85d3",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://purl.org/edifact/ontology#hasChargePercentage> ?val .\n  FILTER ( STRLEN(STR(?val)) < 1 || STRLEN(STR(?val)) > 5 )\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-53e4e58d7b0f-C4-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment is a best‑effort draft; Text2SHACL could not confirm that the FILTER correctly enforces a length of one to five characters, so you should verify that the FILTER expression matches the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6869d162395c9e7642acf0369f4dce01702bd4c294a0094bca41a694eaf82d6d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "28551a28a960ff372fba16cb26c9c63b66aa7d245307297662bf65f190571d12",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C4:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C4",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-76",
+  "scope": "single",
+  "shape": {
+    "bytes": 1546,
+    "path": "shapes.ttl",
+    "sha256": "69a568eb5dd2432fd6364536e74c8dbc52110d6c502f26c9bacb2251a5e63926"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,24 @@
+# Text2SHACL real-model smoke scenario — recovery / Corrector
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (recovery-corrector).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/recovery-corrector.yaml
+
+system:
+  # no SPARQL preference (Core first); a structured non-Core meaning is SPARQL by its own semantics.
+  recovery:
+    max_retries: 3
+
+input:
+  constraint: "Every book may have at most two authors who are younger than 18."
+  ontology_file: inputs/library.ttl
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-recovery-corrector

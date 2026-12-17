@@ -1,0 +1,80 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5, Constraint_C8
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ESPDRequestShape a sh:NodeShape ;
+    rdfs:label "ESPD Request"@en ;
+    rdfs:comment "A document issued by a Buyer defining how the Exclusion Grounds and the Selection Criteria should be addressed in an European Single Procurement Document for a specific procurement."@en ;
+    sh:property shape:ESPDRequestConcernsProcedurePropertyShape,
+        shape:ESPDRequestSpecifiesProcurementCriterionPropertyShape ;
+    sh:targetClass epo:ESPDRequest .
+
+shape:ESPDRequestConcernsProcedurePropertyShape a sh:PropertyShape ;
+    sh:description "Relates to Procedure."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "concerns Procedure"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:concernsProcedure .
+
+shape:ESPDRequestSpecifiesProcurementCriterionPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Procurement Criterion to be used."@en ;
+    sh:minCount 1 ;
+    sh:name "specifies Procurement Criterion"@en ;
+    sh:path epo:specifiesProcurementCriterion .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ProcurementCriterionShape a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:sparql shape:ProcurementCriterionShapeSparql ;
+    sh:targetClass epo:ProcurementCriterion .
+
+shape:ProcurementCriterionShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NoticeShape a sh:NodeShape ;
+    rdfs:label "Notice"@en ;
+    rdfs:comment "Document published by the Buyer about market opportunities and results."@en ;
+    sh:property shape:NoticeHasURLPropertyShape ;
+    sh:targetClass epo:Notice .
+
+shape:NoticeHasURLPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+
+shape:EvidenceRequestShape a sh:NodeShape ;
+    rdfs:label "Evidence Request"@en ;
+    rdfs:comment "A Document sent by the Buyer to the Economic Operator asking for the submission of an Evidence."@en ;
+    sh:property shape:EvidenceRequestRelationPropertyShape ;
+    sh:targetClass epo:EvidenceRequest .
+
+shape:EvidenceRequestRelationNodeShape a sh:NodeShape ;
+    sh:and ( shape:EvidenceRequestRelationNodeShapeAnd1 shape:EvidenceRequestRelationNodeShapeAnd2 ) .
+
+shape:EvidenceRequestRelationNodeShapeAnd1 a sh:NodeShape ;
+    sh:class epo:Procedure .
+
+shape:EvidenceRequestRelationNodeShapeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:EvidenceRequestRelationPropertyShape a sh:PropertyShape ;
+    sh:description "Recommended practice is to identify the related resource by means of a URI.  If this is not possible or feasible, a string conforming to a formal identification system may be provided."@en ;
+    sh:minCount 1 ;
+    sh:name "Relation"@en ;
+    sh:node shape:EvidenceRequestRelationNodeShape ;
+    sh:path dcterms:relation .
+

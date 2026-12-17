@@ -1,0 +1,36 @@
+SELECT DISTINCT $this WHERE {
+  # 1. Exactly one concernsContractTerm link
+  {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?any . }
+  }
+  UNION {
+    $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?ct1 .
+    $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?ct2 .
+    FILTER(?ct1 != ?ct2)
+  }
+  # 2. Exactly one hasQualityTargetCode link
+  UNION {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code . }
+  }
+  UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?c1 .
+    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?c2 .
+    FILTER(?c1 != ?c2)
+  }
+  # 3. The linked quality target code must have exactly one identifier URL
+  UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code .
+    FILTER NOT EXISTS { ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url . }
+  }
+  UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code .
+    ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url1 .
+    ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url2 .
+    FILTER(?url1 != ?url2)
+  }
+  # 4. Exactly one quality target description, as plain string or language‑tagged literal
+  UNION {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasQualityTargetDescription> ?desc . }
+  }
+  UNION {
+# [fragment truncated: 9 more line(s) of a 1804-character view not shown]

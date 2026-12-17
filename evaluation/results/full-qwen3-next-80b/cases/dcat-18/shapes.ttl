@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:or ( shape:CatalogResourceNotPresentShape shape:CatalogResourceInValueShape ) ;
+    sh:property shape:CatalogThemeTaxonomyPropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogResourceInValueShape a sh:PropertyShape ;
+    sh:in ( <http://publications.europa.eu/resource/authority/corporate-body/PUBL_1969_0> ) ;
+    sh:path dcat:resource .
+
+shape:CatalogResourceMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcat:resource .
+
+shape:CatalogResourceNotPresentShape a sh:NodeShape ;
+    sh:not shape:CatalogResourceMinCountShape .
+
+shape:CatalogThemeTaxonomyPropertyShape a sh:PropertyShape ;
+    sh:description "The knowledge organization system (KOS) used to classify catalog's datasets."@en ;
+    sh:in ( skos:ConceptScheme ) ;
+    sh:name "theme taxonomy"@en ;
+    sh:path dcat:themeTaxonomy .
+

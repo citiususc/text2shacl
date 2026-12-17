@@ -1,0 +1,431 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/p2p-o/organization#hasSupplier",
+          "mention_id": "C3.M5",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:not-designated-as-a-supplier-0fcc6c6f02fb",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is categorized under a Supplier Role, it is strictly required to include exactly one formal name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This formal name must be provided as a standard text string and cannot exceed a maximum length of 35 characters."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "NO_CONSTRAINT PERMISSION_ONLY: the constraint states no permission",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is not designated as a supplier, it is exempt from this specific naming constraint."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-27",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:74691650ede2e017ccdf0154"
+      ],
+      "comment": "The SPARQL fragment checks that a SupplierRole has exactly one formalName, but the requirement wording is ambiguous about whether the name must be present or can be missing. Please confirm that the constraint should enforce exactly one formalName for SupplierRole.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:74691650ede2e017ccdf0154"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:74691650ede2e017ccdf0154",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> . { SELECT $this (COUNT(DISTINCT ?name) AS ?cnt) WHERE { $this <https://purl.org/p2p-o/organization#formalName> ?name } GROUP BY $this HAVING (?cnt != 1) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "fc8056a0eb530bb9bc7f5e149163aa37d28b4aacc78c30dd6759fc55f54b7d66",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "fc8056a0eb530bb9bc7f5e149163aa37d28b4aacc78c30dd6759fc55f54b7d66"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:12116042e86178106fd3cb91"
+      ],
+      "comment": "The fragment only selects organizations that have a supplier, but the requirement says non‑suppliers are exempt. Text2SHACL assumed this selection implies exemption; please confirm the logic or provide the missing condition.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:12116042e86178106fd3cb91"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:12116042e86178106fd3cb91",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationOrgShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://purl.org/p2p-o/organization#hasSupplier> ?supplier . }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "33540c73f50283cf207ea40b8fd7e6848ffe755f3135548d34c9a8ced5dbce23",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "33540c73f50283cf207ea40b8fd7e6848ffe755f3135548d34c9a8ced5dbce23"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:119cdf5995372886a79c3a67"
+      ],
+      "comment": "<https://purl.org/p2p-o/organization#hasSupplier> (\"hasSupplier\") was selected for \"not designated as a supplier\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:119cdf5995372886a79c3a67"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:119cdf5995372886a79c3a67",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationOrgShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://purl.org/p2p-o/organization#hasSupplier> ?supplier . }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "33540c73f50283cf207ea40b8fd7e6848ffe755f3135548d34c9a8ced5dbce23",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "33540c73f50283cf207ea40b8fd7e6848ffe755f3135548d34c9a8ced5dbce23"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:74691650ede2e017ccdf0154",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> . { SELECT $this (COUNT(DISTINCT ?name) AS ?cnt) WHERE { $this <https://purl.org/p2p-o/organization#formalName> ?name } GROUP BY $this HAVING (?cnt != 1) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-75f8e41348bc-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment checks that a SupplierRole has exactly one formalName, but the requirement wording is ambiguous about whether the name must be present or can be missing. Please confirm that the constraint should enforce exactly one formalName for SupplierRole.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "fc8056a0eb530bb9bc7f5e149163aa37d28b4aacc78c30dd6759fc55f54b7d66",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:12116042e86178106fd3cb91",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://purl.org/p2p-o/organization#hasSupplier> ?supplier . }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-75f8e41348bc-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The fragment only selects organizations that have a supplier, but the requirement says non‑suppliers are exempt. Text2SHACL assumed this selection implies exemption; please confirm the logic or provide the missing condition.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "33540c73f50283cf207ea40b8fd7e6848ffe755f3135548d34c9a8ced5dbce23",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:119cdf5995372886a79c3a67",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { $this <https://purl.org/p2p-o/organization#hasSupplier> ?supplier . }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-75f8e41348bc-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://purl.org/p2p-o/organization#hasSupplier"
+          },
+          "token": {
+            "end": 85,
+            "line": 1,
+            "occurrence": 1,
+            "start": 36,
+            "text": "<https://purl.org/p2p-o/organization#hasSupplier>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "<https://purl.org/p2p-o/organization#hasSupplier> (\"hasSupplier\") was selected for \"not designated as a supplier\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "467f933fae693ab96b3c13849ee3f422713c678c90298951ecdc24414244e117",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "33540c73f50283cf207ea40b8fd7e6848ffe755f3135548d34c9a8ced5dbce23",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M5",
+          "text": "not designated as a supplier"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/p2p-o/organization#hasSupplier",
+          "label": "hasSupplier"
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C3:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:0",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://purl.org/p2p-o/organization#hasSupplier",
+        "property",
+        "C3.M5"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-27",
+  "scope": "single",
+  "shape": {
+    "bytes": 2035,
+    "path": "shapes.ttl",
+    "sha256": "a20352647c5f117691b30e72c2309cbcd21c2090ae1380dffd06309ef496ccb1"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

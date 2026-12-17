@@ -1,0 +1,51 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OfferIssuerShape a sh:NodeShape ;
+    rdfs:label "Offer Issuer"@en ;
+    rdfs:comment "The Role of an Agent that distributes an Offer."@en ;
+    sh:property shape:OfferIssuerLinkedToCountShape,
+        shape:OfferIssuerLinkedToNodeShape ;
+    sh:targetClass epo:OfferIssuer .
+
+shape:OfferIssuerLinkedToCountShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+shape:OfferIssuerLinkedToNestedShape a sh:NodeShape ;
+    sh:and ( shape:OfferIssuerLinkedToNestedShapeAnd1 ) ;
+    sh:property shape:OfferIssuerLinkedToNestedShapeHasAmountValue,
+        shape:OfferIssuerLinkedToNestedShapeHasSpecificationInformation,
+        shape:OfferIssuerLinkedToNestedShapeHasSpecificationInformation_2 .
+
+shape:OfferIssuerLinkedToNestedShapeAnd1 a sh:NodeShape ;
+    sh:class epo:Document .
+
+shape:OfferIssuerLinkedToNestedShapeHasAmountValue a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasAmountValue .
+
+shape:OfferIssuerLinkedToNestedShapeHasSpecificationInformation a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasSpecificationInformation .
+
+shape:OfferIssuerLinkedToNestedShapeHasSpecificationInformation_2 a sh:PropertyShape ;
+    sh:in ( <http://data.europa.eu/m8g/Requirement> epo:ProcurementDocument epo:RequestForOffer ) ;
+    sh:path epo:hasSpecificationInformation .
+
+shape:OfferIssuerLinkedToNodeShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:node shape:OfferIssuerLinkedToNestedShape ;
+    sh:path org:linkedTo .
+

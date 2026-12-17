@@ -1,0 +1,29 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:property shape:ConceptSchemeTitlePropertyShape ;
+    sh:targetClass skos:ConceptScheme .
+
+shape:ConceptSchemeTitlePropertyShape a sh:PropertyShape ;
+    sh:description "The title of the job." ;
+    sh:minCount 1 ;
+    sh:name "title" ;
+    sh:or ( shape:ConceptSchemeTitlePropertyShapeOr1 shape:ConceptSchemeTitlePropertyShapeOr2 ) ;
+    sh:path schema:title .
+
+shape:ConceptSchemeTitlePropertyShapeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ConceptSchemeTitlePropertyShapeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+

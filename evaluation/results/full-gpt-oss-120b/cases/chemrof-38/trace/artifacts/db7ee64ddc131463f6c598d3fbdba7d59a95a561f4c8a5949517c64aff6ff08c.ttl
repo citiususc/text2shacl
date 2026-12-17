@@ -1,0 +1,7 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?val .
+  FILTER ( isLiteral(?val) &&
+           ( DATATYPE(?val) = <http://www.w3.org/2001/XMLSchema#string> ||
+             DATATYPE(?val) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ) &&
+           !STRSTARTS(STR(?val), "c") )
+}

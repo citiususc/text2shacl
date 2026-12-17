@@ -1,0 +1,355 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: the condition is stated in at most 2000 characters",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is explicitly designated as acting in a Buyer role, it is strictly required to provide exactly one street address."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"Buyer role\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This address must be formatted as a standard text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This address cannot exceed a maximum length of 35 characters."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is not categorized as a buyer, it is exempt from this specific street address constraint."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-28",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c412836845afa7621a2fed30"
+      ],
+      "comment": "No ontology term with evidence of meaning was found for \"categorized as\". Suggestions, none selected: <http://schema.org/hasMeasurement> (\"hasMeasurement\"), <http://www.w3.og/2003/06/sw-vocab-status/ns#term_status> (\"term_status\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> (\"isPerformedBy\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isProvidedBy> (\"isProvidedBy\"), <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#hasFunctionInInvoice> (\"hasFunctionInInvoice\"), <https://purl.org/edifact/ontology#hasItem> (\"hasItem\"), <https://purl.org/edifact/ontology#hasPriceSource> (\"hasPriceSource\"), <https://purl.org/edifact/ontology#hasProductIdentification> (\"hasProductIdentification\"), <https://purl.org/edifact/ontology#isItemOf> (\"isItemOf\").",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c412836845afa7621a2fed30"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c412836845afa7621a2fed30",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2",
+          "text": "shape:FormalOrganizationShape2 a sh:NodeShape ;\n    sh:sparql shape:FormalOrganizationShape2Sparql ;\n    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "4ab0183043e31d38c5c03a65245021f64296b7df96f3ce1d3fefc1fd97471470",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4ab0183043e31d38c5c03a65245021f64296b7df96f3ce1d3fefc1fd97471470"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:582766a26b45827fa9cc7923"
+      ],
+      "comment": "The shape selects buyers lacking a street address; confirm that this matches the requirement that only buyers must have a street address.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:582766a26b45827fa9cc7923"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:582766a26b45827fa9cc7923",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> . FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr . } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "4ab0183043e31d38c5c03a65245021f64296b7df96f3ce1d3fefc1fd97471470",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4ab0183043e31d38c5c03a65245021f64296b7df96f3ce1d3fefc1fd97471470"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c412836845afa7621a2fed30",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-abae85f2106b-C4 a sh:NodeShape ;\n    sh:sparql shape:req-abae85f2106b-C4-sparql ;\n    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-abae85f2106b-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"categorized as\". Suggestions, none selected: <http://schema.org/hasMeasurement> (\"hasMeasurement\"), <http://www.w3.og/2003/06/sw-vocab-status/ns#term_status> (\"term_status\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> (\"isPerformedBy\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isProvidedBy> (\"isProvidedBy\"), <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#hasFunctionInInvoice> (\"hasFunctionInInvoice\"), <https://purl.org/edifact/ontology#hasItem> (\"hasItem\"), <https://purl.org/edifact/ontology#hasPriceSource> (\"hasPriceSource\"), <https://purl.org/edifact/ontology#hasProductIdentification> (\"hasProductIdentification\"), <https://purl.org/edifact/ontology#isItemOf> (\"isItemOf\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6ce2e9a75446a7e52201974a5fad82a0d5d45ed5efde1fbbdf645829705720d6",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "4ab0183043e31d38c5c03a65245021f64296b7df96f3ce1d3fefc1fd97471470",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://schema.org/hasMeasurement",
+            "label": "hasMeasurement"
+          },
+          {
+            "iri": "http://www.w3.og/2003/06/sw-vocab-status/ns#term_status",
+            "label": "term_status"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy",
+            "label": "isPerformedBy"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isProvidedBy",
+            "label": "isProvidedBy"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+            "label": "hasAdditionalProductIdentification"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasFunctionInInvoice",
+            "label": "hasFunctionInInvoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasItem",
+            "label": "hasItem"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasPriceSource",
+            "label": "hasPriceSource"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasProductIdentification",
+            "label": "hasProductIdentification"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#isItemOf",
+            "label": "isItemOf"
+          }
+        ],
+        "mention": {
+          "mention_id": "C4.M2",
+          "text": "categorized as"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:C4.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C4.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:582766a26b45827fa9cc7923",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> . FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr . } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-abae85f2106b-C4-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The shape selects buyers lacking a street address; confirm that this matches the requirement that only buyers must have a street address.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6869d162395c9e7642acf0369f4dce01702bd4c294a0094bca41a694eaf82d6d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "4ab0183043e31d38c5c03a65245021f64296b7df96f3ce1d3fefc1fd97471470",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C4:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C4",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-28",
+  "scope": "single",
+  "shape": {
+    "bytes": 1635,
+    "path": "shapes.ttl",
+    "sha256": "97f8d17c70782323d582ca43c62308278f1ef54de1baa8ea6e9f1ad7c26063a6"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

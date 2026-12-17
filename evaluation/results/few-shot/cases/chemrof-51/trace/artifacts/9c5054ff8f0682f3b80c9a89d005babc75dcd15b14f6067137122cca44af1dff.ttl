@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?part) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/has_proportional_parts> ?part .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}

@@ -1,0 +1,37 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ESPDRequestShape a sh:NodeShape ;
+    rdfs:label "ESPD Request"@en ;
+    rdfs:comment "A document issued by a Buyer defining how the Exclusion Grounds and the Selection Criteria should be addressed in an European Single Procurement Document for a specific procurement."@en ;
+    sh:property shape:ConcernsProcedurePropertyShape,
+        shape:HasURLPropertyShape,
+        shape:SpecifiesProcurementCriterionPropertyShape ;
+    sh:targetClass epo:ESPDRequest .
+
+shape:ConcernsProcedurePropertyShape a sh:PropertyShape ;
+    sh:description "Relates to Procedure."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "concerns Procedure"@en ;
+    sh:path epo:concernsProcedure .
+
+shape:HasURLPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+shape:SpecifiesProcurementCriterionPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Procurement Criterion to be used."@en ;
+    sh:minCount 1 ;
+    sh:name "specifies Procurement Criterion"@en ;
+    sh:path epo:specifiesProcurementCriterion .
+

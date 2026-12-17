@@ -1,0 +1,33 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EInvoiceShape a sh:NodeShape ;
+    rdfs:label "E-Invoice"@en ;
+    rdfs:comment "The root class of each invoice. Contains all the linked classes with information about the invoice" ;
+    sh:or ( shape:EInvoiceDocumentNumberAbsentShape shape:EInvoiceDocumentNumberShape ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> .
+
+shape:EInvoiceDocumentNumberAbsentShape a sh:NodeShape ;
+    sh:not shape:hasDocumentNumberMinCountShape .
+
+shape:EInvoiceDocumentNumberShape a sh:NodeShape ;
+    sh:property shape:hasDocumentNumberDatatypeShape,
+        shape:hasDocumentNumberMaxLengthShape .
+
+shape:hasDocumentNumberDatatypeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <https://purl.org/edifact/ontology#hasDocumentNumber> .
+
+shape:hasDocumentNumberMaxLengthShape a sh:PropertyShape ;
+    sh:maxLength 12 ;
+    sh:path <https://purl.org/edifact/ontology#hasDocumentNumber> .
+
+shape:hasDocumentNumberMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasDocumentNumber> .
+

@@ -1,0 +1,27 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:ContractShape a sh:NodeShape ;
+    rdfs:label "Contract"@en ;
+    rdfs:comment "A voluntary, deliberate, and legally binding agreement between two or more competent parties."@en ;
+    sh:sparql shape:ContractSparqlConstraint ;
+    sh:targetClass epo:Contract .
+
+shape:ContractSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Contract> .
+  FILTER EXISTS {
+    $this ?awardPred ?award .
+    ?award a <http://data.europa.eu/a4g/ontology#AwardOutcome> .
+  }
+  FILTER NOT EXISTS {
+    $this <http://www.w3.org/ns/org#linkedTo> ?lot .
+    ?lot a <http://data.europa.eu/a4g/ontology#LotAwardOutcome> .
+  }
+}""" .
+

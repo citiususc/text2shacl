@@ -1,0 +1,47 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EvaluatorShape a sh:NodeShape ;
+    rdfs:label "Evaluator"@en ;
+    rdfs:comment "A Role of an Agent that asses the Tender submitted for a Lot."@en ;
+    sh:property shape:EvaluatorFulfilsPropertyShape ;
+    sh:targetClass epo:Evaluator .
+
+shape:EvaluatorFulfilsPropertyShape a sh:PropertyShape ;
+    sh:description "The Rules that the requiremens fulfils."@en ;
+    sh:minCount 1 ;
+    sh:name "fulfils"@en ;
+    sh:path <http://data.europa.eu/m8g/fulfils> .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AgentShape a sh:NodeShape ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "Individual people or groups of people, like an institution with a legal recognition, who have the potential to perform intentional actions for which they can be held responsible."@en ;
+    sh:sparql shape:AgentShapeSparql ;
+    sh:targetClass <http://data.europa.eu/eli/ontology#Agent> .
+
+shape:AgentShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  { ?role a <http://www.w3.org/ns/org#Role> .
+    ?role <http://data.europa.eu/a4g/ontology#playedBy> $this .
+    FILTER NOT EXISTS { $this a <http://data.europa.eu/eli/ontology#Person> }
+  } UNION {
+    ?role a <http://www.w3.org/ns/org#Role> .
+    ?role <http://data.europa.eu/a4g/ontology#playedBy> $this .
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url }
+  } UNION {
+    ?role a <http://www.w3.org/ns/org#Role> .
+    ?role <http://data.europa.eu/a4g/ontology#playedBy> $this .
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( datatype(?url) != <http://www.w3.org/2001/XMLSchema#anyURI> )
+  }
+}""" .
+

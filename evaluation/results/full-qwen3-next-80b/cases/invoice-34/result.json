@@ -1,0 +1,163 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is explicitly categorized as a supplier, it is strictly required to provide exactly one postal code to satisfy the business requirement for data element 3251 within the NAD+SU segment."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This supplier postal code must be recorded as a text string and cannot exceed a maximum length of nine characters."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-34",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:37b1f046876ae4e3abe15e74"
+      ],
+      "comment": "The SPARQL constraint is a best-effort draft; it checks for at least two different postal codes but does not enforce exactly one, as required. Confirm whether the logic should allow only one postal code or if multiple are acceptable.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:37b1f046876ae4e3abe15e74"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:37b1f046876ae4e3abe15e74",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:SupplierRoleSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc . } . FILTER EXISTS { SELECT ?this WHERE { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc1 . $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc2 . FILTER (?pc1 != ?pc2) } } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "263607bd1e7958395269c8065fe9b174aa9f2089fda4114f86129e60ce9952fa",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "263607bd1e7958395269c8065fe9b174aa9f2089fda4114f86129e60ce9952fa"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:37b1f046876ae4e3abe15e74",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc . } . FILTER EXISTS { SELECT ?this WHERE { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc1 . $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc2 . FILTER (?pc1 != ?pc2) } } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-e77fe8a3485f-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL constraint is a best-effort draft; it checks for at least two different postal codes but does not enforce exactly one, as required. Confirm whether the logic should allow only one postal code or if multiple are acceptable.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "263607bd1e7958395269c8065fe9b174aa9f2089fda4114f86129e60ce9952fa",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--invoice-34",
+  "scope": "single",
+  "shape": {
+    "bytes": 1802,
+    "path": "shapes.ttl",
+    "sha256": "beddcc3320a229ec698331f509900b5f28a89baa17cd1781ff023844f9d12869"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

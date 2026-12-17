@@ -1,0 +1,602 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#E-Invoice",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:the-date-of-the-supplier-s-order-number-must-be-recorded-as-a-text-string-a851fc999776",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#E-Invoice",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:the-date-of-the-supplier-s-order-number-cannot-exceed-a-maximum-length-of-eight--e29b27c70672",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#dateOrderNumberSupplier",
+          "mention_id": "C2.M3",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:date-of-the-supplier-s-order-number-f1788d385fdc",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"order number\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[2]: max_length 8 is not written in the constraint",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When curating details for an Invoice record, strict formatting rules apply to the date of the supplier's order number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The date of the supplier's order number must be recorded as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The date of the supplier's order number cannot exceed a maximum length of eight characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-2",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ac957a9cc68e7b0a9463d282"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ac957a9cc68e7b0a9463d282"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ac957a9cc68e7b0a9463d282",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-c311ec07dde6-C2",
+          "text": "shape:req-c311ec07dde6-C2 sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:bf9ededf7019d98d337c0526"
+      ],
+      "comment": "The requirement says the supplier order date must be a text string, but the SPARQL shape selects instances where the value is not a string; confirm that this is the intended check. This is a best‑effort draft, so verify it matches the specification.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:bf9ededf7019d98d337c0526"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:bf9ededf7019d98d337c0526",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-c311ec07dde6-C2-sparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://purl.org/edifact/ontology#dateOrderNumberSupplier> ?value .\n  FILTER NOT EXISTS { FILTER (datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:feb697c5fbe9aeda1694052a"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#dateOrderNumberSupplier> (\"dateOrderNumberSupplier\") was selected for \"date of the supplier's order number\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:feb697c5fbe9aeda1694052a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:feb697c5fbe9aeda1694052a",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-c311ec07dde6-C2-sparql",
+          "text": "$this <https://purl.org/edifact/ontology#dateOrderNumberSupplier> ?value .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:3",
+      "source": {
+        "artifact_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f5af22c15f539628fd06d467"
+      ],
+      "comment": "The shape does not enforce \"order number\", linked to <https://purl.org/edifact/ontology#orderNumber> (\"orderNumber\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f5af22c15f539628fd06d467"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:f5af22c15f539628fd06d467",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-c311ec07dde6-C3",
+          "text": "shape:req-c311ec07dde6-C3 a sh:NodeShape ;\n    sh:property shape:req-c311ec07dde6-C3-prop ;\n    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "2716ee7833a81409c7e76c6acf27eced6d882051c0b458033cfef1b7c8bd26db",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "2716ee7833a81409c7e76c6acf27eced6d882051c0b458033cfef1b7c8bd26db"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ac957a9cc68e7b0a9463d282",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-c311ec07dde6-C2 a sh:NodeShape ;\n    sh:sparql shape:req-c311ec07dde6-C2-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-c311ec07dde6-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f29f9d4fe415e8f6fb0b49057eba940e8a4d7ac7f179f41791f2a73e50fbdacc",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "ONTOLOGY_SUPPORTED",
+        "strategy": "T2",
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#E-Invoice",
+          "kind": "CLASS",
+          "label": "E-Invoice"
+        }
+      },
+      "reason_code": "T2",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://purl.org/edifact/ontology#E-Invoice"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:bf9ededf7019d98d337c0526",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://purl.org/edifact/ontology#dateOrderNumberSupplier> ?value .\n  FILTER NOT EXISTS { FILTER (datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-c311ec07dde6-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The requirement says the supplier order date must be a text string, but the SPARQL shape selects instances where the value is not a string; confirm that this is the intended check. This is a best‑effort draft, so verify it matches the specification.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:feb697c5fbe9aeda1694052a",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "query_line": "$this <https://purl.org/edifact/ontology#dateOrderNumberSupplier> ?value ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-c311ec07dde6-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#dateOrderNumberSupplier"
+          },
+          "token": {
+            "end": 97,
+            "line": 2,
+            "occurrence": 1,
+            "start": 38,
+            "text": "<https://purl.org/edifact/ontology#dateOrderNumberSupplier>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#dateOrderNumberSupplier> (\"dateOrderNumberSupplier\") was selected for \"date of the supplier's order number\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f823b121f7ffa7e3897234e8febcd5480730bf6a3b47cc627ec1db2357d2c9fc",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "694c7570b56736d72d18259dbd595872a4f39f8b8b056c2aa74464540d149386",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M3",
+          "text": "date of the supplier's order number"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#dateOrderNumberSupplier",
+          "label": "dateOrderNumberSupplier"
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C2:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:0",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#dateOrderNumberSupplier",
+        "property",
+        "C2.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f5af22c15f539628fd06d467",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-c311ec07dde6-C3 a sh:NodeShape ;\n    sh:property shape:req-c311ec07dde6-C3-prop ;\n    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-c311ec07dde6-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:2"
+      ],
+      "comment": "The shape does not enforce \"order number\", linked to <https://purl.org/edifact/ontology#orderNumber> (\"orderNumber\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "36a5c5088bf7fb0115e289494b988e6056547e1e4ec1437a3f6448c8c73249f5",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "2716ee7833a81409c7e76c6acf27eced6d882051c0b458033cfef1b7c8bd26db",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://purl.org/edifact/ontology#orderNumber",
+          "label": "orderNumber"
+        },
+        "mention": {
+          "mention_id": "C3.M2",
+          "text": "order number"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M2"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-2",
+  "scope": "single",
+  "shape": {
+    "bytes": 2140,
+    "path": "shapes.ttl",
+    "sha256": "ae0f5cae69986fe9f5b2f92a3bb3fe183ed0e06ab6312ee39f37a97f568a19d9"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,719 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: radical"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M22",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: alkane"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M9",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: hydrocarbon"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M10",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:4",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"alkane\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M9",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:5",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"hydrocarbon\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M10",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:6",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"classifies\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M11",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:7",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"main chemical formula\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M19",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Chemical Group, the data model is strictly closed, meaning no outside properties are permitted other than standard system types. Every record must specify exactly one string-based identifier. You may provide at most one string-based name for the chemical entity, such as nickel or carbon-16, as well as at most one string-based IUPAC name. To establish hierarchical relationships, the group can be categorized under at most one OWL subclass, formatted as an internal nested record, which connects grouping classes like alkane to hydrocarbon or classifies specific elements. Additionally, you can specify at most one type and assign at most one chemical role, which must also be structured as an unnamed internal nested record. The record allows for SMILES strings, which are string encodings of the molecular graph lacking chiral or isotopic information; multiple valid SMILES can be provided since structures like ethanol can be written as CCO, OCC, or C(O)C. You may also include at most one InChI string. For more granular InChI details, you can provide at most one string for the InChI chemical sublayer representing the main chemical formula, which must consist entirely of uppercase letters, numbers, and periods. Similarly, you may include at most one string for the InChI atom connections sublayer, which describes how non-hydrogen atoms are connected by bonds and must begin with the lowercase letter c. The group can feature at most one empirical formula, where numbers denote the relative proportion of atoms, such as CH2O for glucose. Finally, you may indicate whether the group is a radical using at most one boolean value."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "chemrof-17",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "comment": "The shape does not enforce \"hydrocarbon\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:573a642ed8b067187b6bbde2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalGroupShape",
+          "text": "shape:ChemicalGroupShape a sh:NodeShape ;\n    sh:and ( shape:ChemicalGroupClosedNodeShape ) ;\n    sh:property shape:ChemicalGroupEmpirical_formulaDatatypeShape,\n        shape:ChemicalGroupEmpirical_formulaMaxCountShape,\n        shape:ChemicalGroupHas_chemical_roleClassShape,\n        shape:ChemicalGroupHas_chemical_roleMaxCountShape,\n        shape:ChemicalGroupIUPAC_nameDatatypeShape,\n        shape:ChemicalGroupIUPAC_nameMaxCountShape,\n        shape:ChemicalGroupIdCardinalityShape,\n        shape:ChemicalGroupIdDatatypeShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerPatternShape,\n        shape:ChemicalGroupInchi_chemical_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_chemical_sublayerPatternShape,\n        shape:ChemicalGroupInchi_stringDatatypeShape,\n        shape:ChemicalGroupInchi_stringMaxCountShape,\n        shape:ChemicalGroupIs_radicalDatatypeShape,\n        shape:ChemicalGroupIs_radicalMaxCountShape,\n        shape:ChemicalGroupNameDatatypeShape,\n        shape:ChemicalGroupNameMaxCountShape,\n        shape:ChemicalGroupOwl_subclass_ofClassShape,\n        shape:ChemicalGroupOwl_subclass_ofMaxCountShape,\n        shape:ChemicalGroupSmiles_stringDatatypeShape,\n        shape:ChemicalGroupSmiles_stringMaxCountShape,\n        shape:ChemicalGroupTypeMaxCountShape ;\n    sh:targetClass chemrof:ChemicalGroup .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "comment": "The shape does not enforce \"alkane\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:573a642ed8b067187b6bbde2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalGroupShape",
+          "text": "shape:ChemicalGroupShape a sh:NodeShape ;\n    sh:and ( shape:ChemicalGroupClosedNodeShape ) ;\n    sh:property shape:ChemicalGroupEmpirical_formulaDatatypeShape,\n        shape:ChemicalGroupEmpirical_formulaMaxCountShape,\n        shape:ChemicalGroupHas_chemical_roleClassShape,\n        shape:ChemicalGroupHas_chemical_roleMaxCountShape,\n        shape:ChemicalGroupIUPAC_nameDatatypeShape,\n        shape:ChemicalGroupIUPAC_nameMaxCountShape,\n        shape:ChemicalGroupIdCardinalityShape,\n        shape:ChemicalGroupIdDatatypeShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerPatternShape,\n        shape:ChemicalGroupInchi_chemical_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_chemical_sublayerPatternShape,\n        shape:ChemicalGroupInchi_stringDatatypeShape,\n        shape:ChemicalGroupInchi_stringMaxCountShape,\n        shape:ChemicalGroupIs_radicalDatatypeShape,\n        shape:ChemicalGroupIs_radicalMaxCountShape,\n        shape:ChemicalGroupNameDatatypeShape,\n        shape:ChemicalGroupNameMaxCountShape,\n        shape:ChemicalGroupOwl_subclass_ofClassShape,\n        shape:ChemicalGroupOwl_subclass_ofMaxCountShape,\n        shape:ChemicalGroupSmiles_stringDatatypeShape,\n        shape:ChemicalGroupSmiles_stringMaxCountShape,\n        shape:ChemicalGroupTypeMaxCountShape ;\n    sh:targetClass chemrof:ChemicalGroup .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "comment": "The shape does not enforce \"classifies\", linked to chemrof:classifies, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:573a642ed8b067187b6bbde2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalGroupShape",
+          "text": "shape:ChemicalGroupShape a sh:NodeShape ;\n    sh:and ( shape:ChemicalGroupClosedNodeShape ) ;\n    sh:property shape:ChemicalGroupEmpirical_formulaDatatypeShape,\n        shape:ChemicalGroupEmpirical_formulaMaxCountShape,\n        shape:ChemicalGroupHas_chemical_roleClassShape,\n        shape:ChemicalGroupHas_chemical_roleMaxCountShape,\n        shape:ChemicalGroupIUPAC_nameDatatypeShape,\n        shape:ChemicalGroupIUPAC_nameMaxCountShape,\n        shape:ChemicalGroupIdCardinalityShape,\n        shape:ChemicalGroupIdDatatypeShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerPatternShape,\n        shape:ChemicalGroupInchi_chemical_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_chemical_sublayerPatternShape,\n        shape:ChemicalGroupInchi_stringDatatypeShape,\n        shape:ChemicalGroupInchi_stringMaxCountShape,\n        shape:ChemicalGroupIs_radicalDatatypeShape,\n        shape:ChemicalGroupIs_radicalMaxCountShape,\n        shape:ChemicalGroupNameDatatypeShape,\n        shape:ChemicalGroupNameMaxCountShape,\n        shape:ChemicalGroupOwl_subclass_ofClassShape,\n        shape:ChemicalGroupOwl_subclass_ofMaxCountShape,\n        shape:ChemicalGroupSmiles_stringDatatypeShape,\n        shape:ChemicalGroupSmiles_stringMaxCountShape,\n        shape:ChemicalGroupTypeMaxCountShape ;\n    sh:targetClass chemrof:ChemicalGroup .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "comment": "The shape does not enforce \"main chemical formula\", linked to chemrof:inchi_sublayer_in_main_layer, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:573a642ed8b067187b6bbde2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalGroupShape",
+          "text": "shape:ChemicalGroupShape a sh:NodeShape ;\n    sh:and ( shape:ChemicalGroupClosedNodeShape ) ;\n    sh:property shape:ChemicalGroupEmpirical_formulaDatatypeShape,\n        shape:ChemicalGroupEmpirical_formulaMaxCountShape,\n        shape:ChemicalGroupHas_chemical_roleClassShape,\n        shape:ChemicalGroupHas_chemical_roleMaxCountShape,\n        shape:ChemicalGroupIUPAC_nameDatatypeShape,\n        shape:ChemicalGroupIUPAC_nameMaxCountShape,\n        shape:ChemicalGroupIdCardinalityShape,\n        shape:ChemicalGroupIdDatatypeShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerPatternShape,\n        shape:ChemicalGroupInchi_chemical_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_chemical_sublayerPatternShape,\n        shape:ChemicalGroupInchi_stringDatatypeShape,\n        shape:ChemicalGroupInchi_stringMaxCountShape,\n        shape:ChemicalGroupIs_radicalDatatypeShape,\n        shape:ChemicalGroupIs_radicalMaxCountShape,\n        shape:ChemicalGroupNameDatatypeShape,\n        shape:ChemicalGroupNameMaxCountShape,\n        shape:ChemicalGroupOwl_subclass_ofClassShape,\n        shape:ChemicalGroupOwl_subclass_ofMaxCountShape,\n        shape:ChemicalGroupSmiles_stringDatatypeShape,\n        shape:ChemicalGroupSmiles_stringMaxCountShape,\n        shape:ChemicalGroupTypeMaxCountShape ;\n    sh:targetClass chemrof:ChemicalGroup .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:4",
+      "source": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "comment": "The model could not decide which term (radical, alkane or hydrocarbon) the shape should reference, so you need to confirm the intended term and ensure the corresponding property shape is defined.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:573a642ed8b067187b6bbde2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:573a642ed8b067187b6bbde2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalGroupShape",
+          "text": "shape:ChemicalGroupShape a sh:NodeShape ;\n    sh:and ( shape:ChemicalGroupClosedNodeShape ) ;\n    sh:property shape:ChemicalGroupEmpirical_formulaDatatypeShape,\n        shape:ChemicalGroupEmpirical_formulaMaxCountShape,\n        shape:ChemicalGroupHas_chemical_roleClassShape,\n        shape:ChemicalGroupHas_chemical_roleMaxCountShape,\n        shape:ChemicalGroupIUPAC_nameDatatypeShape,\n        shape:ChemicalGroupIUPAC_nameMaxCountShape,\n        shape:ChemicalGroupIdCardinalityShape,\n        shape:ChemicalGroupIdDatatypeShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_atom_connections_sublayerPatternShape,\n        shape:ChemicalGroupInchi_chemical_sublayerMaxCountShape,\n        shape:ChemicalGroupInchi_chemical_sublayerPatternShape,\n        shape:ChemicalGroupInchi_stringDatatypeShape,\n        shape:ChemicalGroupInchi_stringMaxCountShape,\n        shape:ChemicalGroupIs_radicalDatatypeShape,\n        shape:ChemicalGroupIs_radicalMaxCountShape,\n        shape:ChemicalGroupNameDatatypeShape,\n        shape:ChemicalGroupNameMaxCountShape,\n        shape:ChemicalGroupOwl_subclass_ofClassShape,\n        shape:ChemicalGroupOwl_subclass_ofMaxCountShape,\n        shape:ChemicalGroupSmiles_stringDatatypeShape,\n        shape:ChemicalGroupSmiles_stringMaxCountShape,\n        shape:ChemicalGroupTypeMaxCountShape ;\n    sh:targetClass chemrof:ChemicalGroup .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:5",
+      "source": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:573a642ed8b067187b6bbde2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1429,
+              "omitted_lines": 28,
+              "original_chars": 3023,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-a055958276b1-C1 a sh:NodeShape ;\n    sh:and shape:req-a055958276b1-C1-and-0 ;\n    sh:targetClass chemrof:ChemicalGroup .\nshape:req-a055958276b1-C1-and-0 rdf:first shape:req-a055958276b1-C1-o0 ;\n    rdf:rest shape:req-a055958276b1-C1-and-1 .\nshape:req-a055958276b1-C1-and-1 rdf:first shape:req-a055958276b1-C1-o1 ;\n    rdf:rest shape:req-a055958276b1-C1-and-2 .\nshape:req-a055958276b1-C1-and-10 rdf:first shape:req-a055958276b1-C1-o10 ;\n    rdf:rest shape:req-a055958276b1-C1-and-11 .\nshape:req-a055958276b1-C1-and-11 rdf:first shape:req-a055958276b1-C1-o11 ;\n    rdf:rest shape:req-a055958276b1-C1-and-12 .\nshape:req-a055958276b1-C1-and-12 rdf:first shape:req-a055958276b1-C1-o12 ;\n    rdf:rest shape:req-a055958276b1-C1-and-13 .\nshape:req-a055958276b1-C1-and-13 rdf:first shape:req-a055958276b1-C1-o13 ;\n    rdf:rest shape:req-a055958276b1-C1-and-14 .\nshape:req-a055958276b1-C1-and-14 rdf:first shape:req-a055958276b1-C1-o14 ;\n    rdf:rest shape:req-a055958276b1-C1-and-15 .\nshape:req-a055958276b1-C1-and-15 rdf:first shape:req-a055958276b1-C1-o15 ;\n    rdf:rest shape:req-a055958276b1-C1-and-16 .\nshape:req-a055958276b1-C1-and-16 rdf:first shape:req-a055958276b1-C1-o16 ;\n    rdf:rest shape:req-a055958276b1-C1-and-17 .\nshape:req-a055958276b1-C1-and-17 rdf:first shape:req-a055958276b1-C1-o17 ;\n    rdf:rest shape:req-a055958276b1-C1-and-18 .\n# [fragment truncated: 28 more line(s) of a 3023-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-a055958276b1-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:5"
+      ],
+      "comment": "The shape does not enforce \"hydrocarbon\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "0b670514b3ade47c3682020061f4f00a463de5be0f71b27673969630bdc8baaa",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M10",
+          "text": "hydrocarbon"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:5",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M10"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:573a642ed8b067187b6bbde2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1429,
+              "omitted_lines": 28,
+              "original_chars": 3023,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-a055958276b1-C1 a sh:NodeShape ;\n    sh:and shape:req-a055958276b1-C1-and-0 ;\n    sh:targetClass chemrof:ChemicalGroup .\nshape:req-a055958276b1-C1-and-0 rdf:first shape:req-a055958276b1-C1-o0 ;\n    rdf:rest shape:req-a055958276b1-C1-and-1 .\nshape:req-a055958276b1-C1-and-1 rdf:first shape:req-a055958276b1-C1-o1 ;\n    rdf:rest shape:req-a055958276b1-C1-and-2 .\nshape:req-a055958276b1-C1-and-10 rdf:first shape:req-a055958276b1-C1-o10 ;\n    rdf:rest shape:req-a055958276b1-C1-and-11 .\nshape:req-a055958276b1-C1-and-11 rdf:first shape:req-a055958276b1-C1-o11 ;\n    rdf:rest shape:req-a055958276b1-C1-and-12 .\nshape:req-a055958276b1-C1-and-12 rdf:first shape:req-a055958276b1-C1-o12 ;\n    rdf:rest shape:req-a055958276b1-C1-and-13 .\nshape:req-a055958276b1-C1-and-13 rdf:first shape:req-a055958276b1-C1-o13 ;\n    rdf:rest shape:req-a055958276b1-C1-and-14 .\nshape:req-a055958276b1-C1-and-14 rdf:first shape:req-a055958276b1-C1-o14 ;\n    rdf:rest shape:req-a055958276b1-C1-and-15 .\nshape:req-a055958276b1-C1-and-15 rdf:first shape:req-a055958276b1-C1-o15 ;\n    rdf:rest shape:req-a055958276b1-C1-and-16 .\nshape:req-a055958276b1-C1-and-16 rdf:first shape:req-a055958276b1-C1-o16 ;\n    rdf:rest shape:req-a055958276b1-C1-and-17 .\nshape:req-a055958276b1-C1-and-17 rdf:first shape:req-a055958276b1-C1-o17 ;\n    rdf:rest shape:req-a055958276b1-C1-and-18 .\n# [fragment truncated: 28 more line(s) of a 3023-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-a055958276b1-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:4"
+      ],
+      "comment": "The shape does not enforce \"alkane\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2e0b190deac30d09ca94b38003174c8ba7dede9455ecf45b7b3373dc714c7f87",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M9",
+          "text": "alkane"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:4",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M9"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:573a642ed8b067187b6bbde2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1429,
+              "omitted_lines": 28,
+              "original_chars": 3023,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-a055958276b1-C1 a sh:NodeShape ;\n    sh:and shape:req-a055958276b1-C1-and-0 ;\n    sh:targetClass chemrof:ChemicalGroup .\nshape:req-a055958276b1-C1-and-0 rdf:first shape:req-a055958276b1-C1-o0 ;\n    rdf:rest shape:req-a055958276b1-C1-and-1 .\nshape:req-a055958276b1-C1-and-1 rdf:first shape:req-a055958276b1-C1-o1 ;\n    rdf:rest shape:req-a055958276b1-C1-and-2 .\nshape:req-a055958276b1-C1-and-10 rdf:first shape:req-a055958276b1-C1-o10 ;\n    rdf:rest shape:req-a055958276b1-C1-and-11 .\nshape:req-a055958276b1-C1-and-11 rdf:first shape:req-a055958276b1-C1-o11 ;\n    rdf:rest shape:req-a055958276b1-C1-and-12 .\nshape:req-a055958276b1-C1-and-12 rdf:first shape:req-a055958276b1-C1-o12 ;\n    rdf:rest shape:req-a055958276b1-C1-and-13 .\nshape:req-a055958276b1-C1-and-13 rdf:first shape:req-a055958276b1-C1-o13 ;\n    rdf:rest shape:req-a055958276b1-C1-and-14 .\nshape:req-a055958276b1-C1-and-14 rdf:first shape:req-a055958276b1-C1-o14 ;\n    rdf:rest shape:req-a055958276b1-C1-and-15 .\nshape:req-a055958276b1-C1-and-15 rdf:first shape:req-a055958276b1-C1-o15 ;\n    rdf:rest shape:req-a055958276b1-C1-and-16 .\nshape:req-a055958276b1-C1-and-16 rdf:first shape:req-a055958276b1-C1-o16 ;\n    rdf:rest shape:req-a055958276b1-C1-and-17 .\nshape:req-a055958276b1-C1-and-17 rdf:first shape:req-a055958276b1-C1-o17 ;\n    rdf:rest shape:req-a055958276b1-C1-and-18 .\n# [fragment truncated: 28 more line(s) of a 3023-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-a055958276b1-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:6"
+      ],
+      "comment": "The shape does not enforce \"classifies\", linked to chemrof:classifies, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "384065b49f55c346e4036a5d77da1d253c9e05a943744b3578cd278078a7c669",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/classifies",
+          "label": "classifies"
+        },
+        "mention": {
+          "mention_id": "C1.M11",
+          "text": "classifies"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:6",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M11"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:573a642ed8b067187b6bbde2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1429,
+              "omitted_lines": 28,
+              "original_chars": 3023,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-a055958276b1-C1 a sh:NodeShape ;\n    sh:and shape:req-a055958276b1-C1-and-0 ;\n    sh:targetClass chemrof:ChemicalGroup .\nshape:req-a055958276b1-C1-and-0 rdf:first shape:req-a055958276b1-C1-o0 ;\n    rdf:rest shape:req-a055958276b1-C1-and-1 .\nshape:req-a055958276b1-C1-and-1 rdf:first shape:req-a055958276b1-C1-o1 ;\n    rdf:rest shape:req-a055958276b1-C1-and-2 .\nshape:req-a055958276b1-C1-and-10 rdf:first shape:req-a055958276b1-C1-o10 ;\n    rdf:rest shape:req-a055958276b1-C1-and-11 .\nshape:req-a055958276b1-C1-and-11 rdf:first shape:req-a055958276b1-C1-o11 ;\n    rdf:rest shape:req-a055958276b1-C1-and-12 .\nshape:req-a055958276b1-C1-and-12 rdf:first shape:req-a055958276b1-C1-o12 ;\n    rdf:rest shape:req-a055958276b1-C1-and-13 .\nshape:req-a055958276b1-C1-and-13 rdf:first shape:req-a055958276b1-C1-o13 ;\n    rdf:rest shape:req-a055958276b1-C1-and-14 .\nshape:req-a055958276b1-C1-and-14 rdf:first shape:req-a055958276b1-C1-o14 ;\n    rdf:rest shape:req-a055958276b1-C1-and-15 .\nshape:req-a055958276b1-C1-and-15 rdf:first shape:req-a055958276b1-C1-o15 ;\n    rdf:rest shape:req-a055958276b1-C1-and-16 .\nshape:req-a055958276b1-C1-and-16 rdf:first shape:req-a055958276b1-C1-o16 ;\n    rdf:rest shape:req-a055958276b1-C1-and-17 .\nshape:req-a055958276b1-C1-and-17 rdf:first shape:req-a055958276b1-C1-o17 ;\n    rdf:rest shape:req-a055958276b1-C1-and-18 .\n# [fragment truncated: 28 more line(s) of a 3023-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-a055958276b1-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:7"
+      ],
+      "comment": "The shape does not enforce \"main chemical formula\", linked to chemrof:inchi_sublayer_in_main_layer, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "58f5fa27b80bc0c374cacce1c35e9028d124262524fcaaa237806b92b5194a22",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/inchi_sublayer_in_main_layer",
+          "label": "inchi_sublayer_in_main_layer"
+        },
+        "mention": {
+          "mention_id": "C1.M19",
+          "text": "main chemical formula"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:4",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:7",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M19"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:573a642ed8b067187b6bbde2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1429,
+              "omitted_lines": 28,
+              "original_chars": 3023,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-a055958276b1-C1 a sh:NodeShape ;\n    sh:and shape:req-a055958276b1-C1-and-0 ;\n    sh:targetClass chemrof:ChemicalGroup .\nshape:req-a055958276b1-C1-and-0 rdf:first shape:req-a055958276b1-C1-o0 ;\n    rdf:rest shape:req-a055958276b1-C1-and-1 .\nshape:req-a055958276b1-C1-and-1 rdf:first shape:req-a055958276b1-C1-o1 ;\n    rdf:rest shape:req-a055958276b1-C1-and-2 .\nshape:req-a055958276b1-C1-and-10 rdf:first shape:req-a055958276b1-C1-o10 ;\n    rdf:rest shape:req-a055958276b1-C1-and-11 .\nshape:req-a055958276b1-C1-and-11 rdf:first shape:req-a055958276b1-C1-o11 ;\n    rdf:rest shape:req-a055958276b1-C1-and-12 .\nshape:req-a055958276b1-C1-and-12 rdf:first shape:req-a055958276b1-C1-o12 ;\n    rdf:rest shape:req-a055958276b1-C1-and-13 .\nshape:req-a055958276b1-C1-and-13 rdf:first shape:req-a055958276b1-C1-o13 ;\n    rdf:rest shape:req-a055958276b1-C1-and-14 .\nshape:req-a055958276b1-C1-and-14 rdf:first shape:req-a055958276b1-C1-o14 ;\n    rdf:rest shape:req-a055958276b1-C1-and-15 .\nshape:req-a055958276b1-C1-and-15 rdf:first shape:req-a055958276b1-C1-o15 ;\n    rdf:rest shape:req-a055958276b1-C1-and-16 .\nshape:req-a055958276b1-C1-and-16 rdf:first shape:req-a055958276b1-C1-o16 ;\n    rdf:rest shape:req-a055958276b1-C1-and-17 .\nshape:req-a055958276b1-C1-and-17 rdf:first shape:req-a055958276b1-C1-o17 ;\n    rdf:rest shape:req-a055958276b1-C1-and-18 .\n# [fragment truncated: 28 more line(s) of a 3023-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-a055958276b1-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1",
+        "SA:C1:2",
+        "SA:C1:3"
+      ],
+      "comment": "The model could not decide which term (radical, alkane or hydrocarbon) the shape should reference, so you need to confirm the intended term and ensure the corresponding property shape is defined.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "dcfdb20b83bca5f59a0f648950771dfa004611d1e4c5f740d371bc2af509f3ce",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:5",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        },
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--chemrof-17",
+  "scope": "single",
+  "shape": {
+    "bytes": 10848,
+    "path": "shapes.ttl",
+    "sha256": "04cb3c7942d896ed10eefb84430a614aa6f0b2c43d5c95ab2d054bda572501ba"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

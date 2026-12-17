@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    rdfs:comment "a chemical compound consisting of an ionic assembly of cations and anions." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltByAnionShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltByAnion" ;
+    rdfs:comment "A grouping class for a chemical salt named by anion" ;
+    sh:property shape:ChemicalSaltByAnionIdPropertyShape ;
+    sh:targetClass chemrof:ChemicalSaltByAnion .
+
+shape:ChemicalSaltByAnionIdPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:sparql shape:MoleculeGroupingClassSparqlConstraint ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/subtype_of> ?other . FILTER NOT EXISTS { ?other <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/MoleculeGroupingClass> } }" .
+

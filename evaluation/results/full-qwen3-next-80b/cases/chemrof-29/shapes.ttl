@@ -1,0 +1,60 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# WARNING: No usable SHACL proposal could be produced for:
+# - Constraint_C2
+# - Constraint_C5
+# See result.json for diagnostics.
+# One or more constraints require human review.
+# Constraint C1: NO_CONSTRAINT (nothing to enforce)
+# ============================================================
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C3
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-6f9003f68425-C3 a sh:NodeShape ;
+    sh:or shape:req-6f9003f68425-C3-or-0 ;
+    sh:targetClass chemrof:EntityWithStereochemistrySpecified .
+
+shape:req-6f9003f68425-C3-o0 a sh:NodeShape ;
+    sh:not shape:req-6f9003f68425-C3-o0-o0 .
+
+shape:req-6f9003f68425-C3-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_stereochemical_double_bond_sublayer .
+
+shape:req-6f9003f68425-C3-o1 a sh:PropertyShape ;
+    sh:path chemrof:inchi_stereochemical_double_bond_sublayer ;
+    sh:pattern "^b" .
+
+shape:req-6f9003f68425-C3-or-0 rdf:first shape:req-6f9003f68425-C3-o0 ;
+    rdf:rest shape:req-6f9003f68425-C3-or-1 .
+
+shape:req-6f9003f68425-C3-or-1 rdf:first shape:req-6f9003f68425-C3-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C4
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-6f9003f68425-C4 a sh:NodeShape ;
+    sh:sparql shape:req-6f9003f68425-C4-sparql ;
+    sh:targetClass chemrof:EntityWithStereochemistrySpecified .
+
+shape:req-6f9003f68425-C4-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?sublayer . FILTER(!STRSTARTS(?sublayer, \"t\") && !STRSTARTS(?sublayer, \"m\")) }" .
+

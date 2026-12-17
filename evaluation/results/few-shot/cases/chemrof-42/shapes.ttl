@@ -1,0 +1,96 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C5, Constraint_C8, Constraint_C14
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MoietyShape a sh:NodeShape ;
+    sh:property shape:MoietyClassifiedByPropertyShape,
+        shape:MoietyHasChemicalRolePropertyShape,
+        shape:MoietyIUPACNamePropertyShape,
+        shape:MoietyIdPropertyShape,
+        shape:MoietyInchiAtomConnectionsSublayerPropertyShape,
+        shape:MoietyNamePropertyShape ;
+    sh:targetClass chemrof:Moiety .
+
+shape:MoietyClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:MoietyHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:MoietyIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:MoietyIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MoietyInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:MoietyNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MoietyShape2 a sh:NodeShape ;
+    sh:property shape:MoietyChemicalRepresentationPropertyShape,
+        shape:MoietyComposedOfPropertyShape,
+        shape:MoietyEmpiricalFormulaPropertyShape,
+        shape:MoietyInformationPropertyShape,
+        shape:MoietyOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:Moiety .
+
+shape:MoietyChemicalRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "chemical_representation" ;
+    sh:path chemrof:chemical_representation ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:MoietyComposedOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:IngredientRole ;
+    sh:maxCount 1 ;
+    sh:name "composed_of" ;
+    sh:path chemrof:composed_of .
+
+shape:MoietyEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:MoietyInformationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 0 ;
+    sh:name "information_property" ;
+    sh:path chemrof:information_property .
+
+shape:MoietyOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+

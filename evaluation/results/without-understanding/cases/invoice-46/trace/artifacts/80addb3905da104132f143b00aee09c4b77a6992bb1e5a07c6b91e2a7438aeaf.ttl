@@ -1,0 +1,17 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-46731dca6566-C1 a sh:NodeShape ;
+    sh:sparql shape:req-46731dca6566-C1-sparql ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:req-46731dca6566-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?fn) AS ?cnt) WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#formalName> ?fn .
+             FILTER (datatype(?fn) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?fn) <= 35) }
+}
+GROUP BY $this
+HAVING (COUNT(?fn) != 1)""" .
+

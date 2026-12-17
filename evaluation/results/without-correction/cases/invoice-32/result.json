@@ -1,0 +1,323 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: designated as a supplier"
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/p2p-o/organization#hasSupplier",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence.AND[3]: max_length 3 is not written in the constraint",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is designated as a supplier, it must include exactly one country code."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is designated as a supplier, the country code must be provided as a text string with a maximum length of three characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-32",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:01e5a9549673cbbe02c5fca2"
+      ],
+      "comment": "The shape lacks a concrete condition for the ‘supplier’ designation, which Text2SHACL treated as an open missing term; please verify whether the shape should include a predicate that identifies organizations designated as suppliers.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:01e5a9549673cbbe02c5fca2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:01e5a9549673cbbe02c5fca2",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-8898ce49ea60-C2",
+          "text": "shape:req-8898ce49ea60-C2 a sh:NodeShape ;\n    sh:or shape:req-8898ce49ea60-C2-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-8898ce49ea60-C2-or-0 rdf:first shape:req-8898ce49ea60-C2-o0 ;\n    rdf:rest shape:req-8898ce49ea60-C2-or-1 .\nshape:req-8898ce49ea60-C2-or-1 rdf:first shape:req-8898ce49ea60-C2-o1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "8dea9d3186ff3287e3968e48bcdd15e22b76b0c1d7f2e0078ef75ee821dc9dd6",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "8dea9d3186ff3287e3968e48bcdd15e22b76b0c1d7f2e0078ef75ee821dc9dd6"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:73825a726ac49be450b9641b"
+      ],
+      "comment": "<https://purl.org/p2p-o/organization#hasSupplier> (\"hasSupplier\") was selected for \"supplier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:73825a726ac49be450b9641b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:73825a726ac49be450b9641b",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-8898ce49ea60-C2-o0-o0",
+          "text": "shape:req-8898ce49ea60-C2-o0 sh:not shape:req-8898ce49ea60-C2-o0-o0 .\nshape:req-8898ce49ea60-C2-o0-o0 a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath <https://purl.org/p2p-o/organization#hasSupplier> ] .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "8dea9d3186ff3287e3968e48bcdd15e22b76b0c1d7f2e0078ef75ee821dc9dd6",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "8dea9d3186ff3287e3968e48bcdd15e22b76b0c1d7f2e0078ef75ee821dc9dd6"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:01e5a9549673cbbe02c5fca2",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-8898ce49ea60-C2 a sh:NodeShape ;\n    sh:or shape:req-8898ce49ea60-C2-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-8898ce49ea60-C2-or-0 rdf:first shape:req-8898ce49ea60-C2-o0 ;\n    rdf:rest shape:req-8898ce49ea60-C2-or-1 .\nshape:req-8898ce49ea60-C2-or-1 rdf:first shape:req-8898ce49ea60-C2-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-8898ce49ea60-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape lacks a concrete condition for the ‘supplier’ designation, which Text2SHACL treated as an open missing term; please verify whether the shape should include a predicate that identifies organizations designated as suppliers.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "01f0f0c786ee5a51287e78883de0bde7895beed864a133161ab16154138b4267",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "8dea9d3186ff3287e3968e48bcdd15e22b76b0c1d7f2e0078ef75ee821dc9dd6",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:73825a726ac49be450b9641b",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-8898ce49ea60-C2-o0-o0 a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath <https://purl.org/p2p-o/organization#hasSupplier> ] ."
+          },
+          "kind": "TRIPLE",
+          "path_step": {
+            "index": 0,
+            "inverse": true
+          },
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.condition",
+            "iri": "urn:text2shacl:generated-shapes:req-8898ce49ea60-C2-o0-o0",
+            "path": "^<https://purl.org/p2p-o/organization#hasSupplier>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://purl.org/p2p-o/organization#hasSupplier"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "<https://purl.org/p2p-o/organization#hasSupplier> (\"hasSupplier\") was selected for \"supplier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "91853194ea12c3197e5adf1d08f5911ef492b16404f59b75781ba24ec4d8e8d8",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "8dea9d3186ff3287e3968e48bcdd15e22b76b0c1d7f2e0078ef75ee821dc9dd6",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "supplier"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/p2p-o/organization#hasSupplier",
+          "label": "hasSupplier"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:3",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://purl.org/p2p-o/organization#hasSupplier",
+        "property",
+        "C2.M2"
+      ]
+    }
+  ],
+  "run_id": "without-correction--invoice-32",
+  "scope": "single",
+  "shape": {
+    "bytes": 2367,
+    "path": "shapes.ttl",
+    "sha256": "ebfd18ec9b4c90390bcb5767a3405b32962176d583674e6288058df61b22e16f"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

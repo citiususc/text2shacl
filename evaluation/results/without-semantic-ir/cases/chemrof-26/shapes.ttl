@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EntityWithChargeSpecifiedShape a sh:NodeShape ;
+    rdfs:label "EntityWithChargeSpecified" ;
+    rdfs:comment "A mixin for an entity where the charge is explicitly specified (corresponding to the /q layer in InChI)" ;
+    sh:property shape:EntityWithChargeSpecifiedNamePropertyShape ;
+    sh:targetClass chemrof:EntityWithChargeSpecified .
+
+shape:EntityWithChargeSpecifiedNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name ;
+    sh:pattern "^q" .
+

@@ -1,0 +1,29 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:4db7f084ab8c075d> a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:property <urn:text2shacl:ler:candidate:143e8284bbb21053> ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+<urn:text2shacl:ler:candidate:7a9c81f6652ff908> a sh:NodeShape ;
+    rdfs:label "InvoiceContent"@en ;
+    rdfs:comment "Defined as the union of the classes Item and InvoiceDetails" ;
+    sh:property <urn:text2shacl:ler:candidate:cb653ad49dc134d9> ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceContent> .
+
+<urn:text2shacl:ler:candidate:143e8284bbb21053> a sh:PropertyShape ;
+    sh:description "The sum of all the line item amounts." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "hasTotalLineItemAmount" ;
+    sh:path <https://purl.org/edifact/ontology#hasTotalLineItemAmount> .
+
+<urn:text2shacl:ler:candidate:cb653ad49dc134d9> a sh:PropertyShape ;
+    sh:description "Net price x quantity for the line item" ;
+    sh:minCount 1 ;
+    sh:name "hasTotalGoodsPosition" ;
+    sh:path <https://purl.org/edifact/ontology#hasTotalGoodsPosition> .
+

@@ -1,0 +1,717 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://www.snik.eu/ontology/meta/EntityType",
+          "mention_id": "C2.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://www.snik.eu/ontology/meta/isBasedOn",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:3",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://www.snik.eu/ontology/meta/entityTypeComponent",
+          "mention_id": "C2.M4",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:entity-type-components-0927e1f12154",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_parse_error: ParseException: Expected SelectQuery, found '{'  (at char 132), (line:3, col:3)",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Every top class must be categorized as exactly one of three things: an entity type, a function, or a role."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "An entity type may only include a label, entity type components, and information about what it is based on, while specifically ignoring traits like software products, typical features, supported functions, or communication with other components."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A function is restricted to having a label, function components, and relationships showing that it uses, updates, increases, or decreases an entity type."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A role is limited to having a label, role components, and details about its duties, such as being involved in a task, being responsible for another role, function, or entity type, or having the authority to approve functions and entity types."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "snik-7",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [],
+      "comment": "The term “categorized as” was not resolved to a specific property or class, so Text2SHACL could not generate a shape. Please clarify which property should capture the categorisation and the three allowed categories (entity type, function, role).",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C1",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:466bfddb62465114ad2e0c94"
+      ],
+      "comment": "No ontology term with evidence of meaning was found for \"function components\". Suggestions, none selected: <http://www.snik.eu/ontology/meta/ApplicationComponent> (\"application component\"), <http://www.snik.eu/ontology/meta/ComputerBasedApplicationComponent> (\"computer based application component\"), <http://www.snik.eu/ontology/meta/Function> (\"Aufgabe Function\"), <http://www.snik.eu/ontology/meta/MethodApplication> (\"Anwenden einer Methode applying a function\"), <http://www.snik.eu/ontology/meta/EntityType> (\"Objekttyp entity type\"), <http://www.snik.eu/ontology/meta/Role> (\"Rolle role\"), <http://www.snik.eu/ontology/meta/Top> (\"top class\"), skos:Collection, skos:Concept, skos:ConceptScheme (\"Concept Scheme\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:466bfddb62465114ad2e0c94"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:466bfddb62465114ad2e0c94",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FunctionShape",
+          "text": "shape:FunctionShape a sh:NodeShape ;\n    sh:sparql shape:FunctionSparqlConstraint ;\n    sh:targetClass <http://www.snik.eu/ontology/meta/Function> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "ec337183b3c34015a89076415f75933658b9290608352e96f79ad2f681cc388d",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "ec337183b3c34015a89076415f75933658b9290608352e96f79ad2f681cc388d"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:5ad8c379635ebe7cdc1c099f"
+      ],
+      "comment": "The SPARQL fragment is a best‑effort draft; it may not fully enforce that a function has a label and the required uses, updates, increases, or decreases relationships. Please confirm that this query correctly captures the intended restriction.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5ad8c379635ebe7cdc1c099f"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:5ad8c379635ebe7cdc1c099f",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FunctionSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?label } } UNION { FILTER NOT EXISTS { $this <http://www.snik.eu/ontology/meta/uses> ?et } FILTER NOT EXISTS { $this <http://www.snik.eu/ontology/meta/updates> ?et } FILTER NOT EXISTS { $this <http://www.snik.eu/ontology/meta/increases> ?et } FILTER NOT EXISTS { $this <http://www.snik.eu/ontology/meta/decreases> ?et } } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "ec337183b3c34015a89076415f75933658b9290608352e96f79ad2f681cc388d",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "ec337183b3c34015a89076415f75933658b9290608352e96f79ad2f681cc388d"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c8a7bf9e8c2aa02bb9d3eca2"
+      ],
+      "comment": "No ontology term with evidence of meaning was found for \"role components\". Suggestions, none selected: <http://www.snik.eu/ontology/meta/ApplicationComponent> (\"application component\"), <http://www.snik.eu/ontology/meta/ComputerBasedApplicationComponent> (\"computer based application component\"), <http://www.snik.eu/ontology/meta/Role> (\"Rolle role\"), <http://www.snik.eu/ontology/meta/EntityType> (\"Objekttyp entity type\"), <http://www.snik.eu/ontology/meta/Function> (\"Aufgabe Function\"), <http://www.snik.eu/ontology/meta/RepresentationType> (\"Repräsentationstyp representation type\"), <http://www.snik.eu/ontology/meta/Top> (\"top class\"), skos:Collection, skos:ConceptScheme (\"Concept Scheme\"), skos:OrderedCollection (\"Ordered Collection\").",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c8a7bf9e8c2aa02bb9d3eca2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c8a7bf9e8c2aa02bb9d3eca2",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:RoleShape",
+          "text": "shape:RoleShape a sh:NodeShape ;\n    sh:sparql shape:RoleSparqlConstraint ;\n    sh:targetClass <http://www.snik.eu/ontology/meta/Role> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "b377adaf0deeb1e0431347f7b28dab20ba9863b464742651a7ce21a068ff4f0f",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b377adaf0deeb1e0431347f7b28dab20ba9863b464742651a7ce21a068ff4f0f"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:2acb992c5bc12a9bec692f9e"
+      ],
+      "comment": "The SPARQL shape is a best‑effort draft; Text2SHACL assumed the listed predicates are the only allowed ones for a role. Verify that prefLabel, note, approves, isResponsibleFor, and rdf:type cover the required label, components and duty details.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2acb992c5bc12a9bec692f9e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:2acb992c5bc12a9bec692f9e",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:RoleSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this ?p ?o .\n  FILTER(?p NOT IN (\n    <http://www.w3.org/2004/02/skos/core#prefLabel>,\n    <http://www.w3.org/2004/02/skos/core#note>,\n    <http://www.snik.eu/ontology/meta/approves>,\n    <http://www.snik.eu/ontology/meta/isResponsibleFor>,\n    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>\n  ))\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "b377adaf0deeb1e0431347f7b28dab20ba9863b464742651a7ce21a068ff4f0f",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b377adaf0deeb1e0431347f7b28dab20ba9863b464742651a7ce21a068ff4f0f"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "The term “categorized as” was not resolved to a specific property or class, so Text2SHACL could not generate a shape. Please clarify which property should capture the categorisation and the three allowed categories (entity type, function, role).",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "df9b99f6abc449f57238f628423948d19846e5265e127b97957ffe3ddae37af4",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "phrase": "categorized as",
+        "reason": "OPEN_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "OPEN_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C1:MISSING_TERM:categorized-as-0a00aaafbc19",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "OPEN_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        "categorized as",
+        "G:C1:MISSING_TERM:categorized-as-0a00aaafbc19"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:466bfddb62465114ad2e0c94",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-582dd522a57c-C3 a sh:NodeShape ;\n    sh:sparql shape:req-582dd522a57c-C3-sparql ;\n    sh:targetClass <http://www.snik.eu/ontology/meta/Function> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-582dd522a57c-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"function components\". Suggestions, none selected: <http://www.snik.eu/ontology/meta/ApplicationComponent> (\"application component\"), <http://www.snik.eu/ontology/meta/ComputerBasedApplicationComponent> (\"computer based application component\"), <http://www.snik.eu/ontology/meta/Function> (\"Aufgabe Function\"), <http://www.snik.eu/ontology/meta/MethodApplication> (\"Anwenden einer Methode applying a function\"), <http://www.snik.eu/ontology/meta/EntityType> (\"Objekttyp entity type\"), <http://www.snik.eu/ontology/meta/Role> (\"Rolle role\"), <http://www.snik.eu/ontology/meta/Top> (\"top class\"), skos:Collection, skos:Concept, skos:ConceptScheme (\"Concept Scheme\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "90f8bdfc7f63417cca50a93284c6e158f06caf06fbd4890621eb9dd7c6aa4a1e",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "ec337183b3c34015a89076415f75933658b9290608352e96f79ad2f681cc388d",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.snik.eu/ontology/meta/ApplicationComponent",
+            "label": "application component"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/ComputerBasedApplicationComponent",
+            "label": "computer based application component"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Function",
+            "label": "Aufgabe Function"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/MethodApplication",
+            "label": "Anwenden einer Methode applying a function"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/EntityType",
+            "label": "Objekttyp entity type"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Role",
+            "label": "Rolle role"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Top",
+            "label": "top class"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#Collection",
+            "label": "Collection"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#Concept",
+            "label": "Concept"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+            "label": "Concept Scheme"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M3",
+          "text": "function components"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5ad8c379635ebe7cdc1c099f",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?label } } UNION { FILTER NOT EXISTS { $this <http://www.snik.eu/ontology/meta/uses> ?et } FILTER NOT EXISTS { $this <http://www.snik.eu/ontology/meta/updates> ?et } FILTER NOT EXISTS { $this <http://www.snik.eu/ontology/meta/increases> ?et } FILTER NOT EXISTS { $this <http://www.snik.eu/ontology/meta/decreases> ?et } } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-582dd522a57c-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment is a best‑effort draft; it may not fully enforce that a function has a label and the required uses, updates, increases, or decreases relationships. Please confirm that this query correctly captures the intended restriction.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "ec337183b3c34015a89076415f75933658b9290608352e96f79ad2f681cc388d",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c8a7bf9e8c2aa02bb9d3eca2",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-582dd522a57c-C4 a sh:NodeShape ;\n    sh:sparql shape:req-582dd522a57c-C4-sparql ;\n    sh:targetClass <http://www.snik.eu/ontology/meta/Role> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-582dd522a57c-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"role components\". Suggestions, none selected: <http://www.snik.eu/ontology/meta/ApplicationComponent> (\"application component\"), <http://www.snik.eu/ontology/meta/ComputerBasedApplicationComponent> (\"computer based application component\"), <http://www.snik.eu/ontology/meta/Role> (\"Rolle role\"), <http://www.snik.eu/ontology/meta/EntityType> (\"Objekttyp entity type\"), <http://www.snik.eu/ontology/meta/Function> (\"Aufgabe Function\"), <http://www.snik.eu/ontology/meta/RepresentationType> (\"Repräsentationstyp representation type\"), <http://www.snik.eu/ontology/meta/Top> (\"top class\"), skos:Collection, skos:ConceptScheme (\"Concept Scheme\"), skos:OrderedCollection (\"Ordered Collection\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "1408f903fccab81c85b2bb6e6526ef9a08b0d2b367c4e5e9aeb7a1116943d0e1",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "b377adaf0deeb1e0431347f7b28dab20ba9863b464742651a7ce21a068ff4f0f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.snik.eu/ontology/meta/ApplicationComponent",
+            "label": "application component"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/ComputerBasedApplicationComponent",
+            "label": "computer based application component"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Role",
+            "label": "Rolle role"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/EntityType",
+            "label": "Objekttyp entity type"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Function",
+            "label": "Aufgabe Function"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/RepresentationType",
+            "label": "Repräsentationstyp representation type"
+          },
+          {
+            "iri": "http://www.snik.eu/ontology/meta/Top",
+            "label": "top class"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#Collection",
+            "label": "Collection"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+            "label": "Concept Scheme"
+          },
+          {
+            "iri": "http://www.w3.org/2004/02/skos/core#OrderedCollection",
+            "label": "Ordered Collection"
+          }
+        ],
+        "mention": {
+          "mention_id": "C4.M3",
+          "text": "role components"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:C4.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C4.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2acb992c5bc12a9bec692f9e",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this ?p ?o .\n  FILTER(?p NOT IN (\n    <http://www.w3.org/2004/02/skos/core#prefLabel>,\n    <http://www.w3.org/2004/02/skos/core#note>,\n    <http://www.snik.eu/ontology/meta/approves>,\n    <http://www.snik.eu/ontology/meta/isResponsibleFor>,\n    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>\n  ))\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-582dd522a57c-C4-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape is a best‑effort draft; Text2SHACL assumed the listed predicates are the only allowed ones for a role. Verify that prefLabel, note, approves, isResponsibleFor, and rdf:type cover the required label, components and duty details.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6869d162395c9e7642acf0369f4dce01702bd4c294a0094bca41a694eaf82d6d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "b377adaf0deeb1e0431347f7b28dab20ba9863b464742651a7ce21a068ff4f0f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C4:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C4",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--snik-7",
+  "scope": "single",
+  "shape": {
+    "bytes": 3724,
+    "path": "shapes.ttl",
+    "sha256": "305a7921cd1b39ee383d9795e9603e700b03849c69a48f65dddae50318c30e2a"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "snik",
+  "valid": false,
+  "warnings": []
+}

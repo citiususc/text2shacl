@@ -1,0 +1,2674 @@
+{
+  "artifact_versions": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 15
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-b026b6fda88a2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-bbe76e828fa19"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-Shape1"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-Shape2"
+          }
+        ]
+      },
+      "constraint_id": "C1",
+      "corrected": false,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "iri_safe": true,
+      "query_sha256": null,
+      "structurally_usable": true,
+      "validation_status": "VALID",
+      "version": 1
+    }
+  ],
+  "constraint_corrections": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 20
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-ProdProp"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-SuppProp"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-ProdShape"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-SuppShape"
+          }
+        ]
+      },
+      "assumptions": [],
+      "change_summary": "Removed the language‑tagged literal \"International Article Number\"@en from the sh:in list, leaving only the xsd:string literal as required by the specification. Updated the RDF list to terminate with rdf:nil. Adjusted interpretation notes to reflect the removal of the extra condition.",
+      "constraint_id": "C1",
+      "detail": null,
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "RDF_TERM"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "prodId"
+          },
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "supplierNum"
+          }
+        ],
+        "implementation_notes": [
+          "Implemented with sh:or over two alternative shapes: one checks that hasProductIdentification has a literal value exactly \"International Article Number\" (xsd:string only) and requires at least one such value, the other requires at least one itemNumberSupplier value. Language‑tagged literals are no longer accepted."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "product identification value",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "https://purl.org/edifact/ontology#hasProductIdentification"
+              }
+            ],
+            "role": "prodId"
+          },
+          {
+            "meaning": "supplier item number",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "https://purl.org/edifact/ontology#itemNumberSupplier"
+              }
+            ],
+            "role": "supplierNum"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": "at least one of prodId or supplierNum must be present",
+            "kind": "OTHER",
+            "n": null,
+            "role": "target"
+          }
+        ],
+        "semantic_summary": "An Item must have at least one of two identifiers: either a product identification whose literal value is exactly \"International Article Number\" (as an xsd:string) or a supplier item number.",
+        "target_iri": "https://purl.org/edifact/ontology#Item",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "NO_VALUE_VIOLATES"
+        }
+      },
+      "reason_code": null,
+      "route": "WITHOUT_IR",
+      "status": "CORRECTED",
+      "supporting_fact_ids": [],
+      "trace": {
+        "attempt_count": 1,
+        "correction_round": 5,
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "input_sha256": "7e9949713471fbc11b5746c904f6458334e93279852520d3fee36befba670a98",
+        "lineage": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "model": "_DatabricksChatRunnable",
+        "motivated_by": {
+          "critique_category": "SEMANTIC_MISMATCH",
+          "validation_failures": [],
+          "validation_status": "VALID"
+        },
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-corrector-prompt/3",
+        "semantic_authority": "CONSTRAINT_TEXT"
+      },
+      "used_iris": [
+        "https://purl.org/edifact/ontology#Item",
+        "https://purl.org/edifact/ontology#hasProductIdentification",
+        "https://purl.org/edifact/ontology#itemNumberSupplier"
+      ]
+    }
+  ],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [
+        {
+          "axis": "TARGET",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "PATHS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VALUES",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "DIRECTION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "QUANTIFICATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EXISTENCE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VACUITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EQUALITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "NEGATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "LOGICAL_SCOPE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "ADDED_CONDITIONS",
+          "detail": "The implementation adds the condition that language‑tagged literals are not accepted for the product identification value, which is not stated in the requirement.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        },
+        {
+          "axis": "CONDITION_COVERAGE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        }
+      ],
+      "case_results": [
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "PATHS",
+            "VALUES",
+            "LOGICAL_SCOPE"
+          ],
+          "case_id": "case-1",
+          "data_triples": [
+            "<urn:text2shacl:critic:44f84fef5b743524:case-1:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#Item> .",
+            "<urn:text2shacl:critic:44f84fef5b743524:case-1:focus> <https://purl.org/edifact/ontology#hasProductIdentification> \"12345\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:44f84fef5b743524:case-1:focus> <https://purl.org/edifact/ontology#internationalArticleNumber> \"12345\"^^<http://www.w3.org/2001/XMLSchema#string> ."
+          ],
+          "description": "matching product identification and International Article Number",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": false,
+          "problem": null,
+          "roles": [
+            "SATISFYING"
+          ]
+        },
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "PATHS",
+            "EXISTENCE"
+          ],
+          "case_id": "case-2",
+          "data_triples": [
+            "<urn:text2shacl:critic:44f84fef5b743524:case-2:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#Item> .",
+            "<urn:text2shacl:critic:44f84fef5b743524:case-2:focus> <https://purl.org/edifact/ontology#itemNumberSupplier> \"SUP123\"^^<http://www.w3.org/2001/XMLSchema#string> ."
+          ],
+          "description": "supplier item number provided",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "SATISFYING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "EXISTENCE",
+            "LOGICAL_SCOPE"
+          ],
+          "case_id": "case-3",
+          "data_triples": [
+            "<urn:text2shacl:critic:44f84fef5b743524:case-3:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#Item> ."
+          ],
+          "description": "no identifier at all",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING",
+            "ABSENCE"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "VALUES",
+            "LOGICAL_SCOPE"
+          ],
+          "case_id": "case-4",
+          "data_triples": [
+            "<urn:text2shacl:critic:44f84fef5b743524:case-4:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#Item> .",
+            "<urn:text2shacl:critic:44f84fef5b743524:case-4:focus> <https://purl.org/edifact/ontology#hasProductIdentification> \"12345\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:44f84fef5b743524:case-4:focus> <https://purl.org/edifact/ontology#internationalArticleNumber> \"67890\"^^<http://www.w3.org/2001/XMLSchema#string> ."
+          ],
+          "description": "product identification present but does not match International Article Number",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING",
+            "DISCRIMINATING"
+          ]
+        },
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "PATHS",
+            "VALUES",
+            "LOGICAL_SCOPE"
+          ],
+          "case_id": "case-5",
+          "data_triples": [
+            "<urn:text2shacl:critic:44f84fef5b743524:case-5:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#Item> .",
+            "<urn:text2shacl:critic:44f84fef5b743524:case-5:focus> <https://purl.org/edifact/ontology#hasProductIdentification> \"9999999999999\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:44f84fef5b743524:case-5:focus> <https://purl.org/edifact/ontology#internationalArticleNumber> \"9999999999999\"^^<http://www.w3.org/2001/XMLSchema#string> .",
+            "<urn:text2shacl:critic:44f84fef5b743524:case-5:focus> <https://purl.org/edifact/ontology#itemNumberSupplier> \"SUP999\"^^<http://www.w3.org/2001/XMLSchema#string> ."
+          ],
+          "description": "both identifiers present and matching (redundant but valid)",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "SATISFYING",
+            "MIXED"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "axes": [
+            "PATHS",
+            "VALUES",
+            "LOGICAL_SCOPE"
+          ],
+          "case_id": "case-1",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "matching product identification and International Article Number",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "12345"
+                }
+              },
+              "predicate_iri": "https://purl.org/edifact/ontology#hasProductIdentification",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "12345"
+                }
+              },
+              "predicate_iri": "https://purl.org/edifact/ontology#internationalArticleNumber",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "PATHS",
+            "EXISTENCE"
+          ],
+          "case_id": "case-2",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "supplier item number provided",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "SUP123"
+                }
+              },
+              "predicate_iri": "https://purl.org/edifact/ontology#itemNumberSupplier",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "EXISTENCE",
+            "LOGICAL_SCOPE"
+          ],
+          "case_id": "case-3",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "no identifier at all",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING",
+            "ABSENCE"
+          ],
+          "triples": []
+        },
+        {
+          "axes": [
+            "VALUES",
+            "LOGICAL_SCOPE"
+          ],
+          "case_id": "case-4",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "product identification present but does not match International Article Number",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING",
+            "DISCRIMINATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "12345"
+                }
+              },
+              "predicate_iri": "https://purl.org/edifact/ontology#hasProductIdentification",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "67890"
+                }
+              },
+              "predicate_iri": "https://purl.org/edifact/ontology#internationalArticleNumber",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "PATHS",
+            "VALUES",
+            "LOGICAL_SCOPE"
+          ],
+          "case_id": "case-5",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "both identifiers present and matching (redundant but valid)",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING",
+            "MIXED"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "9999999999999"
+                }
+              },
+              "predicate_iri": "https://purl.org/edifact/ontology#hasProductIdentification",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "9999999999999"
+                }
+              },
+              "predicate_iri": "https://purl.org/edifact/ontology#internationalArticleNumber",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#string",
+                  "language": null,
+                  "lexical_form": "SUP999"
+                }
+              },
+              "predicate_iri": "https://purl.org/edifact/ontology#itemNumberSupplier",
+              "subject": "focus"
+            }
+          ]
+        }
+      ],
+      "category": "SEMANTIC_MISMATCH",
+      "constraint_id": "C1",
+      "detail": "axes in MISMATCH: ADDED_CONDITIONS",
+      "reason_code": "mismatching_axes",
+      "retrieval_request": null,
+      "status": "REJECTED",
+      "target": {
+        "iri": "https://purl.org/edifact/ontology#Item",
+        "kind": "CLASS",
+        "origin": "RETRIEVED_CANDIDATE"
+      },
+      "trace": {
+        "axis_verdicts": {
+          "ADDED_CONDITIONS": "MISMATCH",
+          "CONDITION_COVERAGE": "MATCH",
+          "DIRECTION": "MATCH",
+          "EQUALITY": "MATCH",
+          "EXISTENCE": "MATCH",
+          "LOGICAL_SCOPE": "MATCH",
+          "NEGATION": "MATCH",
+          "PATHS": "MATCH",
+          "QUANTIFICATION": "MATCH",
+          "TARGET": "MATCH",
+          "VACUITY": "MATCH",
+          "VALUES": "MATCH"
+        },
+        "case_ids": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "case_phase": {
+          "attempt_count": 1,
+          "input_sha256": "44f84fef5b74352423ef9b8e94375f9bb04b971bf118803ad0c08e9e31ff9d59",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "33ac654883a605120317ee856bac8602de357c4face04cf3568e8a7823fe20a2"
+        },
+        "coverage_roles": [
+          "ABSENCE",
+          "SATISFYING",
+          "VIOLATING",
+          "DISCRIMINATING",
+          "MIXED"
+        ],
+        "execution_summary": {
+          "executed": 5,
+          "failed": 1,
+          "passed": 4,
+          "unmaterializable": 0
+        },
+        "reevaluated_correction_version": "ecbba183759ec6b0a83ed6c5f67800a4ec19fa476575ce28d9159b89db01c8f4",
+        "reevaluated_query_sha256": null,
+        "review_phase": {
+          "attempt_count": 1,
+          "input_sha256": "4d4f0875341993f2f2de0691b32e6cfe119361aae76edbf9b6f66fedc7979363",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "84ffb87d8f534539cba59014c7d4ef655de1e73fbacc80eb26ed1444acd0713c"
+        },
+        "review_scope": {
+          "direct_feature": null,
+          "generation_mode": "GENERATED_WITHOUT_IR",
+          "prompt_versions": {
+            "cases": "constraint-critic-cases-prompt/2",
+            "review": "constraint-critic-review-prompt/2"
+          },
+          "reviewed_query_sha256": null,
+          "semantic_authority": "CONSTRAINT_TEXT",
+          "validation_assurance": "STRUCTURALLY_VERIFIED",
+          "validation_status": "VALID",
+          "why": "a validated GENERATED_WITHOUT_IR artifact (ablation workflow) without a deterministic semantic oracle"
+        }
+      }
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C1",
+      "contribution_status": "FAILED",
+      "corrected": true,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "semantic_mismatch",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_validations": [
+    {
+      "artifact_digest": "b6a7a98248c70e4ed605495e971503b2ddd19f9e4fb893466098c0a4a19bf233",
+      "artifact_query_sha256": null,
+      "assurance": "STRUCTURALLY_VERIFIED",
+      "checks": [
+        {
+          "code": "non_empty_graph",
+          "detail": "20 triples",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_in_graph",
+          "detail": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_is_node_shape",
+          "detail": "the root is a sh:NodeShape",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "single_target",
+          "detail": "one sh:targetClass, on the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "blank_nodes_in_paths",
+          "detail": "0 blank nodes, all building property paths",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "subjects_reachable",
+          "detail": "every subject is reachable from the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "turtle_roundtrip",
+          "detail": "serialised as Turtle and parsed back unchanged",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "meta_shacl",
+          "detail": "the shapes graph conforms to SHACL-SHACL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "no_sparql_constraint",
+          "detail": "a Core artifact without SHACL-SPARQL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "origin_consistent",
+          "detail": "an IR-free generation: a GENERATED result, its authority and no ConstraintPlan",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "generation_mode_consistent",
+          "detail": "GENERATED_WITHOUT_IR produces CORE, as its result says",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "implementation_matches_strategy",
+          "detail": "no strategy was planned",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "target_matches_origin",
+          "detail": "sh:targetClass https://purl.org/edifact/ontology#Item, an authorized target",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "artifact_result_linkage",
+          "detail": "the artifact is its IR-free generation result's",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "plan_comparison",
+          "detail": "no ConstraintPlan by design",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "exact_regeneration",
+          "detail": "GENERATED_WITHOUT_IR: nothing to regenerate",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "root_in_shape_namespace",
+          "detail": "the root is in urn:text2shacl:generated-shapes:req-75af27a4cd58-*",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "unauthorized_iri",
+          "detail": "25 IRIs: the constraint's, the artifact's own shapes, RDF/RDFS/SHACL/XSD",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "constraint_id_consistent",
+          "detail": "one constraint id C1",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "used_iris_consistent",
+          "detail": "used_iris are exactly the artifact's 3 domain IRIs",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "supporting_facts_exist",
+          "detail": "every supporting fact is in the context",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "interpretation_iris_allowed",
+          "detail": "the interpretation names only the target and authorized terms",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_nodes_resolve",
+          "detail": "5 shape nodes, each an IR node and a shape here",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_iri_paths_consistent",
+          "detail": "each shape implements one IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shapes_mapped",
+          "detail": "every shape is mapped to an IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        }
+      ],
+      "constraint_id": "C1",
+      "correction_version": "ecbba183759ec6b0a83ed6c5f67800a4ec19fa476575ce28d9159b89db01c8f4",
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "implementation": "CORE",
+      "issues": [],
+      "reason": null,
+      "status": "VALID"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "correction_exhausted",
+        "stage": "CORRECTOR"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [],
+      "ontology_iris": [
+        "http://purl.org/dc/elements/1.1/identifier",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/2006/vcard/ns#postalCode",
+        "http://www.w3.org/ns/org#FormalOrganization",
+        "https://purl.org/edifact/ontology#EDIFACT-Structure",
+        "https://purl.org/edifact/ontology#Item",
+        "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+        "https://purl.org/edifact/ontology#RepresentativeOfSupplierRole",
+        "https://purl.org/edifact/ontology#SuppliersCompanyHeadquarterRole",
+        "https://purl.org/edifact/ontology#accountsReceivableNumber",
+        "https://purl.org/edifact/ontology#additionalPartnerIdentificationEANCode",
+        "https://purl.org/edifact/ontology#companyOrPlaceRegistristrationNumber",
+        "https://purl.org/edifact/ontology#consumerUnitsInTradingUnitQuantity",
+        "https://purl.org/edifact/ontology#consumerUnitsInTradingUnitQuantityWithUnit",
+        "https://purl.org/edifact/ontology#contactPersonIncomingGoods",
+        "https://purl.org/edifact/ontology#contactPersonPurchasingDepartment",
+        "https://purl.org/edifact/ontology#contactPersonReceivableAccounting",
+        "https://purl.org/edifact/ontology#contractNumber",
+        "https://purl.org/edifact/ontology#contractNumberBuyer",
+        "https://purl.org/edifact/ontology#controlSegmentBetweenItemAndTotalPart",
+        "https://purl.org/edifact/ontology#creditNoteNumber",
+        "https://purl.org/edifact/ontology#customsTariffNumber",
+        "https://purl.org/edifact/ontology#dateAccountsReceivableNumber",
+        "https://purl.org/edifact/ontology#dateAdditionalPartnerIdentificationEANCode",
+        "https://purl.org/edifact/ontology#dateCompanyOrPlaceRegistristrationNumber",
+        "https://purl.org/edifact/ontology#dateFileLineIdentifier",
+        "https://purl.org/edifact/ontology#dateFinancialAccountNumberPayee",
+        "https://purl.org/edifact/ontology#dateHarmonisedSystemNumber",
+        "https://purl.org/edifact/ontology#dateImportLicenseNumber",
+        "https://purl.org/edifact/ontology#dateInternalCustomerNumber",
+        "https://purl.org/edifact/ontology#dateInternalVendorNumber",
+        "https://purl.org/edifact/ontology#dateLineItemReferenceNumber",
+        "https://purl.org/edifact/ontology#dateNumberConsolidatedInvoiceEANCode",
+        "https://purl.org/edifact/ontology#dateNumberOfBundleMessages",
+        "https://purl.org/edifact/ontology#dateOrderNumberBuyer",
+        "https://purl.org/edifact/ontology#dateOrderNumberSupplier",
+        "https://purl.org/edifact/ontology#dateReferenceNumberBusinessContactExtractEANCode",
+        "https://purl.org/edifact/ontology#dateRelatedDocumentNumber",
+        "https://purl.org/edifact/ontology#dateSellersReferenceNumber",
+        "https://purl.org/edifact/ontology#deliveryNoteNumber",
+        "https://purl.org/edifact/ontology#fileLineIdentifier",
+        "https://purl.org/edifact/ontology#financialAccountNumberPayee",
+        "https://purl.org/edifact/ontology#harmonisedSystem",
+        "https://purl.org/edifact/ontology#harmonisedSystemNumber",
+        "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+        "https://purl.org/edifact/ontology#hasAllowancePercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasChargePercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasDiscountPercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasDiscreteQuantityWithUnit",
+        "https://purl.org/edifact/ontology#hasInvoicePercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasItem",
+        "https://purl.org/edifact/ontology#hasLineItemAmount",
+        "https://purl.org/edifact/ontology#hasPenaltyPercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasPriceSource",
+        "https://purl.org/edifact/ontology#hasPriceType",
+        "https://purl.org/edifact/ontology#hasProductIdentification",
+        "https://purl.org/edifact/ontology#hasStockRestriction",
+        "https://purl.org/edifact/ontology#hasTotalAmountUnderPaymentReduction",
+        "https://purl.org/edifact/ontology#hasTotalLineItemAmount",
+        "https://purl.org/edifact/ontology#hasVATIdentifierBuyer",
+        "https://purl.org/edifact/ontology#hasVATIdentifierDeliveryParty",
+        "https://purl.org/edifact/ontology#hasVATIdentifierInvoicee",
+        "https://purl.org/edifact/ontology#hasVATIdentifierPayer",
+        "https://purl.org/edifact/ontology#hasVATIdentifierSupplier",
+        "https://purl.org/edifact/ontology#importLicenseNumber",
+        "https://purl.org/edifact/ontology#internalCustomerNumber",
+        "https://purl.org/edifact/ontology#internalVendorNumber",
+        "https://purl.org/edifact/ontology#internationalArticleNumber",
+        "https://purl.org/edifact/ontology#isItemOf",
+        "https://purl.org/edifact/ontology#itemNumberBuyer",
+        "https://purl.org/edifact/ontology#itemNumberManufacturer",
+        "https://purl.org/edifact/ontology#itemNumberSupplier",
+        "https://purl.org/edifact/ontology#lineItemReferenceNumber",
+        "https://purl.org/edifact/ontology#nationalProductGroupCode",
+        "https://purl.org/edifact/ontology#noteNumber",
+        "https://purl.org/edifact/ontology#numberConsolidatedInvoiceEANCode",
+        "https://purl.org/edifact/ontology#numberOfBundleMessages",
+        "https://purl.org/edifact/ontology#orderNumber",
+        "https://purl.org/edifact/ontology#orderNumberBuyer",
+        "https://purl.org/edifact/ontology#orderNumberDelivery",
+        "https://purl.org/edifact/ontology#orderNumberSupplier",
+        "https://purl.org/edifact/ontology#partNumberBuyer",
+        "https://purl.org/edifact/ontology#priceAndDeliveryCondition",
+        "https://purl.org/edifact/ontology#priceListNumber",
+        "https://purl.org/edifact/ontology#proformaInvoiceNumber",
+        "https://purl.org/edifact/ontology#promotionalVariantNumber",
+        "https://purl.org/edifact/ontology#purchasingInformation",
+        "https://purl.org/edifact/ontology#recivedAndAcceptedQuantity",
+        "https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit",
+        "https://purl.org/edifact/ontology#referenceNumberBusinessContactExtractEANCode",
+        "https://purl.org/edifact/ontology#referenceNumberCustomer",
+        "https://purl.org/edifact/ontology#sellersReferenceNumber",
+        "https://purl.org/edifact/ontology#specificationNumber",
+        "https://purl.org/edifact/ontology#supplierNote",
+        "https://purl.org/edifact/ontology#universalProductCode",
+        "https://purl.org/edifact/ontology#withoutCalculationQuantityWithUnit",
+        "https://purl.org/p2p-o/documentline#invoicedQuantityUnitOfMeasure",
+        "https://purl.org/p2p-o/invoice#invoiceNumber",
+        "https://purl.org/p2p-o/item#itemName",
+        "https://purl.org/p2p-o/organization#VATIdentifier",
+        "https://purl.org/p2p-o/organization#globalLocationNumber"
+      ],
+      "retrieval": {
+        "fused": true,
+        "kept": [
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 1,
+            "uri": "https://purl.org/edifact/ontology#hasAdditionalProductIdentification"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 2,
+            "uri": "https://purl.org/edifact/ontology#internationalArticleNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 3,
+            "uri": "https://purl.org/edifact/ontology#hasProductIdentification"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 4,
+            "uri": "https://purl.org/edifact/ontology#dateReferenceNumberBusinessContactExtractEANCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 5,
+            "uri": "https://purl.org/edifact/ontology#itemNumberSupplier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 6,
+            "uri": "https://purl.org/edifact/ontology#itemNumberBuyer"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 7,
+            "uri": "https://purl.org/edifact/ontology#referenceNumberBusinessContactExtractEANCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 8,
+            "uri": "https://purl.org/edifact/ontology#additionalPartnerIdentificationEANCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 9,
+            "uri": "https://purl.org/edifact/ontology#dateAdditionalPartnerIdentificationEANCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 10,
+            "uri": "https://purl.org/edifact/ontology#lineItemReferenceNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 11,
+            "uri": "http://purl.org/dc/elements/1.1/identifier"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 12,
+            "uri": "https://purl.org/edifact/ontology#consumerUnitsInTradingUnitQuantityWithUnit"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 13,
+            "uri": "https://purl.org/edifact/ontology#itemNumberManufacturer"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 14,
+            "uri": "https://purl.org/edifact/ontology#numberConsolidatedInvoiceEANCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 15,
+            "uri": "https://purl.org/edifact/ontology#controlSegmentBetweenItemAndTotalPart"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 16,
+            "uri": "https://purl.org/edifact/ontology#partNumberBuyer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 17,
+            "uri": "https://purl.org/edifact/ontology#orderNumberSupplier"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 18,
+            "uri": "https://purl.org/edifact/ontology#dateNumberConsolidatedInvoiceEANCode"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 19,
+            "uri": "https://purl.org/edifact/ontology#dateCompanyOrPlaceRegistristrationNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 20,
+            "uri": "https://purl.org/edifact/ontology#dateLineItemReferenceNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 21,
+            "uri": "https://purl.org/edifact/ontology#hasVATIdentifierSupplier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 22,
+            "uri": "https://purl.org/p2p-o/organization#VATIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 23,
+            "uri": "https://purl.org/edifact/ontology#universalProductCode"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 24,
+            "uri": "https://purl.org/edifact/ontology#hasAllowancePercentagePaymentConditions"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 25,
+            "uri": "https://purl.org/p2p-o/item#itemName"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 26,
+            "uri": "https://purl.org/edifact/ontology#hasVATIdentifierDeliveryParty"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 27,
+            "uri": "https://purl.org/edifact/ontology#fileLineIdentifier"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 28,
+            "uri": "https://purl.org/edifact/ontology#hasDiscountPercentagePaymentConditions"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 29,
+            "uri": "https://purl.org/edifact/ontology#sellersReferenceNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 30,
+            "uri": "https://purl.org/edifact/ontology#hasVATIdentifierInvoicee"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 31,
+            "uri": "https://purl.org/edifact/ontology#companyOrPlaceRegistristrationNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 32,
+            "uri": "https://purl.org/edifact/ontology#orderNumberBuyer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 33,
+            "uri": "https://purl.org/edifact/ontology#hasVATIdentifierBuyer"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 34,
+            "uri": "https://purl.org/edifact/ontology#nationalProductGroupCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 35,
+            "uri": "https://purl.org/edifact/ontology#internalVendorNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 36,
+            "uri": "https://purl.org/edifact/ontology#promotionalVariantNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 37,
+            "uri": "https://purl.org/edifact/ontology#hasPriceType"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 38,
+            "uri": "https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 39,
+            "uri": "https://purl.org/edifact/ontology#Item"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 40,
+            "uri": "https://purl.org/edifact/ontology#hasChargePercentagePaymentConditions"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 41,
+            "uri": "https://purl.org/edifact/ontology#noteNumber"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 42,
+            "uri": "https://purl.org/edifact/ontology#hasInvoicePercentagePaymentConditions"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 43,
+            "uri": "https://purl.org/edifact/ontology#specificationNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 44,
+            "uri": "https://purl.org/edifact/ontology#internalCustomerNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 45,
+            "uri": "https://purl.org/edifact/ontology#consumerUnitsInTradingUnitQuantity"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 46,
+            "uri": "https://purl.org/edifact/ontology#hasPenaltyPercentagePaymentConditions"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 47,
+            "uri": "https://purl.org/p2p-o/organization#globalLocationNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 48,
+            "uri": "https://purl.org/edifact/ontology#orderNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 49,
+            "uri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 50,
+            "uri": "https://purl.org/edifact/ontology#proformaInvoiceNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 51,
+            "uri": "https://purl.org/edifact/ontology#harmonisedSystemNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 52,
+            "uri": "https://purl.org/edifact/ontology#harmonisedSystem"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 53,
+            "uri": "https://purl.org/edifact/ontology#priceListNumber"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 54,
+            "uri": "https://purl.org/edifact/ontology#hasTotalAmountUnderPaymentReduction"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 55,
+            "uri": "https://purl.org/edifact/ontology#dateOrderNumberSupplier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 56,
+            "uri": "https://purl.org/edifact/ontology#isItemOf"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 57,
+            "uri": "https://purl.org/edifact/ontology#hasItem"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 58,
+            "uri": "https://purl.org/edifact/ontology#hasLineItemAmount"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 59,
+            "uri": "https://purl.org/edifact/ontology#withoutCalculationQuantityWithUnit"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 60,
+            "uri": "https://purl.org/p2p-o/invoice#invoiceNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 61,
+            "uri": "https://purl.org/p2p-o/documentline#invoicedQuantityUnitOfMeasure"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 62,
+            "uri": "https://purl.org/edifact/ontology#hasVATIdentifierPayer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 63,
+            "uri": "https://purl.org/edifact/ontology#orderNumberDelivery"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 64,
+            "uri": "https://purl.org/edifact/ontology#dateFileLineIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 65,
+            "uri": "https://purl.org/edifact/ontology#importLicenseNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 66,
+            "uri": "https://purl.org/edifact/ontology#contractNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 67,
+            "uri": "https://purl.org/edifact/ontology#dateInternalCustomerNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 68,
+            "uri": "https://purl.org/edifact/ontology#hasPriceSource"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 69,
+            "uri": "https://purl.org/edifact/ontology#creditNoteNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 70,
+            "uri": "https://purl.org/edifact/ontology#dateInternalVendorNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 71,
+            "uri": "https://purl.org/edifact/ontology#deliveryNoteNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 72,
+            "uri": "https://purl.org/edifact/ontology#dateSellersReferenceNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 73,
+            "uri": "https://purl.org/edifact/ontology#supplierNote"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 74,
+            "uri": "https://purl.org/edifact/ontology#contractNumberBuyer"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 75,
+            "uri": "https://purl.org/edifact/ontology#SuppliersCompanyHeadquarterRole"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 76,
+            "uri": "https://purl.org/edifact/ontology#EDIFACT-Structure"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 77,
+            "uri": "https://purl.org/edifact/ontology#financialAccountNumberPayee"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 78,
+            "uri": "https://purl.org/edifact/ontology#dateHarmonisedSystemNumber"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 79,
+            "uri": "https://purl.org/edifact/ontology#contactPersonReceivableAccounting"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 80,
+            "uri": "https://purl.org/edifact/ontology#referenceNumberCustomer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 81,
+            "uri": "https://purl.org/edifact/ontology#purchasingInformation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 82,
+            "uri": "https://purl.org/edifact/ontology#hasTotalLineItemAmount"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 83,
+            "uri": "https://purl.org/edifact/ontology#dateFinancialAccountNumberPayee"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 84,
+            "uri": "https://purl.org/edifact/ontology#numberOfBundleMessages"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 85,
+            "uri": "https://purl.org/edifact/ontology#RepresentativeOfSupplierRole"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 86,
+            "uri": "https://purl.org/edifact/ontology#customsTariffNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 87,
+            "uri": "https://purl.org/edifact/ontology#priceAndDeliveryCondition"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 88,
+            "uri": "https://purl.org/edifact/ontology#dateOrderNumberBuyer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 89,
+            "uri": "https://purl.org/edifact/ontology#hasStockRestriction"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 90,
+            "uri": "https://purl.org/edifact/ontology#accountsReceivableNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 91,
+            "uri": "https://purl.org/edifact/ontology#dateRelatedDocumentNumber"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 92,
+            "uri": "https://purl.org/edifact/ontology#contactPersonPurchasingDepartment"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 93,
+            "uri": "https://purl.org/edifact/ontology#recivedAndAcceptedQuantity"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 94,
+            "uri": "https://purl.org/edifact/ontology#dateNumberOfBundleMessages"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 95,
+            "uri": "https://purl.org/edifact/ontology#dateAccountsReceivableNumber"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 96,
+            "uri": "https://purl.org/edifact/ontology#dateImportLicenseNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 97,
+            "uri": "http://www.w3.org/2006/vcard/ns#postalCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 98,
+            "uri": "http://www.w3.org/ns/org#FormalOrganization"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 99,
+            "uri": "https://purl.org/edifact/ontology#contactPersonIncomingGoods"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 100,
+            "uri": "https://purl.org/edifact/ontology#hasDiscreteQuantityWithUnit"
+          }
+        ],
+        "limits": {
+          "channels": {
+            "hybrid_candidate_limit": 100,
+            "hybrid_depth": 100,
+            "lexical_limit": null,
+            "mode": "hybrid",
+            "semantic_limit": null
+          },
+          "max_entities": 100,
+          "max_facts": 200,
+          "max_hops": 2,
+          "max_terms": 100
+        },
+        "methods_run": [
+          "exact",
+          "lexical",
+          "semantic"
+        ],
+        "omitted_terms": 0,
+        "query": "When defining an Item record, strict identification rules apply to ensure that critical system segments are not missing, specifically the LIN segment for the EAN article number or the PIA segment for the supplier's article number. To satisfy this validation rule, the item must provide at least one of two acceptable text-based identifiers. It must either include a product identification explicitly set to the exact value of International Article Number, or alternatively, it must specify a supplier item number. Failing to provide at least one of these two identification methods will result in an invalid item record.",
+        "retrieved": 100,
+        "version": "requirement-retrieval/3"
+      },
+      "source": "requirement_retrieval",
+      "target": null,
+      "target_candidates": [
+        "http://www.w3.org/ns/org#FormalOrganization",
+        "https://purl.org/edifact/ontology#EDIFACT-Structure",
+        "https://purl.org/edifact/ontology#Item",
+        "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+        "https://purl.org/edifact/ontology#RepresentativeOfSupplierRole",
+        "https://purl.org/edifact/ontology#SuppliersCompanyHeadquarterRole"
+      ],
+      "term_details": [
+        {
+          "iri": "http://purl.org/dc/elements/1.1/identifier",
+          "kind": "DatatypeProperty",
+          "qname": "<http://purl.org/dc/elements/1.1/identifier>"
+        },
+        {
+          "iri": "http://www.w3.org/2006/vcard/ns#postalCode",
+          "kind": "DatatypeProperty",
+          "qname": "<http://www.w3.org/2006/vcard/ns#postalCode>"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#FormalOrganization",
+          "kind": "Class",
+          "qname": "<http://www.w3.org/ns/org#FormalOrganization>"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+          "kind": "Class",
+          "qname": ":EDIFACT-Structure"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "kind": "Class",
+          "qname": ":Item"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+          "kind": "Class",
+          "qname": ":RecipientOfInvoiceRegulationRole"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#RepresentativeOfSupplierRole",
+          "kind": "Class",
+          "qname": ":RepresentativeOfSupplierRole"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#SuppliersCompanyHeadquarterRole",
+          "kind": "Class",
+          "qname": ":SuppliersCompanyHeadquarterRole"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#accountsReceivableNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":accountsReceivableNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#additionalPartnerIdentificationEANCode",
+          "kind": "DatatypeProperty",
+          "qname": ":additionalPartnerIdentificationEANCode"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#companyOrPlaceRegistristrationNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":companyOrPlaceRegistristrationNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#consumerUnitsInTradingUnitQuantity",
+          "kind": "DatatypeProperty",
+          "qname": ":consumerUnitsInTradingUnitQuantity"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#consumerUnitsInTradingUnitQuantityWithUnit",
+          "kind": "DatatypeProperty",
+          "qname": ":consumerUnitsInTradingUnitQuantityWithUnit"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#contactPersonIncomingGoods",
+          "kind": "DatatypeProperty",
+          "qname": ":contactPersonIncomingGoods"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#contactPersonPurchasingDepartment",
+          "kind": "DatatypeProperty",
+          "qname": ":contactPersonPurchasingDepartment"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#contactPersonReceivableAccounting",
+          "kind": "DatatypeProperty",
+          "qname": ":contactPersonReceivableAccounting"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#contractNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":contractNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#contractNumberBuyer",
+          "kind": "DatatypeProperty",
+          "qname": ":contractNumberBuyer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#controlSegmentBetweenItemAndTotalPart",
+          "kind": "DatatypeProperty",
+          "qname": ":controlSegmentBetweenItemAndTotalPart"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#creditNoteNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":creditNoteNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#customsTariffNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":customsTariffNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateAccountsReceivableNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateAccountsReceivableNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateAdditionalPartnerIdentificationEANCode",
+          "kind": "DatatypeProperty",
+          "qname": ":dateAdditionalPartnerIdentificationEANCode"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateCompanyOrPlaceRegistristrationNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateCompanyOrPlaceRegistristrationNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateFileLineIdentifier",
+          "kind": "DatatypeProperty",
+          "qname": ":dateFileLineIdentifier"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateFinancialAccountNumberPayee",
+          "kind": "DatatypeProperty",
+          "qname": ":dateFinancialAccountNumberPayee"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateHarmonisedSystemNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateHarmonisedSystemNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateImportLicenseNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateImportLicenseNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateInternalCustomerNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateInternalCustomerNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateInternalVendorNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateInternalVendorNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateLineItemReferenceNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateLineItemReferenceNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateNumberConsolidatedInvoiceEANCode",
+          "kind": "DatatypeProperty",
+          "qname": ":dateNumberConsolidatedInvoiceEANCode"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateNumberOfBundleMessages",
+          "kind": "DatatypeProperty",
+          "qname": ":dateNumberOfBundleMessages"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateOrderNumberBuyer",
+          "kind": "DatatypeProperty",
+          "qname": ":dateOrderNumberBuyer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateOrderNumberSupplier",
+          "kind": "DatatypeProperty",
+          "qname": ":dateOrderNumberSupplier"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateReferenceNumberBusinessContactExtractEANCode",
+          "kind": "DatatypeProperty",
+          "qname": ":dateReferenceNumberBusinessContactExtractEANCode"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateRelatedDocumentNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateRelatedDocumentNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#dateSellersReferenceNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":dateSellersReferenceNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#deliveryNoteNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":deliveryNoteNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#fileLineIdentifier",
+          "kind": "DatatypeProperty",
+          "qname": ":fileLineIdentifier"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#financialAccountNumberPayee",
+          "kind": "DatatypeProperty",
+          "qname": ":financialAccountNumberPayee"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#harmonisedSystem",
+          "kind": "DatatypeProperty",
+          "qname": ":harmonisedSystem"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#harmonisedSystemNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":harmonisedSystemNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+          "kind": "DatatypeProperty",
+          "qname": ":hasAdditionalProductIdentification"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasAllowancePercentagePaymentConditions",
+          "kind": "DatatypeProperty",
+          "qname": ":hasAllowancePercentagePaymentConditions"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasChargePercentagePaymentConditions",
+          "kind": "DatatypeProperty",
+          "qname": ":hasChargePercentagePaymentConditions"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasDiscountPercentagePaymentConditions",
+          "kind": "DatatypeProperty",
+          "qname": ":hasDiscountPercentagePaymentConditions"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasDiscreteQuantityWithUnit",
+          "kind": "DatatypeProperty",
+          "qname": ":hasDiscreteQuantityWithUnit"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasInvoicePercentagePaymentConditions",
+          "kind": "DatatypeProperty",
+          "qname": ":hasInvoicePercentagePaymentConditions"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasItem",
+          "kind": "ObjectProperty",
+          "qname": ":hasItem"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasLineItemAmount",
+          "kind": "DatatypeProperty",
+          "qname": ":hasLineItemAmount"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasPenaltyPercentagePaymentConditions",
+          "kind": "DatatypeProperty",
+          "qname": ":hasPenaltyPercentagePaymentConditions"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasPriceSource",
+          "kind": "DatatypeProperty",
+          "qname": ":hasPriceSource"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasPriceType",
+          "kind": "DatatypeProperty",
+          "qname": ":hasPriceType"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasProductIdentification",
+          "kind": "DatatypeProperty",
+          "qname": ":hasProductIdentification"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasStockRestriction",
+          "kind": "DatatypeProperty",
+          "qname": ":hasStockRestriction"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasTotalAmountUnderPaymentReduction",
+          "kind": "DatatypeProperty",
+          "qname": ":hasTotalAmountUnderPaymentReduction"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasTotalLineItemAmount",
+          "kind": "DatatypeProperty",
+          "qname": ":hasTotalLineItemAmount"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasVATIdentifierBuyer",
+          "kind": "DatatypeProperty",
+          "qname": ":hasVATIdentifierBuyer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasVATIdentifierDeliveryParty",
+          "kind": "DatatypeProperty",
+          "qname": ":hasVATIdentifierDeliveryParty"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasVATIdentifierInvoicee",
+          "kind": "DatatypeProperty",
+          "qname": ":hasVATIdentifierInvoicee"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasVATIdentifierPayer",
+          "kind": "DatatypeProperty",
+          "qname": ":hasVATIdentifierPayer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#hasVATIdentifierSupplier",
+          "kind": "DatatypeProperty",
+          "qname": ":hasVATIdentifierSupplier"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#importLicenseNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":importLicenseNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#internalCustomerNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":internalCustomerNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#internalVendorNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":internalVendorNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#internationalArticleNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":internationalArticleNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#isItemOf",
+          "kind": "ObjectProperty",
+          "qname": ":isItemOf"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#itemNumberBuyer",
+          "kind": "DatatypeProperty",
+          "qname": ":itemNumberBuyer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#itemNumberManufacturer",
+          "kind": "DatatypeProperty",
+          "qname": ":itemNumberManufacturer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#itemNumberSupplier",
+          "kind": "DatatypeProperty",
+          "qname": ":itemNumberSupplier"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#lineItemReferenceNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":lineItemReferenceNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#nationalProductGroupCode",
+          "kind": "DatatypeProperty",
+          "qname": ":nationalProductGroupCode"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#noteNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":noteNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#numberConsolidatedInvoiceEANCode",
+          "kind": "DatatypeProperty",
+          "qname": ":numberConsolidatedInvoiceEANCode"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#numberOfBundleMessages",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfBundleMessages"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#orderNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":orderNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#orderNumberBuyer",
+          "kind": "DatatypeProperty",
+          "qname": ":orderNumberBuyer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#orderNumberDelivery",
+          "kind": "DatatypeProperty",
+          "qname": ":orderNumberDelivery"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#orderNumberSupplier",
+          "kind": "DatatypeProperty",
+          "qname": ":orderNumberSupplier"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#partNumberBuyer",
+          "kind": "DatatypeProperty",
+          "qname": ":partNumberBuyer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#priceAndDeliveryCondition",
+          "kind": "DatatypeProperty",
+          "qname": ":priceAndDeliveryCondition"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#priceListNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":priceListNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#proformaInvoiceNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":proformaInvoiceNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#promotionalVariantNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":promotionalVariantNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#purchasingInformation",
+          "kind": "DatatypeProperty",
+          "qname": ":purchasingInformation"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#recivedAndAcceptedQuantity",
+          "kind": "DatatypeProperty",
+          "qname": ":recivedAndAcceptedQuantity"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit",
+          "kind": "DatatypeProperty",
+          "qname": ":recivedAndAcceptedQuantityWithUnit"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#referenceNumberBusinessContactExtractEANCode",
+          "kind": "DatatypeProperty",
+          "qname": ":referenceNumberBusinessContactExtractEANCode"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#referenceNumberCustomer",
+          "kind": "DatatypeProperty",
+          "qname": ":referenceNumberCustomer"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#sellersReferenceNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":sellersReferenceNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#specificationNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":specificationNumber"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#supplierNote",
+          "kind": "DatatypeProperty",
+          "qname": ":supplierNote"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#universalProductCode",
+          "kind": "DatatypeProperty",
+          "qname": ":universalProductCode"
+        },
+        {
+          "iri": "https://purl.org/edifact/ontology#withoutCalculationQuantityWithUnit",
+          "kind": "DatatypeProperty",
+          "qname": ":withoutCalculationQuantityWithUnit"
+        },
+        {
+          "iri": "https://purl.org/p2p-o/documentline#invoicedQuantityUnitOfMeasure",
+          "kind": "DatatypeProperty",
+          "qname": "<https://purl.org/p2p-o/documentline#invoicedQuantityUnitOfMeasure>"
+        },
+        {
+          "iri": "https://purl.org/p2p-o/invoice#invoiceNumber",
+          "kind": "DatatypeProperty",
+          "qname": "<https://purl.org/p2p-o/invoice#invoiceNumber>"
+        },
+        {
+          "iri": "https://purl.org/p2p-o/item#itemName",
+          "kind": "DatatypeProperty",
+          "qname": "<https://purl.org/p2p-o/item#itemName>"
+        },
+        {
+          "iri": "https://purl.org/p2p-o/organization#VATIdentifier",
+          "kind": "DatatypeProperty",
+          "qname": "<https://purl.org/p2p-o/organization#VATIdentifier>"
+        },
+        {
+          "iri": "https://purl.org/p2p-o/organization#globalLocationNumber",
+          "kind": "DatatypeProperty",
+          "qname": "<https://purl.org/p2p-o/organization#globalLocationNumber>"
+        }
+      ],
+      "terms": [
+        "http://purl.org/dc/elements/1.1/identifier",
+        "http://www.w3.org/2006/vcard/ns#postalCode",
+        "http://www.w3.org/ns/org#FormalOrganization",
+        "https://purl.org/edifact/ontology#EDIFACT-Structure",
+        "https://purl.org/edifact/ontology#Item",
+        "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+        "https://purl.org/edifact/ontology#RepresentativeOfSupplierRole",
+        "https://purl.org/edifact/ontology#SuppliersCompanyHeadquarterRole",
+        "https://purl.org/edifact/ontology#accountsReceivableNumber",
+        "https://purl.org/edifact/ontology#additionalPartnerIdentificationEANCode",
+        "https://purl.org/edifact/ontology#companyOrPlaceRegistristrationNumber",
+        "https://purl.org/edifact/ontology#consumerUnitsInTradingUnitQuantity",
+        "https://purl.org/edifact/ontology#consumerUnitsInTradingUnitQuantityWithUnit",
+        "https://purl.org/edifact/ontology#contactPersonIncomingGoods",
+        "https://purl.org/edifact/ontology#contactPersonPurchasingDepartment",
+        "https://purl.org/edifact/ontology#contactPersonReceivableAccounting",
+        "https://purl.org/edifact/ontology#contractNumber",
+        "https://purl.org/edifact/ontology#contractNumberBuyer",
+        "https://purl.org/edifact/ontology#controlSegmentBetweenItemAndTotalPart",
+        "https://purl.org/edifact/ontology#creditNoteNumber",
+        "https://purl.org/edifact/ontology#customsTariffNumber",
+        "https://purl.org/edifact/ontology#dateAccountsReceivableNumber",
+        "https://purl.org/edifact/ontology#dateAdditionalPartnerIdentificationEANCode",
+        "https://purl.org/edifact/ontology#dateCompanyOrPlaceRegistristrationNumber",
+        "https://purl.org/edifact/ontology#dateFileLineIdentifier",
+        "https://purl.org/edifact/ontology#dateFinancialAccountNumberPayee",
+        "https://purl.org/edifact/ontology#dateHarmonisedSystemNumber",
+        "https://purl.org/edifact/ontology#dateImportLicenseNumber",
+        "https://purl.org/edifact/ontology#dateInternalCustomerNumber",
+        "https://purl.org/edifact/ontology#dateInternalVendorNumber",
+        "https://purl.org/edifact/ontology#dateLineItemReferenceNumber",
+        "https://purl.org/edifact/ontology#dateNumberConsolidatedInvoiceEANCode",
+        "https://purl.org/edifact/ontology#dateNumberOfBundleMessages",
+        "https://purl.org/edifact/ontology#dateOrderNumberBuyer",
+        "https://purl.org/edifact/ontology#dateOrderNumberSupplier",
+        "https://purl.org/edifact/ontology#dateReferenceNumberBusinessContactExtractEANCode",
+        "https://purl.org/edifact/ontology#dateRelatedDocumentNumber",
+        "https://purl.org/edifact/ontology#dateSellersReferenceNumber",
+        "https://purl.org/edifact/ontology#deliveryNoteNumber",
+        "https://purl.org/edifact/ontology#fileLineIdentifier",
+        "https://purl.org/edifact/ontology#financialAccountNumberPayee",
+        "https://purl.org/edifact/ontology#harmonisedSystem",
+        "https://purl.org/edifact/ontology#harmonisedSystemNumber",
+        "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+        "https://purl.org/edifact/ontology#hasAllowancePercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasChargePercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasDiscountPercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasDiscreteQuantityWithUnit",
+        "https://purl.org/edifact/ontology#hasInvoicePercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasItem",
+        "https://purl.org/edifact/ontology#hasLineItemAmount",
+        "https://purl.org/edifact/ontology#hasPenaltyPercentagePaymentConditions",
+        "https://purl.org/edifact/ontology#hasPriceSource",
+        "https://purl.org/edifact/ontology#hasPriceType",
+        "https://purl.org/edifact/ontology#hasProductIdentification",
+        "https://purl.org/edifact/ontology#hasStockRestriction",
+        "https://purl.org/edifact/ontology#hasTotalAmountUnderPaymentReduction",
+        "https://purl.org/edifact/ontology#hasTotalLineItemAmount",
+        "https://purl.org/edifact/ontology#hasVATIdentifierBuyer",
+        "https://purl.org/edifact/ontology#hasVATIdentifierDeliveryParty",
+        "https://purl.org/edifact/ontology#hasVATIdentifierInvoicee",
+        "https://purl.org/edifact/ontology#hasVATIdentifierPayer",
+        "https://purl.org/edifact/ontology#hasVATIdentifierSupplier",
+        "https://purl.org/edifact/ontology#importLicenseNumber",
+        "https://purl.org/edifact/ontology#internalCustomerNumber",
+        "https://purl.org/edifact/ontology#internalVendorNumber",
+        "https://purl.org/edifact/ontology#internationalArticleNumber",
+        "https://purl.org/edifact/ontology#isItemOf",
+        "https://purl.org/edifact/ontology#itemNumberBuyer",
+        "https://purl.org/edifact/ontology#itemNumberManufacturer",
+        "https://purl.org/edifact/ontology#itemNumberSupplier",
+        "https://purl.org/edifact/ontology#lineItemReferenceNumber",
+        "https://purl.org/edifact/ontology#nationalProductGroupCode",
+        "https://purl.org/edifact/ontology#noteNumber",
+        "https://purl.org/edifact/ontology#numberConsolidatedInvoiceEANCode",
+        "https://purl.org/edifact/ontology#numberOfBundleMessages",
+        "https://purl.org/edifact/ontology#orderNumber",
+        "https://purl.org/edifact/ontology#orderNumberBuyer",
+        "https://purl.org/edifact/ontology#orderNumberDelivery",
+        "https://purl.org/edifact/ontology#orderNumberSupplier",
+        "https://purl.org/edifact/ontology#partNumberBuyer",
+        "https://purl.org/edifact/ontology#priceAndDeliveryCondition",
+        "https://purl.org/edifact/ontology#priceListNumber",
+        "https://purl.org/edifact/ontology#proformaInvoiceNumber",
+        "https://purl.org/edifact/ontology#promotionalVariantNumber",
+        "https://purl.org/edifact/ontology#purchasingInformation",
+        "https://purl.org/edifact/ontology#recivedAndAcceptedQuantity",
+        "https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit",
+        "https://purl.org/edifact/ontology#referenceNumberBusinessContactExtractEANCode",
+        "https://purl.org/edifact/ontology#referenceNumberCustomer",
+        "https://purl.org/edifact/ontology#sellersReferenceNumber",
+        "https://purl.org/edifact/ontology#specificationNumber",
+        "https://purl.org/edifact/ontology#supplierNote",
+        "https://purl.org/edifact/ontology#universalProductCode",
+        "https://purl.org/edifact/ontology#withoutCalculationQuantityWithUnit",
+        "https://purl.org/p2p-o/documentline#invoicedQuantityUnitOfMeasure",
+        "https://purl.org/p2p-o/invoice#invoiceNumber",
+        "https://purl.org/p2p-o/item#itemName",
+        "https://purl.org/p2p-o/organization#VATIdentifier",
+        "https://purl.org/p2p-o/organization#globalLocationNumber"
+      ],
+      "unresolved": []
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 15
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-b026b6fda88a2"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-bbe76e828fa19"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-Shape1"
+          },
+          {
+            "expression_path": "$",
+            "role": "NODE",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1-Shape2"
+          }
+        ]
+      },
+      "constraint_id": "C1",
+      "detail": null,
+      "implementation": "CORE",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "RDF_TERM"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "prodId"
+          },
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "supplierNum"
+          }
+        ],
+        "implementation_notes": [
+          "Implemented using sh:or with two alternative shapes: one requiring hasProductIdentification to have the exact literal \"International Article Number\", the other requiring at least one itemNumberSupplier value."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "product identification value",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "https://purl.org/edifact/ontology#hasProductIdentification"
+              }
+            ],
+            "role": "prodId"
+          },
+          {
+            "meaning": "supplier item number",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "https://purl.org/edifact/ontology#itemNumberSupplier"
+              }
+            ],
+            "role": "supplierNum"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": "optional, but at least one of prodId or supplierNum must be present",
+            "kind": "OTHER",
+            "n": null,
+            "role": "prodId"
+          },
+          {
+            "detail": "optional, but at least one of prodId or supplierNum must be present",
+            "kind": "OTHER",
+            "n": null,
+            "role": "supplierNum"
+          }
+        ],
+        "semantic_summary": "An Item must have either a product identification equal to the string \"International Article Number\" or a supplier item number.",
+        "target_iri": "https://purl.org/edifact/ontology#Item",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "NO_VALUE_VIOLATES"
+        }
+      },
+      "reason_code": null,
+      "status": "GENERATED",
+      "strategy": null,
+      "supporting_fact_ids": [],
+      "target": {
+        "iri": "https://purl.org/edifact/ontology#Item",
+        "kind": "CLASS"
+      },
+      "target_origin": "RETRIEVED_CANDIDATE",
+      "trace": {
+        "artifact_query_sha256": null,
+        "attempt_count": 1,
+        "input_sha256": "74d8a996176b8c9c1bbf5ef2116df76f15f09a9deb814951ab7d0c60f6f640a7",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": [
+        "https://purl.org/edifact/ontology#Item",
+        "https://purl.org/edifact/ontology#hasProductIdentification",
+        "https://purl.org/edifact/ontology#itemNumberSupplier"
+      ]
+    }
+  ],
+  "recovery": {
+    "attempts": [
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 1,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      },
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 2,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      },
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 3,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      },
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 4,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      },
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 5,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      }
+    ],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 1,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    },
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 2,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    },
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 3,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    },
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 4,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    },
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 5,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    }
+  ],
+  "route_history": [],
+  "sparql_artifacts": []
+}

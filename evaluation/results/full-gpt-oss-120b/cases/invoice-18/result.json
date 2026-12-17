@@ -1,0 +1,580 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:the-field-must-be-strictly-limited-in-size-to-prevent-system-errors-where-the-va-dedd982f01a8",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "DRAFT_VALUE"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "value": {
+          "datatype": "INTEGER",
+          "lexical_form": "255"
+        }
+      },
+      "gap_id": "G:C2:MISSING_VALUE:the-field-must-be-strictly-limited-in-size-to-prevent-system-errors-where-the-va-d38c415232c3",
+      "kind": "VALUE",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#hasInvoiceDetails",
+          "mention_id": "C3.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "For any Invoice Details, the delivery note number must be formatted as a standard text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The field must be strictly limited in size to prevent system errors where the value is too long."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "For any Invoice Details, the provided text must never exceed a maximum length of 35 characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-18",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:8ae1e7d83094dd02154f98ed"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft because no standard pattern was found; it simply checks that a deliveryNoteNumber of type xsd:string exists. Please confirm this matches the requirement and adjust the query if a different format or constraint is needed.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:8ae1e7d83094dd02154f98ed"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:8ae1e7d83094dd02154f98ed",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#deliveryNoteNumber> ?val . FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> ) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "dfee4a5a6150d9e8a80ee7f4b1759c0c03b626836bae816912f05b2980c1fc70",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "dfee4a5a6150d9e8a80ee7f4b1759c0c03b626836bae816912f05b2980c1fc70"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:98fb0cafbcb5b16cfe52b454"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:98fb0cafbcb5b16cfe52b454"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:98fb0cafbcb5b16cfe52b454",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShape",
+          "text": "shape:InvoiceDetailsShape sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:207a97eee6cab2c68ad32fb8"
+      ],
+      "comment": "The SPARQL fragment checks for string values that exceed a length threshold, but because this shape is a best‑effort draft Text2SHACL could not confirm that the threshold matches the intended strict size limit. Please verify that the filter correctly enforces the required restriction.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:207a97eee6cab2c68ad32fb8"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:207a97eee6cab2c68ad32fb8",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShapeSparql_2",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <http://schema.org/hasMeasurement> ?val .\n  FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?val) > 255 )\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c949a104c567a7ccc4145993"
+      ],
+      "comment": "The value 255 (integer) was assumed (assumed by a best-effort draft). Check whether this assumed value is appropriate.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c949a104c567a7ccc4145993"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:c949a104c567a7ccc4145993",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShapeSparql_2",
+          "text": "FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?val) > 255 )",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:3",
+      "source": {
+        "artifact_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:8ae1e7d83094dd02154f98ed",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#deliveryNoteNumber> ?val . FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> ) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-2632172ce914-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft because no standard pattern was found; it simply checks that a deliveryNoteNumber of type xsd:string exists. Please confirm this matches the requirement and adjust the query if a different format or constraint is needed.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "dfee4a5a6150d9e8a80ee7f4b1759c0c03b626836bae816912f05b2980c1fc70",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:98fb0cafbcb5b16cfe52b454",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-2632172ce914-C2 a sh:NodeShape ;\n    sh:sparql shape:req-2632172ce914-C2-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-2632172ce914-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "78821992a1c28c2d1ba3c431894780a9e5825cc9a8f78cf238e9a0994533cbee",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T1",
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "kind": "CLASS",
+          "label": "InvoiceDetails"
+        }
+      },
+      "reason_code": "T1",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://purl.org/edifact/ontology#InvoiceDetails"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:207a97eee6cab2c68ad32fb8",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <http://schema.org/hasMeasurement> ?val .\n  FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?val) > 255 )\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-2632172ce914-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment checks for string values that exceed a length threshold, but because this shape is a best‑effort draft Text2SHACL could not confirm that the threshold matches the intended strict size limit. Please verify that the filter correctly enforces the required restriction.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c949a104c567a7ccc4145993",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "query_line": "FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?val) > 255 )"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-2632172ce914-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "datatype_iri": "http://www.w3.org/2001/XMLSchema#integer",
+            "lexical_form": "255"
+          },
+          "token": {
+            "end": 171,
+            "line": 3,
+            "occurrence": 1,
+            "start": 168,
+            "text": "255"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The value 255 (integer) was assumed (assumed by a best-effort draft). Check whether this assumed value is appropriate.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "0e554135bf3961fd80da500c71e24cf7d382a8a54f4d3aac35f125041a384bad",
+      "kind": "VALUE_ASSUMPTION",
+      "materiality": {
+        "artifact_digest": "daf62dbb3bbc7e46c15b9baebe387ff1eb93c4254b937003a7ff704316670e96",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "source": "MODEL_INFERENCE",
+        "value": {
+          "datatype": "INTEGER",
+          "lexical_form": "255"
+        },
+        "value_basis": "DRAFT_VALUE"
+      },
+      "reason_code": "DRAFT_VALUE",
+      "review_id": "RV:C2:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "255",
+        "INTEGER"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-18",
+  "scope": "single",
+  "shape": {
+    "bytes": 1352,
+    "path": "shapes.ttl",
+    "sha256": "35d6aa4046921fd67539e3551099732260ac5a6483ff213ed175f3dd5e578845"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

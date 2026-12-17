@@ -1,0 +1,438 @@
+# Ontology Context operations: the capabilities agents may request (the API).
+#
+# Not to be confused with resources/registries/context_profiles.yaml, which
+# describes Text2SHACL's internal retrieval mechanisms (profiles, edges, strategies) and
+# is unchanged. This file declares, for each operation, who may request it, its
+# parameters (the only definition of them: text2shacl.understanding.context.registry validates
+# requests against it) and the result type it returns (a TypedDict of
+# text2shacl.understanding.context.contracts, named here, never redefined here). No execution
+# logic lives in this file.
+#
+# Every numeric default and bound marked "PROPOSED DEFAULT" is a starting value, not
+# a closed architectural decision.
+
+metadata:
+  name: Ontology Context operations
+  version: '0.4'
+  principle: >-
+    Every operation retrieves evidence. None links entities, chooses a target,
+    interprets a constraint or builds a shape. A result never makes a URI usable:
+    only the ontology_linker introduces linked entities, and a domain term is usable
+    only through an active EntityLink or a configured term.
+  absence_semantics: >-
+    An empty result means only that nothing was found with the given criteria and
+    scope. It never means that the entity, relation or property does not exist.
+  requester_identity: >-
+    allowed_requesters are runtime component names (Agent.name), never model roles
+    or generic names. The loader checks them against the runtime components and the
+    explicitly reserved future ones (none now).
+
+parameter_types:
+  string:
+    json: string
+    description: A non-empty string.
+  integer:
+    json: integer
+    description: An integer (never a boolean).
+  boolean:
+    json: boolean
+    description: true or false.
+  enum:
+    json: string
+    description: One of the parameter's allowed_values.
+  enum_list:
+    json: array
+    items: enum
+    description: Distinct values, each one of the parameter's allowed_values.
+  entity_uri:
+    json: string
+    description: An absolute IRI (prompt aliases are resolved by the runtime before validation).
+  entity_uri_list:
+    json: array
+    items: entity_uri
+    description: Distinct absolute IRIs.
+  mention_ref:
+    json: string
+    description: A mention id (C<n>.M<k> or R.M<k>); its text and span come from the mention store.
+  language_tag_list:
+    json: array
+    items: language_tag
+    description: Distinct BCP 47 language tags.
+  rdf_term:
+    json: object
+    description: '{"uri": <absolute IRI>} or {"literal": {"lexical_form", "datatype"?, "language"?}}.'
+
+operations:
+
+  describe_entities:
+    description: EntityCard projections of the canonical OntologyEntity records of the given URIs.
+    allowed_requesters: [ontology_linker, semantic_grounder,
+                         direct_sparql_synthesizer, constraint_critic, corrector]
+    parameters:
+      entity_uris:
+        type: entity_uri_list
+        required: true
+        description: Entities to describe.
+        min_items: 1
+        max_items: 20                    # PROPOSED DEFAULT
+      fields:
+        type: enum_list
+        required: false
+        description: Fields to project; a field not requested is absent from the card, not empty.
+        allowed_values: [qname, declared_types, labels, aliases, definitions, annotations, derived_names,
+                         domain_declarations, range_declarations, characteristics, deprecated]
+        default: [labels, definitions, domain_declarations, range_declarations]   # PROPOSED DEFAULT
+      preferred_languages:
+        type: language_tag_list
+        required: false
+        description: Ordering preference for annotation values only; other languages are kept, nothing is translated.
+        default: []
+      max_expression_depth:
+        type: integer
+        required: false
+        description: Depth limit of domain/range expressions.
+        default: 4                       # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 8                       # PROPOSED DEFAULT
+    constraints: []
+    response_schema:
+      result_type: EntityCard
+      cardinality: one_per_found_input
+
+  compare_entities:
+    description: >-
+      Evidence that helps distinguish candidate entities for one mention. Never ranks
+      the candidates into a verdict and never selects one.
+    allowed_requesters: [ontology_linker]
+    parameters:
+      candidate_uris:
+        type: entity_uri_list
+        required: true
+        description: The candidates to compare.
+        min_items: 2
+        max_items: 10                    # PROPOSED DEFAULT
+      mention:
+        type: mention_ref
+        required: true
+        description: The mention compared against; its text and span come from the mention store, never from the request.
+      comparison_aspects:
+        type: enum_list
+        required: false
+        description: Evidence to gather per candidate.
+        allowed_values: [lexical_alignment, entity_type_fit, declared_domain_range,
+                         compatibility_with_linked_entities, annotations]
+        # Implemented now; compatibility_with_linked_entities is designed but not executable yet (a request with it
+        # is rejected with unsupported_parameter_value). A candidate's hierarchy is get_hierarchy's.
+        available_values: [lexical_alignment, entity_type_fit, declared_domain_range, annotations]
+        default: [lexical_alignment, entity_type_fit, declared_domain_range]   # PROPOSED DEFAULT
+    constraints: []
+    response_schema:
+      result_type: CandidateComparison
+      cardinality: one_per_candidate
+
+  get_hierarchy:
+    description: >-
+      Asserted hierarchy edges around entities (subclass / subproperty, explicit
+      equivalences). No inference and no closure; an anonymous object is returned as
+      structure and its operands are not walked.
+    allowed_requesters: [ontology_linker, semantic_grounder,
+                         direct_sparql_synthesizer, constraint_critic, corrector]
+    parameters:
+      entity_uris:
+        type: entity_uri_list
+        required: true
+        description: Start entities.
+        min_items: 1
+        max_items: 10                    # PROPOSED DEFAULT
+      hierarchy_kind:
+        type: enum
+        required: true
+        description: Which hierarchy to walk.
+        allowed_values: [class, property]
+      direction:
+        type: enum
+        required: false
+        description: Ancestors, descendants or both.
+        allowed_values: [up, down, both]
+        default: up                      # PROPOSED DEFAULT
+      include_equivalents:
+        type: boolean
+        required: false
+        description: Include owl:equivalentClass / owl:equivalentProperty edges.
+        default: true                    # PROPOSED DEFAULT
+      max_expression_depth:
+        type: integer
+        required: false
+        description: Depth limit of an edge's anonymous object; it is returned and never walked as a hierarchy node.
+        default: 4                       # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 8                       # PROPOSED DEFAULT
+      max_depth:
+        type: integer
+        required: false
+        description: Edges walked from each start entity.
+        default: 2                       # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 5                       # PROPOSED DEFAULT
+      max_results:
+        type: integer
+        required: false
+        description: Maximum edges returned in total.
+        default: 50                      # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 200                     # PROPOSED DEFAULT
+    constraints: []
+    response_schema:
+      result_type: HierarchyEdge
+      cardinality: many
+
+  get_property_structure:
+    description: Domain, range, inverse, characteristics and related structure of properties; each declaration separately.
+    allowed_requesters: [semantic_grounder,
+                         direct_sparql_synthesizer, constraint_critic, corrector]
+    parameters:
+      property_uris:
+        type: entity_uri_list
+        required: true
+        description: Properties to inspect.
+        min_items: 1
+        max_items: 20                    # PROPOSED DEFAULT
+      include:
+        type: enum_list
+        required: false
+        description: Structure to return.
+        allowed_values: [domain, range, inverse_of, characteristics, sub_properties, super_properties,
+                         equivalent_properties, property_chains, disjoint_properties]
+        default: [domain, range, inverse_of, characteristics]   # PROPOSED DEFAULT
+      max_expression_depth:
+        type: integer
+        required: false
+        description: Depth limit of domain/range expressions.
+        default: 4                       # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 8                       # PROPOSED DEFAULT
+    constraints: []
+    response_schema:
+      result_type: PropertyStructure
+      cardinality: one_per_found_input
+
+  find_properties:
+    description: >-
+      Structural search only: properties whose asserted domain and/or range
+      declarations match. domain_uris [A, B] means a domain matching A OR B;
+      range_uris [C, D] a range matching C OR D; with both, (domain A OR B) AND
+      (range C OR D); property_kinds then filters the result. No lexical, fuzzy or
+      semantic search and no mention linking. A property without a domain (or
+      range) declaration does not match a criterion on that side; this says nothing
+      about whether it is the right property, which other linking methods may
+      establish.
+    allowed_requesters: [ontology_linker]
+    parameters:
+      domain_uris:
+        type: entity_uri_list
+        required: false
+        description: Classes a domain declaration must match (any of them; see match_mode).
+        default: []
+        max_items: 5                     # PROPOSED DEFAULT
+      range_uris:
+        type: entity_uri_list
+        required: false
+        description: Classes or datatypes a range declaration must match (any of them; see match_mode).
+        default: []
+        max_items: 5                     # PROPOSED DEFAULT
+      property_kinds:
+        type: enum_list
+        required: false
+        description: A filter on normalized property types; never a criterion on its own.
+        allowed_values: [object_property, datatype_property, annotation_property, rdf_property]
+        default: []
+      match_mode:
+        type: enum
+        required: false
+        description: >-
+          direct: the declaration's root is one of the given URIs, or is an owl:unionOf
+          with one of them as a direct member. A member of an owl:intersectionOf does
+          not match by itself. No hierarchy, lexical or semantic matching.
+        # Only what exists: a hierarchy-aware mode is declared here when it is implemented.
+        allowed_values: [direct]
+        default: direct                  # PROPOSED DEFAULT
+      limit:
+        type: integer
+        required: false
+        description: Maximum properties returned.
+        default: 10                      # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 50                      # PROPOSED DEFAULT
+    constraints:
+      - kind: at_least_one_non_empty
+        parameters: [domain_uris, range_uris]
+    response_schema:
+      result_type: PropertyMatch
+      cardinality: many
+
+  get_neighborhood:
+    description: Asserted triples around entities, within a hop budget and a predicate filter.
+    allowed_requesters: [semantic_grounder, constraint_critic]
+    parameters:
+      entity_uris:
+        type: entity_uri_list
+        required: true
+        description: Start entities.
+        min_items: 1
+        max_items: 5                     # PROPOSED DEFAULT
+      direction:
+        type: enum
+        required: false
+        description: Outgoing, incoming or both.
+        allowed_values: [outgoing, incoming, both]
+        default: both                    # PROPOSED DEFAULT
+      predicate_filters:
+        type: entity_uri_list
+        required: false
+        description: Only these predicates; empty means the schema predicates the operation documents.
+        default: []
+        max_items: 20                    # PROPOSED DEFAULT
+      max_depth:
+        type: integer
+        required: false
+        description: Hops from each start entity.
+        default: 1                       # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 3                       # PROPOSED DEFAULT
+      max_results:
+        type: integer
+        required: false
+        description: Maximum triples returned.
+        default: 60                      # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 200                     # PROPOSED DEFAULT
+    constraints: []
+    response_schema:
+      result_type: NeighborhoodTriple
+      cardinality: many
+
+  find_connections:
+    description: >-
+      Paths of asserted schema relations between source and target entities. States
+      what is requested, not how it is computed. Sources and targets may overlap.
+    allowed_requesters: [semantic_grounder, direct_sparql_synthesizer,
+                         constraint_critic]
+    parameters:
+      source_uris:
+        type: entity_uri_list
+        required: true
+        description: Path starts.
+        min_items: 1
+        max_items: 5                     # PROPOSED DEFAULT
+      target_uris:
+        type: entity_uri_list
+        required: true
+        description: Path ends.
+        min_items: 1
+        max_items: 5                     # PROPOSED DEFAULT
+      allowed_predicates:
+        type: entity_uri_list
+        required: false
+        description: Predicates a path may use; empty means the default set the operation documents.
+        default: []
+        max_items: 20                    # PROPOSED DEFAULT
+      traversal_direction:
+        type: enum
+        required: false
+        description: Follow edges forward only, or in both directions (each step records its direction).
+        allowed_values: [forward, both]
+        default: both                    # PROPOSED DEFAULT
+      max_hops:
+        type: integer
+        required: false
+        description: Maximum edges per path.
+        default: 3                       # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 5                       # PROPOSED DEFAULT
+      max_paths:
+        type: integer
+        required: false
+        description: Maximum paths returned.
+        default: 5                       # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 20                      # PROPOSED DEFAULT
+    constraints: []
+    response_schema:
+      result_type: ConnectionPath
+      cardinality: many
+
+  get_axioms:
+    description: Axioms about entities (class expressions, restrictions, enumerations, disjointness).
+    allowed_requesters: [semantic_grounder,
+                         direct_sparql_synthesizer, constraint_critic, corrector]
+    parameters:
+      entity_uris:
+        type: entity_uri_list
+        required: true
+        description: Entities whose axioms are requested.
+        min_items: 1
+        max_items: 10                    # PROPOSED DEFAULT
+      axiom_types:
+        type: enum_list
+        required: false
+        description: >-
+          Axiom kinds to return. A triple has one kind, from its predicate and its
+          object's root form; a named superclass or equivalent class is a hierarchy edge
+          (get_hierarchy), not an axiom here.
+        # owl:hasKey is not listed: neither Axiom nor OntologyExpression can represent it.
+        allowed_values: [subclass_of_expression, equivalent_class_expression, restriction, one_of,
+                         disjoint_with, datatype_definition]
+        default: [subclass_of_expression, equivalent_class_expression, restriction, one_of]   # PROPOSED DEFAULT
+      max_expression_depth:
+        type: integer
+        required: false
+        description: Depth limit of each expression.
+        default: 4                       # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 8                       # PROPOSED DEFAULT
+      max_results:
+        type: integer
+        required: false
+        description: Maximum axioms returned.
+        default: 30                      # PROPOSED DEFAULT
+        minimum: 1
+        maximum: 100                     # PROPOSED DEFAULT
+    constraints: []
+    response_schema:
+      result_type: Axiom
+      cardinality: many
+
+  check_relation:
+    description: >-
+      Whether one explicitly asserted RDF triple is in the ontology. No inference and
+      no entailment: no closure, inverse, equivalence or superproperty is followed.
+      not_found means not found in this scope, never false.
+    allowed_requesters: [semantic_grounder,
+                         direct_sparql_synthesizer, constraint_critic, corrector]
+    parameters:
+      subject_uri:
+        type: entity_uri
+        required: true
+        description: Subject entity.
+      predicate_uri:
+        type: entity_uri
+        required: true
+        description: Predicate.
+      object:
+        type: rdf_term
+        required: true
+        description: Object entity or literal.
+      evidence_scope:
+        type: enum
+        required: false
+        description: >-
+          asserted: triples of the snapshot only. entailed: through a supported
+          inference mechanism; reserved until one exists (a request with it is
+          rejected with unsupported_parameter_value).
+        allowed_values: [asserted, entailed]
+        available_values: [asserted]
+        default: asserted
+    constraints: []
+    response_schema:
+      result_type: RelationCheck
+      cardinality: exactly_one

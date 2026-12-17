@@ -1,0 +1,10 @@
+SELECT $this WHERE {
+  {
+    FILTER ( $this != <http://purl.org/adms/publishertype/1.0> )
+  }
+  UNION
+  {
+    FILTER ( NOT EXISTS { ?s a <http://purl.org/adms/publishertype/1.0> } )
+    BIND ( <http://purl.org/adms/publishertype/1.0> AS $this )
+  }
+}

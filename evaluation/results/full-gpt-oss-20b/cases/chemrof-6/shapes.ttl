@@ -1,0 +1,121 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5, Constraint_C6, Constraint_C9, Constraint_C10, Constraint_C13, Constraint_C14, Constraint_C15
+# Constraint C7: NO_CONSTRAINT (nothing to enforce)
+# Constraint C12: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:AminoAcidSequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:property shape:AminoAcidSequenceIntervalHasSequenceRepresentationPropertyShape,
+        shape:AminoAcidSequenceIntervalIdPropertyShape,
+        shape:AminoAcidSequenceIntervalInchiChemicalSublayerPropertyShape ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalHasSequenceRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:AminoAcidSequenceIntervalIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AminoAcidSequenceIntervalInchiChemicalSublayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AminoAcidSequenceIntervalClosedShape a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AminoAcidSequenceIntervalClosedComposedOfPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedEmpiricalFormulaPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedHasPartPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedHasProportionalPartsPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedHasSequenceRepresentationPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedIUPACNamePropertyShape,
+        shape:AminoAcidSequenceIntervalClosedIdPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedInchiChemicalSublayerPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedInchiStringPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedSmilesStringPropertyShape,
+        shape:AminoAcidSequenceIntervalClosedTypePropertyShape ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalClosedComposedOfPropertyShape a sh:PropertyShape ;
+    sh:name "composed_of" ;
+    sh:path chemrof:composed_of .
+
+shape:AminoAcidSequenceIntervalClosedEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:AminoAcidSequenceIntervalClosedHasPartPropertyShape a sh:PropertyShape ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:AminoAcidSequenceIntervalClosedHasProportionalPartsPropertyShape a sh:PropertyShape ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:AminoAcidSequenceIntervalClosedHasSequenceRepresentationPropertyShape a sh:PropertyShape ;
+    sh:path chemrof:has_proportional_parts .
+
+shape:AminoAcidSequenceIntervalClosedIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:AminoAcidSequenceIntervalClosedIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AminoAcidSequenceIntervalClosedInchiChemicalSublayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:AminoAcidSequenceIntervalClosedInchiStringPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:AminoAcidSequenceIntervalClosedSmilesStringPropertyShape a sh:PropertyShape ;
+    sh:name "smiles_string" ;
+    sh:path chemrof:smiles_string .
+
+shape:AminoAcidSequenceIntervalClosedTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AminoAcidSequenceIntervalDraftShape a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:sparql shape:AminoAcidSequenceIntervalSparqlConstraint ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?value) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/empirical_formula> ?value } GROUP BY $this } FILTER(?cnt > 1) }" .
+

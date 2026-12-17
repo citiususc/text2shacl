@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ItemShape2 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:sparql shape:ItemShape2Sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemShape2Sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?price) AS ?cnt) WHERE { $this <https://purl.org/edifact/ontology#hasGrosspriceOfItem> ?price . } GROUP BY $this HAVING (?cnt != 1) } }" .
+
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasMeasurementPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasMeasurementPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "Value of the measured unit." ;
+    sh:name "hasMeasurement"@en ;
+    sh:path <http://schema.org/hasMeasurement> .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ItemShape3 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasGrosspriceOfItemPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasGrosspriceOfItemPropertyShape a sh:PropertyShape ;
+    sh:description "The price stated is the gross price per item to which allowances/ charges must be applied." ;
+    sh:maxLength 13 ;
+    sh:name "hasGrosspriceOfItem" ;
+    sh:path <https://purl.org/edifact/ontology#hasGrosspriceOfItem> .
+

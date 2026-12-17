@@ -1,0 +1,38 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3, Constraint_C5
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubcontractingEstimateShapeReview a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:property shape:hasSubcontractingEstimatedValuePropertyShape ;
+    sh:targetClass epo:SubcontractingEstimate .
+
+shape:hasSubcontractingEstimatedValuePropertyShape a sh:PropertyShape ;
+    sh:description "The estimated value of a single subcontract."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Subcontracting Estimated Value"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasSubcontractingEstimatedValue .
+
+
+shape:SubcontractingEstimateShape a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:property shape:subjectPropertyShape ;
+    sh:targetClass epo:SubcontractingEstimate .
+
+shape:subjectPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "A topic of the resource."@en ;
+    sh:name "Subject"@en ;
+    sh:path dcterms:subject .
+

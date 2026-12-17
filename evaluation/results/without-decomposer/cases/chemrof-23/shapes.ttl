@@ -1,0 +1,37 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:sparql shape:CollectionSparqlConstraint ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  { # disallowed properties
+    FILTER EXISTS {
+      $this ?p ?o .
+      FILTER(?p NOT IN (<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, <https://w3id.org/chemrof/entities>))
+      FILTER NOT EXISTS {
+        $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?cls .
+        ?cls a <https://w3id.org/chemrof/ClassificationLevelEnum> .
+      }
+    }
+  }
+  UNION
+  { # invalid entities
+    FILTER EXISTS {
+      $this <https://w3id.org/chemrof/entities> ?entity .
+      FILTER ( isIRI(?entity) && NOT EXISTS { ?entity a <https://w3id.org/chemrof/DomainEntity> } )
+      FILTER ( isLiteral(?entity) && datatype(?entity) != <http://www.w3.org/2001/XMLSchema#anyURI> )
+    }
+  }
+}""" .
+

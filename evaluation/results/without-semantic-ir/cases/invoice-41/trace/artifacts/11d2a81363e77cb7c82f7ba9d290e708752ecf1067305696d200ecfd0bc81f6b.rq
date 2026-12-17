@@ -1,0 +1,8 @@
+SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?city) AS ?c) WHERE {
+      OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city }
+    } GROUP BY $this
+    HAVING ( EXISTS { $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> } && (?c != 1) )
+  }
+}

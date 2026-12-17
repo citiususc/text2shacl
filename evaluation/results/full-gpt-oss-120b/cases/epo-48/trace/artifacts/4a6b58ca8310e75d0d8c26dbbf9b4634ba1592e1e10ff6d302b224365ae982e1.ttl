@@ -1,0 +1,14 @@
+SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> )
+    # The following pattern is intended to ensure the URL points to a Documentation record,
+    # but the ontology does not provide a property that links a URL literal to a Documentation instance.
+    # Hence this part is left as an uncertainty for the reviewer.
+    OPTIONAL {
+      ?doc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Documentation> .
+      ?doc <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    }
+    FILTER (!BOUND(?doc))
+  }
+}

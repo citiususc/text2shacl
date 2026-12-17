@@ -1,0 +1,422 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "http://www.w3.org/2006/vcard/ns#hasCategory",
+          "kind": "SUBJECTS_OF",
+          "strategy": "T3"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:a-country-restriction-must-be-explicitly-categorized-within-a-standardized-vocab-9c0d37b99a25",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://schema.org/Country",
+          "mention_id": "C2.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/2004/02/skos/core#inScheme",
+          "mention_id": "C4.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "http://publications.europa.eu/resource/authority/country",
+          "mention_id": "C4.M4",
+          "role": "individual"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M4",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply stops before its JSON is complete (Expecting ',' delimiter: line 1 column 976 (char 975)): it was most likely cut off at the output length limit. Reply again with a shorter JSON object: only the required fields, no optional ones, compact values; one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: no explicit existence or absence statement",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A Country restriction must be explicitly categorized within a standardized vocabulary."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting ',' delimiter: line 1 column 407 (char 406)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A Country restriction must include at least one direct link indicating the concept scheme in which it is included."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: DATATYPE_OR_VALUE: 'point to'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The direct link indicating the concept scheme must point to a valid Concept Scheme defined as a controlled set of concepts."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting ',' delimiter: line 1 column 558 (char 557)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The direct link indicating the concept scheme must specifically resolve to the exact identifier URL http://publications.europa.eu/resource/authority/country."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "dcat-9",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:4b110b329f6a5952c05c7621"
+      ],
+      "comment": "The SHACL only requires at least one schema:linkRelationship, but the requirement also specifies that the link must indicate the concept scheme in which the country is included. Please confirm that the linkRelationship property indeed points to a concept scheme.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4b110b329f6a5952c05c7621"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:4b110b329f6a5952c05c7621",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:CountryLinkRelationshipPropertyShape",
+          "text": "shape:CountryShape sh:property shape:CountryLinkRelationshipPropertyShape .\nshape:CountryLinkRelationshipPropertyShape a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path schema:linkRelationship .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "7d29fd45079295b367b6de285280db9daa4b42ecef0349f4d558b332f7023550",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "7d29fd45079295b367b6de285280db9daa4b42ecef0349f4d558b332f7023550"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:bff39c1764bc7c4c078adbff"
+      ],
+      "comment": "schema:Country was selected for \"Country restriction\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:bff39c1764bc7c4c078adbff"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:bff39c1764bc7c4c078adbff",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:CountryShape",
+          "text": "shape:CountryShape sh:targetClass schema:Country .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "7d29fd45079295b367b6de285280db9daa4b42ecef0349f4d558b332f7023550",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "7d29fd45079295b367b6de285280db9daa4b42ecef0349f4d558b332f7023550"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4b110b329f6a5952c05c7621",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-51c74f546eff-C2-prop a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path schema:linkRelationship ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-51c74f546eff-C2-prop",
+            "path": "<https://schema.org/linkRelationship>",
+            "role": "PROPERTY"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL only requires at least one schema:linkRelationship, but the requirement also specifies that the link must indicate the concept scheme in which the country is included. Please confirm that the linkRelationship property indeed points to a concept scheme.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "afb75d91cd50011a17a5c03d2dae22fc337bd459564d7be6fc9a9516bfe00706",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "7d29fd45079295b367b6de285280db9daa4b42ecef0349f4d558b332f7023550",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "property": {
+          "iri": "https://schema.org/linkRelationship",
+          "label": "linkRelationship"
+        },
+        "reason": "DETERMINISTIC_FALLBACK",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "DETERMINISTIC_FALLBACK",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "DETERMINISTIC_FALLBACK",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:bff39c1764bc7c4c078adbff",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-51c74f546eff-C2 a sh:NodeShape ;\n    sh:property shape:req-51c74f546eff-C2-prop ;\n    sh:targetClass schema:Country ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-51c74f546eff-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://schema.org/Country"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "schema:Country was selected for \"Country restriction\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "84656f82d8e8b693b3007f79491d2acaabc8e45de67548d8fe1690b542c6a611",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "7d29fd45079295b367b6de285280db9daa4b42ecef0349f4d558b332f7023550",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "Country restriction"
+        },
+        "role": "class",
+        "selected_term": {
+          "iri": "https://schema.org/Country",
+          "label": "Country"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://schema.org/Country",
+        "class",
+        "C2.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--dcat-9",
+  "scope": "single",
+  "shape": {
+    "bytes": 1026,
+    "path": "shapes.ttl",
+    "sha256": "ce44eb3e5295de82a667e258e3f5dfe5acb670b24ef1ee908bf618694cc13a78"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dcat",
+  "valid": false,
+  "warnings": []
+}

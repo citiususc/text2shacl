@@ -1,0 +1,57 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C8
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:CatalogRecordShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:primaryTopicPropertyShape,
+        shape:recordPropertyShape,
+        shape:resourcePropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:primaryTopicPropertyShape a sh:PropertyShape ;
+    sh:class dctype:Dataset ;
+    sh:description "The primary topic of some page or document." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "primary topic" ;
+    sh:path foaf:primaryTopic .
+
+shape:recordPropertyShape a sh:PropertyShape ;
+    sh:description "A record describing the registration of a single dataset or data service that is part of the catalog." ;
+    sh:maxCount 1 ;
+    sh:name "record" ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcat:record .
+
+shape:resourcePropertyShape a sh:PropertyShape ;
+    sh:description "A resource that is listed in the catalog." ;
+    sh:name "resource" ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcat:resource .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_unauthorized_term, HITL_DRAFT_FALLBACK/hitl_draft, GENERATION/no_artifact
+shape:CatalogRecordShapeDraft a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:sparql shape:catalogRecordSparqlShape,
+        shape:catalogRecordSparqlShape2 ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:catalogRecordSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/terms/source> ?source1 . $this <http://purl.org/dc/terms/source> ?source2 . FILTER (?source1 != ?source2) }" .
+
+shape:catalogRecordSparqlShape2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/ns/dcat#record> ?record1 . $this <http://www.w3.org/ns/dcat#record> ?record2 . FILTER (?record1 != ?record2) }" .
+

@@ -1,0 +1,109 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialGroupingClassClosedShape a sh:NodeShape ;
+    rdfs:label "MaterialGroupingClass" ;
+    rdfs:comment "A grouping class that classifies materials" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MaterialGroupingClassIdClosedPropertyShape,
+        shape:MaterialGroupingClassNameClosedPropertyShape,
+        shape:MaterialGroupingClassOwlSubclassOfClosedPropertyShape ;
+    sh:targetClass chemrof:MaterialGroupingClass .
+
+shape:MaterialGroupingClassIdClosedPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MaterialGroupingClassNameClosedPropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialGroupingClassOwlSubclassOfClosedPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:MaterialGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MaterialGroupingClass" ;
+    rdfs:comment "A grouping class that classifies materials" ;
+    sh:or ( shape:MaterialGroupingClassShapeOr1 shape:MaterialGroupingClassShapeOr2 ) ;
+    sh:property shape:MaterialGroupingClassIdPropertyShape,
+        shape:MaterialGroupingClassNamePropertyShape ;
+    sh:targetClass chemrof:MaterialGroupingClass .
+
+shape:MaterialGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MaterialGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialGroupingClassShapeOr1 a sh:NodeShape ;
+    sh:not shape:MaterialGroupingClassShapeOr1Not .
+
+shape:MaterialGroupingClassShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MaterialGroupingClassShapeOr2 a sh:NodeShape ;
+    sh:property shape:MaterialGroupingClassShapeOr2OwlSubclassOf,
+        shape:MaterialGroupingClassShapeOr2OwlSubclassOf_2,
+        shape:MaterialGroupingClassShapeOr2OwlSubclassOf_3 .
+
+shape:MaterialGroupingClassShapeOr2OwlSubclassOf a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MaterialGroupingClassShapeOr2OwlSubclassOf_2 a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MaterialGroupingClassShapeOr2OwlSubclassOf_3 a sh:PropertyShape ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    sh:or ( shape:ChemicalEntityShapeOr1 shape:ChemicalEntityShapeOr2 ) ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShapeOr1 a sh:NodeShape ;
+    sh:not shape:ChemicalEntityShapeOr1Not .
+
+shape:ChemicalEntityShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:subtype_of .
+
+shape:ChemicalEntityShapeOr2 a sh:PropertyShape ;
+    sh:node shape:ChemicalEntityShapeOr2Node ;
+    sh:path chemrof:subtype_of .
+
+shape:ChemicalEntityShapeOr2Node a sh:NodeShape ;
+    sh:and ( shape:ChemicalEntityShapeOr2NodeAnd1 shape:ChemicalEntityShapeOr2NodeAnd2 ) .
+
+shape:ChemicalEntityShapeOr2NodeAnd1 a sh:NodeShape ;
+    sh:class chemrof:MaterialGroupingClass .
+
+shape:ChemicalEntityShapeOr2NodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+

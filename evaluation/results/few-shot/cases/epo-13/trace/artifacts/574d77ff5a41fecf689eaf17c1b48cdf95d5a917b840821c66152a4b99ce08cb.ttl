@@ -1,0 +1,6 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasUnlimitedDuration> ?val .
+  FILTER (datatype(?val) = <http://www.w3.org/2001/XMLSchema#boolean>)
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?val) > 1)

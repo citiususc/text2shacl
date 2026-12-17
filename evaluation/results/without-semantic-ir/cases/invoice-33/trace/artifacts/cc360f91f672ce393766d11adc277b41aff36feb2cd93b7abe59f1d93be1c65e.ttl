@@ -1,0 +1,33 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1> a sh:NodeShape ;
+    sh:or <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-list1> ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-condShape> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeProp>,
+        <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-vatProp> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-list1> rdf:first <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-notShape> ;
+    rdf:rest <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-list2> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-list2> rdf:first <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-condShape> ;
+    rdf:rest () .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-notShape> a sh:NodeShape ;
+    sh:not <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeShape> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeShape> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeProp> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-vatProp> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/p2p-o/organization#VATIdentifier> .
+
+<urn:text2shacl:generated-shapes:req-db8c1fa2d29c-C1-typeProp> a sh:PropertyShape ;
+    sh:hasValue <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> ;
+    sh:path rdf:type .
+

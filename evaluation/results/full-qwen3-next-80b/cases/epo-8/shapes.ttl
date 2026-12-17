@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ProcurementProcessInformationShape a sh:NodeShape ;
+    rdfs:label "Procurement Process Information"@en ;
+    rdfs:comment "Information about the temporal unfolding or succession of Procurement Objects."@en ;
+    sh:property shape:isRenewalIndicatorPropertyShape ;
+    sh:targetClass epo:ProcurementProcessInformation .
+
+shape:isRenewalIndicatorPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates whether the contract is subject to a renewal clause. (epo:ContractTerm)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Renewal Indicator"@en ;
+    sh:path epo:isRenewalIndicator .
+

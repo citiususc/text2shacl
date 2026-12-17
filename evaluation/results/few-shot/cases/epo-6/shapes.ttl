@@ -1,0 +1,106 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:EnvironmentalEmissionInformationShape1 a sh:NodeShape ;
+    rdfs:label "Environmental Emission Information"@en ;
+    rdfs:comment "Information about the emissions related to a product, work or service that are released into the environment."@en ;
+    sh:sparql shape:EnvironmentalEmissionInformationShape1Sparql,
+        shape:EnvironmentalEmissionInformationShape1Sparql_2 ;
+    sh:targetClass epo:EnvironmentalEmissionInformation .
+
+shape:EnvironmentalEmissionInformationShape1Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . }
+  } UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url1 .
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url2 .
+    FILTER(?url1 != ?url2)
+  } UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER NOT EXISTS { ?url <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> . }
+  }
+}""" .
+
+shape:EnvironmentalEmissionInformationShape1Sparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasCalculationMethod> ?cm .
+} GROUP BY $this HAVING (COUNT(DISTINCT ?cm) > 1)""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:EnvironmentalEmissionInformationShape2 a sh:NodeShape ;
+    rdfs:label "Environmental Emission Information"@en ;
+    rdfs:comment "Information about the emissions related to a product, work or service that are released into the environment."@en ;
+    sh:property shape:EnvironmentalEmissionInformationIsRelatedToItemPropertyShape,
+        shape:EnvironmentalEmissionInformationLinkedToPropertyShape ;
+    sh:targetClass epo:EnvironmentalEmissionInformation .
+
+shape:EnvironmentalEmissionInformationIsRelatedToItemPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the association with an Item."@en ;
+    sh:maxCount 1 ;
+    sh:name "is Related To Item"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:isRelatedToItem .
+
+shape:EnvironmentalEmissionInformationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationLinkedToPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:TransportMeans ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+shape:MethodOfAccrualShape a sh:NodeShape ;
+    rdfs:label "Method of Accrual"@en ;
+    rdfs:comment "A method by which resources are added to a collection."@en ;
+    sh:or ( shape:MethodOfAccrualShapeOr1 shape:MethodOfAccrualShapeOr2 ) ;
+    sh:targetClass dcterms:MethodOfAccrual .
+
+shape:MethodOfAccrualShapeOr1 a sh:NodeShape ;
+    sh:not shape:MethodOfAccrualShapeOr1Not .
+
+shape:MethodOfAccrualShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:format .
+
+shape:MethodOfAccrualShapeOr2 a sh:PropertyShape ;
+    sh:node shape:MethodOfAccrualShapeOr2Node ;
+    sh:path dcterms:format .
+
+shape:MethodOfAccrualShapeOr2Node a sh:NodeShape ;
+    sh:or ( shape:MethodOfAccrualShapeOr2NodeOr1 shape:MethodOfAccrualShapeOr2NodeOr2 ) .
+
+shape:MethodOfAccrualShapeOr2NodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:MethodOfAccrualShapeOr2NodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+

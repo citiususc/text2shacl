@@ -1,0 +1,65 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DeliveryAgreementShape a sh:NodeShape ;
+    rdfs:label "Delivery Agreement"@en ;
+    rdfs:comment "Term applying to the delivery of goods, services and works. Additional Information: Delivery terms identifier can normally be Incoterms accompanied by the description of specific conditions related to the delivery."@en ;
+    sh:and ( shape:DeliveryAgreementShapeAnd1 shape:DeliveryAgreementShapeAnd2 shape:DeliveryAgreementShapeAnd3 shape:DeliveryAgreementShapeAnd4 ) ;
+    sh:targetClass epo:DeliveryAgreement .
+
+shape:DeliveryAgreementShapeAnd1 a sh:NodeShape ;
+    sh:property shape:DeliveryAgreementShapeAnd1HasGeneralDeliveryTerm,
+        shape:DeliveryAgreementShapeAnd1HasGeneralDeliveryTerm_2 .
+
+shape:DeliveryAgreementShapeAnd1HasGeneralDeliveryTerm a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasGeneralDeliveryTerm .
+
+shape:DeliveryAgreementShapeAnd1HasGeneralDeliveryTerm_2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path epo:hasGeneralDeliveryTerm .
+
+shape:DeliveryAgreementShapeAnd2 a sh:NodeShape ;
+    sh:property shape:DeliveryAgreementShapeAnd2HasRequestedShippingPriority,
+        shape:DeliveryAgreementShapeAnd2HasRequestedShippingPriority_2 .
+
+shape:DeliveryAgreementShapeAnd2HasRequestedShippingPriority a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasRequestedShippingPriority .
+
+shape:DeliveryAgreementShapeAnd2HasRequestedShippingPriority_2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path epo:hasRequestedShippingPriority .
+
+shape:DeliveryAgreementShapeAnd3 a sh:NodeShape ;
+    sh:property shape:DeliveryAgreementShapeAnd3IsPartialDeliveryAllowed,
+        shape:DeliveryAgreementShapeAnd3IsPartialDeliveryAllowed_2 .
+
+shape:DeliveryAgreementShapeAnd3IsPartialDeliveryAllowed a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:isPartialDeliveryAllowed .
+
+shape:DeliveryAgreementShapeAnd3IsPartialDeliveryAllowed_2 a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:path epo:isPartialDeliveryAllowed .
+
+shape:DeliveryAgreementShapeAnd4 a sh:NodeShape ;
+    sh:property shape:DeliveryAgreementShapeAnd4SpecifiesDeliveryAgreementLocation,
+        shape:DeliveryAgreementShapeAnd4SpecifiesDeliveryAgreementLocation_2 .
+
+shape:DeliveryAgreementShapeAnd4SpecifiesDeliveryAgreementLocation a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:specifiesDeliveryAgreementLocation .
+
+shape:DeliveryAgreementShapeAnd4SpecifiesDeliveryAgreementLocation_2 a sh:PropertyShape ;
+    sh:class dcterms:Location ;
+    sh:path epo:specifiesDeliveryAgreementLocation .
+

@@ -1,0 +1,7 @@
+SELECT DISTINCT $this WHERE {
+  # Assume that a FormalOrganization designated as invoice recipient has a recipientIndicator value
+  $this <https://purl.org/edifact/ontology#recipientIndicator> ?ri .
+  # The presence of the property is taken as the designation (value semantics are uncertain)
+  $this <https://purl.org/edifact/ontology#hasCity> ?city .
+  FILTER ( isLiteral(?city) && datatype(?city) != <http://www.w3.org/2001/XMLSchema#string> )
+}

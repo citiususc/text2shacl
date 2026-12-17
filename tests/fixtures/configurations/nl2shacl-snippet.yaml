@@ -1,0 +1,60 @@
+# Offline test fixture: an NL2SHACL-Bench profile in snippet mode (each case's adapted ontology snippet, no full
+# ontology to prepare), the benchmark's original snippet inputs. Used only by the benchmark tests, with fake models;
+# the canonical profile is evaluation/nl2shacl/nl2shacl.yaml.
+
+text2shacl:
+  system:
+    name: full
+    context_rounds:
+      grounding: 2
+      direct: 1
+      critic: 1
+    recovery:
+      max_retries: 5
+
+  target: {}                      # no configured target: Text2SHACL identifies it from the description
+
+  generation:
+    # No shape namespace or prefix: Text2SHACL derives them from each case's ontology (its normal behaviour).
+    prefixes: {}                  # the paper input protocol adds each record's published prefixes
+  inference:
+    backend: databricks
+    model: gpt-oss-120b
+    temperature: 0.0
+    max_new_tokens: 3000          # every agent; critic_cases below keeps its own normal budget
+    timeouts:
+      connect_seconds: 60
+      read_seconds: 1800
+      model_seconds: 1800
+    retries:                      # provider (technical) retries only; semantic recovery is system.recovery
+      max_retries: 3
+      initial_delay_seconds: 1.0
+      backoff_multiplier: 2.0
+      max_delay_seconds: 30.0
+    agents:
+      critic_cases:
+        max_new_tokens: 5000
+
+  validation:
+    generic_shacl_for_shacl: true
+    custom_shacl_for_shacl: []
+
+  tracing:
+    mode: SUMMARY                 # model calls, roles, tokens and latencies per step; no prompt/reply bodies
+    capture_model_io: false
+
+benchmark:
+  name: nl2shacl
+  protocol: paper                 # 234 cases: each subset's last record is the published one-shot hold-out
+  input_protocol: paper           # only what the published translator input shows (+ its prefixes)
+  system_label: text2shacl-snippet     # the "model" name in the official evaluation files
+  structural:
+    normalize_rdf_lists: true     # run_evaluation.py --normalize: every structural result of the published
+                                  # evaluation (882 of 882, NL2SHACL-LLM-Eval) has list_normalization true
+  aser:
+    scale: 10                     # rdf-graph-gen samples (the official run_evaluation.py default)
+    batch_size: 100               # the official default
+    seed: 20261016                # random.seed per record, PYTHONHASHSEED=0, one fresh process per record
+  ler:
+    prover_time_limit_seconds: 60 # Vampire's own time limit (-t); the paper states a budget without a value
+    process_timeout_seconds: 300  # wall clock per containment direction (Java + prover)

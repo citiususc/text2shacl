@@ -1,0 +1,31 @@
+SELECT DISTINCT $this WHERE {
+  $this ?rel ?ri .
+  ?ri a <http://data.europa.eu/a4g/ontology#ReviewInformation> .
+  {
+    ?ri <http://www.w3.org/ns/org#linkedTo> ?rd1 .
+    ?rd1 a <http://data.europa.eu/a4g/ontology#ReviewDecision> .
+    FILTER EXISTS {
+      ?ri <http://www.w3.org/ns/org#linkedTo> ?rd2 .
+      ?rd2 a <http://data.europa.eu/a4g/ontology#ReviewDecision> .
+      FILTER(?rd2 != ?rd1)
+    }
+  }
+  UNION
+  {
+    ?ri <http://www.w3.org/ns/org#linkedTo> ?rr1 .
+    ?rr1 a <http://data.europa.eu/a4g/ontology#ReviewRequest> .
+    FILTER EXISTS {
+      ?ri <http://www.w3.org/ns/org#linkedTo> ?rr2 .
+      ?rr2 a <http://data.europa.eu/a4g/ontology#ReviewRequest> .
+      FILTER(?rr2 != ?rr1)
+    }
+  }
+  UNION
+  {
+    ?ri <http://www.w3.org/ns/adms#identifier> ?id1 .
+    FILTER EXISTS {
+      ?ri <http://www.w3.org/ns/adms#identifier> ?id2 .
+      FILTER(?id2 != ?id1)
+    }
+  }
+}

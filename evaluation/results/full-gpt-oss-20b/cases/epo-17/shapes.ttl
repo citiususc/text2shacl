@@ -1,0 +1,31 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AssetShape a sh:NodeShape ;
+    rdfs:label "Asset"@en ;
+    rdfs:comment "Resource necessary for the provision of a service."@en ;
+    sh:property shape:hasPredominancePropertyShape,
+        shape:hasSignificancePropertyShape ;
+    sh:targetClass epo:Asset .
+
+shape:hasPredominancePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Estimated percentage-share of Assets provided compared to Assets used for activities other than the public services. (epo:Asset)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Predominance"@en ;
+    sh:path epo:hasPredominance .
+
+shape:hasSignificancePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Estimated percentage-share of Assets provided in overall Assets used to provide services under Contract. (epo:Asset)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Significance"@en ;
+    sh:path epo:hasSignificance .
+

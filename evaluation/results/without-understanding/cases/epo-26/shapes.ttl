@@ -1,0 +1,33 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:PreMarketConsultationNoticeShape a sh:NodeShape ;
+    rdfs:label "Pre Market Consultation Notice"@en ;
+    rdfs:comment "Announcement of a pre-market consultation. Additional information: A pre-market consultation is not a call for competition and no procurement documents are available at the time of consultation. A consultation may or may not be followed by a future competition."@en ;
+    sh:property shape:PreMarketConsultationNoticeInvolvesProcurementDocumentProperty,
+        shape:PreMarketConsultationNoticePreparesForPotentialProcurementObjectProperty,
+        shape:PreMarketConsultationNoticeRefersToRoleProperty ;
+    sh:targetClass epo:PreMarketConsultationNotice .
+
+shape:PreMarketConsultationNoticeInvolvesProcurementDocumentProperty a sh:PropertyShape ;
+    sh:description "Is about Procurement Document."@en ;
+    sh:maxCount 0 ;
+    sh:name "involves Procurement Document"@en ;
+    sh:path epo:involvesProcurementDocument .
+
+shape:PreMarketConsultationNoticePreparesForPotentialProcurementObjectProperty a sh:PropertyShape ;
+    sh:description "Gathers information for a possible Procurement Object."@en ;
+    sh:name "prepares For Potential Procurement Object"@en ;
+    sh:path epo:preparesForPotentialProcurementObject .
+
+shape:PreMarketConsultationNoticeRefersToRoleProperty a sh:PropertyShape ;
+    sh:description "Reference to a Role."@en ;
+    sh:name "refers To Role"@en ;
+    sh:path epo:refersToRole .
+

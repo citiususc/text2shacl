@@ -1,0 +1,21 @@
+SELECT DISTINCT $this WHERE {
+  { FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?id } }
+  UNION {
+    SELECT $this (COUNT(DISTINCT ?id) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/id> ?id } GROUP BY $this HAVING (?cnt != 1)
+  }
+  UNION {
+    SELECT $this (COUNT(DISTINCT ?n) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/name> ?n } GROUP BY $this HAVING (?cnt > 1)
+  }
+  UNION {
+    SELECT $this (COUNT(DISTINCT ?i) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/IUPAC_name> ?i } GROUP BY $this HAVING (?cnt > 1)
+  }
+  UNION {
+    $this ?p ?o .
+    FILTER(?p NOT IN (
+      <https://w3id.org/chemrof/id>,
+      <https://w3id.org/chemrof/name>,
+      <https://w3id.org/chemrof/IUPAC_name>,
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
+    ))
+  }
+}

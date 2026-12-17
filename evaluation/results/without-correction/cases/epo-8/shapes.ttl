@@ -1,0 +1,90 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C5, Constraint_C10
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ProcurementProcessInformationShape a sh:NodeShape ;
+    rdfs:label "Procurement Process Information"@en ;
+    rdfs:comment "Information about the temporal unfolding or succession of Procurement Objects."@en ;
+    sh:property shape:ProcurementProcessInformationShapeConcernsLotPropertyShape,
+        shape:ProcurementProcessInformationShapeHasURLPropertyShape,
+        shape:ProcurementProcessInformationShapeIsCompetitionTerminatedPropertyShape,
+        shape:ProcurementProcessInformationShapeIsDPSTerminatedPropertyShape,
+        shape:ProcurementProcessInformationShapeIsToBeRelaunchedPropertyShape ;
+    sh:targetClass epo:ProcurementProcessInformation .
+
+shape:ProcurementProcessInformationShapeConcernsLotPropertyShape a sh:PropertyShape ;
+    sh:class epo:Lot ;
+    sh:description "Relates to Lot."@en ;
+    sh:maxCount 1 ;
+    sh:name "concerns Lot"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:concernsLot .
+
+shape:ProcurementProcessInformationShapeHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+shape:ProcurementProcessInformationShapeIsCompetitionTerminatedPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "No further contracts will be awarded in this procedure. Additional Information: This can be instantiated in the post award phase. PIN for Competition needs to be signaled. This field can be used even if no contracts are awarded in the contract award notice. (epo:ProcurementProcessInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Competition Terminated"@en ;
+    sh:path epo:isCompetitionTerminated .
+
+shape:ProcurementProcessInformationShapeIsDPSTerminatedPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "End of the Dynamic Purchase System (DPS). Additional Information: This property can be used in the contract award notice even if no contracts are awarded. (epo:ProcurementProcessInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is DPS Terminated"@en ;
+    sh:path epo:isDPSTerminated .
+
+shape:ProcurementProcessInformationShapeIsToBeRelaunchedPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicator of whether the procurement object is to be relaunched. Additional information: This can be instantiated in the post award phase. (epo:ProcurementProcessInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is To Be Relaunched"@en ;
+    sh:path epo:isToBeRelaunched .
+
+
+shape:ProcurementProcessInformationShape2 a sh:NodeShape ;
+    rdfs:label "Procurement Process Information"@en ;
+    rdfs:comment "Information about the temporal unfolding or succession of Procurement Objects."@en ;
+    sh:property shape:ProcurementProcessInformationShapeProvidesInformationOnHasURLPropertyShape,
+        shape:ProcurementProcessInformationShapeProvidesInformationOnPropertyShape ;
+    sh:targetClass epo:ProcurementProcessInformation .
+
+shape:ProcurementProcessInformationShapeProvidesInformationOnHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:providesInformationOn epo:hasURL ) .
+
+shape:ProcurementProcessInformationShapeProvidesInformationOnPropertyShape a sh:PropertyShape ;
+    sh:class epo:Procedure ;
+    sh:description "Offers information about an instance of a concept."@en ;
+    sh:name "provides Information On"@en ;
+    sh:path epo:providesInformationOn .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationShapeHasPartPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationShapeHasPartPropertyShape a sh:PropertyShape ;
+    sh:class epo:Lot ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Has Part"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:hasPart .
+

@@ -1,0 +1,80 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonomericPolymericGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MonomericPolymericGroupingClass" ;
+    sh:and ( shape:MonomericPolymericGroupingClassShapeAnd1 ) ;
+    sh:property shape:MonomericPolymericGroupingClassHasRepeatUnitPropertyShape,
+        shape:MonomericPolymericGroupingClassIdPropertyShape,
+        shape:MonomericPolymericGroupingClassNamePropertyShape,
+        shape:MonomericPolymericGroupingClassOwlSubclassOfPropertyShape,
+        shape:MonomericPolymericGroupingClassSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:MonomericPolymericGroupingClass .
+
+shape:MonomericPolymericGroupingClassHasRepeatUnitPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalEntity ;
+    sh:maxCount 1 ;
+    sh:name "has_repeat_unit" ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:MonomericPolymericGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MonomericPolymericGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MonomericPolymericGroupingClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MonomericPolymericGroupingClassShapeAnd1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MonomericPolymericGroupingClassShapeAnd1HasRepeatUnit,
+        shape:MonomericPolymericGroupingClassShapeAnd1Id,
+        shape:MonomericPolymericGroupingClassShapeAnd1Name,
+        shape:MonomericPolymericGroupingClassShapeAnd1OwlSubclassOf,
+        shape:MonomericPolymericGroupingClassShapeAnd1SubtypeOf .
+
+shape:MonomericPolymericGroupingClassShapeAnd1HasRepeatUnit a sh:PropertyShape ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:MonomericPolymericGroupingClassShapeAnd1Id a sh:PropertyShape ;
+    sh:path chemrof:id .
+
+shape:MonomericPolymericGroupingClassShapeAnd1Name a sh:PropertyShape ;
+    sh:path chemrof:name .
+
+shape:MonomericPolymericGroupingClassShapeAnd1OwlSubclassOf a sh:PropertyShape ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MonomericPolymericGroupingClassShapeAnd1SubtypeOf a sh:PropertyShape ;
+    sh:path chemrof:subtype_of .
+
+shape:MonomericPolymericGroupingClassSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:MonomericPolymericGroupingClassSubtypeOfPropertyShapeNode ;
+    sh:path chemrof:subtype_of .
+
+shape:MonomericPolymericGroupingClassSubtypeOfPropertyShapeNode a sh:NodeShape ;
+    sh:class chemrof:GroupingClass .
+

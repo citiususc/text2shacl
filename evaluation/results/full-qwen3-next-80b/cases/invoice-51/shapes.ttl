@@ -1,0 +1,42 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasGrosspriceOfItemPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasGrosspriceOfItemPropertyShape a sh:PropertyShape ;
+    sh:description "The price stated is the gross price per item to which allowances/ charges must be applied." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "hasGrosspriceOfItem" ;
+    sh:path <https://purl.org/edifact/ontology#hasGrosspriceOfItem> .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ItemShape2 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasNetPriceOfItemPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasNetPriceOfItemPropertyShape a sh:PropertyShape ;
+    sh:description "The price stated is the net price per item including allowances/ charges. Allowances/charges may be stated for information only." ;
+    sh:minCount 1 ;
+    sh:name "hasNetPriceOfItem" ;
+    sh:path <https://purl.org/edifact/ontology#hasNetPriceOfItem> .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:TypeFloatShape a sh:NodeShape ;
+    sh:datatype xsd:float ;
+    sh:targetSubjectsOf rdf:type .
+

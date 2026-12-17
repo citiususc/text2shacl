@@ -1,0 +1,231 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/p2p-o/invoice#hasBuyer",
+          "mention_id": "C2.M4",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:the-organization-is-categorized-as-a-buyer-606907298311",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence.AND[3]: the pattern '^[0-9]{13}$' is not written in the constraint; a pattern the constraint describes needs \"pattern_source\": {\"derivation\", \"phrase\"}",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is categorized as a Buyer, it must be assigned exactly one Global Location Number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is categorized as a Buyer, this location number must be formatted as a numeric integer that is exactly thirteen digits in length."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_phrase_without_feature] DIRECT: \"this strict location number requirement does not apply\" states no AGGREGATE — a sum, total, average or mean computed over values. A number of values is a CARDINALITY; a meaning the kinds represent (count, datatype, node kind, pattern, comparison, logic, clos…",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is not designated with a Buyer role, this strict location number requirement does not apply."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-21",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:e4edb4641b73053f34de3fac"
+      ],
+      "comment": "<https://purl.org/p2p-o/invoice#hasBuyer> (\"hasBuyer\") was selected for \"the organization is categorized as a Buyer\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e4edb4641b73053f34de3fac"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:e4edb4641b73053f34de3fac",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeOr1Not",
+          "text": "shape:FormalOrganizationShapeOr1 sh:not shape:FormalOrganizationShapeOr1Not .\nshape:FormalOrganizationShapeOr1Not a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath <https://purl.org/p2p-o/invoice#hasBuyer> ] .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "b6c44bd13dae378a19daec0a29e3303b55c5c0871720b27639aa4117bd307936",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "b6c44bd13dae378a19daec0a29e3303b55c5c0871720b27639aa4117bd307936"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e4edb4641b73053f34de3fac",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-2b0e0f9ea423-C2-o0-o0 a sh:PropertyShape ;\n    sh:minCount 1 ;\n    sh:path [ sh:inversePath <https://purl.org/p2p-o/invoice#hasBuyer> ] ."
+          },
+          "kind": "TRIPLE",
+          "path_step": {
+            "index": 0,
+            "inverse": true
+          },
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.condition",
+            "iri": "urn:text2shacl:generated-shapes:req-2b0e0f9ea423-C2-o0-o0",
+            "path": "^<https://purl.org/p2p-o/invoice#hasBuyer>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://purl.org/p2p-o/invoice#hasBuyer"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "<https://purl.org/p2p-o/invoice#hasBuyer> (\"hasBuyer\") was selected for \"the organization is categorized as a Buyer\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "50a712ece6e5466cf64a8d37b587f735ca6d118d6068b81bae03d892f6cc3acd",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "b6c44bd13dae378a19daec0a29e3303b55c5c0871720b27639aa4117bd307936",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M4",
+          "text": "the organization is categorized as a Buyer"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/p2p-o/invoice#hasBuyer",
+          "label": "hasBuyer"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://purl.org/p2p-o/invoice#hasBuyer",
+        "property",
+        "C2.M4"
+      ]
+    }
+  ],
+  "run_id": "without-correction--invoice-21",
+  "scope": "single",
+  "shape": {
+    "bytes": 1284,
+    "path": "shapes.ttl",
+    "sha256": "360184ea3a32cdc54c1561a65fad46a681a8e8ce93b86fe84800cfa29fb7b1ee"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

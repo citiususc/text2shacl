@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:and ( shape:ItemShapeAnd1 ) ;
+    sh:property shape:ItemHasLineItemAmountPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasLineItemAmountPropertyShape a sh:PropertyShape ;
+    sh:description "Goods item total minus allowances plus charges for line item." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "hasLineItemAmount" ;
+    sh:path <https://purl.org/edifact/ontology#hasLineItemAmount> .
+
+shape:ItemShapeAnd1 a sh:NodeShape ;
+    sh:property shape:ItemShapeAnd1HasLineItemAmount,
+        shape:ItemShapeAnd1HasLineItemAmount_2 .
+
+shape:ItemShapeAnd1HasLineItemAmount a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:path <https://purl.org/edifact/ontology#hasLineItemAmount> .
+
+shape:ItemShapeAnd1HasLineItemAmount_2 a sh:PropertyShape ;
+    sh:maxLength 14 ;
+    sh:path <https://purl.org/edifact/ontology#hasLineItemAmount> .
+

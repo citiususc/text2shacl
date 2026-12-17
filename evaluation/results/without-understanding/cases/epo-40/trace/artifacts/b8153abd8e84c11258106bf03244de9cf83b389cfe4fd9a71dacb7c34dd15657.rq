@@ -1,0 +1,10 @@
+SELECT $this (COUNT(?itemLink) AS ?itemCount) (COUNT(?batchID) AS ?batchIDCount) (COUNT(?manufactureDate) AS ?manufCount) (COUNT(?bestBefore) AS ?bestBeforeCount) (COUNT(?expiry) AS ?expiryCount) WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Batch> .
+  OPTIONAL { $this ?p ?itemLink . ?itemLink a <http://data.europa.eu/a4g/ontology#AbstractItem> . }
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?batchID . }
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasManufactureDate> ?manufactureDate . }
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasBestBeforeDate> ?bestBefore . }
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasExpiryDate> ?expiry . }
+}
+GROUP BY $this
+HAVING ( ?itemCount != 1 || ?batchIDCount > 1 || ?manufCount > 1 || ?bestBeforeCount > 1 || ?expiryCount > 1 )

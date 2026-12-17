@@ -1,0 +1,17 @@
+SELECT DISTINCT $this WHERE {
+  {
+    # No formal name present
+    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#formalName> ?any . }
+  }
+  UNION {
+    # More than one formal name
+    $this <https://purl.org/p2p-o/organization#formalName> ?name1 .
+    $this <https://purl.org/p2p-o/organization#formalName> ?name2 .
+    FILTER(?name1 != ?name2)
+  }
+  UNION {
+    # Formal name is not a string literal or exceeds 35 characters
+    $this <https://purl.org/p2p-o/organization#formalName> ?name .
+    FILTER( DATATYPE(?name) != <http://www.w3.org/2001/XMLSchema#string> || STRLEN(?name) > 35 )
+  }
+}

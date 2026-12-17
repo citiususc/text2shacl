@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/classified_by> ?type .
+  {
+    SELECT $this (COUNT(DISTINCT ?type) AS ?cnt)
+    WHERE { $this <https://w3id.org/chemrof/classified_by> ?type }
+    GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}

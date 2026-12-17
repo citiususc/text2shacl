@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EInvoiceShape a sh:NodeShape ;
+    rdfs:label "E-Invoice"@en ;
+    rdfs:comment "The root class of each invoice. Contains all the linked classes with information about the invoice" ;
+    sh:property shape:EInvoiceDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> .
+
+shape:EInvoiceDatePropertyShape a sh:PropertyShape ;
+    sh:description "contains a date" ;
+    sh:maxCount 1 ;
+    sh:name "date"@en ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:InvoiceDetailsReviewShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:or ( shape:InvoiceDetailsOrShape shape:InvoiceDetailsDateShape ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsDateShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+
+shape:InvoiceDetailsNotShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+
+shape:InvoiceDetailsOrShape a sh:NodeShape ;
+    sh:not shape:InvoiceDetailsNotShape .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:InvoiceDetailsDraftShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:sparql shape:InvoiceDetailsSparqlShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER ( STRLEN(?date) > 8 ) }" .
+

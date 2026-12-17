@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?term) AS ?cnt) WHERE {
+      $this <http://purl.org/dc/terms/hasPart> ?term .
+      ?term a <http://data.europa.eu/a4g/ontology#ContractTerm> .
+    }
+    GROUP BY $this
+    HAVING (COUNT(DISTINCT ?term) > 1)
+  }
+}

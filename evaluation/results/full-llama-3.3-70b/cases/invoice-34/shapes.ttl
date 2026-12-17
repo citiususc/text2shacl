@@ -1,0 +1,30 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    sh:property shape:postalCodePropertyShape ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:postalCodePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Cotains the postal code of a party involved in the invoice" ;
+    sh:name "postalCode"@en ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, LINKING/linker_degraded_no_term
+shape:FormalOrganizationShapeReview a sh:NodeShape ;
+    sh:property shape:postalCodePropertyShapeReview ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:postalCodePropertyShapeReview a sh:PropertyShape ;
+    sh:description "Cotains the postal code of a party involved in the invoice" ;
+    sh:maxLength 9 ;
+    sh:name "postalCode"@en ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+

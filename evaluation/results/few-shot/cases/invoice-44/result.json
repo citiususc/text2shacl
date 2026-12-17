@@ -1,0 +1,577 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_phrase_without_feature] DIRECT: \"designated with a Delivery Party role\" states no QUALIFIED_VALUE_COUNT — a bounded count of the values that satisfy a condition beside values that need not, with a bound of one or more (more than N >= 1, at least N >= 2, at most N >= 1, exactly N >= 1, fewer…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is designated with a Delivery Party role, it is strictly required to provide exactly one Global Location Number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The Global Location Number must be formatted as a single integer that is exactly thirteen digits in length."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is not acting in the capacity of a delivery party, this strict location number constraint is waived and the system will not require the thirteen-digit identifier."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-44",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:d562865fa5193890bb3fcc2f"
+      ],
+      "comment": "The SPARQL shape is a best‑effort draft; Text2SHACL could not verify it enforces exactly one Global Location Number for organizations with a Delivery Party role. Please check the query logic against the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d562865fa5193890bb3fcc2f"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d562865fa5193890bb3fcc2f",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  {\n    SELECT (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {\n      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .\n    }\n  }\n  FILTER(?cnt != 1)\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "4bab960f0558545106aefe8d961417a4c6785f734ef0e3bd8543fdda657b3bde",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4bab960f0558545106aefe8d961417a4c6785f734ef0e3bd8543fdda657b3bde"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:0290110e0f62f00c0d77db12"
+      ],
+      "comment": "No ontology term with evidence of meaning was found for \"capacity\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasCity> (\"hasCity\"), <http://schema.org/hasMeasurement> (\"hasMeasurement\"), <https://purl.org/edifact/ontology#despatchQuantity> (\"despatchQuantity\"), <https://purl.org/edifact/ontology#discreteQuantity> (\"discreteQuantity\"), <https://purl.org/edifact/ontology#hasLengthMeasurements> (\"hasLengthMeasurements\"), <https://purl.org/edifact/ontology#hasPhysicalDimension> (\"hasPhysicalDimension\"), <https://purl.org/edifact/ontology#hasQuantityUnit> (\"hasQuantityUnit\"), <https://purl.org/edifact/ontology#hasStockRestriction> (\"hasStockRestriction\"), <https://purl.org/edifact/ontology#quantity> (\"quantity\"), <https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit> (\"recivedAndAcceptedQuantityWithUnit\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:0290110e0f62f00c0d77db12"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:0290110e0f62f00c0d77db12",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2",
+          "text": "shape:FormalOrganizationShape2 a sh:NodeShape ;\n    sh:sparql shape:FormalOrganizationShape2Sparql_2 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:0290110e0f62f00c0d77db12"
+      ],
+      "comment": "No ontology term with evidence of meaning was found for \"system\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CentralRegulatorRole> (\"CentralRegulatorRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RegulatorRole> (\"RegulatorRole\"), <https://purl.org/edifact/ontology#SalesAgentRole> (\"SalesAgentRole\"), <https://purl.org/p2p-o/item#Item> (\"Item\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:0290110e0f62f00c0d77db12"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:0290110e0f62f00c0d77db12",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2",
+          "text": "shape:FormalOrganizationShape2 a sh:NodeShape ;\n    sh:sparql shape:FormalOrganizationShape2Sparql_2 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:17e613bd4c50812c2708f1f4"
+      ],
+      "comment": "The SPARQL draft was created as a best‑effort because no approved shape existed; it assumes the rule applies only when the organization is a DeliveryPartyRole and lacks the thirteen‑digit identifier. Please confirm this matches the intended waiver condition.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:17e613bd4c50812c2708f1f4"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:17e613bd4c50812c2708f1f4",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2Sparql_2",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#companyOrPlaceRegistristrationNumber> ?id . }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:3",
+      "source": {
+        "artifact_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "NOT_SHACL_EXPRESSIBLE",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d562865fa5193890bb3fcc2f",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role a <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  {\n    SELECT (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {\n      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .\n    }\n  }\n  FILTER(?cnt != 1)\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-d617f1001466-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape is a best‑effort draft; Text2SHACL could not verify it enforces exactly one Global Location Number for organizations with a Delivery Party role. Please check the query logic against the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "4bab960f0558545106aefe8d961417a4c6785f734ef0e3bd8543fdda657b3bde",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:0290110e0f62f00c0d77db12",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-d617f1001466-C3 a sh:NodeShape ;\n    sh:sparql shape:req-d617f1001466-C3-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-d617f1001466-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"capacity\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasCity> (\"hasCity\"), <http://schema.org/hasMeasurement> (\"hasMeasurement\"), <https://purl.org/edifact/ontology#despatchQuantity> (\"despatchQuantity\"), <https://purl.org/edifact/ontology#discreteQuantity> (\"discreteQuantity\"), <https://purl.org/edifact/ontology#hasLengthMeasurements> (\"hasLengthMeasurements\"), <https://purl.org/edifact/ontology#hasPhysicalDimension> (\"hasPhysicalDimension\"), <https://purl.org/edifact/ontology#hasQuantityUnit> (\"hasQuantityUnit\"), <https://purl.org/edifact/ontology#hasStockRestriction> (\"hasStockRestriction\"), <https://purl.org/edifact/ontology#quantity> (\"quantity\"), <https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit> (\"recivedAndAcceptedQuantityWithUnit\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "36a5c5088bf7fb0115e289494b988e6056547e1e4ec1437a3f6448c8c73249f5",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://purl.org/edifact/ontology#hasCity",
+            "label": "hasCity"
+          },
+          {
+            "iri": "http://schema.org/hasMeasurement",
+            "label": "hasMeasurement"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#despatchQuantity",
+            "label": "despatchQuantity"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#discreteQuantity",
+            "label": "discreteQuantity"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasLengthMeasurements",
+            "label": "hasLengthMeasurements"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasPhysicalDimension",
+            "label": "hasPhysicalDimension"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasQuantityUnit",
+            "label": "hasQuantityUnit"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasStockRestriction",
+            "label": "hasStockRestriction"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#quantity",
+            "label": "quantity"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit",
+            "label": "recivedAndAcceptedQuantityWithUnit"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M2",
+          "text": "capacity"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:0290110e0f62f00c0d77db12",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-d617f1001466-C3 a sh:NodeShape ;\n    sh:sparql shape:req-d617f1001466-C3-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-d617f1001466-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"system\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CentralRegulatorRole> (\"CentralRegulatorRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RegulatorRole> (\"RegulatorRole\"), <https://purl.org/edifact/ontology#SalesAgentRole> (\"SalesAgentRole\"), <https://purl.org/p2p-o/item#Item> (\"Item\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "d59d8fad8e499a62542dc11d6e7e4712214d350b6c31b2407cbe33f57f2bd41a",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.w3.org/ns/org#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#CentralRegulatorRole",
+            "label": "CentralRegulatorRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice",
+            "label": "E-Invoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#Item",
+            "label": "Item"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RegulatorRole",
+            "label": "RegulatorRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#SalesAgentRole",
+            "label": "SalesAgentRole"
+          },
+          {
+            "iri": "https://purl.org/p2p-o/item#Item",
+            "label": "Item"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M5",
+          "text": "system"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:2",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M5",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M5"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:17e613bd4c50812c2708f1f4",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#companyOrPlaceRegistristrationNumber> ?id . }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-d617f1001466-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL draft was created as a best‑effort because no approved shape existed; it assumes the rule applies only when the organization is a DeliveryPartyRole and lacks the thirteen‑digit identifier. Please confirm this matches the intended waiver condition.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "bc421690281682a585b21d950c327464313479bcaa70c9a3e172e447777955ff",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:3",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-44",
+  "scope": "single",
+  "shape": {
+    "bytes": 2421,
+    "path": "shapes.ttl",
+    "sha256": "d77775132ea067e64143572a11d9fc6e9d71c435cf5d16098a08c0598adfcf19"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

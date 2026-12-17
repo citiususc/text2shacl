@@ -1,0 +1,205 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5, Constraint_C6
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChemicalSaltDraftShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    rdfs:comment "a chemical compound consisting of an ionic assembly of cations and anions." ;
+    sh:sparql shape:ChemicalSaltDraftShapeSparql ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltDraftShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this ?p ?o .
+  FILTER(?p != <https://w3id.org/chemrof/type> && ?p != <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>)
+}""" .
+
+
+shape:ChemicalSaltShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    rdfs:comment "a chemical compound consisting of an ionic assembly of cations and anions." ;
+    sh:property shape:ChemicalSaltHasChemicalRolePropertyShape,
+        shape:ChemicalSaltHasPartPropertyShape,
+        shape:ChemicalSaltIUPACNamePropertyShape,
+        shape:ChemicalSaltIdPropertyShape,
+        shape:ChemicalSaltInchiAtomConnectionsSublayerPropertyShape,
+        shape:ChemicalSaltNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltHasChemicalRoleNodeShape a sh:NodeShape ;
+    sh:and ( shape:ChemicalSaltHasChemicalRoleNodeShapeAnd1 shape:ChemicalSaltHasChemicalRoleNodeShapeAnd2 ) .
+
+shape:ChemicalSaltHasChemicalRoleNodeShapeAnd1 a sh:NodeShape ;
+    sh:class chemrof:IngredientRole .
+
+shape:ChemicalSaltHasChemicalRoleNodeShapeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:ChemicalSaltHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:node shape:ChemicalSaltHasChemicalRoleNodeShape ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalSaltHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:ChemicalSaltIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalSaltIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:ChemicalSaltNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:ChemicalSaltClosedShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    rdfs:comment "a chemical compound consisting of an ionic assembly of cations and anions." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ChemicalSaltClassifiedByClosedPropertyShape,
+        shape:ChemicalSaltEmpiricalFormulaClosedPropertyShape,
+        shape:ChemicalSaltHasChemicalRoleClosedPropertyShape,
+        shape:ChemicalSaltHasPartClosedPropertyShape,
+        shape:ChemicalSaltIUPACNameClosedPropertyShape,
+        shape:ChemicalSaltIdClosedPropertyShape,
+        shape:ChemicalSaltInchiAtomConnectionsSublayerClosedPropertyShape,
+        shape:ChemicalSaltInchiStringClosedPropertyShape,
+        shape:ChemicalSaltIsRadicalClosedPropertyShape,
+        shape:ChemicalSaltNameClosedPropertyShape,
+        shape:ChemicalSaltOwlSubclassOfClosedPropertyShape,
+        shape:ChemicalSaltTypeClosedPropertyShape ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltClassifiedByClosedPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:ChemicalSaltEmpiricalFormulaClosedPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalSaltHasChemicalRoleClosedPropertyShape a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalSaltHasPartClosedPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:ChemicalSaltIUPACNameClosedPropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalSaltIdClosedPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltInchiAtomConnectionsSublayerClosedPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:ChemicalSaltInchiStringClosedPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalSaltIsRadicalClosedPropertyShape a sh:PropertyShape ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:ChemicalSaltNameClosedPropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ChemicalSaltOwlSubclassOfClosedPropertyShape a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:ChemicalSaltTypeClosedPropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltShape2 a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    rdfs:comment "a chemical compound consisting of an ionic assembly of cations and anions." ;
+    sh:property shape:ChemicalSaltEmpiricalFormulaReviewPropertyShape,
+        shape:ChemicalSaltInchiAtomConnectionsSublayerReviewPropertyShape,
+        shape:ChemicalSaltInchiStringReviewPropertyShape,
+        shape:ChemicalSaltIsRadicalReviewPropertyShape,
+        shape:ChemicalSaltOwlSubclassOfReviewPropertyShape,
+        shape:ChemicalSaltTypeReviewPropertyShape ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltEmpiricalFormulaReviewPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalSaltInchiAtomConnectionsSublayerReviewPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:ChemicalSaltInchiStringReviewPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalSaltIsRadicalReviewPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:ChemicalSaltOwlSubclassOfReviewPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:ChemicalSaltTypeReviewPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

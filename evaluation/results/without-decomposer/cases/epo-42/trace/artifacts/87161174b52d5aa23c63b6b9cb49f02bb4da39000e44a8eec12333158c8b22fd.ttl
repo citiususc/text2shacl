@@ -1,0 +1,28 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?ai) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasAdditionalInformation> ?ai .
+    } GROUP BY $this HAVING (?cnt > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasAdditionalInformation> ?ai .
+    FILTER (!isLiteral(?ai) || (datatype(?ai) != <http://www.w3.org/2001/XMLSchema#string> && datatype(?ai) != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>))
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?f) AS ?cntF) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasFormula> ?f .
+    } GROUP BY $this HAVING (?cntF > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasFormula> ?f .
+    FILTER (!isLiteral(?f) || (datatype(?f) != <http://www.w3.org/2001/XMLSchema#string> && datatype(?f) != <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>))
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasConstraint> ?c .
+    FILTER (!isIRI(?c) || NOT EXISTS { ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/m8g/Constraint> })
+  }
+}

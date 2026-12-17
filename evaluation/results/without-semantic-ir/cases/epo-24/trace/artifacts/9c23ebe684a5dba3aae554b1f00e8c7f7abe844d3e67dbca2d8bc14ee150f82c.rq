@@ -1,0 +1,11 @@
+SELECT $this WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Contract> .
+  FILTER EXISTS {
+    $this ?awardPred ?award .
+    ?award a <http://data.europa.eu/a4g/ontology#AwardOutcome> .
+  }
+  FILTER NOT EXISTS {
+    $this <http://www.w3.org/ns/org#linkedTo> ?lot .
+    ?lot a <http://data.europa.eu/a4g/ontology#LotAwardOutcome> .
+  }
+}

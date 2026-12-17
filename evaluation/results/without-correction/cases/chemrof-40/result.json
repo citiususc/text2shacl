@@ -1,0 +1,600 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/has_repeat_unit",
+          "mention_id": "C4.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a mineral, no outside properties are allowed except for standard system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Each mineral record must specify exactly one string to serve as its unique identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may optionally provide a single string for the name of the chemical entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record can include at most one direct link to a specific chemical entity that represents its repeat unit."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You are permitted to provide at most one optional designation for the mineral's type."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "chemrof-40",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"outside properties\". Suggestions, none selected: chemrof:chemical_property, chemrof:energy_level, chemrof:has_part, chemrof:inchi_component, chemrof:information_property, chemrof:molecular_property, chemrof:molecular_size, chemrof:occurrence_of, chemrof:property_of_atom, chemrof:thermophysical_property.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C1",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"standard system types\". Suggestions, none selected: chemrof:BondTypeEnum, chemrof:ReactionTypeEnum, chemrof:StandardInchiObject, chemrof:AnionState, chemrof:ChemicalGroupingClass, chemrof:ClassificationLevelEnum, chemrof:GroupingClass, chemrof:Location, chemrof:MaterialGroupingClass, chemrof:PhysicochemicalEntityGroupingClass, chemrof:EnzymeModificationTypeEnum, chemrof:IngredientRoleTypeEnum.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C1",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:db945a0995893c7fcea9085f"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:db945a0995893c7fcea9085f"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:db945a0995893c7fcea9085f",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MineralShape2",
+          "text": "shape:MineralShape2 a sh:NodeShape ;\n    sh:property shape:MineralHas_repeat_unitPropertyShape2 ;\n    sh:targetClass chemrof:Mineral .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "05776a7b601f3374d06b127f075e7c4ade2fcb8707d3c7971436f630b71dc8f3",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "05776a7b601f3374d06b127f075e7c4ade2fcb8707d3c7971436f630b71dc8f3"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:2b5cc5703b9ac3a835c96843",
+        "A:ef80d42e8aa83222a4c74650"
+      ],
+      "comment": "chemrof:has_repeat_unit was selected for \"direct link\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2b5cc5703b9ac3a835c96843",
+        "A:ef80d42e8aa83222a4c74650"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:2b5cc5703b9ac3a835c96843",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:MineralHas_repeat_unitPropertyShape2",
+          "text": "shape:MineralShape2 sh:property shape:MineralHas_repeat_unitPropertyShape2 .\nshape:MineralHas_repeat_unitPropertyShape2 a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:nodeKind sh:IRI ;\n    sh:path chemrof:has_repeat_unit .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ef80d42e8aa83222a4c74650",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:MineralHas_repeat_unitPropertyShape2",
+          "text": "shape:MineralShape2 sh:property shape:MineralHas_repeat_unitPropertyShape2 .\nshape:MineralHas_repeat_unitPropertyShape2 a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:nodeKind sh:IRI ;\n    sh:path chemrof:has_repeat_unit .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "05776a7b601f3374d06b127f075e7c4ade2fcb8707d3c7971436f630b71dc8f3",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "05776a7b601f3374d06b127f075e7c4ade2fcb8707d3c7971436f630b71dc8f3"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"outside properties\". Suggestions, none selected: chemrof:chemical_property, chemrof:energy_level, chemrof:has_part, chemrof:inchi_component, chemrof:information_property, chemrof:molecular_property, chemrof:molecular_size, chemrof:occurrence_of, chemrof:property_of_atom, chemrof:thermophysical_property.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2b22c92a5e87708dc53a579f6947cfcbfc4612293617a536182ae2dd8d4ac93d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://w3id.org/chemrof/chemical_property",
+            "label": "chemical_property"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/energy_level",
+            "label": "energy_level"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/has_part",
+            "label": "has_part"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/inchi_component",
+            "label": "inchi_component"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/information_property",
+            "label": "information_property"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/molecular_property",
+            "label": "molecular_property"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/molecular_size",
+            "label": "molecular_size"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/occurrence_of",
+            "label": "occurrence_of"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/property_of_atom",
+            "label": "property_of_atom"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/thermophysical_property",
+            "label": "thermophysical_property"
+          }
+        ],
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "outside properties"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C1:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C1:MISSING_TERM:C1.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C1.M2"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"standard system types\". Suggestions, none selected: chemrof:BondTypeEnum, chemrof:ReactionTypeEnum, chemrof:StandardInchiObject, chemrof:AnionState, chemrof:ChemicalGroupingClass, chemrof:ClassificationLevelEnum, chemrof:GroupingClass, chemrof:Location, chemrof:MaterialGroupingClass, chemrof:PhysicochemicalEntityGroupingClass, chemrof:EnzymeModificationTypeEnum, chemrof:IngredientRoleTypeEnum.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "338158b965762f20546bde9c756fd669d85e23efda3a5a5e592c9900742ffe03",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://w3id.org/chemrof/BondTypeEnum",
+            "label": "BondTypeEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ReactionTypeEnum",
+            "label": "ReactionTypeEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/StandardInchiObject",
+            "label": "StandardInchiObject"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/AnionState",
+            "label": "AnionState"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ChemicalGroupingClass",
+            "label": "ChemicalGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ClassificationLevelEnum",
+            "label": "ClassificationLevelEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/GroupingClass",
+            "label": "GroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/Location",
+            "label": "Location"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/MaterialGroupingClass",
+            "label": "MaterialGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass",
+            "label": "PhysicochemicalEntityGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/EnzymeModificationTypeEnum",
+            "label": "EnzymeModificationTypeEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/IngredientRoleTypeEnum",
+            "label": "IngredientRoleTypeEnum"
+          }
+        ],
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "standard system types"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C1:2",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C1:MISSING_TERM:C1.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C1.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:db945a0995893c7fcea9085f",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e0242778ddb1-C4 a sh:NodeShape ;\n    sh:and shape:req-e0242778ddb1-C4-and-0 ;\n    sh:targetClass chemrof:Mineral .\nshape:req-e0242778ddb1-C4-and-0 rdf:first shape:req-e0242778ddb1-C4-o0 ;\n    rdf:rest shape:req-e0242778ddb1-C4-and-1 .\nshape:req-e0242778ddb1-C4-and-1 rdf:first shape:req-e0242778ddb1-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-e0242778ddb1-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:2"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "7a64b6442b8eaeda9b4a522b5e5609b1fd6139a2b6facb76273f383bbd0a2c1d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "05776a7b601f3374d06b127f075e7c4ade2fcb8707d3c7971436f630b71dc8f3",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2b5cc5703b9ac3a835c96843",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e0242778ddb1-C4-o0 a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:path chemrof:has_repeat_unit ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[0]",
+            "iri": "urn:text2shacl:generated-shapes:req-e0242778ddb1-C4-o0",
+            "path": "<https://w3id.org/chemrof/has_repeat_unit>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/has_repeat_unit"
+          },
+          "token": null
+        },
+        {
+          "anchor_id": "A:ef80d42e8aa83222a4c74650",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e0242778ddb1-C4-o1 a sh:PropertyShape ;\n    sh:nodeKind sh:IRI ;\n    sh:path chemrof:has_repeat_unit ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[1]",
+            "iri": "urn:text2shacl:generated-shapes:req-e0242778ddb1-C4-o1",
+            "path": "<https://w3id.org/chemrof/has_repeat_unit>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/has_repeat_unit"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "chemrof:has_repeat_unit was selected for \"direct link\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "144cb5210715b50cef3e0149baab2c3a6f2245e29bd9426a4a8a6a75c3b97b82",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "05776a7b601f3374d06b127f075e7c4ade2fcb8707d3c7971436f630b71dc8f3",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M2",
+          "text": "direct link"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/has_repeat_unit",
+          "label": "has_repeat_unit"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C4:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/has_repeat_unit",
+        "property",
+        "C4.M2"
+      ]
+    }
+  ],
+  "run_id": "without-correction--chemrof-40",
+  "scope": "single",
+  "shape": {
+    "bytes": 1620,
+    "path": "shapes.ttl",
+    "sha256": "6e84623b313a74aff04f097c2c3cd702622ebb7c7662af7c8bae169a3915682a"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

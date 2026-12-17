@@ -1,0 +1,84 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5, Constraint_C7
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CertificationLabelShape a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:property shape:CertificationLabelHasLabelTypePropertyShape,
+        shape:CertificationLabelHasReferenceURIPropertyShape ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:CertificationLabelHasLabelTypePropertyShape a sh:PropertyShape ;
+    sh:description "The label type such environmental, quality, social etc."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Label Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasLabelType .
+
+shape:CertificationLabelHasReferenceURIPropertyShape a sh:PropertyShape ;
+    sh:description "A reference to where the label specification (norms, expectations, standards and policies) can be found. (epo:CertificationLabel)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Reference URI"@en ;
+    sh:path epo:hasReferenceURI .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CertificationLabelShape2 a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:sparql shape:CertificationLabelShape2Sparql ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:CertificationLabelShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS {
+      $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+      FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> )
+    }
+  }
+  UNION
+  {
+    FILTER NOT EXISTS {
+      $this <http://data.europa.eu/eli/ontology#refers_to> ?c .
+      ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+    }
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateHasLabelTypePropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateHasLabelTypePropertyShape a sh:PropertyShape ;
+    sh:description "The label type such environmental, quality, social etc."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Label Type"@en ;
+    sh:path epo:hasLabelType .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationHasReferenceURIPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationHasReferenceURIPropertyShape a sh:PropertyShape ;
+    sh:description "A reference to where the label specification (norms, expectations, standards and policies) can be found. (epo:CertificationLabel)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Reference URI"@en ;
+    sh:path epo:hasReferenceURI .
+

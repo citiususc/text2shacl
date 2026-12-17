@@ -1,0 +1,27 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or ( shape:FormalOrganizationHasCityNotBuyerRoleShape shape:FormalOrganizationHasCityPropertyShape ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationHasCityNotBuyerRolePropertyShape a sh:PropertyShape ;
+    sh:in ( <https://purl.org/edifact/ontology#BuyerRole> ) ;
+    sh:path <https://purl.org/edifact/ontology#hasCity> .
+
+shape:FormalOrganizationHasCityNotBuyerRoleShape a sh:NodeShape ;
+    sh:not shape:FormalOrganizationHasCityNotBuyerRolePropertyShape .
+
+shape:FormalOrganizationHasCityPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasCity> .
+

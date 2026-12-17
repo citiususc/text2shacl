@@ -1,0 +1,82 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C7, Constraint_C8, Constraint_C9, Constraint_C10
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix gc: <http://purl.org/gc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SingleShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:property shape:SingleNamePropertyShape,
+        shape:SingleValueBooleanPropertyShape,
+        shape:SingleValuePropertyShape ;
+    sh:targetClass gc:Single .
+
+shape:SingleNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:SingleValueBooleanPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "The numeric value of the concentration." ;
+    sh:name "value" ;
+    sh:path chemrof:value .
+
+shape:SingleValuePropertyShape a sh:PropertyShape ;
+    sh:description "The numeric value of the concentration." ;
+    sh:maxCount 1 ;
+    sh:name "value" ;
+    sh:path chemrof:value .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FunctionalGroupDraftShape a sh:NodeShape ;
+    rdfs:label "FunctionalGroup" ;
+    sh:sparql shape:FunctionalGroupDraftShapeSparql ;
+    sh:targetClass chemrof:FunctionalGroup .
+
+shape:FunctionalGroupDraftShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/name> ?name . FILTER ( COUNT(DISTINCT ?name) > 1 ) }" .
+
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:FunctionalGroupReviewShape a sh:NodeShape ;
+    rdfs:label "FunctionalGroup" ;
+    sh:property shape:FunctionalGroupEmpiricalFormulaPropertyShape,
+        shape:FunctionalGroupInchiStringPropertyShape ;
+    sh:targetClass chemrof:FunctionalGroup .
+
+shape:FunctionalGroupEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:FunctionalGroupInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+
+shape:FunctionalGroupShape a sh:NodeShape ;
+    rdfs:label "FunctionalGroup" ;
+    sh:property shape:FunctionalGroupIUPACNamePropertyShape,
+        shape:FunctionalGroupTypePropertyShape ;
+    sh:targetClass chemrof:FunctionalGroup .
+
+shape:FunctionalGroupIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:FunctionalGroupTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

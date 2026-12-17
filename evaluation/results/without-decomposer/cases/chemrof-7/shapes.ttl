@@ -1,0 +1,83 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AtomGroupingClassShape a sh:NodeShape ;
+    rdfs:label "AtomGroupingClass" ;
+    rdfs:comment "A grouping class that classifies atoms. For example, metal atom" ;
+    sh:and ( shape:AtomGroupingClassShapeAnd1 shape:AtomGroupingClassShapeAnd2 shape:AtomGroupingClassShapeAnd3 shape:AtomGroupingClassShapeAnd4 ) ;
+    sh:property shape:AtomGroupingClassSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:AtomGroupingClass .
+
+shape:AtomGroupingClassShapeAnd1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AtomGroupingClassShapeAnd1Id,
+        shape:AtomGroupingClassShapeAnd1Name,
+        shape:AtomGroupingClassShapeAnd1OwlSubclassOf,
+        shape:AtomGroupingClassShapeAnd1SubtypeOf .
+
+shape:AtomGroupingClassShapeAnd1Id a sh:PropertyShape ;
+    sh:path chemrof:id .
+
+shape:AtomGroupingClassShapeAnd1Name a sh:PropertyShape ;
+    sh:path chemrof:name .
+
+shape:AtomGroupingClassShapeAnd1OwlSubclassOf a sh:PropertyShape ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:AtomGroupingClassShapeAnd1SubtypeOf a sh:PropertyShape ;
+    sh:path chemrof:subtype_of .
+
+shape:AtomGroupingClassShapeAnd2 a sh:NodeShape ;
+    sh:property shape:AtomGroupingClassShapeAnd2Id,
+        shape:AtomGroupingClassShapeAnd2Id_2 .
+
+shape:AtomGroupingClassShapeAnd2Id a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path chemrof:id .
+
+shape:AtomGroupingClassShapeAnd2Id_2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:id .
+
+shape:AtomGroupingClassShapeAnd3 a sh:NodeShape ;
+    sh:property shape:AtomGroupingClassShapeAnd3Name,
+        shape:AtomGroupingClassShapeAnd3Name_2 .
+
+shape:AtomGroupingClassShapeAnd3Name a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:name .
+
+shape:AtomGroupingClassShapeAnd3Name_2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:name .
+
+shape:AtomGroupingClassShapeAnd4 a sh:NodeShape ;
+    sh:property shape:AtomGroupingClassShapeAnd4OwlSubclassOf,
+        shape:AtomGroupingClassShapeAnd4OwlSubclassOf_2 .
+
+shape:AtomGroupingClassShapeAnd4OwlSubclassOf a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:AtomGroupingClassShapeAnd4OwlSubclassOf_2 a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:AtomGroupingClassSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:AtomGroupingClassSubtypeOfPropertyShapeNode ;
+    sh:path chemrof:subtype_of .
+
+shape:AtomGroupingClassSubtypeOfPropertyShapeNode a sh:NodeShape ;
+    sh:class chemrof:MoleculeGroupingClass .
+

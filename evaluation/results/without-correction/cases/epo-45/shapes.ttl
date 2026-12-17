@@ -1,0 +1,35 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ResponseShape a sh:NodeShape ;
+    rdfs:label "Response"@en ;
+    rdfs:comment "An answer given to a question that is part of an ESPD Request."@en ;
+    sh:property shape:ResponseLinkedToPropertyShape ;
+    sh:targetClass epo:Response .
+
+shape:ResponseLinkedToAndShape a sh:NodeShape ;
+    sh:and ( shape:ResponseLinkedToClassShape shape:ResponseLinkedToNodeKindShape ) .
+
+shape:ResponseLinkedToClassShape a sh:NodeShape ;
+    sh:class time:Interval .
+
+shape:ResponseLinkedToNodeKindShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:ResponseLinkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:node shape:ResponseLinkedToAndShape ;
+    sh:path org:linkedTo .
+

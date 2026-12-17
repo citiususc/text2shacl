@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  {
+    SELECT (COUNT(DISTINCT ?fn) AS ?cnt) WHERE {
+      $this <https://purl.org/p2p-o/organization#formalName> ?fn .
+    }
+  }
+  FILTER(?cnt != 1)
+}

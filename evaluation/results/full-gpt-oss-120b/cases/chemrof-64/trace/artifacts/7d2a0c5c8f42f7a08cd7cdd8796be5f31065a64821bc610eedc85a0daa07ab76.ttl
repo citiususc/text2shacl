@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/subtype_of> ?parent .
+  ?parent <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+  FILTER NOT EXISTS {
+    ?parent <https://w3id.org/chemrof/id> ?parentId .
+    $this <https://w3id.org/chemrof/subtype_of> ?parentId .
+  }
+}

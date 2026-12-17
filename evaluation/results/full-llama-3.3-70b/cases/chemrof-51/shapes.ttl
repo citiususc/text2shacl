@@ -1,0 +1,96 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C4, Constraint_C5, Constraint_C6, Constraint_C7, Constraint_C11, Constraint_C16
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix gc: <http://purl.org/gc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:SingleShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:property shape:SingleHasChemicalRolePropertyShape,
+        shape:SingleHasSequenceRepresentationPropertyShape ;
+    sh:targetClass gc:Single .
+
+shape:SingleHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:SingleHasSequenceRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+
+shape:InchiStringShape a sh:NodeShape ;
+    sh:property shape:InchiAtomConnectionsSublayerPropertyShape ;
+    sh:targetSubjectsOf chemrof:inchi_string .
+
+shape:InchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:IUPACNameShape a sh:NodeShape ;
+    sh:sparql shape:IUPACNameSparql ;
+    sh:targetSubjectsOf chemrof:IUPAC_name .
+
+shape:IUPACNameSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/IUPAC_name> ?o . FILTER ( COUNT(DISTINCT ?o) > 1 ) }" .
+
+
+shape:SmilesStringShape a sh:NodeShape ;
+    sh:datatype xsd:string ;
+    sh:targetSubjectsOf chemrof:smiles_string .
+
+
+shape:TypeShape a sh:NodeShape ;
+    sh:property shape:TypePropertyShape ;
+    sh:targetSubjectsOf chemrof:type .
+
+shape:TypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:SingleReviewShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:property shape:SingleIsRadicalPropertyShape ;
+    sh:targetClass gc:Single .
+
+shape:SingleIsRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, LINKING/linker_degraded_no_term
+shape:RootReviewShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetSubjectsOf rdf:type .
+

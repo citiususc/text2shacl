@@ -1,0 +1,34 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    # No formal name present
+    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#formalName> ?any . }
+  }
+  UNION {
+    # More than one formal name
+    $this <https://purl.org/p2p-o/organization#formalName> ?name1 .
+    $this <https://purl.org/p2p-o/organization#formalName> ?name2 .
+    FILTER(?name1 != ?name2)
+  }
+  UNION {
+    # Formal name is not a string literal or exceeds 35 characters
+    $this <https://purl.org/p2p-o/organization#formalName> ?name .
+    FILTER( DATATYPE(?name) != <http://www.w3.org/2001/XMLSchema#string> || STRLEN(?name) > 35 )
+  }
+}""" .
+
