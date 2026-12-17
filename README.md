@@ -1,9 +1,6 @@
 <p align="center">
   <a href="https://github.com/citiususc/text2shacl">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="logos/text2shacl_logo_negative.png">
-      <img src="logos/text2shacl_logo_positive.png" alt="Text2SHACL" width="420" style="max-width: 100%; height: auto;">
-    </picture>
+    <img src="logos/text2shacl_logo_positive.png" alt="Text2SHACL" width="420" style="max-width: 100%; height: auto;">
   </a>
 </p>
 
@@ -167,10 +164,7 @@ contain them, is not covered by that licence and keeps its own. See [NOTICE](NOT
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 <p align="center">
-  <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="logos/citius_logo_negative.png">
-      <img src="logos/citius_logo_positive.png" alt="CiTIUS" height="44">
-  </picture>
+  <img src="logos/citius_logo_positive.png" alt="CiTIUS" height="44">
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="logos/usc_logo.png" alt="Universidade de Santiago de Compostela" height="52">
 </p>
