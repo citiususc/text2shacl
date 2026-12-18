@@ -1,6 +1,9 @@
 <p align="center">
-  <a href="https://github.com/citiususc/text2shacl">
+  <a href="https://github.com/citiususc/text2shacl#gh-light-mode-only">
     <img src="logos/text2shacl_logo_positive.png" alt="Text2SHACL" width="420" style="max-width: 100%; height: auto;">
+  </a>
+  <a href="https://github.com/citiususc/text2shacl#gh-dark-mode-only">
+    <img src="logos/text2shacl_logo_negative.png" alt="Text2SHACL" width="420" style="max-width: 100%; height: auto;">
   </a>
 </p>
 
@@ -144,7 +147,8 @@ If you use Text2SHACL in your research, please cite the software (see [`CITATION
 Text2SHACL is licensed under the [Apache License 2.0](LICENSE).
 
 <p align="center">
-  <img src="logos/citius_logo_positive.png" alt="CiTIUS" height="44">
+  <a href="logos/citius_logo_positive.png#gh-light-mode-only"><img src="logos/citius_logo_positive.png" alt="CiTIUS" height="44"></a>
+  <a href="logos/citius_logo_negative.png#gh-dark-mode-only"><img src="logos/citius_logo_negative.png" alt="CiTIUS" height="44"></a>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="logos/usc_logo.png" alt="Universidade de Santiago de Compostela" height="52">
 </p>
