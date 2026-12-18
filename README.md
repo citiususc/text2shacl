@@ -11,7 +11,7 @@
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-informational"></a>
   <a href="https://pypi.org/project/text2shacl/"><img alt="PyPI" src="https://img.shields.io/pypi/v/text2shacl?label=PyPI"></a>
   <a href="https://text2shacl.readthedocs.io/"><img alt="Documentation" src="https://readthedocs.org/projects/text2shacl/badge/?version=latest"></a>
-  <img alt="DOI: pending" src="https://img.shields.io/badge/DOI-pending-lightgrey">
+  <a href="https://doi.org/10.5281/zenodo.15805064"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.15805064.svg"></a>
 </p>
 
 ## 🧩 Introduction
@@ -133,6 +133,8 @@ If you use Text2SHACL in your research, please cite the software (see [`CITATION
   author  = {Mart{\'i}nez Balea, Adri{\'a}n and Chaves Fraga, David},
   title   = {Text2SHACL},
   version = {2.0.0},
+  year    = {2026},
+  doi     = {10.5281/zenodo.25369418},
   url     = {https://github.com/citiususc/text2shacl}
 }
 ```

@@ -8,6 +8,8 @@ If you use Text2SHACL in your research, please cite the software. Its citation m
   author  = {Mart{\'i}nez Balea, Adri{\'a}n and Chaves Fraga, David},
   title   = {Text2SHACL},
   version = {2.0.0},
+  year    = {2026},
+  doi     = {10.5281/zenodo.25369418},
   url     = {https://github.com/citiususc/text2shacl}
 }
 ```
