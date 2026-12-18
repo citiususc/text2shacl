@@ -1,0 +1,282 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Within this structure, you may provide at most one InChI isotopic layer."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If this layer is included, it must be recorded as a standard text string and is strictly required to begin with either the letter 'i' or 'h' to properly reflect the standard InChI isotopic notation."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "chemrof-27",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:8adc405f85c0d037a97d47ef"
+      ],
+      "comment": "The provided SPARQL fragment counts distinct InChI isotopic layers and flags structures with more than one, which is the best‑effort draft used to enforce the “at most one” rule. Please confirm that this draft correctly captures the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:8adc405f85c0d037a97d47ef"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:8adc405f85c0d037a97d47ef",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:GeneralizedMolecularStructureClassShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?layer) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/inchi_isotopic_layer> ?layer . } GROUP BY $this HAVING (?cnt > 1) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "cbc8a36f7450a8349b5224874a35aa42d69f8e95590535043eaf4787f7ca5cf4",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "cbc8a36f7450a8349b5224874a35aa42d69f8e95590535043eaf4787f7ca5cf4"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"layer\". Suggestions, none selected: <http://purl.obolibrary.org/obo/CHEBI_35701> (\"ester\"), chemrof:ClassificationLevelEnum, chemrof:GroupingClass, chemrof:InchiObject, chemrof:MaterialGroupingClass, chemrof:MolecularComponentGroupingClass, chemrof:MolecularDerivativeGroupingClass, chemrof:MonomolecularPolymer, chemrof:PhysicochemicalEntityGroupingClass, chemrof:StandardInchiObject.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:8adc405f85c0d037a97d47ef",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?layer) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/inchi_isotopic_layer> ?layer . } GROUP BY $this HAVING (?cnt > 1) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-882c93760698-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The provided SPARQL fragment counts distinct InChI isotopic layers and flags structures with more than one, which is the best‑effort draft used to enforce the “at most one” rule. Please confirm that this draft correctly captures the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "cbc8a36f7450a8349b5224874a35aa42d69f8e95590535043eaf4787f7ca5cf4",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"layer\". Suggestions, none selected: <http://purl.obolibrary.org/obo/CHEBI_35701> (\"ester\"), chemrof:ClassificationLevelEnum, chemrof:GroupingClass, chemrof:InchiObject, chemrof:MaterialGroupingClass, chemrof:MolecularComponentGroupingClass, chemrof:MolecularDerivativeGroupingClass, chemrof:MonomolecularPolymer, chemrof:PhysicochemicalEntityGroupingClass, chemrof:StandardInchiObject.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_35701",
+            "label": "ester"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ClassificationLevelEnum",
+            "label": "ClassificationLevelEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/GroupingClass",
+            "label": "GroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/InchiObject",
+            "label": "InchiObject"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/MaterialGroupingClass",
+            "label": "MaterialGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/MolecularComponentGroupingClass",
+            "label": "MolecularComponentGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/MolecularDerivativeGroupingClass",
+            "label": "MolecularDerivativeGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/MonomolecularPolymer",
+            "label": "MonomolecularPolymer"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass",
+            "label": "PhysicochemicalEntityGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/StandardInchiObject",
+            "label": "StandardInchiObject"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "layer"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--chemrof-27",
+  "scope": "single",
+  "shape": {
+    "bytes": 1375,
+    "path": "shapes.ttl",
+    "sha256": "930e796a44493ce4e4287cdf3de9fb509b9569cbd9e1b1fa218f8efbd94ae87b"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

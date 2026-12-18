@@ -1,0 +1,19 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:sparql shape:ConceptSchemeSparqlConstraint ;
+    sh:targetClass skos:ConceptScheme .
+
+shape:ConceptSchemeSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://purl.org/dc/terms/title> ?title . } }" .
+

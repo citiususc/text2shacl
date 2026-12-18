@@ -1,0 +1,35 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ContractorShape a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:property shape:foreseesSubcontractorPropertyShape,
+        shape:hasURLPropertyShape,
+        shape:linkedToPropertyShape ;
+    sh:targetClass epo:Contractor .
+
+shape:foreseesSubcontractorPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "foresees Subcontractor"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:foreseesSubcontractor .
+
+shape:hasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+shape:linkedToPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+

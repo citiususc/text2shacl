@@ -1,0 +1,113 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionShape a sh:NodeShape ;
+    rdfs:label "Reaction" ;
+    rdfs:comment "Reaction" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ReactionIdPropertyShape,
+        shape:ReactionNamePropertyShape,
+        shape:ReactionRateCoefficientPropertyShape,
+        shape:ReactionRatePropertyShape,
+        shape:ReactionRinchiRepresentationPropertyShape,
+        shape:ReactionSmilesRepresentationPropertyShape,
+        shape:ReactionTypePropertyShape ;
+    sh:targetClass chemrof:Reaction .
+
+shape:ReactionIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ReactionNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ReactionRateCoefficientPropertyShape a sh:PropertyShape ;
+    sh:description "a proportionality constant that relates the reaction rate to reactant concentrations." ;
+    sh:name "reaction_rate_coefficient" ;
+    sh:path chemrof:reaction_rate_coefficient .
+
+shape:ReactionRatePropertyShape a sh:PropertyShape ;
+    sh:description "the overall speed of a reaction, typically measured in concentration change per unit time" ;
+    sh:name "reaction_rate" ;
+    sh:path chemrof:reaction_rate .
+
+shape:ReactionRinchiRepresentationPropertyShape a sh:PropertyShape ;
+    sh:description "Proposed Reactions InChI" ;
+    sh:name "has_rinchi_representation" ;
+    sh:path chemrof:has_rinchi_representation .
+
+shape:ReactionSmilesRepresentationPropertyShape a sh:PropertyShape ;
+    sh:name "has_reaction_smiles_representation" ;
+    sh:path chemrof:has_reaction_smiles_representation .
+
+shape:ReactionTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionNamePropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+            sh:maxCount 1 ;
+            sh:name "name" ;
+            sh:path chemrof:name ] ;
+    sh:targetClass chemrof:Reaction .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionTypePropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:name "type" ;
+            sh:path chemrof:type ] ;
+    sh:targetClass chemrof:Reaction .
+
+
+shape:ReactionRinchiRepresentationPropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:description "Proposed Reactions InChI" ;
+            sh:maxCount 1 ;
+            sh:name "has_rinchi_representation" ;
+            sh:path chemrof:has_rinchi_representation ] ;
+    sh:targetClass chemrof:Reaction .
+
+
+shape:ReactionSmilesRepresentationPropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:maxCount 1 ;
+            sh:name "has_reaction_smiles_representation" ;
+            sh:path chemrof:has_reaction_smiles_representation ] ;
+    sh:targetClass chemrof:Reaction .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionRatePropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:description "the overall speed of a reaction, typically measured in concentration change per unit time" ;
+            sh:maxCount 1 ;
+            sh:name "reaction_rate" ;
+            sh:path chemrof:reaction_rate ] ;
+    sh:targetClass chemrof:Reaction .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionRateCoefficientPropertyShape2 a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:description "a proportionality constant that relates the reaction rate to reactant concentrations." ;
+            sh:maxCount 1 ;
+            sh:name "reaction_rate_coefficient" ;
+            sh:path chemrof:reaction_rate_coefficient ] ;
+    sh:targetClass chemrof:Reaction .
+

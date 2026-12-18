@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OfferIssuerShape a sh:NodeShape ;
+    rdfs:label "Offer Issuer"@en ;
+    rdfs:comment "The Role of an Agent that distributes an Offer."@en ;
+    sh:property shape:OfferIssuerReferencesPropertyShape ;
+    sh:targetClass epo:OfferIssuer .
+
+shape:OfferIssuerReferencesPropertyShape a sh:PropertyShape ;
+    sh:class epo:Offer ;
+    sh:description "This property is intended to be used with non-literal values. This property is an inverse property of Is Referenced By."@en ;
+    sh:name "References"@en ;
+    sh:path dcterms:references .
+

@@ -1,0 +1,67 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ProfessionalSuitabilitySummaryShape a sh:NodeShape ;
+    rdfs:label "Professional Suitability Summary"@en ;
+    rdfs:comment "Overview of the professional ability required for the economic operator to execute the contract."@en ;
+    sh:property shape:ProfessionalSuitabilitySummaryDescribesProfessionPropertyShape,
+        shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShape,
+        shape:ProfessionalSuitabilitySummaryIsRenewalIndicatorPropertyShape ;
+    sh:targetClass epo:ProfessionalSuitabilitySummary .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionPropertyShape a sh:PropertyShape ;
+    sh:description "Explanatory text about the profession. (epo:ProfessionalSuitabilitySummary)"@en ;
+    sh:maxCount 1 ;
+    sh:name "describes Profession"@en ;
+    sh:node shape:ProfessionalSuitabilitySummaryDescribesProfessionPropertyShapeNode ;
+    sh:path epo:describesProfession .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ProfessionalSuitabilitySummaryDescribesProfessionPropertyShapeNodeOr1 shape:ProfessionalSuitabilitySummaryDescribesProfessionPropertyShapeNodeOr2 ) .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:ProfessionalSuitabilitySummaryDescribesProfessionRelevantLawPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Explanatory text about the law concerning the profession. (epo:ProfessionalSuitabilitySummary)"@en ;
+    sh:maxCount 1 ;
+    sh:name "describes Profession Relevant Law"@en ;
+    sh:path epo:describesProfessionRelevantLaw .
+
+shape:ProfessionalSuitabilitySummaryIsRenewalIndicatorPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicates whether the contract is subject to a renewal clause. (epo:ContractTerm)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Renewal Indicator"@en ;
+    sh:path epo:isRenewalIndicator .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ProfessionalSuitabilitySummaryShape2 a sh:NodeShape ;
+    rdfs:label "Professional Suitability Summary"@en ;
+    rdfs:comment "Overview of the professional ability required for the economic operator to execute the contract."@en ;
+    sh:sparql shape:ProfessionalSuitabilitySummaryShape2Sparql ;
+    sh:targetClass epo:ProfessionalSuitabilitySummary .
+
+shape:ProfessionalSuitabilitySummaryShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?detail) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasOptionsDescription> ?detail .
+    } GROUP BY $this
+    HAVING(?cnt > 3)
+  }
+}""" .
+

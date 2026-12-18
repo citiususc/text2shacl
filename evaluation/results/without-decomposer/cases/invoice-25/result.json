@@ -1,0 +1,197 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: Buyer Role"
+      },
+      "gap_id": "G:C1:MISSING_TERM:buyer-role-e8036603c151",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:4",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#BuyerRole",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-curating-records-for-a-formal-organization-specific-validation-rules-apply--6234638f9780",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "linker_degraded_no_term",
+          "detail": null,
+          "stage": "LINKING"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating records for a Formal Organization, specific validation rules apply to ensure the proper specification of a buyer's postal code. If the organization is explicitly designated with a Buyer Role, the record must include exactly one postal code formatted as a text string with a maximum length of nine characters. If the organization does not function as a buyer, this postal code constraint does not apply. Enforcing this rule ensures that data element 3251 is correctly populated for the NAD+BY segment, and any omission for a recognized buyer will be flagged as a missing postal code error."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "invoice-25",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:eb12ba5f2f8df5e937fef616"
+      ],
+      "comment": "The review flags an unsettled gap: the term “Buyer Role” in the requirement is missing or not confirmed in the ontology. Please verify that the corresponding class exists and matches the intended buyer role.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:eb12ba5f2f8df5e937fef616"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:eb12ba5f2f8df5e937fef616",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:BuyerRoleShape",
+          "text": "shape:BuyerRoleShape a sh:NodeShape ;\n    sh:property shape:BuyerRolePostalCodePropertyShape ;\n    sh:targetClass <https://purl.org/edifact/ontology#BuyerRole> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "41312b9d2b5a346e21fd3982bacf7833241d43fd7745b917a2efef21787db3ea",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "41312b9d2b5a346e21fd3982bacf7833241d43fd7745b917a2efef21787db3ea"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:eb12ba5f2f8df5e937fef616",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-242dab1158dc-C1 a sh:NodeShape ;\n    sh:and shape:req-242dab1158dc-C1-and-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#BuyerRole> .\nshape:req-242dab1158dc-C1-and-0 rdf:first shape:req-242dab1158dc-C1-o0 ;\n    rdf:rest shape:req-242dab1158dc-C1-and-1 .\nshape:req-242dab1158dc-C1-and-1 rdf:first shape:req-242dab1158dc-C1-o1 ;\n    rdf:rest shape:req-242dab1158dc-C1-and-2 .\nshape:req-242dab1158dc-C1-and-2 rdf:first shape:req-242dab1158dc-C1-o2 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-242dab1158dc-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:3"
+      ],
+      "comment": "The review flags an unsettled gap: the term “Buyer Role” in the requirement is missing or not confirmed in the ontology. Please verify that the corresponding class exists and matches the intended buyer role.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "41312b9d2b5a346e21fd3982bacf7833241d43fd7745b917a2efef21787db3ea",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--invoice-25",
+  "scope": "single",
+  "shape": {
+    "bytes": 1035,
+    "path": "shapes.ttl",
+    "sha256": "9868343cde287888fa42f6ce8bdb31a2007627118ec1bae500c6ef6a6c7d10e9"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

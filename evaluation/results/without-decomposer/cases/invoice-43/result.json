@@ -1,0 +1,740 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: organization is categorized as a delivery party"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"delivery party\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"delivery address\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M5",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:4",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"validation error\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M9",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:5",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"NAD+DP segment\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M10",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:6",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"delivery address\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M11",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Formal Organization, a specific conditional rule applies regarding its designated role. If the organization is categorized as a delivery party, it is strictly required to provide exactly one postal code to specify the delivery address. This postal code must be formatted as a text string and cannot exceed nine characters in length. If an organization acts as a delivery party but fails to include this information, it will trigger a validation error indicating that data element 3251 is missing for the NAD+DP segment, which mandates the specification of the delivery address postal code. Organizations that do not serve as a delivery party are entirely exempt from this specific postal code requirement."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "invoice-43",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "comment": "The shape does not enforce \"delivery address\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:f42bd2dd6c88d98dcdb56863",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape a sh:NodeShape ;\n    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "comment": "The shape does not enforce \"NAD+DP segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:f42bd2dd6c88d98dcdb56863",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape a sh:NodeShape ;\n    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "comment": "The shape does not enforce \"validation error\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:f42bd2dd6c88d98dcdb56863",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape a sh:NodeShape ;\n    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "comment": "The shape does not enforce \"delivery party\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:f42bd2dd6c88d98dcdb56863",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape a sh:NodeShape ;\n    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:4",
+      "source": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "comment": "The shape does not enforce \"delivery address\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:f42bd2dd6c88d98dcdb56863",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape a sh:NodeShape ;\n    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:5",
+      "source": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:f42bd2dd6c88d98dcdb56863"
+      ],
+      "comment": null,
+      "constraint_id": "C1",
+      "failure_reason": "VALIDATION_FAILED",
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": null,
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:6",
+      "source": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8"
+      },
+      "status": "UNAVAILABLE"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f42bd2dd6c88d98dcdb56863",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-213a75e0fef5-C1 a sh:NodeShape ;\n    sh:or shape:req-213a75e0fef5-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-213a75e0fef5-C1-or-0 rdf:first shape:req-213a75e0fef5-C1-o0 ;\n    rdf:rest shape:req-213a75e0fef5-C1-or-1 .\nshape:req-213a75e0fef5-C1-or-1 rdf:first shape:req-213a75e0fef5-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-213a75e0fef5-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:3"
+      ],
+      "comment": "The shape does not enforce \"delivery address\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "0a8bc2de37fd47790696a9b07641cf387a7ecc27b545f13cb3d4d221b34a604d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M5",
+          "text": "delivery address"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M5"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f42bd2dd6c88d98dcdb56863",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-213a75e0fef5-C1 a sh:NodeShape ;\n    sh:or shape:req-213a75e0fef5-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-213a75e0fef5-C1-or-0 rdf:first shape:req-213a75e0fef5-C1-o0 ;\n    rdf:rest shape:req-213a75e0fef5-C1-or-1 .\nshape:req-213a75e0fef5-C1-or-1 rdf:first shape:req-213a75e0fef5-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-213a75e0fef5-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:5"
+      ],
+      "comment": "The shape does not enforce \"NAD+DP segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "0b670514b3ade47c3682020061f4f00a463de5be0f71b27673969630bdc8baaa",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M10",
+          "text": "NAD+DP segment"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:5",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M10"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f42bd2dd6c88d98dcdb56863",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-213a75e0fef5-C1 a sh:NodeShape ;\n    sh:or shape:req-213a75e0fef5-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-213a75e0fef5-C1-or-0 rdf:first shape:req-213a75e0fef5-C1-o0 ;\n    rdf:rest shape:req-213a75e0fef5-C1-or-1 .\nshape:req-213a75e0fef5-C1-or-1 rdf:first shape:req-213a75e0fef5-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-213a75e0fef5-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:4"
+      ],
+      "comment": "The shape does not enforce \"validation error\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2e0b190deac30d09ca94b38003174c8ba7dede9455ecf45b7b3373dc714c7f87",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M9",
+          "text": "validation error"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:4",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M9"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f42bd2dd6c88d98dcdb56863",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-213a75e0fef5-C1 a sh:NodeShape ;\n    sh:or shape:req-213a75e0fef5-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-213a75e0fef5-C1-or-0 rdf:first shape:req-213a75e0fef5-C1-o0 ;\n    rdf:rest shape:req-213a75e0fef5-C1-or-1 .\nshape:req-213a75e0fef5-C1-or-1 rdf:first shape:req-213a75e0fef5-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-213a75e0fef5-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The shape does not enforce \"delivery party\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "338158b965762f20546bde9c756fd669d85e23efda3a5a5e592c9900742ffe03",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "delivery party"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:4",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f42bd2dd6c88d98dcdb56863",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-213a75e0fef5-C1 a sh:NodeShape ;\n    sh:or shape:req-213a75e0fef5-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-213a75e0fef5-C1-or-0 rdf:first shape:req-213a75e0fef5-C1-o0 ;\n    rdf:rest shape:req-213a75e0fef5-C1-or-1 .\nshape:req-213a75e0fef5-C1-or-1 rdf:first shape:req-213a75e0fef5-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-213a75e0fef5-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:6"
+      ],
+      "comment": "The shape does not enforce \"delivery address\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "384065b49f55c346e4036a5d77da1d253c9e05a943744b3578cd278078a7c669",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M11",
+          "text": "delivery address"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:5",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:6",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M11"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f42bd2dd6c88d98dcdb56863",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-213a75e0fef5-C1 a sh:NodeShape ;\n    sh:or shape:req-213a75e0fef5-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .\nshape:req-213a75e0fef5-C1-or-0 rdf:first shape:req-213a75e0fef5-C1-o0 ;\n    rdf:rest shape:req-213a75e0fef5-C1-or-1 .\nshape:req-213a75e0fef5-C1-or-1 rdf:first shape:req-213a75e0fef5-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-213a75e0fef5-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "An uncertainty about this constraint (a missing term) was never settled; check the shape against the requirement.",
+      "comment_source": "FALLBACK",
+      "constraint_id": "C1",
+      "fallback_reason": "VALIDATION_FAILED",
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "db901d857efbd4a9abd90d5cdb5e1f2a9fcdc8e94d4adc7090468743946539e8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:6",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--invoice-43",
+  "scope": "single",
+  "shape": {
+    "bytes": 1710,
+    "path": "shapes.ttl",
+    "sha256": "16fd85b949d9d097c406b4eeffe16d8a89242b44e37b012a17d063a9e13fce97"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

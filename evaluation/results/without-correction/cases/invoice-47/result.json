@@ -1,0 +1,179 @@
+{
+  "artifact_valid": null,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#RecipientRole",
+          "mention_id": "C2.M3",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M3",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: is categorized specifically as an invoice recipient"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is categorized specifically as an invoice recipient, it must include exactly one country code to satisfy the requirement for Data Element 3207 in Segment NAD+IV. This country code must be provided as a text string and cannot exceed three characters in length."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression mentioned_properties: X7 is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization does not hold the invoice recipient role, it is exempt from this specific country code constraint."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-47",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"invoice recipient\".",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C1",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": false,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"invoice recipient\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2b22c92a5e87708dc53a579f6947cfcbfc4612293617a536182ae2dd8d4ac93d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "invoice recipient"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C1:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C1:MISSING_TERM:C1.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C1.M2"
+      ]
+    }
+  ],
+  "run_id": "without-correction--invoice-47",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

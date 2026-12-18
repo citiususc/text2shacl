@@ -1,0 +1,34 @@
+{
+ "official_script": "NL2SHACL-Translator/postprocess.py (for raw LLM output)",
+ "path_used": "NL2SHACL-Translator/attach_reference.py (external systems: no cleanup)",
+ "transformations": [
+  {
+   "transformation": "strip leading/trailing whitespace",
+   "class": "A",
+   "applied": false,
+   "why_not": "whitespace around a Turtle document never changes its graph; nothing to clean"
+  },
+  {
+   "transformation": "remove a leading ```ttl / ```turtle / ``` fence and a trailing ``` fence",
+   "class": "C",
+   "applied": false,
+   "why_not": "markdown fences are a chat model's wrapping; Text2SHACL emits no markdown"
+  },
+  {
+   "transformation": "remove a leading word 'turtle'",
+   "class": "C",
+   "applied": false,
+   "why_not": "a chat model's language tag; Text2SHACL emits none"
+  },
+  {
+   "transformation": "rewrite markdown links [label](uri) -> uri anywhere in the text",
+   "class": "B",
+   "applied": false,
+   "why_not": "rewrites any '[x](y)' in the document, literals included (an sh:pattern such as '[A-Z](\\d+)'): it can change the graph"
+  }
+ ],
+ "applied": [],
+ "comparisons": {
+  "identical": 234
+ }
+}

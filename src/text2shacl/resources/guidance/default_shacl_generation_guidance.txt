@@ -1,0 +1,49 @@
+Text2SHACL Default SHACL Generation Guidance
+
+These instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and
+presentation of the final SHACL document. They never change what a constraint means: every restriction stated by the
+requirement must keep exactly its validation behavior.
+
+1. Consolidated NodeShapes
+- Generate one consolidated NodeShape for each target entity or compatible validation scope.
+- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,
+  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of
+  generating an independent NodeShape for every constraint.
+- Constraints whose targets differ stay in different NodeShapes.
+- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape
+  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the
+  current shape.
+
+2. Independently declared PropertyShapes
+- Represent each property constraint as an independently declared PropertyShape with an explicit
+  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).
+- Reference every PropertyShape from its NodeShape through sh:property.
+- Compatible restrictions on the same property path within one NodeShape may be organized together in one
+  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does
+  not change validation behavior.
+- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.
+- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),
+  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into
+  simple PropertyShapes.
+
+3. Descriptive identifiers
+- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,
+  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and
+  CatalogPublisherPropertyShape.
+- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.
+- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any
+  other status word in a Shape identifier. When shapes in different review states share a target, they keep the
+  same descriptive name, and the collision is resolved by the numeric suffix.
+- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).
+
+4. Documentation
+- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition
+  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of
+  its property, as the ontology states them.
+- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.
+
+5. Consistent document organization
+- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.
+- Use the same naming conventions throughout the document.
+- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.
+- Stay independent of any benchmark-specific or dataset-specific naming pattern.

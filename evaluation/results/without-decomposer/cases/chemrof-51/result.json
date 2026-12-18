@@ -1,0 +1,87 @@
+{
+  "artifact_valid": null,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/ChemicalRole",
+          "mention_id": "C1.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/SequenceInterval",
+          "mention_id": "C1.M4",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M4",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[19]: a PREFIX pattern is ^<literal> with the literal the phrase writes; '^c.*' is not one for \"must be a single string that strictly begins with a lowercase 'c'\"",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 12 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a DNA sequence interval, the data model is strictly closed, meaning no outside properties are permitted other than explicitly ignored system types. Every record must specify exactly one string-based identifier. You may optionally provide a single name for the chemical entity, such as nickel or carbon-16, as well as a single IUPAC name and a single type designation. The interval can include a single sequence representation, which by convention is always the DNA sequence, or the cDNA sequence in the case of RNA intervals. To describe its chemical makeup, the record allows for a single boolean flag indicating if it is a radical, and a single empirical formula where numbers denote the relative proportion of atoms, such as CH2O for glucose. For structural representations, you can provide a single InChI string along with its specific sublayers. The InChI chemical sublayer, representing the main chemical formula, is limited to a single string that must consist entirely of uppercase letters, numbers, and periods. The InChI atom connections sublayer, which describes how non-hydrogen atoms are bonded in sequence, must be a single string that strictly begins with a lowercase 'c'. Additionally, you may include SMILES strings to provide a molecular graph encoding without chiral or isotopic information, keeping in mind that multiple valid SMILES can represent the same structure. The interval can also specify a single chemical role, which must be formatted as an internal nested record. Finally, it may be categorized under a single hierarchical relationship, also structured as an internal nested record, to define its subclass. This categorization connects the entity to broader grouping classes or specific metaclasses, such as defining how a specific element is classified by a group or how one grouping is a subtype of another."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-51",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": false,
+  "run_id": "without-decomposer--chemrof-51",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

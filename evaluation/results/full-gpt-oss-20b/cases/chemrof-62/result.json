@@ -1,0 +1,457 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"include\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"connect\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Every grouping class must specify exactly one string-based identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A grouping class may include a single optional string-based name to clearly label the chemical entity, such as \"nickel\" or \"carbon-16\"."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression step 1: X16 is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_parse_error: ParseException: Expected SelectQuery, found 'FILTER'  (at char 85), (line:1, col:86)",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A grouping class can be designated as a subtype of another grouping class to indicate it is a more specialized form; this relationship must be recorded as a direct link to a specific identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A grouping class may define at most one overarching subclass categorization to connect it to a broader metaclass."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "two to four alternatives required",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The specific subclass relationship must be formatted as an internal nested record, capturing the complex ontological mechanics of whether the entity functions as a broad grouping or a specific countable chemical species."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-62",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:9707903aa73232a694e623f4"
+      ],
+      "comment": "The shape does not enforce \"include\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:9707903aa73232a694e623f4"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:9707903aa73232a694e623f4",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:GroupingClassShape2",
+          "text": "shape:GroupingClassShape2 a sh:NodeShape ;\n    sh:property shape:GroupingClassNamePropertyShape ;\n    sh:targetClass chemrof:GroupingClass .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "8b7cbb04474ec5853914cb1e61f344dc920e55f6fecbfb22f8b5b03a34be79dd",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "8b7cbb04474ec5853914cb1e61f344dc920e55f6fecbfb22f8b5b03a34be79dd"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ed9e612214feea54ff569709"
+      ],
+      "comment": "The shape does not enforce \"connect\", linked to chemrof:atomically_connected_to, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ed9e612214feea54ff569709"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ed9e612214feea54ff569709",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:GroupingClassShape2",
+          "text": "shape:GroupingClassShape2 a sh:NodeShape ;\n    sh:property shape:GroupingClassOwlSubclassOfPropertyShape ;\n    sh:targetClass chemrof:GroupingClass .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "9fb37c07c752a4247821625ca8302730ef7c910289022a221465731ac8202061",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "9fb37c07c752a4247821625ca8302730ef7c910289022a221465731ac8202061"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:2bee911b85840b1f4068ca46"
+      ],
+      "comment": "The SPARQL query may not fully capture the complex subclass relationship described; please verify that it correctly distinguishes a broad grouping from a specific countable chemical species.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2bee911b85840b1f4068ca46"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:2bee911b85840b1f4068ca46",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalEntitySparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/subtype_of> ?obj . FILTER NOT EXISTS { ?obj <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": "73906b6ea13a716e4d6b3a366384c9db07532d6eed1347a0060974f2107bb789",
+        "constraint_id": "C5",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "73906b6ea13a716e4d6b3a366384c9db07532d6eed1347a0060974f2107bb789"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:9707903aa73232a694e623f4",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-1f910b625289-C2 a sh:NodeShape ;\n    sh:and shape:req-1f910b625289-C2-and-0 ;\n    sh:targetClass chemrof:GroupingClass .\nshape:req-1f910b625289-C2-and-0 rdf:first shape:req-1f910b625289-C2-o0 ;\n    rdf:rest shape:req-1f910b625289-C2-and-1 .\nshape:req-1f910b625289-C2-and-1 rdf:first shape:req-1f910b625289-C2-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-1f910b625289-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"include\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f3dced60cb23df0fce0f1ed81b7529bb5db83dadcfde972bef175db87e79197d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "8b7cbb04474ec5853914cb1e61f344dc920e55f6fecbfb22f8b5b03a34be79dd",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "include"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ed9e612214feea54ff569709",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-1f910b625289-C4 a sh:NodeShape ;\n    sh:property shape:req-1f910b625289-C4-prop ;\n    sh:targetClass chemrof:GroupingClass ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-1f910b625289-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "The shape does not enforce \"connect\", linked to chemrof:atomically_connected_to, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "1408f903fccab81c85b2bb6e6526ef9a08b0d2b367c4e5e9aeb7a1116943d0e1",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "9fb37c07c752a4247821625ca8302730ef7c910289022a221465731ac8202061",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/atomically_connected_to",
+          "label": "atomically_connected_to"
+        },
+        "mention": {
+          "mention_id": "C4.M3",
+          "text": "connect"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2bee911b85840b1f4068ca46",
+          "blank_shape": null,
+          "constraint_id": "C5",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/subtype_of> ?obj . FILTER NOT EXISTS { ?obj <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-1f910b625289-C5-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL query may not fully capture the complex subclass relationship described; please verify that it correctly distinguishes a broad grouping from a specific countable chemical species.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "5fd0b91e16504d99a0d43a2f045970e4fe3731c673779cc707735bb64baaa14d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "73906b6ea13a716e4d6b3a366384c9db07532d6eed1347a0060974f2107bb789",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C5:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C5",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--chemrof-62",
+  "scope": "single",
+  "shape": {
+    "bytes": 2455,
+    "path": "shapes.ttl",
+    "sha256": "1491a5ec9fd573e3346ecaf42d084de251bf1d1cb6bf659c6b213f7f546ed8b5"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

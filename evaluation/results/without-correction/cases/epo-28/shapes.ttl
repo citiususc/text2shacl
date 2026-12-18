@@ -1,0 +1,84 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:MonetaryValueShape a sh:NodeShape ;
+    rdfs:label "Monetary Value"@en ;
+    rdfs:comment "A number of monetary units specified using a given unit of currency. Additional information: In the pre-award phase of the procurement, all monetary values are considered to exclude VAT based on the Directive 2014/24/EU."@en ;
+    sh:property shape:currencyPropertyShape,
+        shape:hasAmountValuePropertyShape,
+        shape:hasCurrencyCodeListAgencyIDPropertyShape,
+        shape:hasCurrencyCodeListAgencyNamePropertyShape,
+        shape:hasCurrencyCodeListIDPropertyShape ;
+    sh:targetClass epo:MonetaryValue .
+
+shape:currencyPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "The currency in which the Cost needs to be paid and the value of the Cost is expressed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "currency"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path <http://data.europa.eu/m8g/currency> .
+
+shape:hasAmountValuePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "The numeric value of the amount, including decimals. (epo:MonetaryValue)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Amount Value"@en ;
+    sh:path epo:hasAmountValue .
+
+shape:hasCurrencyCodeListAgencyIDPropertyShape a sh:PropertyShape ;
+    sh:description "Identifier of the agency that maintains the currency code list used. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List Agency ID"@en ;
+    sh:node shape:hasCurrencyCodeListAgencyIDPropertyShapeNode ;
+    sh:path epo:hasCurrencyCodeListAgencyID .
+
+shape:hasCurrencyCodeListAgencyIDPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:hasCurrencyCodeListAgencyIDPropertyShapeNodeOr1 shape:hasCurrencyCodeListAgencyIDPropertyShapeNodeOr2 ) .
+
+shape:hasCurrencyCodeListAgencyIDPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:hasCurrencyCodeListAgencyIDPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:hasCurrencyCodeListAgencyNamePropertyShape a sh:PropertyShape ;
+    sh:description "Name of the agency that maintains the currency code list used. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List Agency Name"@en ;
+    sh:node shape:hasCurrencyCodeListAgencyNamePropertyShapeNode ;
+    sh:path epo:hasCurrencyCodeListAgencyName .
+
+shape:hasCurrencyCodeListAgencyNamePropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:hasCurrencyCodeListAgencyNamePropertyShapeNodeOr1 shape:hasCurrencyCodeListAgencyNamePropertyShapeNodeOr2 ) .
+
+shape:hasCurrencyCodeListAgencyNamePropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:class dcterms:Standard .
+
+shape:hasCurrencyCodeListAgencyNamePropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:hasCurrencyCodeListIDPropertyShape a sh:PropertyShape ;
+    sh:description "Concept scheme URI used for the currency code list. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List ID"@en ;
+    sh:node shape:hasCurrencyCodeListIDPropertyShapeNode ;
+    sh:path epo:hasCurrencyCodeListID .
+
+shape:hasCurrencyCodeListIDPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:hasCurrencyCodeListIDPropertyShapeNodeOr1 shape:hasCurrencyCodeListIDPropertyShapeNodeOr2 ) .
+
+shape:hasCurrencyCodeListIDPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:hasCurrencyCodeListIDPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+

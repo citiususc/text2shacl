@@ -1,0 +1,79 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationHasAmountValuePropertyShape,
+        shape:DocumentationHasCurrencyCodeListAgencyIDPropertyShape,
+        shape:DocumentationHasCurrencyCodeListAgencyNamePropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationHasAmountValuePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "The numeric value of the amount, including decimals. (epo:MonetaryValue)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Amount Value"@en ;
+    sh:path epo:hasAmountValue .
+
+shape:DocumentationHasCurrencyCodeListAgencyIDPropertyShape a sh:PropertyShape ;
+    sh:description "Identifier of the agency that maintains the currency code list used. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List Agency ID"@en ;
+    sh:node shape:DocumentationHasCurrencyCodeListAgencyIDPropertyShapeNode ;
+    sh:path epo:hasCurrencyCodeListAgencyID .
+
+shape:DocumentationHasCurrencyCodeListAgencyIDPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:DocumentationHasCurrencyCodeListAgencyIDPropertyShapeNodeOr1 shape:DocumentationHasCurrencyCodeListAgencyIDPropertyShapeNodeOr2 ) .
+
+shape:DocumentationHasCurrencyCodeListAgencyIDPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:DocumentationHasCurrencyCodeListAgencyIDPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:DocumentationHasCurrencyCodeListAgencyNamePropertyShape a sh:PropertyShape ;
+    sh:description "Name of the agency that maintains the currency code list used. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List Agency Name"@en ;
+    sh:node shape:DocumentationHasCurrencyCodeListAgencyNamePropertyShapeNode ;
+    sh:path epo:hasCurrencyCodeListAgencyName .
+
+shape:DocumentationHasCurrencyCodeListAgencyNamePropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:DocumentationHasCurrencyCodeListAgencyNamePropertyShapeNodeOr1 shape:DocumentationHasCurrencyCodeListAgencyNamePropertyShapeNodeOr2 ) .
+
+shape:DocumentationHasCurrencyCodeListAgencyNamePropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:DocumentationHasCurrencyCodeListAgencyNamePropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonetaryValueShape a sh:NodeShape ;
+    rdfs:label "Monetary Value"@en ;
+    rdfs:comment "A number of monetary units specified using a given unit of currency. Additional information: In the pre-award phase of the procurement, all monetary values are considered to exclude VAT based on the Directive 2014/24/EU."@en ;
+    sh:property shape:MonetaryValueHasCurrencyCodeListIDPropertyShape ;
+    sh:targetClass epo:MonetaryValue .
+
+shape:MonetaryValueHasCurrencyCodeListIDPropertyShape a sh:PropertyShape ;
+    sh:description "Concept scheme URI used for the currency code list. (epo:MonetaryValue)"@en ;
+    sh:name "has Currency Code List ID"@en ;
+    sh:node shape:MonetaryValueHasCurrencyCodeListIDPropertyShapeNode ;
+    sh:path epo:hasCurrencyCodeListID .
+
+shape:MonetaryValueHasCurrencyCodeListIDPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:MonetaryValueHasCurrencyCodeListIDPropertyShapeNodeOr1 shape:MonetaryValueHasCurrencyCodeListIDPropertyShapeNodeOr2 ) .
+
+shape:MonetaryValueHasCurrencyCodeListIDPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:MonetaryValueHasCurrencyCodeListIDPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+

@@ -1,0 +1,47 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:9098bb3f1f526dfd> a sh:NodeShape ;
+    rdfs:label "Offer Issuer"@en ;
+    rdfs:comment "The Role of an Agent that distributes an Offer."@en ;
+    sh:property <urn:text2shacl:ler:candidate:3a60e48612d61aba>,
+        <urn:text2shacl:ler:candidate:ecdc17c0a1c1a2f3> ;
+    sh:targetClass epo:OfferIssuer .
+
+<urn:text2shacl:ler:candidate:113b678b7cf6faed> a sh:NodeShape ;
+    sh:class epo:Document .
+
+<urn:text2shacl:ler:candidate:3a60e48612d61aba> a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:7d1411208e33136f> a sh:NodeShape ;
+    sh:and ( <urn:text2shacl:ler:candidate:113b678b7cf6faed> ) ;
+    sh:property <urn:text2shacl:ler:candidate:b9b4c6c145d71571>,
+        <urn:text2shacl:ler:candidate:baacb2663320711e>,
+        <urn:text2shacl:ler:candidate:fe3007fdb75467f5> .
+
+<urn:text2shacl:ler:candidate:b9b4c6c145d71571> a sh:PropertyShape ;
+    sh:in ( <http://data.europa.eu/m8g/Requirement> epo:ProcurementDocument epo:RequestForOffer ) ;
+    sh:path epo:hasSpecificationInformation .
+
+<urn:text2shacl:ler:candidate:baacb2663320711e> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasAmountValue .
+
+<urn:text2shacl:ler:candidate:ecdc17c0a1c1a2f3> a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:node <urn:text2shacl:ler:candidate:7d1411208e33136f> ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:fe3007fdb75467f5> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasSpecificationInformation .
+

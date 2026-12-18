@@ -1,0 +1,164 @@
+{
+  "artifact_valid": null,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#SupplierRole",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:if-the-organization-is-explicitly-categorized-as-a-supplier-it-is-strictly-requi-65107ec17496",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: this reply has several problems; fix them all in one reply:\n- query needs a data pattern and a constraint IRI, with no constant filter\n- used_iris must list exactly the query's IRIs; missing ['http://www.w3.org/2001/XMLSchema#string'], extra ['<http://www.w3.org/2001/XMLSchema#string>']",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is explicitly categorized as a supplier, it is strictly required to provide exactly one postal code to satisfy the business requirement for data element 3251 within the NAD+SU segment, and this supplier postal code must be recorded as a text string and cannot exceed a maximum length of nine characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: CONDITION_OR_EXCEPTION: 'If'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization does not hold the supplier role, this specific postal code requirement does not apply."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-34",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"organization is explicitly categorized as a supplier\".",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C1",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": false,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"organization is explicitly categorized as a supplier\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "4565a0e1b3384682d5cec3722f989112f5f1b7a0106b5d7d095d758fa1971286",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M1",
+          "text": "organization is explicitly categorized as a supplier"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C1:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C1:MISSING_TERM:C1.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C1.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-34",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

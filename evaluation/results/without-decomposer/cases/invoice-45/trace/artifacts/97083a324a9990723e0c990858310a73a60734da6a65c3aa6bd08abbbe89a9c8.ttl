@@ -1,0 +1,14 @@
+SELECT DISTINCT $this WHERE {
+  FILTER EXISTS {
+    $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+    ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  }
+  {
+    SELECT (COUNT(DISTINCT ?code) AS ?codeCount) (MAX(STRLEN(STR(?code))) AS ?maxLen) WHERE {
+      $this <http://purl.org/cerif/frapo/hasCountryCode> ?code .
+      FILTER ( datatype(?code) = <http://www.w3.org/2001/XMLSchema#string> ||
+               datatype(?code) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> )
+    }
+  }
+  FILTER ( ?codeCount != 1 || ?maxLen > 3 )
+}

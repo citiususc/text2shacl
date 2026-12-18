@@ -1,0 +1,12 @@
+SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#SupplierRole> .
+  {
+    SELECT $this (COUNT(?gln) AS ?cnt) WHERE {
+      OPTIONAL {
+        $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .
+        FILTER ( datatype(?gln) = <http://www.w3.org/2001/XMLSchema#integer> && strLen(str(?gln)) = 13 )
+      }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}

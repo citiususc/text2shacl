@@ -1,0 +1,112 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChemicalSaltGroupingClassShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltGroupingClass" ;
+    rdfs:comment "A grouping class for a chemical salt" ;
+    sh:property shape:ChemicalSaltGroupingClassHasAnionicComponentPropertyShape,
+        shape:ChemicalSaltGroupingClassIdPropertyShape,
+        shape:ChemicalSaltGroupingClassNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalSaltGroupingClass .
+
+shape:ChemicalSaltGroupingClassHasAnionicComponentPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltGroupingClassClosedShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltGroupingClass" ;
+    rdfs:comment "A grouping class for a chemical salt" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ChemicalSaltGroupingClassHasAnionicComponentPropertyShape_Closed,
+        shape:ChemicalSaltGroupingClassHasCationicComponentPropertyShape_Closed,
+        shape:ChemicalSaltGroupingClassIdPropertyShape_Closed,
+        shape:ChemicalSaltGroupingClassNamePropertyShape_Closed ;
+    sh:targetClass chemrof:ChemicalSaltGroupingClass .
+
+shape:ChemicalSaltGroupingClassHasAnionicComponentPropertyShape_Closed a sh:PropertyShape ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltGroupingClassHasCationicComponentPropertyShape_Closed a sh:PropertyShape ;
+    sh:name "has_cationic_component" ;
+    sh:path chemrof:has_cationic_component .
+
+shape:ChemicalSaltGroupingClassIdPropertyShape_Closed a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltGroupingClassNamePropertyShape_Closed a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltGroupingClassReviewShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltGroupingClass" ;
+    rdfs:comment "A grouping class for a chemical salt" ;
+    sh:property shape:ChemicalSaltGroupingClassHasCationicComponentPropertyShape2 ;
+    sh:targetClass chemrof:ChemicalSaltGroupingClass .
+
+shape:ChemicalSaltGroupingClassHasCationicComponentPropertyShape2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "has_cationic_component" ;
+    sh:path chemrof:has_cationic_component .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CollectionReviewShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:MoleculeGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:subtype_of .
+
+
+shape:OwlClassShape a sh:NodeShape ;
+    rdfs:label "OwlClass" ;
+    rdfs:comment "instances of this class mixin are OWL Classes" ;
+    sh:property shape:OwlClassOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:OwlClass .
+
+shape:OwlClassOwlSubclassOfNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:OwlClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:OwlClassOwlSubclassOfNodeShape ;
+    sh:path chemrof:owl_subclass_of .
+

@@ -1,0 +1,425 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:this-value-is-strictly-limited-to-a-maximum-length-of-thirteen-characters-2c5efc09a0e5",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#hasGrosspriceOfItem",
+          "mention_id": "C2.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:this-value-must-be-formatted-as-a-floating-point-number-0b521f234b2b",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "For any item record, exactly one gross price must be specified."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "This value must be formatted as a floating-point number."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This value is strictly limited to a maximum length of thirteen characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type'], extra []\n- IRIs outside allowed_iris: http://schema.org/hasMeasurement\n- do not require $this <http://www.w3.o…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Providing this specific data point is mandatory."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-51",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:2d97e642cfb6eb9954a28244"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#hasGrosspriceOfItem> (\"hasGrosspriceOfItem\") was selected for \"This value must be formatted as a floating-point number.\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2d97e642cfb6eb9954a28244"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:2d97e642cfb6eb9954a28244",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemHasGrosspriceOfItemPropertyShape2",
+          "text": "shape:ItemShape2 sh:property shape:ItemHasGrosspriceOfItemPropertyShape2 .\nshape:ItemHasGrosspriceOfItemPropertyShape2 a sh:PropertyShape ;\n    sh:datatype xsd:float ;\n    sh:path <https://purl.org/edifact/ontology#hasGrosspriceOfItem> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "0cf9bdc95a350803543edbf5cb5aff9509d6588e933d8a8ba277eccb77a20928",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "0cf9bdc95a350803543edbf5cb5aff9509d6588e933d8a8ba277eccb77a20928"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"value\".",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"data point\". Suggestions, none selected: <https://purl.org/edifact/ontology#DeliveryPartyRole> (\"DeliveryPartyRole\"), <https://purl.org/edifact/ontology#DespatchPartyRole> (\"DespatchPartyRole\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FinalConsigneeRole> (\"FinalConsigneeRole\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#SendToRole> (\"SendToRole\").",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C4",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2d97e642cfb6eb9954a28244",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-9900454c5ae6-C2-prop a sh:PropertyShape ;\n    sh:datatype xsd:float ;\n    sh:path <https://purl.org/edifact/ontology#hasGrosspriceOfItem> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-9900454c5ae6-C2-prop",
+            "path": "<https://purl.org/edifact/ontology#hasGrosspriceOfItem>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#hasGrosspriceOfItem"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#hasGrosspriceOfItem> (\"hasGrosspriceOfItem\") was selected for \"This value must be formatted as a floating-point number.\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f2151c5e31c110108011de8c7dfd26f962ac12445c3e4b4691731221b172955a",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "0cf9bdc95a350803543edbf5cb5aff9509d6588e933d8a8ba277eccb77a20928",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "This value must be formatted as a floating-point number."
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#hasGrosspriceOfItem",
+          "label": "hasGrosspriceOfItem"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#hasGrosspriceOfItem",
+        "property",
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"value\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "643dbed67e52868b5f9701ea6bfea138cd78485428af56a882297bbce8fbcf65",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "value"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"data point\". Suggestions, none selected: <https://purl.org/edifact/ontology#DeliveryPartyRole> (\"DeliveryPartyRole\"), <https://purl.org/edifact/ontology#DespatchPartyRole> (\"DespatchPartyRole\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FinalConsigneeRole> (\"FinalConsigneeRole\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#Item> (\"Item\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#SendToRole> (\"SendToRole\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "7a64b6442b8eaeda9b4a522b5e5609b1fd6139a2b6facb76273f383bbd0a2c1d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://purl.org/edifact/ontology#DeliveryPartyRole",
+            "label": "DeliveryPartyRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#DespatchPartyRole",
+            "label": "DespatchPartyRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FinalConsigneeRole",
+            "label": "FinalConsigneeRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+            "label": "InvoiceDetails"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#Item",
+            "label": "Item"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+            "label": "RecipientOfInvoiceRegulationRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#SendToRole",
+            "label": "SendToRole"
+          }
+        ],
+        "mention": {
+          "mention_id": "C4.M1",
+          "text": "data point"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:C4.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C4.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-51",
+  "scope": "single",
+  "shape": {
+    "bytes": 1612,
+    "path": "shapes.ttl",
+    "sha256": "43143f9efae93cbf18d6ae7f42c2fe4ba4e990dd98b8c0b23e7dd05ed5760ee0"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

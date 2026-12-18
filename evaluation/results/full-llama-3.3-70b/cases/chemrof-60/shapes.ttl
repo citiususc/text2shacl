@@ -1,0 +1,94 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C6, Constraint_C7, Constraint_C8, Constraint_C9, Constraint_C11, Constraint_C13
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:IUPACNamePropertyShape,
+        shape:IUPACNameStringPropertyShape,
+        shape:InchiStringPropertyShape,
+        shape:IsRadicalPropertyShape,
+        shape:SmilesStringPropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:IUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:IUPACNameStringPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:InchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:IsRadicalPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:SmilesStringPropertyShape a sh:PropertyShape ;
+    sh:description "A string encoding of a molecular graph, no chiral or isotopic information. There are usually a large number of valid SMILES which represent a given structure. For example, CCO, OCC and C(O)C all specify the structure of ethanol." ;
+    sh:maxCount 1 ;
+    sh:name "smiles_string" ;
+    sh:path chemrof:smiles_string .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:NamePropertyShape,
+        shape:NameStringPropertyShape2 ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:NameStringPropertyShape2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:TypeShape a sh:NodeShape ;
+    sh:property shape:TypePropertyShape ;
+    sh:targetSubjectsOf chemrof:type .
+
+shape:TypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:NameShape a sh:NodeShape ;
+    sh:property shape:NamePropertyShape2,
+        shape:NameStringPropertyShape3 ;
+    sh:targetSubjectsOf chemrof:name .
+
+shape:NamePropertyShape2 a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:NameStringPropertyShape3 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

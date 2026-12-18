@@ -1,0 +1,139 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:TopShape a sh:NodeShape ;
+    rdfs:label "top class"@en ;
+    rdfs:comment "Superclass of entity type, role and function."@en ;
+    sh:sparql shape:TopShapeSparql ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Top> .
+
+shape:TopShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://www.snik.eu/ontology/meta/Top> . FILTER($this != <http://www.snik.eu/ontology/meta/Top>) . { SELECT $this (COUNT(DISTINCT ?cat) AS ?cnt) WHERE { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf>* ?cat . FILTER(?cat IN (<http://www.snik.eu/ontology/meta/EntityType>, <http://www.snik.eu/ontology/meta/Function>, <http://www.snik.eu/ontology/meta/Role>)) } GROUP BY $this HAVING(?cnt != 1) } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:EntityTypeShape a sh:NodeShape ;
+    rdfs:label "entity type"@en ;
+    rdfs:comment "An entity type is any kind of information that is consumed, produced or modified by a task. These can be documents, data structures, objects, roles, specified by data types or even paper based artifacts."@en ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:EntityTypeComponentPropertyShape,
+        shape:EntityTypeDefinitionPropertyShape,
+        shape:EntityTypePrefLabelPropertyShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/EntityType> .
+
+shape:EntityTypeComponentPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is an entity type that has another entity type as component (part)."@en ;
+    sh:name "entity type component"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/entityTypeComponent> .
+
+shape:EntityTypeDefinitionPropertyShape a sh:PropertyShape ;
+    sh:description "A statement or formal explanation of the meaning of a concept."@en ;
+    sh:name "definition"@en ;
+    sh:path skos:definition .
+
+shape:EntityTypePrefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "The preferred lexical label for a resource, in a given language."@en ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:FunctionShape a sh:NodeShape ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Functions describe what is to be done in IM departments. They update or use information which is represented by entity."@en ;
+    sh:and ( shape:FunctionShapeAnd1 ) ;
+    sh:property shape:FunctionDecreasesPropertyShape,
+        shape:FunctionIncreasesPropertyShape,
+        shape:FunctionUpdatesPropertyShape,
+        shape:FunctionUsesPropertyShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Function> .
+
+shape:FunctionDecreasesPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that decreases a measurable entity type."@en ;
+    sh:name "decreases"@en ;
+    sh:node shape:FunctionDecreasesPropertyShapeNode ;
+    sh:path <http://www.snik.eu/ontology/meta/decreases> .
+
+shape:FunctionDecreasesPropertyShapeNode a sh:NodeShape ;
+    sh:class <http://www.snik.eu/ontology/meta/EntityType> .
+
+shape:FunctionIncreasesPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that increases a measurable entity type."@en ;
+    sh:name "increases"@en ;
+    sh:node shape:FunctionIncreasesPropertyShapeNode ;
+    sh:path <http://www.snik.eu/ontology/meta/increases> .
+
+shape:FunctionIncreasesPropertyShapeNode a sh:NodeShape ;
+    sh:class <http://www.snik.eu/ontology/meta/EntityType> .
+
+shape:FunctionShapeAnd1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:FunctionShapeAnd1Decreases,
+        shape:FunctionShapeAnd1FunctionComponent,
+        shape:FunctionShapeAnd1Increases,
+        shape:FunctionShapeAnd1PrefLabel,
+        shape:FunctionShapeAnd1Updates,
+        shape:FunctionShapeAnd1Uses .
+
+shape:FunctionShapeAnd1Decreases a sh:PropertyShape ;
+    sh:path <http://www.snik.eu/ontology/meta/decreases> .
+
+shape:FunctionShapeAnd1FunctionComponent a sh:PropertyShape ;
+    sh:path <http://www.snik.eu/ontology/meta/functionComponent> .
+
+shape:FunctionShapeAnd1Increases a sh:PropertyShape ;
+    sh:path <http://www.snik.eu/ontology/meta/increases> .
+
+shape:FunctionShapeAnd1PrefLabel a sh:PropertyShape ;
+    sh:path skos:prefLabel .
+
+shape:FunctionShapeAnd1Updates a sh:PropertyShape ;
+    sh:path <http://www.snik.eu/ontology/meta/updates> .
+
+shape:FunctionShapeAnd1Uses a sh:PropertyShape ;
+    sh:path <http://www.snik.eu/ontology/meta/uses> .
+
+shape:FunctionUpdatesPropertyShape a sh:PropertyShape ;
+    sh:name "updates"@en ;
+    sh:node shape:FunctionUpdatesPropertyShapeNode ;
+    sh:path <http://www.snik.eu/ontology/meta/updates> .
+
+shape:FunctionUpdatesPropertyShapeNode a sh:NodeShape ;
+    sh:class <http://www.snik.eu/ontology/meta/EntityType> .
+
+shape:FunctionUsesPropertyShape a sh:PropertyShape ;
+    sh:description "The function requires data about the entity type."@en ;
+    sh:name "uses"@en ;
+    sh:node shape:FunctionUsesPropertyShapeNode ;
+    sh:path <http://www.snik.eu/ontology/meta/uses> .
+
+shape:FunctionUsesPropertyShapeNode a sh:NodeShape ;
+    sh:class <http://www.snik.eu/ontology/meta/EntityType> .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:RoleShape a sh:NodeShape ;
+    rdfs:label "role"@en ;
+    rdfs:comment "Rollen beschreiben Personen und Personengruppen, die im Rahmen des Informationsmanagements im Krankenhaus und der Patientenbehandlung anzutreffen sind."@de ;
+    sh:sparql shape:RoleShapeSparql ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Role> .
+
+shape:RoleShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this ?p ?o .
+  FILTER(?p NOT IN (
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>,
+    <http://www.w3.org/2004/02/skos/core#prefLabel>,
+    <http://www.snik.eu/ontology/meta/roleComponent>
+  ))
+}""" .
+

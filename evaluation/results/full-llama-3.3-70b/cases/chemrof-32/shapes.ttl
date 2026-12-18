@@ -1,0 +1,61 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C6, Constraint_C9
+# Constraint C7: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AcidShape a sh:NodeShape ;
+    rdfs:label "acid" ;
+    rdfs:comment "CHEBI:39141" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:TypePropertyShape ;
+    sh:targetClass <https://w3id.org/chemrof/BronstedAcidBaseRoleEnum#acid> .
+
+shape:TypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReviewAcidShape a sh:NodeShape ;
+    rdfs:label "acid" ;
+    rdfs:comment "CHEBI:39141" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass <https://w3id.org/chemrof/BronstedAcidBaseRoleEnum#acid> .
+
+
+shape:NameShape a sh:NodeShape ;
+    sh:property shape:NamePropertyShape ;
+    sh:targetSubjectsOf chemrof:name .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    sh:property shape:AcidFormOfPropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:AcidFormOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "acid_form_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:acid_form_of .
+
+
+shape:TypeShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetSubjectsOf chemrof:type .
+

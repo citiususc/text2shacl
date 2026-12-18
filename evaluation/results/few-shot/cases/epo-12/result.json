@@ -1,0 +1,467 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#foreseesSubcontractor",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"representing\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"include\"."
+      },
+      "gap_id": "G:C5:MISSING_TERM:C5.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "A contractor record may include a direct link to at most one foreseen subcontractor."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"direct link to at most one winner entity\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A contractor must be a winner."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record may include a direct link to at most one winner entity, representing the role of the agent to whom a lot has been awarded."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The contractor may provide a specific identifier URL to at most one actual subcontractor."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record may include a direct link to at most one winner entity."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-12",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:9558fcb684f10a931f08407f"
+      ],
+      "comment": "This SPARQL shape is a best‑effort draft created because no approved artifact was available; please verify that it correctly enforces the requirement that a contractor must be a winner.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:9558fcb684f10a931f08407f"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:9558fcb684f10a931f08407f",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ContractorShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Winner> } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "4c3a9e80981cff147fd0b0a7668086538f81b2da775614aafb0846c10fdc25a3",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "4c3a9e80981cff147fd0b0a7668086538f81b2da775614aafb0846c10fdc25a3"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:30a5d7ea7f12891bed7032d7"
+      ],
+      "comment": "The shape does not enforce \"representing\", linked to epo:actsOnBehalfOf, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:30a5d7ea7f12891bed7032d7"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:30a5d7ea7f12891bed7032d7",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:DocumentationShape",
+          "text": "shape:DocumentationShape a sh:NodeShape ;\n    sh:property shape:DocumentationLinkedToPropertyShape ;\n    sh:targetClass epo:Documentation .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "d0b7ab5b480cc2fe3d5eab4c15b05e70dd8a8c92116d229a9add9bd4e735eb70",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "d0b7ab5b480cc2fe3d5eab4c15b05e70dd8a8c92116d229a9add9bd4e735eb70"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ce5dcf5029b7ee6761910a8c"
+      ],
+      "comment": "The shape does not enforce \"include\", linked to dcterms:hasPart (\"Has Part\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ce5dcf5029b7ee6761910a8c"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ce5dcf5029b7ee6761910a8c",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:DirectContractShape",
+          "text": "shape:DirectContractShape a sh:NodeShape ;\n    sh:property shape:DirectContractLinkedToPropertyShape ;\n    sh:targetClass epo:DirectContract .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": "85c881470378d37852e5c45100d9beb80b357c10b935396dc882752f22076142",
+        "constraint_id": "C5",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "85c881470378d37852e5c45100d9beb80b357c10b935396dc882752f22076142"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:9558fcb684f10a931f08407f",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Winner> } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-736e3b25348f-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This SPARQL shape is a best‑effort draft created because no approved artifact was available; please verify that it correctly enforces the requirement that a contractor must be a winner.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "4c3a9e80981cff147fd0b0a7668086538f81b2da775614aafb0846c10fdc25a3",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:30a5d7ea7f12891bed7032d7",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-736e3b25348f-C3 a sh:NodeShape ;\n    sh:and shape:req-736e3b25348f-C3-and-0 ;\n    sh:targetClass epo:Documentation .\nshape:req-736e3b25348f-C3-and-0 rdf:first shape:req-736e3b25348f-C3-o0 ;\n    rdf:rest shape:req-736e3b25348f-C3-and-1 .\nshape:req-736e3b25348f-C3-and-1 rdf:first shape:req-736e3b25348f-C3-o1 ;\n    rdf:rest shape:req-736e3b25348f-C3-and-2 .\nshape:req-736e3b25348f-C3-and-2 rdf:first shape:req-736e3b25348f-C3-o2 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-736e3b25348f-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "The shape does not enforce \"representing\", linked to epo:actsOnBehalfOf, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "392ad8899b10942beb7771bd8ba9c90cd44e43ba592c652845af034fb2816e31",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "d0b7ab5b480cc2fe3d5eab4c15b05e70dd8a8c92116d229a9add9bd4e735eb70",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#actsOnBehalfOf",
+          "label": null
+        },
+        "mention": {
+          "mention_id": "C3.M4",
+          "text": "representing"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ce5dcf5029b7ee6761910a8c",
+          "blank_shape": null,
+          "constraint_id": "C5",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-736e3b25348f-C5 a sh:NodeShape ;\n    sh:and shape:req-736e3b25348f-C5-and-0 ;\n    sh:targetClass epo:DirectContract .\nshape:req-736e3b25348f-C5-and-0 rdf:first shape:req-736e3b25348f-C5-o0 ;\n    rdf:rest shape:req-736e3b25348f-C5-and-1 .\nshape:req-736e3b25348f-C5-and-1 rdf:first shape:req-736e3b25348f-C5-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-736e3b25348f-C5",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C5:1"
+      ],
+      "comment": "The shape does not enforce \"include\", linked to dcterms:hasPart (\"Has Part\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "e59fa5803395b5ce6c7a079e12fb962ec3a558aa67df8ce188bf997314c68298",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "85c881470378d37852e5c45100d9beb80b357c10b935396dc882752f22076142",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://purl.org/dc/terms/hasPart",
+          "label": "Has Part"
+        },
+        "mention": {
+          "mention_id": "C5.M2",
+          "text": "include"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C5:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C5:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C5.M2"
+      ]
+    }
+  ],
+  "run_id": "few-shot--epo-12",
+  "scope": "single",
+  "shape": {
+    "bytes": 5213,
+    "path": "shapes.ttl",
+    "sha256": "3a249d62dec5bcfe344a5a30d67ca911e2237186b9dedadd55b6a97c6edaa0b1"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

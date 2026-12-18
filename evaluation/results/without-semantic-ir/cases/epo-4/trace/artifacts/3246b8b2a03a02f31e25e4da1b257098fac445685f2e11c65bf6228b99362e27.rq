@@ -1,0 +1,22 @@
+SELECT $this WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Documentation> .
+  {
+    # missing required format identifier URL linking to a Documentation
+    FILTER NOT EXISTS {
+      $this <http://data.europa.eu/eli/ontology#format> ?url .
+      FILTER(isIRI(?url)) .
+      ?url a <http://www.w3.org/ns/adms#Identifier> .
+      ?url <http://www.w3.org/ns/org#linkedTo> ?doc .
+      ?doc a <http://data.europa.eu/a4g/ontology#Documentation> .
+    }
+  }
+  UNION
+  {
+    # more than one format identifier URL
+    FILTER EXISTS {
+      $this <http://data.europa.eu/eli/ontology#format> ?url1 .
+      $this <http://data.europa.eu/eli/ontology#format> ?url2 .
+      FILTER(isIRI(?url1) && isIRI(?url2) && (?url1 != ?url2))
+    }
+  }
+}

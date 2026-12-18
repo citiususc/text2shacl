@@ -1,0 +1,41 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:4563a3615ea3339b> a sh:NodeShape ;
+    rdfs:label "Rolle"@de,
+        "role"@en ;
+    rdfs:comment "Rollen beschreiben Personen und Personengruppen, die im Rahmen des Informationsmanagements im Krankenhaus und der Patientenbehandlung anzutreffen sind."@de ;
+    sh:property <urn:text2shacl:ler:candidate:15a86794fbf781c3>,
+        <urn:text2shacl:ler:candidate:e5e0e41e778661fa>,
+        <urn:text2shacl:ler:candidate:fb595c7872cb5b20>,
+        <urn:text2shacl:ler:candidate:fc18014f044ef048> ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Role> .
+
+<urn:text2shacl:ler:candidate:15a86794fbf781c3> a sh:PropertyShape ;
+    sh:description "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag."@en ;
+    sh:minCount 1 ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel .
+
+<urn:text2shacl:ler:candidate:e5e0e41e778661fa> a sh:PropertyShape ;
+    sh:class <http://www.snik.eu/ontology/meta/Function> ;
+    sh:description "Die Rolle stimmt der Aufgabe zu Aufgabe oder kann potenziell diese Zustimmung geben."@de,
+        "The role approves the Function or can potentially approve it."@en ;
+    sh:name "approves"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/approvesFunction> .
+
+<urn:text2shacl:ler:candidate:fb595c7872cb5b20> a sh:PropertyShape ;
+    sh:class <http://www.snik.eu/ontology/meta/EntityType> ;
+    sh:description "Die Rolle stimmt dem Objekttyp zu oder kann potenziell diese Zustimmung geben."@de,
+        "The role approves the entity type or can potentially approve it."@en ;
+    sh:name "approves"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/approvesEntityType> .
+
+<urn:text2shacl:ler:candidate:fc18014f044ef048> a sh:PropertyShape ;
+    sh:class <http://www.snik.eu/ontology/meta/Function> ;
+    sh:description "Die Rolle ist in der Aufgabe involviert, z.B. durch Teilnahme oder operative Mitarbeit"@de ;
+    sh:name "is involved in"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/isInvolvedIn> .
+

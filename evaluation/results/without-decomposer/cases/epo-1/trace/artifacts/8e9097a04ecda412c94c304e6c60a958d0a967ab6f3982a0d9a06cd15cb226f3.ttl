@@ -1,0 +1,24 @@
+SELECT DISTINCT $this WHERE {
+  # exactly one Procedure and it must have a URL
+  {
+    $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?proc .
+    ?proc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Procedure> .
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?otherProc . FILTER(?otherProc != ?proc) }
+    FILTER NOT EXISTS { ?proc <http://data.europa.eu/a4g/ontology#hasURL> ?procUrl . FILTER(datatype(?procUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }
+  }
+  UNION
+  # missing Procedure (no concernsProcedure to a Procedure)
+  {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?proc . ?proc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Procedure> }
+  }
+  UNION
+  # at least one ProcurementCriterion must be specified and each must have a URL
+  {
+    $this <http://data.europa.eu/a4g/ontology#specifiesProcurementCriterion> ?crit .
+    ?crit <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ProcurementCriterion> .
+    FILTER NOT EXISTS { ?crit <http://data.europa.eu/a4g/ontology#hasURL> ?critUrl . FILTER(datatype(?critUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }
+  }
+  UNION
+  # missing any ProcurementCriterion
+  {
+# [fragment truncated: 10 more line(s) of a 1843-character view not shown]

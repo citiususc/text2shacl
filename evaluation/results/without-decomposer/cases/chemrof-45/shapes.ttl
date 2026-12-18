@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:sparql shape:MoleculeGroupingClassSparqlConstraint ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  # Violation: missing or multiple identifiers (must be exactly one)
+  {
+    SELECT $this (COUNT(DISTINCT ?idVal) AS ?idCount) WHERE {
+      $this <https://w3id.org/chemrof/id> ?idVal .
+    } GROUP BY $this HAVING(?idCount != 1)
+  }
+  UNION
+  # Violation: more than one name (optional, but at most one)
+  {
+    SELECT $this (COUNT(DISTINCT ?nameVal) AS ?nameCount) WHERE {
+      $this <https://w3id.org/chemrof/name> ?nameVal .
+    } GROUP BY $this HAVING(?nameCount > 1)
+  }
+  UNION
+  # Violation: more than one broader classification (subtype_of) – interpretation uncertain, see uncertainties
+  {
+    SELECT $this (COUNT(DISTINCT ?broader) AS ?broaderCount) WHERE {
+      $this <https://w3id.org/chemrof/subtype_of> ?broader .
+    } GROUP BY $this HAVING(?broaderCount > 1)
+  }
+  UNION
+  # Violation: presence of any property other than the allowed core ones (id, name, subtype_of, rdf:type)
+  {
+    $this ?p ?o .
+    FILTER(?p NOT IN (
+      <https://w3id.org/chemrof/id>,
+      <https://w3id.org/chemrof/name>,
+      <https://w3id.org/chemrof/subtype_of>,
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
+    ))
+  }
+}""" .
+

@@ -1,0 +1,34 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemPercentagePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemPercentagePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "Contains percentage" ;
+    sh:maxCount 15 ;
+    sh:name "percentage"@en ;
+    sh:path <https://purl.org/edifact/ontology#percentage> .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ItemDraftShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:sparql shape:ItemSparqlShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#percentage> ?o . FILTER ( ( STRLEN(?o) < 1 ) || ( STRLEN(?o) > 5 ) ) }" .
+

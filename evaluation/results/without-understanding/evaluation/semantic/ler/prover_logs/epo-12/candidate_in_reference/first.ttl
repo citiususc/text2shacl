@@ -1,0 +1,31 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:e04b51c7b9917b17> a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:property <urn:text2shacl:ler:candidate:3846b8c75ea2c753>,
+        <urn:text2shacl:ler:candidate:b368fed1e7782d6d>,
+        <urn:text2shacl:ler:candidate:f7260602b7c31253> ;
+    sh:targetClass epo:Contractor .
+
+<urn:text2shacl:ler:candidate:3846b8c75ea2c753> a sh:PropertyShape ;
+    sh:description "Relation indicating that an Organization plans to have a Subcontractor. Additional information: In eForms, in a Result Notice, the foreseen Subcontractors in a Tender are associated to the Organization that proposes the Subcontractors. The Subcontractor is associated to the Organization, rather than the Tenderer, so that, in the case of multiple Organizations being a Tenderer, it is clear to which Organization the proposed Subcontractor is associated."@en ;
+    sh:maxCount 1 ;
+    sh:name "foresees Subcontractor"@en ;
+    sh:path epo:foreseesSubcontractor .
+
+<urn:text2shacl:ler:candidate:b368fed1e7782d6d> a sh:PropertyShape ;
+    sh:description "The Contractor must be a Winner."@en ;
+    sh:maxCount 1 ;
+    sh:name "needs To Be A Winner"@en ;
+    sh:path epo:needsToBeAWinner .
+
+<urn:text2shacl:ler:candidate:f7260602b7c31253> a sh:PropertyShape ;
+    sh:description "Relation indicating the Subcontractor."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Subcontractor"@en ;
+    sh:path epo:hasSubcontractor .
+

@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <https://schema.org/hasPart> ?record .
+    ?record <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/dcat#CatalogRecord> .
+    ?record <https://www.omg.org/spec/Commons/Classifiers/isClassifiedBy> ?agent .
+    ?agent <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/Agent> .
+  }
+}

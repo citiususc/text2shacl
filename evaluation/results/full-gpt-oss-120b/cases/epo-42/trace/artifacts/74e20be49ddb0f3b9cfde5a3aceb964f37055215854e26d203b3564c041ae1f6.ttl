@@ -1,0 +1,6 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/hasPart> ?formula .
+  ?formula <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/eli/ontology#Expression> .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?formula) > 1)

@@ -1,0 +1,681 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/name",
+          "mention_id": "C3.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/Molecule",
+          "mention_id": "C4.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/ClassificationLevelEnum#Class",
+          "mention_id": "C4.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:3",
+      "basis": {
+        "alternatives": [
+          "https://w3id.org/chemrof/ChemicalGroupingClass",
+          "https://w3id.org/chemrof/GroupingClass",
+          "https://w3id.org/chemrof/ClassificationLevelEnum#Class"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/MoleculeGroupingClass",
+          "mention_id": "C4.M3",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:molecule-grouping-class-d329eb13481f",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"name for the chemical entity\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_parse_error: ParseException: Expected SelectQuery, found '?'  (at char 91), (line:1, col:92)",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The data model is strictly closed, meaning no outside properties are permitted other than explicitly ignored system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Each record must specify exactly one identifier as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record can include up to one name for the chemical entity, formatted as a string."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression step 1: X25 is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/classifies, https://w3id.org/chemrof/subtype_of",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Subtype relationships must be direct links or specific identifiers pointing to a molecule grouping class."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/owl_subclass_of",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Subtype relationships can only occur between two grouping classes."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "linker_degraded_no_term",
+          "detail": null,
+          "stage": "LINKING"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The entity may have at most one subclass relationship."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A subclass relationship must be represented as an internal nested record or unnamed structure categorized under an OWL class."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "chemrof-14",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:8088b842aee142176403ecb8"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:8088b842aee142176403ecb8"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:8088b842aee142176403ecb8",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalGroupingByChargeReviewShape",
+          "text": "shape:ChemicalGroupingByChargeReviewShape a sh:NodeShape ;\n    sh:property shape:idPropertyShape ;\n    sh:targetClass chemrof:ChemicalGroupingByCharge .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "8a9531eb420b7b2060bb55069791224f1febf3ff628a94f34a849011d759a0b7",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "8a9531eb420b7b2060bb55069791224f1febf3ff628a94f34a849011d759a0b7"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [],
+      "comment": "The constraint 'Subtype relationships can only occur between two grouping classes' has an unresolved issue: a missing term was not settled, so no SHACL was generated. Please clarify the requirement to generate it.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C5",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:80f9155fab66dbc3c514591a"
+      ],
+      "comment": "No ontology term with evidence of meaning was found for \"subclass relationship\". Suggestions, none selected: chemrof:chemical_to_chemical_relationship, chemrof:classification_relationship, chemrof:owl_subclass_of, chemrof:classified_by, chemrof:classifies, chemrof:has_part, chemrof:has_submolecules, chemrof:has_subtype, chemrof:subtype_of.",
+      "constraint_id": "C7",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:80f9155fab66dbc3c514591a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:80f9155fab66dbc3c514591a",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalGroupingByChargeDraftShape",
+          "text": "shape:ChemicalGroupingByChargeDraftShape a sh:NodeShape ;\n    sh:sparql shape:ChemicalGroupingByChargeSparqlShape ;\n    sh:targetClass chemrof:ChemicalGroupingByCharge .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C7:1",
+      "source": {
+        "artifact_digest": "bd9d8d2b5126d600af473d762243ed0e8511d907a01b1ef7eeb3276f929cdad3",
+        "constraint_id": "C7",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "bd9d8d2b5126d600af473d762243ed0e8511d907a01b1ef7eeb3276f929cdad3"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:835c12063c68bf9af5ceb8ea"
+      ],
+      "comment": "The subclass relationship representation as an internal nested record or unnamed structure categorized under an OWL class is uncertain, Text2SHACL assumed a best-effort draft, please confirm if the provided SPARQL shape meets the requirement.",
+      "constraint_id": "C7",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:835c12063c68bf9af5ceb8ea"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:835c12063c68bf9af5ceb8ea",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalGroupingByChargeSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?sub . FILTER NOT EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?sub . ?sub <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/OwlClass> } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C7:2",
+      "source": {
+        "artifact_digest": "bd9d8d2b5126d600af473d762243ed0e8511d907a01b1ef7eeb3276f929cdad3",
+        "constraint_id": "C7",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "bd9d8d2b5126d600af473d762243ed0e8511d907a01b1ef7eeb3276f929cdad3"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:8088b842aee142176403ecb8",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e6a4bbc53c1a-C2 a sh:NodeShape ;\n    sh:and shape:req-e6a4bbc53c1a-C2-and-0 ;\n    sh:targetClass chemrof:ChemicalGroupingByCharge .\nshape:req-e6a4bbc53c1a-C2-and-0 rdf:first shape:req-e6a4bbc53c1a-C2-o0 ;\n    rdf:rest shape:req-e6a4bbc53c1a-C2-and-1 .\nshape:req-e6a4bbc53c1a-C2-and-1 rdf:first shape:req-e6a4bbc53c1a-C2-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-e6a4bbc53c1a-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "8a9531eb420b7b2060bb55069791224f1febf3ff628a94f34a849011d759a0b7",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "The constraint 'Subtype relationships can only occur between two grouping classes' has an unresolved issue: a missing term was not settled, so no SHACL was generated. Please clarify the requirement to generate it.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "2fce6cb0bfdbf4626a4586880c60fee70f834de817d937b10dea0c630b9a2ed9",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "phrase": "can only occur between two grouping classes",
+        "reason": "OPEN_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "OPEN_GAP",
+      "review_id": "RV:C5:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C5:MISSING_TERM:can-only-occur-between-two-grouping-classes-af4f4abd816e",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "OPEN_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        "can only occur between two grouping classes",
+        "G:C5:MISSING_TERM:can-only-occur-between-two-grouping-classes-af4f4abd816e"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:80f9155fab66dbc3c514591a",
+          "blank_shape": null,
+          "constraint_id": "C7",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e6a4bbc53c1a-C7 a sh:NodeShape ;\n    sh:sparql shape:req-e6a4bbc53c1a-C7-sparql ;\n    sh:targetClass chemrof:ChemicalGroupingByCharge ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-e6a4bbc53c1a-C7",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"subclass relationship\". Suggestions, none selected: chemrof:chemical_to_chemical_relationship, chemrof:classification_relationship, chemrof:owl_subclass_of, chemrof:classified_by, chemrof:classifies, chemrof:has_part, chemrof:has_submolecules, chemrof:has_subtype, chemrof:subtype_of.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C7",
+      "fallback_reason": null,
+      "issue_key": "a8e49f8714fe192d2cc4646d116cf8db70fe2ee45f41eaaec2d0c368136ee4f5",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "bd9d8d2b5126d600af473d762243ed0e8511d907a01b1ef7eeb3276f929cdad3",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://w3id.org/chemrof/chemical_to_chemical_relationship",
+            "label": "chemical_to_chemical_relationship"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/classification_relationship",
+            "label": "classification_relationship"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/owl_subclass_of",
+            "label": "owl_subclass_of"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/classified_by",
+            "label": "classified_by"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/classifies",
+            "label": "classifies"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/has_part",
+            "label": "has_part"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/has_submolecules",
+            "label": "has_submolecules"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/has_subtype",
+            "label": "has_subtype"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/subtype_of",
+            "label": "subtype_of"
+          }
+        ],
+        "mention": {
+          "mention_id": "C7.M1",
+          "text": "subclass relationship"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C7:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C7:MISSING_TERM:C7.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C7.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:835c12063c68bf9af5ceb8ea",
+          "blank_shape": null,
+          "constraint_id": "C7",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?sub . FILTER NOT EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?sub . ?sub <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/OwlClass> } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-e6a4bbc53c1a-C7-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The subclass relationship representation as an internal nested record or unnamed structure categorized under an OWL class is uncertain, Text2SHACL assumed a best-effort draft, please confirm if the provided SPARQL shape meets the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C7",
+      "fallback_reason": null,
+      "issue_key": "d479cdacb41da8b5e5c7ef2d005d09091634d85fc621590d03a6278ca9ff5a50",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "bd9d8d2b5126d600af473d762243ed0e8511d907a01b1ef7eeb3276f929cdad3",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C7:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C7",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--chemrof-14",
+  "scope": "single",
+  "shape": {
+    "bytes": 2998,
+    "path": "shapes.ttl",
+    "sha256": "b57f243e88e0db21d973e08a8f10df7b38c148eaa779139f6cd385f074131d61"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

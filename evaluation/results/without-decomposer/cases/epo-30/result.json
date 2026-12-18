@@ -1,0 +1,169 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: the condition is stated in at most 2000 characters",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining Quality Target Information to capture details about a specific performance goal, the record must satisfy three specific requirements. It must contain exactly one direct link to a Contract Term, which establishes the conditions and stipulations defining particularities of the post-award phase. Additionally, the record requires exactly one specific identifier URL for the quality target code, pointing to a standardized concept that classifies the type of performance goal. Finally, it must include exactly one quality target description providing explanatory text about the performance goal, and this description must be formatted as either a standard text string or a language-tagged string."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-30",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:181a08c8d3982a4ea1bf9a5c"
+      ],
+      "comment": "Text2SHACL generated this SPARQL constraint as a best‑effort draft because no approved shape was available; please confirm that the fragment correctly enforces the three exact‑cardinality rules and the allowed description literal types.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:181a08c8d3982a4ea1bf9a5c"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:181a08c8d3982a4ea1bf9a5c",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:QualityTargetInformationSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  # 1. Exactly one concernsContractTerm link\n  {\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?any . }\n  }\n  UNION {\n    $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?ct1 .\n    $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?ct2 .\n    FILTER(?ct1 != ?ct2)\n  }\n  # 2. Exactly one hasQualityTargetCode link\n  UNION {\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code . }\n  }\n  UNION {\n    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?c1 .\n    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?c2 .\n    FILTER(?c1 != ?c2)\n  }\n  # 3. The linked quality target code must have exactly one identifier URL\n  UNION {\n    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code .\n    FILTER NOT EXISTS { ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url . }\n  }\n  UNION {\n    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code .\n    ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url1 .\n    ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url2 .\n    FILTER(?url1 != ?url2)\n  }\n  # 4. Exactly one quality target description, as plain string or language‑tagged literal\n  UNION {\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasQualityTargetDescription> ?desc . }\n  }\n  UNION {\n# [fragment truncated: 9 more line(s) of a 1804-character view not shown]",
+          "truncated": true,
+          "truncation": {
+            "boundary": "LINE",
+            "displayed_chars": 1492,
+            "omitted_lines": 9,
+            "original_chars": 1804,
+            "reason": "PRESENTATION_TRUNCATED"
+          }
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "9c0eb75577f56b86f7c047639bc28cd05405560fc6394f6a61b67a46db615590",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "9c0eb75577f56b86f7c047639bc28cd05405560fc6394f6a61b67a46db615590"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:181a08c8d3982a4ea1bf9a5c",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "LINE",
+              "displayed_chars": 1492,
+              "omitted_lines": 9,
+              "original_chars": 1804,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "SELECT DISTINCT $this WHERE {\n  # 1. Exactly one concernsContractTerm link\n  {\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?any . }\n  }\n  UNION {\n    $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?ct1 .\n    $this <http://data.europa.eu/a4g/ontology#concernsContractTerm> ?ct2 .\n    FILTER(?ct1 != ?ct2)\n  }\n  # 2. Exactly one hasQualityTargetCode link\n  UNION {\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code . }\n  }\n  UNION {\n    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?c1 .\n    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?c2 .\n    FILTER(?c1 != ?c2)\n  }\n  # 3. The linked quality target code must have exactly one identifier URL\n  UNION {\n    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code .\n    FILTER NOT EXISTS { ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url . }\n  }\n  UNION {\n    $this <http://data.europa.eu/a4g/ontology#hasQualityTargetCode> ?code .\n    ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url1 .\n    ?code <http://data.europa.eu/a4g/ontology#hasURL> ?url2 .\n    FILTER(?url1 != ?url2)\n  }\n  # 4. Exactly one quality target description, as plain string or language‑tagged literal\n  UNION {\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasQualityTargetDescription> ?desc . }\n  }\n  UNION {\n# [fragment truncated: 9 more line(s) of a 1804-character view not shown]"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-ddce1a7e2796-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Text2SHACL generated this SPARQL constraint as a best‑effort draft because no approved shape was available; please confirm that the fragment correctly enforces the three exact‑cardinality rules and the allowed description literal types.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "9c0eb75577f56b86f7c047639bc28cd05405560fc6394f6a61b67a46db615590",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-30",
+  "scope": "single",
+  "shape": {
+    "bytes": 2680,
+    "path": "shapes.ttl",
+    "sha256": "dd0ddb5a7f35e33afa3b94b52f26b59d0ecafec95582fe8f5438b738d0aef8af"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

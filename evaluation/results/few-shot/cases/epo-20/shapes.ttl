@@ -1,0 +1,35 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:DirectContractShape a sh:NodeShape ;
+    rdfs:label "Direct Contract"@en ;
+    rdfs:comment "A Contract resulting from Lot Award Outcome. Additional information: A Framework Agreement is not a Direct Contract."@en ;
+    sh:property shape:DirectContractConcernsLotAwardOutcomePropertyShape ;
+    sh:targetClass epo:DirectContract .
+
+shape:DirectContractConcernsLotAwardOutcomePropertyShape a sh:PropertyShape ;
+    sh:class epo:LotAwardOutcome ;
+    sh:description "Relates to Lot Award Outcome."@en ;
+    sh:minCount 1 ;
+    sh:name "concerns Lot Award Outcome"@en ;
+    sh:path epo:concernsLotAwardOutcome .
+
+
+shape:ItemRelationShape a sh:NodeShape ;
+    rdfs:label "Item Relation"@en ;
+    rdfs:comment "Connection between two Items."@en ;
+    sh:property shape:ItemRelationHasURLPropertyShape ;
+    sh:targetClass epo:ItemRelation .
+
+shape:ItemRelationHasURLPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+

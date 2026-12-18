@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  { $this <https://w3id.org/chemrof/has_ingredient_role> ?role1 .
+    $this <https://w3id.org/chemrof/has_ingredient_role> ?role2 .
+    FILTER(?role1 != ?role2) }
+  UNION
+  { $this <https://w3id.org/chemrof/has_ingredient_role> ?role .
+    FILTER(isIRI(?role)) }
+}

@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  { FILTER NOT EXISTS { $this <https://purl.org/p2p-o/invoice#hasBuyer> ?any } }
+  UNION
+  {
+    $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b1 .
+    $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b2 .
+    FILTER(?b1 != ?b2)
+  }
+}

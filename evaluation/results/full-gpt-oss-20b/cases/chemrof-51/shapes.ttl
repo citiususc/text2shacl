@@ -1,0 +1,149 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C5, Constraint_C6, Constraint_C7, Constraint_C11, Constraint_C12
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DNASequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ChemicalFormulaPropertyShape,
+        shape:ChiralityAgnosticFormPropertyShape,
+        shape:CountPropertyShape,
+        shape:EmpiricalFormulaPropertyShape,
+        shape:HasProportionalPartsPropertyShape,
+        shape:IUPACNamePropertyShape,
+        shape:InchiChemicalSublayerPropertyShape,
+        shape:InchiStringPropertyShape,
+        shape:IsomericSmilesStringPropertyShape ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:ChemicalFormulaPropertyShape a sh:PropertyShape ;
+    sh:name "chemical_formula" ;
+    sh:path chemrof:chemical_formula .
+
+shape:ChiralityAgnosticFormPropertyShape a sh:PropertyShape ;
+    sh:name "chirality_agnostic_form" ;
+    sh:path chemrof:chirality_agnostic_form .
+
+shape:CountPropertyShape a sh:PropertyShape ;
+    sh:name "Count" ;
+    sh:path chemrof:Count .
+
+shape:EmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:HasProportionalPartsPropertyShape a sh:PropertyShape ;
+    sh:description "Relationship between a complex mixture and its parts" ;
+    sh:name "has_proportional_parts" ;
+    sh:path chemrof:has_proportional_parts .
+
+shape:IUPACNamePropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:InchiChemicalSublayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:InchiStringPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:IsomericSmilesStringPropertyShape a sh:PropertyShape ;
+    sh:name "isomeric_smiles_string" ;
+    sh:path chemrof:isomeric_smiles_string .
+
+
+shape:DNASequenceIntervalShape2 a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:property shape:IUPACNamePropertyShape2 ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:IUPACNamePropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DNASequenceIntervalShape3 a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:property shape:EmpiricalFormulaPropertyShape2 ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:EmpiricalFormulaPropertyShape2 a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DNASequenceIntervalShape4 a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:sparql shape:DNASequenceIntervalShape4Sparql ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:DNASequenceIntervalShape4Sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/inchi_string> ?s . } GROUP BY $this HAVING (COUNT(DISTINCT ?s) > 1)" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DNASequenceIntervalShape5 a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:property shape:InchiChemicalSublayerPropertyShape2 ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:InchiChemicalSublayerPropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:sparql shape:SequenceIntervalShapeSparql ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/has_chemical_role> ?role . FILTER(isIRI(?role) || !isBlank(?role) || (isBlank(?role) && NOT EXISTS { ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ChemicalRole> })) }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SequenceIntervalShape2 a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:OwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:OwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    sh:property shape:NamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

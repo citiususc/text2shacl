@@ -1,0 +1,38 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:OrderChangeConfirmationShape a sh:NodeShape ;
+    rdfs:label "Order Change Confirmation"@en ;
+    rdfs:comment "A Document providing information on the acknowledgment of the Order Change."@en ;
+    sh:property shape:OrderChangeConfirmationRespondsToOrderChangePropertyShape,
+        shape:OrderChangeConfirmationSpecifiesBuyerPropertyShape,
+        shape:OrderChangeConfirmationSpecifiesSellerPropertyShape ;
+    sh:targetClass epo:OrderChangeConfirmation .
+
+shape:OrderChangeConfirmationRespondsToOrderChangePropertyShape a sh:PropertyShape ;
+    sh:description "Takes action in reaction to an Order Change."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "responds To Order Change"@en ;
+    sh:path epo:respondsToOrderChange .
+
+shape:OrderChangeConfirmationSpecifiesBuyerPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating that the instance of the concept involves the Buyer."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "specifies Buyer"@en ;
+    sh:path epo:specifiesBuyer .
+
+shape:OrderChangeConfirmationSpecifiesSellerPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating that the instance of the concept involves the Seller."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "specifies Seller"@en ;
+    sh:path epo:specifiesSeller .
+

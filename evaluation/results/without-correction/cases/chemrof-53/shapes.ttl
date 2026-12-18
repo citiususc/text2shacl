@@ -1,0 +1,195 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NucleotideSequenceIntervalClosedShape a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:NucleotideSequenceIntervalEmpiricalFormulaProperty,
+        shape:NucleotideSequenceIntervalHasPartProperty,
+        shape:NucleotideSequenceIntervalHasSequenceRepresentationProperty,
+        shape:NucleotideSequenceIntervalIUPACNameClosedProperty,
+        shape:NucleotideSequenceIntervalIdProperty,
+        shape:NucleotideSequenceIntervalInchiAtomConnectionsSublayerClosedProperty,
+        shape:NucleotideSequenceIntervalInchiStringProperty,
+        shape:NucleotideSequenceIntervalOwlSubclassOfProperty,
+        shape:NucleotideSequenceIntervalTypeProperty ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalEmpiricalFormulaProperty a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:NucleotideSequenceIntervalHasPartProperty a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:NucleotideSequenceIntervalHasSequenceRepresentationProperty a sh:PropertyShape ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:NucleotideSequenceIntervalIUPACNameClosedProperty a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:NucleotideSequenceIntervalIdProperty a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:NucleotideSequenceIntervalInchiAtomConnectionsSublayerClosedProperty a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:NucleotideSequenceIntervalInchiStringProperty a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:NucleotideSequenceIntervalOwlSubclassOfProperty a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:NucleotideSequenceIntervalTypeProperty a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NucleotideSequenceIntervalReviewShape a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:property shape:NucleotideSequenceIntervalEmpiricalFormulaReviewProperty,
+        shape:NucleotideSequenceIntervalIdReviewProperty,
+        shape:NucleotideSequenceIntervalOwlSubclassOfReviewProperty ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalEmpiricalFormulaReviewProperty a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:NucleotideSequenceIntervalIdReviewProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:NucleotideSequenceIntervalOwlSubclassOfReviewProperty a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NucleotideSequenceIntervalOrShape a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:or ( shape:NucleotideSequenceIntervalOrShapeOr1 shape:NucleotideSequenceIntervalOrShapeOr2 ) ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalOrShapeOr1 a sh:NodeShape ;
+    sh:not shape:NucleotideSequenceIntervalOrShapeOr1Not .
+
+shape:NucleotideSequenceIntervalOrShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_component .
+
+shape:NucleotideSequenceIntervalOrShapeOr2 a sh:NodeShape ;
+    sh:property shape:NucleotideSequenceIntervalOrShapeOr2InchiChemicalSublayer,
+        shape:NucleotideSequenceIntervalOrShapeOr2InchiChemicalSublayer_2 .
+
+shape:NucleotideSequenceIntervalOrShapeOr2InchiChemicalSublayer a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:NucleotideSequenceIntervalOrShapeOr2InchiChemicalSublayer_2 a sh:PropertyShape ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+
+shape:NucleotideSequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:property shape:NucleotideSequenceIntervalIUPACNameProperty,
+        shape:NucleotideSequenceIntervalInchiAtomConnectionsSublayerProperty,
+        shape:NucleotideSequenceIntervalInchiStringMaxCountProperty,
+        shape:NucleotideSequenceIntervalTypeMaxCountProperty ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalIUPACNameProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:NucleotideSequenceIntervalInchiAtomConnectionsSublayerProperty a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:NucleotideSequenceIntervalInchiStringMaxCountProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:NucleotideSequenceIntervalTypeMaxCountProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNameProperty ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNameProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SequenceIntervalReviewShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalIsRadicalProperty ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalIsRadicalProperty a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalClassifiesProperty ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalClassifiesProperty a sh:PropertyShape ;
+    sh:class chemrof:IngredientRole ;
+    sh:maxCount 1 ;
+    sh:name "classifies" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classifies .
+

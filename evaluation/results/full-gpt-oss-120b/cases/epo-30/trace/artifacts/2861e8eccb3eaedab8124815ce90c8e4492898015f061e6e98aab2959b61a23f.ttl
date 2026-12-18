@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?url) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+      FILTER (datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI>)
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}

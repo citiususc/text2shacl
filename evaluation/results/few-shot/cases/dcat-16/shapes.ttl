@@ -1,0 +1,156 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C7, Constraint_C9
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CatalogRecordShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:IssuedPropertyShape,
+        shape:ModifiedPropertyShape,
+        shape:PrimaryTopicPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:DatasetNodeShape a sh:NodeShape ;
+    sh:class dcat:Dataset .
+
+shape:IssuedDateOrDateTimeShape2 a sh:NodeShape ;
+    sh:or ( shape:IssuedDateOrDateTimeShape2Or1 shape:IssuedDateOrDateTimeShape2Or2 ) .
+
+shape:IssuedDateOrDateTimeShape2Or1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:IssuedDateOrDateTimeShape2Or2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:IssuedDateOrDateTimeShape3 a sh:NodeShape ;
+    sh:or ( shape:IssuedDateOrDateTimeShape3Or1 shape:IssuedDateOrDateTimeShape3Or2 ) .
+
+shape:IssuedDateOrDateTimeShape3Or1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:IssuedDateOrDateTimeShape3Or2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:IssuedPropertyShape a sh:PropertyShape ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Date Issued"@en ;
+    sh:node shape:IssuedDateOrDateTimeShape2,
+        shape:IssuedDateOrDateTimeShape3 ;
+    sh:path dcterms:issued .
+
+shape:ModifiedDateOrDateTimeShape a sh:NodeShape ;
+    sh:or ( shape:ModifiedDateOrDateTimeShapeOr1 shape:ModifiedDateOrDateTimeShapeOr2 ) .
+
+shape:ModifiedDateOrDateTimeShape2 a sh:NodeShape ;
+    sh:or ( shape:ModifiedDateOrDateTimeShape2Or1 shape:ModifiedDateOrDateTimeShape2Or2 ) .
+
+shape:ModifiedDateOrDateTimeShape2Or1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:ModifiedDateOrDateTimeShape2Or2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:ModifiedDateOrDateTimeShapeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:ModifiedDateOrDateTimeShapeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:ModifiedPropertyShape a sh:PropertyShape ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Date Modified"@en ;
+    sh:node shape:ModifiedDateOrDateTimeShape,
+        shape:ModifiedDateOrDateTimeShape2 ;
+    sh:path dcterms:modified .
+
+shape:PrimaryTopicPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node shape:DatasetNodeShape ;
+    sh:path foaf:primaryTopic .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordShapeReview a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:IssuedReviewPropertyShape,
+        shape:LanguagePropertyShape,
+        shape:LinkRelationshipPropertyShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:IssuedDateOrDateTimeShape a sh:NodeShape ;
+    sh:or ( shape:IssuedDateOrDateTimeShapeOr1 shape:IssuedDateOrDateTimeShapeOr2 ) .
+
+shape:IssuedDateOrDateTimeShapeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:IssuedDateOrDateTimeShapeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:IssuedReviewPropertyShape a sh:PropertyShape ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Date Issued"@en ;
+    sh:node shape:IssuedDateOrDateTimeShape ;
+    sh:path dcterms:issued .
+
+shape:LanguagePropertyShape a sh:PropertyShape ;
+    sh:description "A language of the resource."@en ;
+    sh:name "Language"@en ;
+    sh:node shape:LinguisticSystemShape ;
+    sh:path dcterms:language .
+
+shape:LinguisticSystemShape a sh:NodeShape ;
+    sh:class dcterms:LinguisticSystem .
+
+shape:LinkRelationshipPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path schema:linkRelationship .
+
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:property shape:TitlePropertyShape ;
+    sh:targetClass dcat:Resource .
+
+shape:StringDatatypeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:TitlePropertyShape a sh:PropertyShape ;
+    sh:description "A name given to the resource."@en ;
+    sh:name "Title"@en ;
+    sh:node shape:StringDatatypeShape ;
+    sh:path dcterms:title .
+
+
+shape:CatalogRecordOrShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:or ( shape:CatalogRecordOrShapeOr1 shape:CatalogRecordOrShapeOr2 ) ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordOrShapeOr1 a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:path dcterms:modified .
+
+shape:CatalogRecordOrShapeOr2 a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:path dcterms:modified .
+

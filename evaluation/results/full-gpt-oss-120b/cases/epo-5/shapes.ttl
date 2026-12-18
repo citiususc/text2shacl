@@ -1,0 +1,81 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:CandidateShape a sh:NodeShape ;
+    rdfs:label "Candidate"@en ;
+    rdfs:comment "The Role of an Agent that has sought an invitation or has been invited to take part in a restricted Procedure, in a competitive Procedure with negotiation, in a negotiated Procedure without prior publication, in a competitive dialogue or in an innovation partnership."@en ;
+    sh:property shape:CandidateContainsCandidatePropertyShape ;
+    sh:targetClass epo:Candidate .
+
+shape:CandidateContainsCandidateNodeShape a sh:NodeShape ;
+    sh:and ( shape:CandidateContainsCandidateNodeShapeAnd1 shape:CandidateContainsCandidateNodeShapeAnd2 ) .
+
+shape:CandidateContainsCandidateNodeShapeAnd1 a sh:NodeShape ;
+    sh:class epo:Candidate .
+
+shape:CandidateContainsCandidateNodeShapeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:CandidateContainsCandidatePropertyShape a sh:PropertyShape ;
+    sh:class epo:Candidate ;
+    sh:description "Includes Candidate."@en ;
+    sh:minCount 1 ;
+    sh:name "contains Candidate"@en ;
+    sh:node shape:CandidateContainsCandidateNodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:containsCandidate .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CandidateShape2 a sh:NodeShape ;
+    rdfs:label "Candidate"@en ;
+    rdfs:comment "The Role of an Agent that has sought an invitation or has been invited to take part in a restricted Procedure, in a competitive Procedure with negotiation, in a negotiated Procedure without prior publication, in a competitive dialogue or in an innovation partnership."@en ;
+    sh:sparql shape:CandidateShape2Sparql ;
+    sh:targetClass epo:Candidate .
+
+shape:CandidateShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this a <http://data.europa.eu/eli/ontology#Agent> .
+    {
+      $this <http://data.europa.eu/m8g/participates> ?inv .
+      ?inv a <http://data.europa.eu/a4g/ontology#CallForExpressionOfInterest> .
+    } UNION {
+      $this <http://data.europa.eu/m8g/participates> ?proc .
+      ?proc a <http://data.europa.eu/a4g/ontology#Procedure> .
+    } UNION {
+      $this <http://data.europa.eu/m8g/participates> ?ip .
+      ?ip a <http://data.europa.eu/a4g/ontology#InnovativeProcurement> .
+    }
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SelectedCandidateListShape a sh:NodeShape ;
+    rdfs:label "Selected Candidate List"@en ;
+    rdfs:comment "Record of Candidates admitted to take part in award phases of procurements."@en ;
+    sh:sparql shape:SelectedCandidateListShapeSparql,
+        shape:SelectedCandidateListShapeSparql_2 ;
+    sh:targetClass epo:SelectedCandidateList .
+
+shape:SelectedCandidateListShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?date) AS ?c) WHERE { $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date . } GROUP BY $this HAVING (COUNT(DISTINCT ?date) > 1) } }" .
+
+shape:SelectedCandidateListShapeSparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date .
+  FILTER (
+    !isIRI(?date) ||
+    NOT EXISTS { ?date <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2006/time#Interval> } ||
+    ( NOT EXISTS { ?date <http://purl.org/dc/terms/extent> ?ext } && NOT EXISTS { ?date <http://www.w3.org/2006/time#hasDuration> ?dur } )
+  )
+}""" .
+

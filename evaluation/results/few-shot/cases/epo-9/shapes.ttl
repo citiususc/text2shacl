@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ExclusionGroundOrShape a sh:NodeShape ;
+    rdfs:label "Exclusion Ground"@en ;
+    rdfs:comment "Criterion that describes a legal Requirement to be met by the Economic Operator to be a Candidate in the Procurement."@en ;
+    sh:or ( shape:ExclusionGroundOrShapeOr1 shape:ExclusionGroundOrShapeOr2 ) ;
+    sh:targetClass epo:ExclusionGround .
+
+shape:ExclusionGroundOrShapeOr1 a sh:NodeShape ;
+    sh:not shape:ExclusionGroundOrShapeOr1Not .
+
+shape:ExclusionGroundOrShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasExclusionGroundType .
+
+shape:ExclusionGroundOrShapeOr2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasExclusionGroundType .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ExclusionGroundShape a sh:NodeShape ;
+    rdfs:label "Exclusion Ground"@en ;
+    rdfs:comment "Criterion that describes a legal Requirement to be met by the Economic Operator to be a Candidate in the Procurement."@en ;
+    sh:property shape:ExclusionGroundHasExclusionGroundTypePropertyShape ;
+    sh:targetClass epo:ExclusionGround .
+
+shape:ExclusionGroundHasExclusionGroundTypePropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "Relation indicating the exclusion ground classification."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Exclusion Ground Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasExclusionGroundType .
+

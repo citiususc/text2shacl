@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-1fbfc5c199f5-C1 a sh:NodeShape ;
+    sh:sparql shape:req-1fbfc5c199f5-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-1fbfc5c199f5-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  FILTER EXISTS { $this a <https://purl.org/edifact/ontology#SupplierRole> }
+  {
+    SELECT (COUNT(?vat) AS ?cnt) WHERE {
+      $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat .
+    }
+  }
+  FILTER ( ?cnt != 1 )
+}""" .
+

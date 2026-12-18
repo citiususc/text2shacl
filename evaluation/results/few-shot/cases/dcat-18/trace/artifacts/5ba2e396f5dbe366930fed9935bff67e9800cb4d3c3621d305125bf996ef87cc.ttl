@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/language> ?lang .
+  ?lang <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+  FILTER NOT EXISTS {
+    ?lang <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme .
+    # The expected scheme IRI is <http://publications.europa.eu/resource/authority/language>,
+    # which is not present in the allowed IRIs list; the check for exact match is therefore omitted.
+  }
+}

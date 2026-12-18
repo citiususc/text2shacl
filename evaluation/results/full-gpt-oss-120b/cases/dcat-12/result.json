@@ -1,0 +1,431 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.condition: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Concept Scheme, it is mandatory to provide at least one title."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The title must be recorded as a literal text value rather than a web address or internal reference."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Any violation of these constraints must be reported with a severity level of violation."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "dcat-12",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:272eca819b49e13acea93bcd"
+      ],
+      "comment": "The SPARQL fragment checks for the absence of any dct:title on a Concept Scheme, which Text2SHACL generated as a best‑effort draft; confirm that this correctly captures the requirement to have at least one title.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:272eca819b49e13acea93bcd"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:272eca819b49e13acea93bcd",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ConceptSchemeSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://purl.org/dc/terms/title> ?title . } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "ce63a2a6e36820a7f125ca75b5e82eb005f7e53d055cbe263d48e961b552fbef",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "ce63a2a6e36820a7f125ca75b5e82eb005f7e53d055cbe263d48e961b552fbef"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:7b409f1edbbce1624be25953"
+      ],
+      "comment": "No ontology term with evidence of meaning was found for \"violation\". Suggestions, none selected: dcterms:Location, <http://spdx.org/rdf/terms#LicenseException> (\"LicenseException\"), <http://spdx.org/rdf/terms#ListedLicenseException> (\"ListedLicenseException\"), <http://spdx.org/rdf/terms#WithExceptionOperator> (\"WithExceptionOperator\"), vcard:Location, prov:Invalidation, schema:IgnoreAction, schema:LegalValueLevel, schema:MedicalContraindication, schema:MedicalGuidelineContraindication.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7b409f1edbbce1624be25953"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:7b409f1edbbce1624be25953",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvalidationShape",
+          "text": "shape:InvalidationShape a sh:NodeShape ;\n    sh:sparql shape:InvalidationSparqlConstraint ;\n    sh:targetClass prov:Invalidation .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "3384f1584969665996108f267b945d10b8adc96361450acc3c7423a05a4a7248",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "3384f1584969665996108f267b945d10b8adc96361450acc3c7423a05a4a7248"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:4b1fef24c693ea25ed3f7de9"
+      ],
+      "comment": "Text2SHACL could not determine a precise SHACL pattern for the requirement “any violation … must be reported with a severity level of violation”, so it generated a best‑effort SPARQL draft (see fragment). Please confirm that this query correctly enforces the required severity reporting.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4b1fef24c693ea25ed3f7de9"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:4b1fef24c693ea25ed3f7de9",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvalidationSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <http://www.w3.org/ns/prov#constraints> ?c .\n  FILTER NOT EXISTS { ?c a <https://schema.org/LegalValueLevel> . }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "3384f1584969665996108f267b945d10b8adc96361450acc3c7423a05a4a7248",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "3384f1584969665996108f267b945d10b8adc96361450acc3c7423a05a4a7248"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:272eca819b49e13acea93bcd",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://purl.org/dc/terms/title> ?title . } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-ee5a7fb9ef45-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment checks for the absence of any dct:title on a Concept Scheme, which Text2SHACL generated as a best‑effort draft; confirm that this correctly captures the requirement to have at least one title.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "ce63a2a6e36820a7f125ca75b5e82eb005f7e53d055cbe263d48e961b552fbef",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7b409f1edbbce1624be25953",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-ee5a7fb9ef45-C3 a sh:NodeShape ;\n    sh:sparql shape:req-ee5a7fb9ef45-C3-sparql ;\n    sh:targetClass prov:Invalidation ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-ee5a7fb9ef45-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"violation\". Suggestions, none selected: dcterms:Location, <http://spdx.org/rdf/terms#LicenseException> (\"LicenseException\"), <http://spdx.org/rdf/terms#ListedLicenseException> (\"ListedLicenseException\"), <http://spdx.org/rdf/terms#WithExceptionOperator> (\"WithExceptionOperator\"), vcard:Location, prov:Invalidation, schema:IgnoreAction, schema:LegalValueLevel, schema:MedicalContraindication, schema:MedicalGuidelineContraindication.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "392ad8899b10942beb7771bd8ba9c90cd44e43ba592c652845af034fb2816e31",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "3384f1584969665996108f267b945d10b8adc96361450acc3c7423a05a4a7248",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://purl.org/dc/terms/Location",
+            "label": "Location"
+          },
+          {
+            "iri": "http://spdx.org/rdf/terms#LicenseException",
+            "label": "LicenseException"
+          },
+          {
+            "iri": "http://spdx.org/rdf/terms#ListedLicenseException",
+            "label": "ListedLicenseException"
+          },
+          {
+            "iri": "http://spdx.org/rdf/terms#WithExceptionOperator",
+            "label": "WithExceptionOperator"
+          },
+          {
+            "iri": "http://www.w3.org/2006/vcard/ns#Location",
+            "label": "Location"
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#Invalidation",
+            "label": "Invalidation"
+          },
+          {
+            "iri": "https://schema.org/IgnoreAction",
+            "label": "IgnoreAction"
+          },
+          {
+            "iri": "https://schema.org/LegalValueLevel",
+            "label": "LegalValueLevel"
+          },
+          {
+            "iri": "https://schema.org/MedicalContraindication",
+            "label": "MedicalContraindication"
+          },
+          {
+            "iri": "https://schema.org/MedicalGuidelineContraindication",
+            "label": "MedicalGuidelineContraindication"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M4",
+          "text": "violation"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M4",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4b1fef24c693ea25ed3f7de9",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <http://www.w3.org/ns/prov#constraints> ?c .\n  FILTER NOT EXISTS { ?c a <https://schema.org/LegalValueLevel> . }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-ee5a7fb9ef45-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Text2SHACL could not determine a precise SHACL pattern for the requirement “any violation … must be reported with a severity level of violation”, so it generated a best‑effort SPARQL draft (see fragment). Please confirm that this query correctly enforces the required severity reporting.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "3384f1584969665996108f267b945d10b8adc96361450acc3c7423a05a4a7248",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--dcat-12",
+  "scope": "single",
+  "shape": {
+    "bytes": 2618,
+    "path": "shapes.ttl",
+    "sha256": "6c859b093b9b04311a4bab345f0f9918ba5b75c5bdfd307b480fb046edcec657"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dcat",
+  "valid": false,
+  "warnings": []
+}

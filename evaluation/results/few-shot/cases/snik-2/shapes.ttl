@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FunctionShape a sh:NodeShape ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Functions describe what is to be done in IM departments. They update or use information which is represented by entity."@en ;
+    sh:property shape:FunctionPrefLabelPropertyShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Function> .
+
+shape:FunctionPrefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag."@en ;
+    sh:minCount 1 ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FunctionShape2 a sh:NodeShape ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Functions describe what is to be done in IM departments. They update or use information which is represented by entity."@en ;
+    sh:sparql shape:FunctionShape2SparqlConstraintShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Function> .
+
+shape:FunctionShape2SparqlConstraintShape a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this ?p ?o .
+  FILTER(?p NOT IN (
+    <http://www.snik.eu/ontology/meta/functionComponent>,
+    <http://www.snik.eu/ontology/meta/uses>,
+    <http://www.snik.eu/ontology/meta/updates>,
+    <http://www.snik.eu/ontology/meta/increases>,
+    <http://www.snik.eu/ontology/meta/decreases>,
+    <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
+  ))
+}""" .
+

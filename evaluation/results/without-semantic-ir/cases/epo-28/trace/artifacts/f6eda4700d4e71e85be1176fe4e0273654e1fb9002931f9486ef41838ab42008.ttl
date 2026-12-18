@@ -1,0 +1,21 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-1f6ac20da5af-C4 a sh:NodeShape ;
+    sh:sparql shape:req-1f6ac20da5af-C4-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#MonetaryValue> .
+
+shape:req-1f6ac20da5af-C4-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  FILTER (
+    NOT EXISTS { $this <http://data.europa.eu/m8g/currency> ?curr . }
+    ||
+    EXISTS {
+      $this <http://data.europa.eu/m8g/currency> ?curr .
+      FILTER ( !isIRI(?curr)
+               || NOT EXISTS { ?curr a <http://www.w3.org/2004/02/skos/core#Concept> }
+               || NOT EXISTS { ?curr a <http://purl.org/dc/terms/Standard> } )
+    }
+  )
+}""" .
+

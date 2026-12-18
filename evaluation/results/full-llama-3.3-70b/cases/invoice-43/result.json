@@ -1,0 +1,348 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "kind": "SUBJECTS_OF",
+          "strategy": "GLOBAL_TYPED_NODES_FALLBACK"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-defining-a-formal-organization-a-specific-conditional-rule-applies-regardin-b14bbeb0b8c3",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/2006/vcard/ns#postalCode",
+          "mention_id": "C2.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:postal-code-08a933b8dcc7",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"postal code\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a Formal Organization, a specific conditional rule applies regarding its designated role."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence: unknown expression kind 'AND'",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is categorized as a delivery party, it is strictly required to provide exactly one postal code to specify the delivery address."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: pattern_source belongs to a pattern",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The postal code cannot exceed nine characters in length."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing [], extra ['https://purl.org/edifact/ontology#FormalOrganization']\n- IRIs outside allowed_iris: https://purl.org/edifact/ontology#contactPerson, https://purl.org/e…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Organizations that do not serve as a delivery party are entirely exempt from this specific postal code requirement."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The postal code must be formatted as a text string."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-43",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:885b6a95c9d40b2cd5a88822"
+      ],
+      "comment": "The constraint that the postal code cannot exceed nine characters in length was interpreted as a best-effort draft, please confirm if the provided SPARQL filter correctly implements this requirement.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:885b6a95c9d40b2cd5a88822"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:885b6a95c9d40b2cd5a88822",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?postalCode . FILTER ( STRLEN(?postalCode) > 9 ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "fb2bf3faece12f27517794504b96f885cd368d1c71a45aa9fd9cd60602f2b098",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "fb2bf3faece12f27517794504b96f885cd368d1c71a45aa9fd9cd60602f2b098"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [],
+      "comment": "The term 'delivery party' is unclear, Text2SHACL could not decide its meaning, please confirm how it should be interpreted in the constraint 'Organizations that do not serve as a delivery party are entirely exempt from this specific postal code requirement.'",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C4",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:885b6a95c9d40b2cd5a88822",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?postalCode . FILTER ( STRLEN(?postalCode) > 9 ) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-213a75e0fef5-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The constraint that the postal code cannot exceed nine characters in length was interpreted as a best-effort draft, please confirm if the provided SPARQL filter correctly implements this requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "fb2bf3faece12f27517794504b96f885cd368d1c71a45aa9fd9cd60602f2b098",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "The term 'delivery party' is unclear, Text2SHACL could not decide its meaning, please confirm how it should be interpreted in the constraint 'Organizations that do not serve as a delivery party are entirely exempt from this specific postal code requirement.'",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "11f1d5f2b0181f5f561bbb80c14f7087c1b0670b2cd6e3842095d5ae9c96ff20",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "phrase": "delivery party",
+        "reason": "OPEN_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "OPEN_GAP",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:delivery-party-f77321986b28",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "OPEN_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        "delivery party",
+        "G:C4:MISSING_TERM:delivery-party-f77321986b28"
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--invoice-43",
+  "scope": "single",
+  "shape": {
+    "bytes": 1665,
+    "path": "shapes.ttl",
+    "sha256": "7f62aaeef7d9f85f8364f746aaaa2166b982c17ba64a111b7d4dd4bce822c05d"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

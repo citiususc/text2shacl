@@ -1,0 +1,101 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# WARNING: No usable SHACL proposal could be produced for:
+# - Constraint_C2
+# - Constraint_C6
+# - Constraint_C7
+# See result.json for diagnostics.
+# One or more constraints require human review.
+# Document review: COMPLETION / semantic_assumption
+# Document review: LINKING / linker_degraded_no_term
+# ============================================================
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: semantic_assumption
+# Review stage: LINKING
+# Review code: linker_degraded_no_term
+# Human review recommended.
+# ============================================================
+shape:req-a9f9041c5b11-C1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties shape:req-a9f9041c5b11-C1-c0-ignored-0 ;
+    sh:targetSubjectsOf rdf:type .
+
+shape:req-a9f9041c5b11-C1-c0-ignored-0 rdf:first rdf:type ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C3
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-a9f9041c5b11-C3 a sh:NodeShape ;
+    sh:sparql shape:req-a9f9041c5b11-C3-sparql ;
+    sh:targetClass chemrof:ChemicalSaltByCation .
+
+shape:req-a9f9041c5b11-C3-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/name> ?name . FILTER ( COUNT(DISTINCT ?name) > 1 ) }" .
+
+
+# ============================================================
+# Constraint C4
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: LINKING
+# Review code: linker_degraded_no_term
+# Human review recommended.
+# ============================================================
+shape:req-a9f9041c5b11-C4 a sh:NodeShape ;
+    sh:property shape:req-a9f9041c5b11-C4-prop ;
+    sh:targetClass chemrof:ChemicalSaltByCation .
+
+shape:req-a9f9041c5b11-C4-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:has_cationic_component .
+
+
+# ============================================================
+# Constraint C5
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a9f9041c5b11-C5 a sh:NodeShape ;
+    sh:property shape:req-a9f9041c5b11-C5-prop ;
+    sh:targetClass chemrof:ChemicalSaltByCation .
+
+shape:req-a9f9041c5b11-C5-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:has_anionic_component .
+
+
+# ============================================================
+# Constraint C8
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-a9f9041c5b11-C8 a sh:NodeShape ;
+    sh:sparql shape:req-a9f9041c5b11-C8-sparql ;
+    sh:targetClass chemrof:GroupingClass .
+
+shape:req-a9f9041c5b11-C8-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/subtype_of> ?o . FILTER NOT EXISTS { ?o <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> } }" .
+

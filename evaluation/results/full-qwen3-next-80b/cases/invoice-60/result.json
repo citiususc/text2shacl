@@ -1,0 +1,428 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"QTY+12\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"QTY+47\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The item must specify exactly one delivered quantity, formatted as a decimal number no longer than 15 characters, which serves as the specification of the calculated quantity typically found in the QTY+12 segment."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record must contain exactly one invoiced quantity, also restricted to a 15-character decimal number, to represent the calculated invoiced quantity from the QTY+47 segment."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The item must include exactly one line item amount, formatted as a decimal number up to 14 characters in length, which explicitly indicates the net position price derived from the MOA+203 segment."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "invoice-60",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c800fc05c7720bda78fac5f3"
+      ],
+      "comment": "The shape does not enforce \"QTY+12\", linked to <https://purl.org/edifact/ontology#despatchQuantity> (\"despatchQuantity\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c800fc05c7720bda78fac5f3"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c800fc05c7720bda78fac5f3",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShape1",
+          "text": "shape:ItemShape1 a sh:NodeShape ;\n    sh:property shape:ItemDeliveredQuantityPropertyShape ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "f4349786858a22841b30b23e185d8ab1d6ee065cebb8a588e40fe50a19ea4e97",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "f4349786858a22841b30b23e185d8ab1d6ee065cebb8a588e40fe50a19ea4e97"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:1efb7640de40ee5d7be30774"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:1efb7640de40ee5d7be30774"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:1efb7640de40ee5d7be30774",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShape1",
+          "text": "shape:ItemShape1 a sh:NodeShape ;\n    sh:property shape:ItemInvoicedQuantityPropertyShape ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "2562d31a0919df13dffb5afdc604f24e70a493b51f69b1cfa98ba0a9563c4713",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "2562d31a0919df13dffb5afdc604f24e70a493b51f69b1cfa98ba0a9563c4713"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:1efb7640de40ee5d7be30774"
+      ],
+      "comment": "The shape does not enforce \"QTY+47\", linked to <https://purl.org/edifact/ontology#quantity> (\"quantity\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:1efb7640de40ee5d7be30774"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:1efb7640de40ee5d7be30774",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShape1",
+          "text": "shape:ItemShape1 a sh:NodeShape ;\n    sh:property shape:ItemInvoicedQuantityPropertyShape ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "2562d31a0919df13dffb5afdc604f24e70a493b51f69b1cfa98ba0a9563c4713",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "2562d31a0919df13dffb5afdc604f24e70a493b51f69b1cfa98ba0a9563c4713"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c800fc05c7720bda78fac5f3",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-fa9e466a1d02-C1 a sh:NodeShape ;\n    sh:property shape:req-fa9e466a1d02-C1-prop ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-fa9e466a1d02-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"QTY+12\", linked to <https://purl.org/edifact/ontology#despatchQuantity> (\"despatchQuantity\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "939b76f6644208b653363f64c8e2fba0b3ed0b78b0385091d1eb7ac34d521077",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "f4349786858a22841b30b23e185d8ab1d6ee065cebb8a588e40fe50a19ea4e97",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://purl.org/edifact/ontology#despatchQuantity",
+          "label": "despatchQuantity"
+        },
+        "mention": {
+          "mention_id": "C1.M4",
+          "text": "QTY+12"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:1efb7640de40ee5d7be30774",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-fa9e466a1d02-C2 a sh:NodeShape ;\n    sh:property shape:req-fa9e466a1d02-C2-prop ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-fa9e466a1d02-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "2562d31a0919df13dffb5afdc604f24e70a493b51f69b1cfa98ba0a9563c4713",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:1efb7640de40ee5d7be30774",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-fa9e466a1d02-C2 a sh:NodeShape ;\n    sh:property shape:req-fa9e466a1d02-C2-prop ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-fa9e466a1d02-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"QTY+47\", linked to <https://purl.org/edifact/ontology#quantity> (\"quantity\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "0eb2717134b76cdfacf1d76748cee7a164f053dc0da7a0e203ec5cd6bcabd8cc",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "2562d31a0919df13dffb5afdc604f24e70a493b51f69b1cfa98ba0a9563c4713",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://purl.org/edifact/ontology#quantity",
+          "label": "quantity"
+        },
+        "mention": {
+          "mention_id": "C2.M3",
+          "text": "QTY+47"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M3"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--invoice-60",
+  "scope": "single",
+  "shape": {
+    "bytes": 1803,
+    "path": "shapes.ttl",
+    "sha256": "aa6fb7b17170cf43f9dcd35dfd607ec747ef6fd68b6e0b2df24a3829d5c204ad"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

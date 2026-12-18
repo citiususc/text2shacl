@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-6fbfa7b1bd53-C9 a sh:NodeShape ;
+    sh:sparql shape:req-6fbfa7b1bd53-C9-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/ChemicalEntity> .
+
+shape:req-6fbfa7b1bd53-C9-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?p) AS ?cnt) WHERE {
+      $this ?p ?obj .
+      ?obj a <https://w3id.org/chemrof/PolymerRepeatUnit> .
+    } GROUP BY $this
+    HAVING (COUNT(?p) > 1)
+  }
+}""" .
+

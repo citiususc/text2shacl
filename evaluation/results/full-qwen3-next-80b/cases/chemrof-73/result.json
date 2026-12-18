@@ -1,0 +1,314 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/id",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C9:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C9",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/type",
+          "mention_id": "C9.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C9:MISSING_TERM:C9.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Each entity must specify exactly one string-based identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "It may also include at most one string-based name, such as nickel or carbon-16."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "It may include at most one string-based IUPAC name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To describe its structure, you may provide at most one empirical formula denoting the relative proportion of atoms, like CH2O for glucose."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The entity can also include at most one InChI string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The entity can include at most one InChI chemical sublayer; this sublayer acts as the main chemical formula and must be a string consisting exclusively of uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The entity may feature one or more SMILES strings, which encode the molecular graph without chiral or isotopic information, acknowledging that multiple valid SMILES can represent the same structure, just as CCO, OCC, and C(O)C all specify ethanol."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C8",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the constraint states a bound (\"single\"): it constrains something, so it is GROUNDED (or a gap), never NO_CONSTRAINT",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/is_radical",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A single boolean value can be provided to indicate whether the entity is a radical."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The entity can have at most one type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C10",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The entity can have at most one chemical role, with the role structured as an internal nested record."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C11",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "DOMAIN_RANGE asks about properties; A1 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/subtype_of",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The entity may be hierarchically categorized under at most one parent class, also formatted as an internal nested record."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C8",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C11",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-73",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:a4a2ef249f5329203612c186"
+      ],
+      "comment": "chemrof:id was selected for \"string-based identifier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a4a2ef249f5329203612c186"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:a4a2ef249f5329203612c186",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalEntityIdPropertyShape",
+          "text": "shape:ChemicalEntityShape_Review sh:property shape:ChemicalEntityIdPropertyShape .\nshape:ChemicalEntityIdPropertyShape a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path chemrof:id .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "812c62dff923a28fffc9963248281ca5523b5f77c6f9275ca609a23fbc12e372",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "812c62dff923a28fffc9963248281ca5523b5f77c6f9275ca609a23fbc12e372"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a4a2ef249f5329203612c186",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-f5dd89bb8d48-C1-prop a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path chemrof:id ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-f5dd89bb8d48-C1-prop",
+            "path": "<https://w3id.org/chemrof/id>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/id"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "chemrof:id was selected for \"string-based identifier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "16afe9a96e9910f354262d56996c760ae71e87e9ffa9dd6e81379304e7ec1ad1",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "812c62dff923a28fffc9963248281ca5523b5f77c6f9275ca609a23fbc12e372",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "string-based identifier"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/id",
+          "label": "id"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/id",
+        "property",
+        "C1.M2"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-73",
+  "scope": "single",
+  "shape": {
+    "bytes": 3451,
+    "path": "shapes.ttl",
+    "sha256": "8bb80cf7f7ba9195626ad00aa04aa84d0d868700a6f73e0046c1a9548d940b23"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

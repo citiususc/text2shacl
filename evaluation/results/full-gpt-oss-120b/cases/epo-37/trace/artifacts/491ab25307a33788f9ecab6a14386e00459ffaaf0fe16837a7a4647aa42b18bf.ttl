@@ -1,0 +1,12 @@
+SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS {
+      $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+      FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> )
+    }
+  } UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url1 .
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url2 .
+    FILTER(?url1 != ?url2)
+  }
+}

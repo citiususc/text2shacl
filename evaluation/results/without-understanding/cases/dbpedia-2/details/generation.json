@@ -1,0 +1,1618 @@
+{
+  "artifact_versions": [],
+  "constraint_corrections": [],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C1",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C1",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "no_suitable_target",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_validations": [
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C1",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [],
+      "ontology_iris": [
+        "http://dbpedia.org/ontology/AnimangaCharacter",
+        "http://dbpedia.org/ontology/Area",
+        "http://dbpedia.org/ontology/Astronaut/timeInSpace",
+        "http://dbpedia.org/ontology/CareerStation",
+        "http://dbpedia.org/ontology/Demographics",
+        "http://dbpedia.org/ontology/MemberResistanceMovement",
+        "http://dbpedia.org/ontology/PersonalEvent",
+        "http://dbpedia.org/ontology/SiteOfSpecialScientificInterest",
+        "http://dbpedia.org/ontology/SpaceShuttle/timeInSpace",
+        "http://dbpedia.org/ontology/Work",
+        "http://dbpedia.org/ontology/activeYears",
+        "http://dbpedia.org/ontology/activeYearsEndDate",
+        "http://dbpedia.org/ontology/activeYearsEndDateMgr",
+        "http://dbpedia.org/ontology/activeYearsEndYear",
+        "http://dbpedia.org/ontology/activeYearsEndYearMgr",
+        "http://dbpedia.org/ontology/activeYearsStartDate",
+        "http://dbpedia.org/ontology/activeYearsStartDateMgr",
+        "http://dbpedia.org/ontology/activeYearsStartYear",
+        "http://dbpedia.org/ontology/activeYearsStartYearMgr",
+        "http://dbpedia.org/ontology/age",
+        "http://dbpedia.org/ontology/ageRange",
+        "http://dbpedia.org/ontology/averageClassSize",
+        "http://dbpedia.org/ontology/birthDate",
+        "http://dbpedia.org/ontology/birthYear",
+        "http://dbpedia.org/ontology/buildingEndDate",
+        "http://dbpedia.org/ontology/buildingStartDate",
+        "http://dbpedia.org/ontology/bustWaistHipSize",
+        "http://dbpedia.org/ontology/centuryBreaks",
+        "http://dbpedia.org/ontology/christeningDate",
+        "http://dbpedia.org/ontology/class",
+        "http://dbpedia.org/ontology/classes",
+        "http://dbpedia.org/ontology/classis",
+        "http://dbpedia.org/ontology/coatOfArms",
+        "http://dbpedia.org/ontology/code",
+        "http://dbpedia.org/ontology/communityIsoCode",
+        "http://dbpedia.org/ontology/dateOfAbandonment",
+        "http://dbpedia.org/ontology/deathAge",
+        "http://dbpedia.org/ontology/defeatAsMgr",
+        "http://dbpedia.org/ontology/duration",
+        "http://dbpedia.org/ontology/endYear",
+        "http://dbpedia.org/ontology/extinctionYear",
+        "http://dbpedia.org/ontology/fileExtension",
+        "http://dbpedia.org/ontology/firstAscentYear",
+        "http://dbpedia.org/ontology/formationDate",
+        "http://dbpedia.org/ontology/formationYear",
+        "http://dbpedia.org/ontology/frontierLength",
+        "http://dbpedia.org/ontology/functionEndYear",
+        "http://dbpedia.org/ontology/impactFactorAsOf",
+        "http://dbpedia.org/ontology/isPartOfName",
+        "http://dbpedia.org/ontology/juniorYearsEndYear",
+        "http://dbpedia.org/ontology/juniorYearsStartYear",
+        "http://dbpedia.org/ontology/ko",
+        "http://dbpedia.org/ontology/lowerAge",
+        "http://dbpedia.org/ontology/mentor",
+        "http://dbpedia.org/ontology/min",
+        "http://dbpedia.org/ontology/mukhtar",
+        "http://dbpedia.org/ontology/nameInCantoneseChinese",
+        "http://dbpedia.org/ontology/numberOfClassesWithResource",
+        "http://dbpedia.org/ontology/numberOfPages",
+        "http://dbpedia.org/ontology/numberOfPeopleAttending",
+        "http://dbpedia.org/ontology/numberOfPersonBornInPlace",
+        "http://dbpedia.org/ontology/numberOfPersonEntities",
+        "http://dbpedia.org/ontology/numberOfPersonFromUniversity",
+        "http://dbpedia.org/ontology/numberOfPersonInOccupation",
+        "http://dbpedia.org/ontology/numberOfPiersInWater",
+        "http://dbpedia.org/ontology/numberOfProfessionals",
+        "http://dbpedia.org/ontology/numberOfProperties",
+        "http://dbpedia.org/ontology/numberOfResourceOfType",
+        "http://dbpedia.org/ontology/numberOfResourceWithType",
+        "http://dbpedia.org/ontology/numberOfStudents",
+        "http://dbpedia.org/ontology/numberOfUndergraduateStudents",
+        "http://dbpedia.org/ontology/numberOfVisitorsAsOf",
+        "http://dbpedia.org/ontology/olympicGamesGold",
+        "http://dbpedia.org/ontology/orcidId",
+        "http://dbpedia.org/ontology/other",
+        "http://dbpedia.org/ontology/passengersPerDay",
+        "http://dbpedia.org/ontology/passengersPerYear",
+        "http://dbpedia.org/ontology/podium",
+        "http://dbpedia.org/ontology/populationPctChildren",
+        "http://dbpedia.org/ontology/populationYear",
+        "http://dbpedia.org/ontology/prefectMandate",
+        "http://dbpedia.org/ontology/range",
+        "http://dbpedia.org/ontology/retirementDate",
+        "http://dbpedia.org/ontology/roleInEvent",
+        "http://dbpedia.org/ontology/seasonNumber",
+        "http://dbpedia.org/ontology/second",
+        "http://dbpedia.org/ontology/senior",
+        "http://dbpedia.org/ontology/seniority",
+        "http://dbpedia.org/ontology/specialTrial",
+        "http://dbpedia.org/ontology/startYear",
+        "http://dbpedia.org/ontology/templeYear",
+        "http://dbpedia.org/ontology/third",
+        "http://dbpedia.org/ontology/timeInSpace",
+        "http://dbpedia.org/ontology/topFloorHeight",
+        "http://dbpedia.org/ontology/totalPopulation",
+        "http://dbpedia.org/ontology/upperAge",
+        "http://dbpedia.org/ontology/victoryPercentageAsMgr",
+        "http://dbpedia.org/ontology/visitorsPerYear",
+        "http://dbpedia.org/ontology/years",
+        "http://dbpedia.org/ontology/zodiacSign",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "retrieval": {
+        "fused": true,
+        "kept": [
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 1,
+            "uri": "http://dbpedia.org/ontology/ageRange"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 2,
+            "uri": "http://dbpedia.org/ontology/upperAge"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 3,
+            "uri": "http://dbpedia.org/ontology/numberOfPersonBornInPlace"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 4,
+            "uri": "http://dbpedia.org/ontology/age"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 5,
+            "uri": "http://dbpedia.org/ontology/numberOfPersonEntities"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 6,
+            "uri": "http://dbpedia.org/ontology/formationYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 7,
+            "uri": "http://dbpedia.org/ontology/lowerAge"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 8,
+            "uri": "http://dbpedia.org/ontology/deathAge"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 9,
+            "uri": "http://dbpedia.org/ontology/buildingEndDate"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 10,
+            "uri": "http://dbpedia.org/ontology/prefectMandate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 11,
+            "uri": "http://dbpedia.org/ontology/buildingStartDate"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 12,
+            "uri": "http://dbpedia.org/ontology/roleInEvent"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 13,
+            "uri": "http://dbpedia.org/ontology/Astronaut/timeInSpace"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 14,
+            "uri": "http://dbpedia.org/ontology/juniorYearsEndYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 15,
+            "uri": "http://dbpedia.org/ontology/Work"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 16,
+            "uri": "http://dbpedia.org/ontology/birthDate"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 17,
+            "uri": "http://dbpedia.org/ontology/numberOfPersonInOccupation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 18,
+            "uri": "http://dbpedia.org/ontology/classes"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 19,
+            "uri": "http://dbpedia.org/ontology/birthYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 20,
+            "uri": "http://dbpedia.org/ontology/passengersPerYear"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 21,
+            "uri": "http://dbpedia.org/ontology/numberOfPersonFromUniversity"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 22,
+            "uri": "http://dbpedia.org/ontology/SpaceShuttle/timeInSpace"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 23,
+            "uri": "http://dbpedia.org/ontology/bustWaistHipSize"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 24,
+            "uri": "http://dbpedia.org/ontology/years"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 25,
+            "uri": "http://dbpedia.org/ontology/formationDate"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 26,
+            "uri": "http://dbpedia.org/ontology/timeInSpace"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 27,
+            "uri": "http://dbpedia.org/ontology/activeYears"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 28,
+            "uri": "http://dbpedia.org/ontology/juniorYearsStartYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 29,
+            "uri": "http://dbpedia.org/ontology/populationPctChildren"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 30,
+            "uri": "http://dbpedia.org/ontology/MemberResistanceMovement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 31,
+            "uri": "http://dbpedia.org/ontology/duration"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 32,
+            "uri": "http://dbpedia.org/ontology/specialTrial"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 33,
+            "uri": "http://dbpedia.org/ontology/activeYearsEndYearMgr"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 34,
+            "uri": "http://dbpedia.org/ontology/SiteOfSpecialScientificInterest"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 35,
+            "uri": "http://dbpedia.org/ontology/numberOfProfessionals"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 36,
+            "uri": "http://dbpedia.org/ontology/populationYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 37,
+            "uri": "http://dbpedia.org/ontology/second"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 38,
+            "uri": "http://dbpedia.org/ontology/numberOfPages"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 39,
+            "uri": "http://dbpedia.org/ontology/activeYearsStartYearMgr"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 40,
+            "uri": "http://dbpedia.org/ontology/christeningDate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 41,
+            "uri": "http://dbpedia.org/ontology/podium"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 42,
+            "uri": "http://dbpedia.org/ontology/numberOfStudents"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 43,
+            "uri": "http://dbpedia.org/ontology/activeYearsStartYear"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 44,
+            "uri": "http://dbpedia.org/ontology/frontierLength"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 45,
+            "uri": "http://dbpedia.org/ontology/numberOfResourceWithType"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 46,
+            "uri": "http://dbpedia.org/ontology/Area"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 47,
+            "uri": "http://dbpedia.org/ontology/numberOfClassesWithResource"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 48,
+            "uri": "http://dbpedia.org/ontology/activeYearsStartDateMgr"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 49,
+            "uri": "http://dbpedia.org/ontology/Demographics"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 50,
+            "uri": "http://dbpedia.org/ontology/seniority"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 51,
+            "uri": "http://dbpedia.org/ontology/third"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 52,
+            "uri": "http://dbpedia.org/ontology/victoryPercentageAsMgr"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 53,
+            "uri": "http://dbpedia.org/ontology/zodiacSign"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 54,
+            "uri": "http://dbpedia.org/ontology/AnimangaCharacter"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 55,
+            "uri": "http://dbpedia.org/ontology/CareerStation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 56,
+            "uri": "http://dbpedia.org/ontology/functionEndYear"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 57,
+            "uri": "http://dbpedia.org/ontology/numberOfPeopleAttending"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 58,
+            "uri": "http://dbpedia.org/ontology/PersonalEvent"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 59,
+            "uri": "http://dbpedia.org/ontology/other"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 60,
+            "uri": "http://dbpedia.org/ontology/extinctionYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 61,
+            "uri": "http://dbpedia.org/ontology/numberOfVisitorsAsOf"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 62,
+            "uri": "http://dbpedia.org/ontology/activeYearsStartDate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 63,
+            "uri": "http://dbpedia.org/ontology/activeYearsEndYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 64,
+            "uri": "http://dbpedia.org/ontology/range"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 65,
+            "uri": "http://dbpedia.org/ontology/seasonNumber"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 66,
+            "uri": "http://dbpedia.org/ontology/numberOfProperties"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 67,
+            "uri": "http://dbpedia.org/ontology/coatOfArms"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 68,
+            "uri": "http://dbpedia.org/ontology/visitorsPerYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 69,
+            "uri": "http://dbpedia.org/ontology/passengersPerDay"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 70,
+            "uri": "http://dbpedia.org/ontology/centuryBreaks"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 71,
+            "uri": "http://dbpedia.org/ontology/classis"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 72,
+            "uri": "http://dbpedia.org/ontology/communityIsoCode"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 73,
+            "uri": "http://dbpedia.org/ontology/isPartOfName"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 74,
+            "uri": "http://dbpedia.org/ontology/retirementDate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 75,
+            "uri": "http://dbpedia.org/ontology/totalPopulation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 76,
+            "uri": "http://dbpedia.org/ontology/dateOfAbandonment"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 77,
+            "uri": "http://dbpedia.org/ontology/impactFactorAsOf"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 78,
+            "uri": "http://dbpedia.org/ontology/olympicGamesGold"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 79,
+            "uri": "http://dbpedia.org/ontology/numberOfResourceOfType"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 80,
+            "uri": "http://dbpedia.org/ontology/numberOfUndergraduateStudents"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 81,
+            "uri": "http://dbpedia.org/ontology/defeatAsMgr"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 82,
+            "uri": "http://dbpedia.org/ontology/templeYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 83,
+            "uri": "http://dbpedia.org/ontology/senior"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 84,
+            "uri": "http://dbpedia.org/ontology/numberOfPiersInWater"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 85,
+            "uri": "http://dbpedia.org/ontology/averageClassSize"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 86,
+            "uri": "http://dbpedia.org/ontology/fileExtension"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 87,
+            "uri": "http://dbpedia.org/ontology/mentor"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 88,
+            "uri": "http://dbpedia.org/ontology/activeYearsEndDate"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 89,
+            "uri": "http://dbpedia.org/ontology/firstAscentYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 90,
+            "uri": "http://dbpedia.org/ontology/ko"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 91,
+            "uri": "http://dbpedia.org/ontology/activeYearsEndDateMgr"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 92,
+            "uri": "http://dbpedia.org/ontology/startYear"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 93,
+            "uri": "http://dbpedia.org/ontology/class"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 94,
+            "uri": "http://dbpedia.org/ontology/code"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 95,
+            "uri": "http://dbpedia.org/ontology/min"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 96,
+            "uri": "http://dbpedia.org/ontology/mukhtar"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 97,
+            "uri": "http://dbpedia.org/ontology/endYear"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 98,
+            "uri": "http://dbpedia.org/ontology/topFloorHeight"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 99,
+            "uri": "http://dbpedia.org/ontology/nameInCantoneseChinese"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 100,
+            "uri": "http://dbpedia.org/ontology/orcidId"
+          }
+        ],
+        "limits": {
+          "channels": {
+            "hybrid_candidate_limit": 100,
+            "hybrid_depth": 100,
+            "lexical_limit": null,
+            "mode": "hybrid",
+            "semantic_limit": null
+          },
+          "max_entities": 100,
+          "max_facts": 200,
+          "max_hops": 2,
+          "max_terms": 100
+        },
+        "methods_run": [
+          "exact",
+          "lexical",
+          "semantic"
+        ],
+        "omitted_terms": 0,
+        "query": "The age of a person must be an integer.",
+        "retrieved": 100,
+        "version": "requirement-retrieval/3"
+      },
+      "source": "requirement_retrieval",
+      "target": null,
+      "target_candidates": [
+        "http://dbpedia.org/ontology/AnimangaCharacter",
+        "http://dbpedia.org/ontology/Area",
+        "http://dbpedia.org/ontology/CareerStation",
+        "http://dbpedia.org/ontology/Demographics",
+        "http://dbpedia.org/ontology/MemberResistanceMovement",
+        "http://dbpedia.org/ontology/PersonalEvent",
+        "http://dbpedia.org/ontology/SiteOfSpecialScientificInterest",
+        "http://dbpedia.org/ontology/Work"
+      ],
+      "term_details": [
+        {
+          "iri": "http://dbpedia.org/ontology/AnimangaCharacter",
+          "kind": "Class",
+          "qname": ":AnimangaCharacter"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/Area",
+          "kind": "Class",
+          "qname": ":Area"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/Astronaut/timeInSpace",
+          "kind": "DatatypeProperty",
+          "qname": "<http://dbpedia.org/ontology/Astronaut/timeInSpace>"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/CareerStation",
+          "kind": "Class",
+          "qname": ":CareerStation"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/Demographics",
+          "kind": "Class",
+          "qname": ":Demographics"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/MemberResistanceMovement",
+          "kind": "Class",
+          "qname": ":MemberResistanceMovement"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/PersonalEvent",
+          "kind": "Class",
+          "qname": ":PersonalEvent"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/SiteOfSpecialScientificInterest",
+          "kind": "Class",
+          "qname": ":SiteOfSpecialScientificInterest"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/SpaceShuttle/timeInSpace",
+          "kind": "DatatypeProperty",
+          "qname": "<http://dbpedia.org/ontology/SpaceShuttle/timeInSpace>"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/Work",
+          "kind": "Class",
+          "qname": ":Work"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYears",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYears"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYearsEndDate",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYearsEndDate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYearsEndDateMgr",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYearsEndDateMgr"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYearsEndYear",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYearsEndYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYearsEndYearMgr",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYearsEndYearMgr"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYearsStartDate",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYearsStartDate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYearsStartDateMgr",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYearsStartDateMgr"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYearsStartYear",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYearsStartYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/activeYearsStartYearMgr",
+          "kind": "DatatypeProperty",
+          "qname": ":activeYearsStartYearMgr"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/age",
+          "kind": "DatatypeProperty",
+          "qname": ":age"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/ageRange",
+          "kind": "DatatypeProperty",
+          "qname": ":ageRange"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/averageClassSize",
+          "kind": "DatatypeProperty",
+          "qname": ":averageClassSize"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/birthDate",
+          "kind": "DatatypeProperty",
+          "qname": ":birthDate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/birthYear",
+          "kind": "DatatypeProperty",
+          "qname": ":birthYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/buildingEndDate",
+          "kind": "DatatypeProperty",
+          "qname": ":buildingEndDate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/buildingStartDate",
+          "kind": "DatatypeProperty",
+          "qname": ":buildingStartDate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/bustWaistHipSize",
+          "kind": "DatatypeProperty",
+          "qname": ":bustWaistHipSize"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/centuryBreaks",
+          "kind": "DatatypeProperty",
+          "qname": ":centuryBreaks"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/christeningDate",
+          "kind": "DatatypeProperty",
+          "qname": ":christeningDate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/class",
+          "kind": "ObjectProperty",
+          "qname": ":class"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/classes",
+          "kind": "DatatypeProperty",
+          "qname": ":classes"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/classis",
+          "kind": "ObjectProperty",
+          "qname": ":classis"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/coatOfArms",
+          "kind": "ObjectProperty",
+          "qname": ":coatOfArms"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/code",
+          "kind": "DatatypeProperty",
+          "qname": ":code"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/communityIsoCode",
+          "kind": "DatatypeProperty",
+          "qname": ":communityIsoCode"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/dateOfAbandonment",
+          "kind": "DatatypeProperty",
+          "qname": ":dateOfAbandonment"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/deathAge",
+          "kind": "DatatypeProperty",
+          "qname": ":deathAge"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/defeatAsMgr",
+          "kind": "DatatypeProperty",
+          "qname": ":defeatAsMgr"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/duration",
+          "kind": "DatatypeProperty",
+          "qname": ":duration"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/endYear",
+          "kind": "DatatypeProperty",
+          "qname": ":endYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/extinctionYear",
+          "kind": "DatatypeProperty",
+          "qname": ":extinctionYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/fileExtension",
+          "kind": "DatatypeProperty",
+          "qname": ":fileExtension"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/firstAscentYear",
+          "kind": "DatatypeProperty",
+          "qname": ":firstAscentYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/formationDate",
+          "kind": "DatatypeProperty",
+          "qname": ":formationDate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/formationYear",
+          "kind": "DatatypeProperty",
+          "qname": ":formationYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/frontierLength",
+          "kind": "DatatypeProperty",
+          "qname": ":frontierLength"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/functionEndYear",
+          "kind": "DatatypeProperty",
+          "qname": ":functionEndYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/impactFactorAsOf",
+          "kind": "DatatypeProperty",
+          "qname": ":impactFactorAsOf"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/isPartOfName",
+          "kind": "DatatypeProperty",
+          "qname": ":isPartOfName"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/juniorYearsEndYear",
+          "kind": "DatatypeProperty",
+          "qname": ":juniorYearsEndYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/juniorYearsStartYear",
+          "kind": "DatatypeProperty",
+          "qname": ":juniorYearsStartYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/ko",
+          "kind": "DatatypeProperty",
+          "qname": ":ko"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/lowerAge",
+          "kind": "DatatypeProperty",
+          "qname": ":lowerAge"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/mentor",
+          "kind": "ObjectProperty",
+          "qname": ":mentor"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/min",
+          "kind": "DatatypeProperty",
+          "qname": ":min"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/mukhtar",
+          "kind": "DatatypeProperty",
+          "qname": ":mukhtar"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/nameInCantoneseChinese",
+          "kind": "DatatypeProperty",
+          "qname": ":nameInCantoneseChinese"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfClassesWithResource",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfClassesWithResource"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfPages",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfPages"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfPeopleAttending",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfPeopleAttending"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfPersonBornInPlace",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfPersonBornInPlace"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfPersonEntities",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfPersonEntities"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfPersonFromUniversity",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfPersonFromUniversity"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfPersonInOccupation",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfPersonInOccupation"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfPiersInWater",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfPiersInWater"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfProfessionals",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfProfessionals"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfProperties",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfProperties"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfResourceOfType",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfResourceOfType"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfResourceWithType",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfResourceWithType"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfStudents",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfStudents"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfUndergraduateStudents",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfUndergraduateStudents"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/numberOfVisitorsAsOf",
+          "kind": "DatatypeProperty",
+          "qname": ":numberOfVisitorsAsOf"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/olympicGamesGold",
+          "kind": "DatatypeProperty",
+          "qname": ":olympicGamesGold"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/orcidId",
+          "kind": "DatatypeProperty",
+          "qname": ":orcidId"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/other",
+          "kind": "DatatypeProperty",
+          "qname": ":other"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/passengersPerDay",
+          "kind": "DatatypeProperty",
+          "qname": ":passengersPerDay"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/passengersPerYear",
+          "kind": "DatatypeProperty",
+          "qname": ":passengersPerYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/podium",
+          "kind": "DatatypeProperty",
+          "qname": ":podium"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/populationPctChildren",
+          "kind": "DatatypeProperty",
+          "qname": ":populationPctChildren"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/populationYear",
+          "kind": "DatatypeProperty",
+          "qname": ":populationYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/prefectMandate",
+          "kind": "DatatypeProperty",
+          "qname": ":prefectMandate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/range",
+          "kind": "DatatypeProperty",
+          "qname": ":range"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/retirementDate",
+          "kind": "DatatypeProperty",
+          "qname": ":retirementDate"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/roleInEvent",
+          "kind": "ObjectProperty",
+          "qname": ":roleInEvent"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/seasonNumber",
+          "kind": "DatatypeProperty",
+          "qname": ":seasonNumber"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/second",
+          "kind": "DatatypeProperty",
+          "qname": ":second"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/senior",
+          "kind": "DatatypeProperty",
+          "qname": ":senior"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/seniority",
+          "kind": "DatatypeProperty",
+          "qname": ":seniority"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/specialTrial",
+          "kind": "DatatypeProperty",
+          "qname": ":specialTrial"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/startYear",
+          "kind": "DatatypeProperty",
+          "qname": ":startYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/templeYear",
+          "kind": "DatatypeProperty",
+          "qname": ":templeYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/third",
+          "kind": "DatatypeProperty",
+          "qname": ":third"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/timeInSpace",
+          "kind": "DatatypeProperty",
+          "qname": ":timeInSpace"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/topFloorHeight",
+          "kind": "DatatypeProperty",
+          "qname": ":topFloorHeight"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/totalPopulation",
+          "kind": "DatatypeProperty",
+          "qname": ":totalPopulation"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/upperAge",
+          "kind": "DatatypeProperty",
+          "qname": ":upperAge"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/victoryPercentageAsMgr",
+          "kind": "DatatypeProperty",
+          "qname": ":victoryPercentageAsMgr"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/visitorsPerYear",
+          "kind": "DatatypeProperty",
+          "qname": ":visitorsPerYear"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/years",
+          "kind": "DatatypeProperty",
+          "qname": ":years"
+        },
+        {
+          "iri": "http://dbpedia.org/ontology/zodiacSign",
+          "kind": "ObjectProperty",
+          "qname": ":zodiacSign"
+        }
+      ],
+      "terms": [
+        "http://dbpedia.org/ontology/AnimangaCharacter",
+        "http://dbpedia.org/ontology/Area",
+        "http://dbpedia.org/ontology/Astronaut/timeInSpace",
+        "http://dbpedia.org/ontology/CareerStation",
+        "http://dbpedia.org/ontology/Demographics",
+        "http://dbpedia.org/ontology/MemberResistanceMovement",
+        "http://dbpedia.org/ontology/PersonalEvent",
+        "http://dbpedia.org/ontology/SiteOfSpecialScientificInterest",
+        "http://dbpedia.org/ontology/SpaceShuttle/timeInSpace",
+        "http://dbpedia.org/ontology/Work",
+        "http://dbpedia.org/ontology/activeYears",
+        "http://dbpedia.org/ontology/activeYearsEndDate",
+        "http://dbpedia.org/ontology/activeYearsEndDateMgr",
+        "http://dbpedia.org/ontology/activeYearsEndYear",
+        "http://dbpedia.org/ontology/activeYearsEndYearMgr",
+        "http://dbpedia.org/ontology/activeYearsStartDate",
+        "http://dbpedia.org/ontology/activeYearsStartDateMgr",
+        "http://dbpedia.org/ontology/activeYearsStartYear",
+        "http://dbpedia.org/ontology/activeYearsStartYearMgr",
+        "http://dbpedia.org/ontology/age",
+        "http://dbpedia.org/ontology/ageRange",
+        "http://dbpedia.org/ontology/averageClassSize",
+        "http://dbpedia.org/ontology/birthDate",
+        "http://dbpedia.org/ontology/birthYear",
+        "http://dbpedia.org/ontology/buildingEndDate",
+        "http://dbpedia.org/ontology/buildingStartDate",
+        "http://dbpedia.org/ontology/bustWaistHipSize",
+        "http://dbpedia.org/ontology/centuryBreaks",
+        "http://dbpedia.org/ontology/christeningDate",
+        "http://dbpedia.org/ontology/class",
+        "http://dbpedia.org/ontology/classes",
+        "http://dbpedia.org/ontology/classis",
+        "http://dbpedia.org/ontology/coatOfArms",
+        "http://dbpedia.org/ontology/code",
+        "http://dbpedia.org/ontology/communityIsoCode",
+        "http://dbpedia.org/ontology/dateOfAbandonment",
+        "http://dbpedia.org/ontology/deathAge",
+        "http://dbpedia.org/ontology/defeatAsMgr",
+        "http://dbpedia.org/ontology/duration",
+        "http://dbpedia.org/ontology/endYear",
+        "http://dbpedia.org/ontology/extinctionYear",
+        "http://dbpedia.org/ontology/fileExtension",
+        "http://dbpedia.org/ontology/firstAscentYear",
+        "http://dbpedia.org/ontology/formationDate",
+        "http://dbpedia.org/ontology/formationYear",
+        "http://dbpedia.org/ontology/frontierLength",
+        "http://dbpedia.org/ontology/functionEndYear",
+        "http://dbpedia.org/ontology/impactFactorAsOf",
+        "http://dbpedia.org/ontology/isPartOfName",
+        "http://dbpedia.org/ontology/juniorYearsEndYear",
+        "http://dbpedia.org/ontology/juniorYearsStartYear",
+        "http://dbpedia.org/ontology/ko",
+        "http://dbpedia.org/ontology/lowerAge",
+        "http://dbpedia.org/ontology/mentor",
+        "http://dbpedia.org/ontology/min",
+        "http://dbpedia.org/ontology/mukhtar",
+        "http://dbpedia.org/ontology/nameInCantoneseChinese",
+        "http://dbpedia.org/ontology/numberOfClassesWithResource",
+        "http://dbpedia.org/ontology/numberOfPages",
+        "http://dbpedia.org/ontology/numberOfPeopleAttending",
+        "http://dbpedia.org/ontology/numberOfPersonBornInPlace",
+        "http://dbpedia.org/ontology/numberOfPersonEntities",
+        "http://dbpedia.org/ontology/numberOfPersonFromUniversity",
+        "http://dbpedia.org/ontology/numberOfPersonInOccupation",
+        "http://dbpedia.org/ontology/numberOfPiersInWater",
+        "http://dbpedia.org/ontology/numberOfProfessionals",
+        "http://dbpedia.org/ontology/numberOfProperties",
+        "http://dbpedia.org/ontology/numberOfResourceOfType",
+        "http://dbpedia.org/ontology/numberOfResourceWithType",
+        "http://dbpedia.org/ontology/numberOfStudents",
+        "http://dbpedia.org/ontology/numberOfUndergraduateStudents",
+        "http://dbpedia.org/ontology/numberOfVisitorsAsOf",
+        "http://dbpedia.org/ontology/olympicGamesGold",
+        "http://dbpedia.org/ontology/orcidId",
+        "http://dbpedia.org/ontology/other",
+        "http://dbpedia.org/ontology/passengersPerDay",
+        "http://dbpedia.org/ontology/passengersPerYear",
+        "http://dbpedia.org/ontology/podium",
+        "http://dbpedia.org/ontology/populationPctChildren",
+        "http://dbpedia.org/ontology/populationYear",
+        "http://dbpedia.org/ontology/prefectMandate",
+        "http://dbpedia.org/ontology/range",
+        "http://dbpedia.org/ontology/retirementDate",
+        "http://dbpedia.org/ontology/roleInEvent",
+        "http://dbpedia.org/ontology/seasonNumber",
+        "http://dbpedia.org/ontology/second",
+        "http://dbpedia.org/ontology/senior",
+        "http://dbpedia.org/ontology/seniority",
+        "http://dbpedia.org/ontology/specialTrial",
+        "http://dbpedia.org/ontology/startYear",
+        "http://dbpedia.org/ontology/templeYear",
+        "http://dbpedia.org/ontology/third",
+        "http://dbpedia.org/ontology/timeInSpace",
+        "http://dbpedia.org/ontology/topFloorHeight",
+        "http://dbpedia.org/ontology/totalPopulation",
+        "http://dbpedia.org/ontology/upperAge",
+        "http://dbpedia.org/ontology/victoryPercentageAsMgr",
+        "http://dbpedia.org/ontology/visitorsPerYear",
+        "http://dbpedia.org/ontology/years",
+        "http://dbpedia.org/ontology/zodiacSign"
+      ],
+      "unresolved": []
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": null,
+      "constraint_id": "C1",
+      "detail": "The requirement refers to a person, but none of the candidate classes (http://dbpedia.org/ontology/AnimangaCharacter, http://dbpedia.org/ontology/Area, http://dbpedia.org/ontology/CareerStation, http://dbpedia.org/ontology/Demographics, http://dbpedia.org/ontology/MemberResistanceMovement, http://dbpedia.org/ontology/PersonalEvent, http://dbpedia.org/ontology/SiteOfSpecialScientificInterest, http://dbpedia.org/ontology/Work) can be identified as the class of persons.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "no_suitable_target",
+      "status": "FAILED",
+      "strategy": null,
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "d8b4da4e9934498dc25fa0bc1e08ef9b71f556cbecaf757205e86f1da23e781f",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    }
+  ],
+  "recovery": {
+    "attempts": [],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [],
+  "route_history": [],
+  "sparql_artifacts": []
+}

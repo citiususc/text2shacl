@@ -1,0 +1,730 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C8:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C8",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/Atom",
+          "mention_id": "C8.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C8:MISSING_TERM:C8.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C8:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C8",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/gc/HydrogenBond",
+          "mention_id": "C8.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C8:MISSING_TERM:C8.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C7:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C7",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/AminoAcidSequenceInterval",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C7:VACUOUS_TARGET:to-describe-the-molecular-structure-you-can-provide-an-inchi-string-alongside-sp-056d2901cf02",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C14:1",
+      "basis": {
+        "alternatives": [
+          "https://w3id.org/chemrof/InchiObject",
+          "https://w3id.org/chemrof/MaterialGroupingClass"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C14",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/EntityWithAtomsEnumerated",
+          "mention_id": "C14.M3",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C14:MISSING_TERM:C14.M3",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C9:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C9",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/GeneralizedMolecularStructureClass",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C9:VACUOUS_TARGET:the-model-also-accommodates-smiles-strings-to-encode-the-molecular-graph-without-cd272bdc887a",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C7:2",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C7",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: a main chemical formula sublayer that must consist entirely of uppercase letters, numbers, and periods"
+      },
+      "gap_id": "G:C7:MISSING_TERM:a-main-chemical-formula-sublayer-that-must-consist-entirely-of-uppercase-letters-d2ad5bac0052",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining an Amino Acid Sequence Interval, the data model is strict and no outside properties are allowed, except for the explicitly ignored system type."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every record must specify exactly one string identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Beyond this required identifier, several optional attributes may be provided, each limited to a maximum of one entry unless otherwise noted."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "You may include a string for the chemical entity's name."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "You may include a formal IUPAC name."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C6",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "term_refs: 'C6.M1' is not a ref of authorized_terms (A1..A0)",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "foreign_constraint_id: constraint_id must be 'C6'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "You may include a general type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "linker_degraded_no_term",
+          "detail": null,
+          "stage": "LINKING"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "To describe the molecular structure, you can provide an InChI string alongside specific InChI sublayers: a main chemical formula sublayer that must consist entirely of uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C8",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: a COMPLEX_CONDITION lists the terms it involves",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/has_part, https://w3id.org/chemrof/has_sequence_representation, https://w3id.org/chemrof/occurrence_of",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "To describe the molecular structure, you can provide an InChI string alongside specific InChI sublayers: an atom connections sublayer that details non-hydrogen bonds and must strictly begin with a lowercase 'c'."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C9",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression step 1: A1 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: this reply has several problems; fix them all in one reply:\n- query needs a data pattern and a constraint IRI, with no constant filter\n- unaccounted query literals: Br, C, Cl, F, I, N, O, P, S, ^\\s*$",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The model also accommodates SMILES strings to encode the molecular graph without chiral or isotopic details."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C10",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "NO_CONSTRAINT PERMISSION_ONLY: the constraint states no permission",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The model also accommodates an empirical formula to show the relative proportion of atoms."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C11",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "You may specify a sequence representation."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C12",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "You may specify a boolean flag to indicate whether the structure is a radical."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C13",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the condition text names X26, which it does not list: every term the condition needs is an authorized term listed in mentioned_properties or mentioned_entities, and a term that is not authorized cannot be used",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/owl_subclass_of",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "For hierarchical relationships, the interval can be categorized under a broader parent class to denote specific groupings or species, which must be formatted as an internal nested record."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C14",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "DOMAIN_RANGE asks about properties; A1 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing [], extra ['https://w3id.org/chemrof/SequenceInterval']\n- IRIs outside allowed_iris: https://w3id.org/chemrof/has_sequence_representation",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A specific chemical role can be assigned to the interval, which must also be structured as an internal nested record."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C8",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C9",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C10",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C11",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    },
+    {
+      "constraint_id": "C12",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    },
+    {
+      "constraint_id": "C13",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C14",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-6",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:39a48343e6cf6c9d9ce507e2"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:39a48343e6cf6c9d9ce507e2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:39a48343e6cf6c9d9ce507e2",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:AminoAcidSequenceIntervalIdPropertyShape3",
+          "text": "shape:AminoAcidSequenceIntervalIdPropertyShape3 a sh:NodeShape ;\n    sh:property [ ] ;\n    sh:targetClass chemrof:AminoAcidSequenceInterval .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "7f3a1da115e308835e67d519d2d7911b8d3e8fd5e8187588ba487c80ae8b8527",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "7f3a1da115e308835e67d519d2d7911b8d3e8fd5e8187588ba487c80ae8b8527"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:3377564d10a9c79d56af580d"
+      ],
+      "comment": "The constraint requires the main chemical formula sublayer to use only uppercase letters, numbers, and periods, but no SHACL rule enforces this; confirm if this validation should be added.",
+      "constraint_id": "C7",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3377564d10a9c79d56af580d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3377564d10a9c79d56af580d",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:AminoAcidSequenceIntervalInChIStringPropertyShape",
+          "text": "shape:AminoAcidSequenceIntervalInChIStringPropertyShape a sh:NodeShape ;\n    sh:property [ ] ;\n    sh:targetClass chemrof:AminoAcidSequenceInterval .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C7:1",
+      "source": {
+        "artifact_digest": "9cb7c160acdef92b0dccf1ac37695bd9dec5b0f99a8d5dafd1a8123a2c373911",
+        "constraint_id": "C7",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "9cb7c160acdef92b0dccf1ac37695bd9dec5b0f99a8d5dafd1a8123a2c373911"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:861a4681e25afd66f29b756b"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft; it assumes empirical formula values must not be plain literals or typed strings, but the requirement does not specify this—confirm if this filtering matches the intended use.",
+      "constraint_id": "C10",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:861a4681e25afd66f29b756b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:861a4681e25afd66f29b756b",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:AminoAcidSequenceIntervalSparqlConstraintSparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/empirical_formula> ?value . FILTER (!isLiteral(?value) || lang(?value) != \"\" || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C10:1",
+      "source": {
+        "artifact_digest": "c904378ac5893e6c03228c152f71f514faba48774e65787090fe63a24b09365f",
+        "constraint_id": "C10",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "c904378ac5893e6c03228c152f71f514faba48774e65787090fe63a24b09365f"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "closed_inventory_incomplete",
+      "detail": "{\"closed_constraint_id\": \"C1\", \"constraint_id\": \"C6\", \"mention_id\": \"C6.M1\", \"reason\": \"UNRESOLVED_SIBLING_MENTION\", \"text\": \"general type designation\"}; {\"closed_constraint_id\": \"C3\", \"constraint_id\": \"C1\", \"mention_id\": \"C1.M2\", \"reason\": \"UNRESOLVED_SIBLING_MENTION\", \"text\": \"properties\"}; {\"clo…",
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:39a48343e6cf6c9d9ce507e2",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-6276db725200-C2 a sh:NodeShape ;\n    sh:property shape:req-6276db725200-C2-prop ;\n    sh:targetClass chemrof:AminoAcidSequenceInterval ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-6276db725200-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "7f3a1da115e308835e67d519d2d7911b8d3e8fd5e8187588ba487c80ae8b8527",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3377564d10a9c79d56af580d",
+          "blank_shape": null,
+          "constraint_id": "C7",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-6276db725200-C7 a sh:NodeShape ;\n    sh:property shape:req-6276db725200-C7-prop ;\n    sh:targetClass chemrof:AminoAcidSequenceInterval ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-6276db725200-C7",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C7:2"
+      ],
+      "comment": "The constraint requires the main chemical formula sublayer to use only uppercase letters, numbers, and periods, but no SHACL rule enforces this; confirm if this validation should be added.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C7",
+      "fallback_reason": null,
+      "issue_key": "13d8684b05479583aff36f3f59ecd329363585c8106a77d139a8a9ef7afaf913",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "9cb7c160acdef92b0dccf1ac37695bd9dec5b0f99a8d5dafd1a8123a2c373911",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C7:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C7:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:861a4681e25afd66f29b756b",
+          "blank_shape": null,
+          "constraint_id": "C10",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/empirical_formula> ?value . FILTER (!isLiteral(?value) || lang(?value) != \"\" || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-6276db725200-C10-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft; it assumes empirical formula values must not be plain literals or typed strings, but the requirement does not specify this—confirm if this filtering matches the intended use.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C10",
+      "fallback_reason": null,
+      "issue_key": "0496feec1214b8ab8c8836a48a62e9878d30b34acb196e9038d713bdaad9c88c",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "c904378ac5893e6c03228c152f71f514faba48774e65787090fe63a24b09365f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C10:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C10",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-6",
+  "scope": "single",
+  "shape": {
+    "bytes": 4468,
+    "path": "shapes.ttl",
+    "sha256": "c4475fde34ddf0afd06682ed51819ed801487ea34bf8884af4009f38634d9bdb"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

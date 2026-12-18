@@ -1,0 +1,300 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://dbpedia.org/ontology/other",
+          "mention_id": "C1.M5",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M5",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The gender of a person must be Male, Female, or Other."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "dbpedia-3",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:b1110d3aa17ef0b97e89b7f4"
+      ],
+      "comment": "The SPARQL draft was generated because no approved shape existed; please verify that this query correctly enforces the gender must be Male, Female, or the designated 'Other' value.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b1110d3aa17ef0b97e89b7f4"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b1110d3aa17ef0b97e89b7f4",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:PersonGenderSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://dbpedia.org/ontology/gender> ?g . FILTER ( !( ?g = \"Male\"^^<http://www.w3.org/2001/XMLSchema#string> || ?g = \"Female\"^^<http://www.w3.org/2001/XMLSchema#string> || ?g = <http://dbpedia.org/ontology/other> ) ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "6732ec647415a814838c230abd1c190e44310293d5113e77a8f0ccb1ceb7a088",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6732ec647415a814838c230abd1c190e44310293d5113e77a8f0ccb1ceb7a088"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:a438e81867d0c3767594ca12"
+      ],
+      "comment": "<http://dbpedia.org/ontology/other> (\"other\") was selected for \"Other\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a438e81867d0c3767594ca12"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:a438e81867d0c3767594ca12",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:PersonGenderSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://dbpedia.org/ontology/gender> ?g . FILTER ( !( ?g = \"Male\"^^<http://www.w3.org/2001/XMLSchema#string> || ?g = \"Female\"^^<http://www.w3.org/2001/XMLSchema#string> || ?g = <http://dbpedia.org/ontology/other> ) ) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "6732ec647415a814838c230abd1c190e44310293d5113e77a8f0ccb1ceb7a088",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6732ec647415a814838c230abd1c190e44310293d5113e77a8f0ccb1ceb7a088"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b1110d3aa17ef0b97e89b7f4",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://dbpedia.org/ontology/gender> ?g . FILTER ( !( ?g = \"Male\"^^<http://www.w3.org/2001/XMLSchema#string> || ?g = \"Female\"^^<http://www.w3.org/2001/XMLSchema#string> || ?g = <http://dbpedia.org/ontology/other> ) ) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3d009651af46-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL draft was generated because no approved shape existed; please verify that this query correctly enforces the gender must be Male, Female, or the designated 'Other' value.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6732ec647415a814838c230abd1c190e44310293d5113e77a8f0ccb1ceb7a088",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a438e81867d0c3767594ca12",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { $this <http://dbpedia.org/ontology/gender> ?g . FILTER ( !( ?g = \"Male\"^^<http://www.w3.org/2001/XMLSchema#string> || ?g = \"Female\"^^<http://www.w3.org/2001/XMLSchema#string> || ?g = <http://dbpedia.org/ontology/other> ) ) }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3d009651af46-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://dbpedia.org/ontology/other"
+          },
+          "token": {
+            "end": 248,
+            "line": 1,
+            "occurrence": 1,
+            "start": 213,
+            "text": "<http://dbpedia.org/ontology/other>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "<http://dbpedia.org/ontology/other> (\"other\") was selected for \"Other\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "d0bb000a809d401341818798e5ac20e2cdf56b22264ebbb08107780d8f539da0",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "6732ec647415a814838c230abd1c190e44310293d5113e77a8f0ccb1ceb7a088",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M5",
+          "text": "Other"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://dbpedia.org/ontology/other",
+          "label": "other"
+        },
+        "selection_basis": "DRAFT_FALLBACK",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "DRAFT_FALLBACK",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:3",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "http://dbpedia.org/ontology/other",
+        "property",
+        "C1.M5"
+      ]
+    }
+  ],
+  "run_id": "few-shot--dbpedia-3",
+  "scope": "single",
+  "shape": {
+    "bytes": 938,
+    "path": "shapes.ttl",
+    "sha256": "7dea9dbdd527db04294e0c765e48a744219fc49a81143f93f941a61e906b107b"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dbpedia",
+  "valid": false,
+  "warnings": []
+}

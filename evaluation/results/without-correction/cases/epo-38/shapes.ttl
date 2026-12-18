@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OrganizationShape a sh:NodeShape ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "Represents a collection of people organized together into a community or other social, commercial or political structure. The group has some common purpose or reason for existence which goes beyond the set of people belonging to it and can act as an Agent. Organizations are often decomposable into hierarchical structures.  It is recommended that SKOS lexical labels should be used to label the Organization. In particular `skos:prefLabel` for the primary (possibly legally recognized name), `skos:altLabel` for alternative names (trading names, colloquial names) and `skos:notation` to denote a code from a code list. Alternative names: _Collective_ _Body_ _Org_ _Group_"@en ;
+    sh:property shape:OrganizationLinkedToMinCountPropertyShape,
+        shape:OrganizationLinkedToNodePropertyShape ;
+    sh:targetClass org:Organization .
+
+shape:OrganizationLinkedToMinCountPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+shape:OrganizationLinkedToNodePropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:node shape:OrganizationLinkedToNodeShape ;
+    sh:path org:linkedTo .
+
+shape:OrganizationLinkedToNodeShape a sh:NodeShape ;
+    sh:and ( shape:OrganizationLinkedToNodeShapeAnd1 shape:OrganizationLinkedToNodeShapeAnd2 shape:OrganizationLinkedToNodeShapeAnd3 ) .
+
+shape:OrganizationLinkedToNodeShapeAnd1 a sh:NodeShape ;
+    sh:class epo:OrderAgreementLine .
+
+shape:OrganizationLinkedToNodeShapeAnd2 a sh:NodeShape ;
+    sh:class adms:Identifier .
+
+shape:OrganizationLinkedToNodeShapeAnd3 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+

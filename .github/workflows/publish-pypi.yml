@@ -1,0 +1,87 @@
+name: Publish to PyPI
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/publish-pypi.yml
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  release-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Check release tag against the package version
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'PY'
+          import os
+          import tomllib
+
+          with open('pyproject.toml', 'rb') as config:
+              version = tomllib.load(config)['project']['version']
+
+          tag = os.environ['RELEASE_TAG']
+          if tag.removeprefix('v') != version:
+              raise SystemExit(f'Release tag {tag!r} does not match package version {version!r}')
+          PY
+
+      - name: Build and check release distributions
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+
+      - name: Install wheel and check the CLI
+        run: |
+          python -m venv "$RUNNER_TEMP/text2shacl-smoke"
+          "$RUNNER_TEMP/text2shacl-smoke/bin/python" -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/text2shacl-smoke/bin/text2shacl" --help
+
+      - name: Upload distributions
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-dists
+          path: dist/
+          if-no-files-found: error
+          overwrite: true
+
+  pypi-publish:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    needs: release-build
+    permissions:
+      id-token: write
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/text2shacl/
+
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v6
+        with:
+          name: release-dists
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/

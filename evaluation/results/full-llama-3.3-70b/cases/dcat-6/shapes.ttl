@@ -1,0 +1,29 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog" ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)." ;
+    sh:property shape:DataPropertyShape,
+        shape:RecordPropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:DataPropertyShape a sh:PropertyShape ;
+    sh:description "Data associated with the event, like for instance a log message." ;
+    sh:minCount 1 ;
+    sh:name "data" ;
+    sh:path schema:data .
+
+shape:RecordPropertyShape a sh:PropertyShape ;
+    sh:description "A record describing the registration of a single dataset or data service that is part of the catalog." ;
+    sh:minCount 1 ;
+    sh:name "record" ;
+    sh:path dcat:record .
+

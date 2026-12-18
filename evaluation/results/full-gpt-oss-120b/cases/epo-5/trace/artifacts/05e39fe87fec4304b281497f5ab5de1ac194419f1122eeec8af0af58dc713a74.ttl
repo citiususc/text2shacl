@@ -1,0 +1,15 @@
+SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this a <http://data.europa.eu/eli/ontology#Agent> .
+    {
+      $this <http://data.europa.eu/m8g/participates> ?inv .
+      ?inv a <http://data.europa.eu/a4g/ontology#CallForExpressionOfInterest> .
+    } UNION {
+      $this <http://data.europa.eu/m8g/participates> ?proc .
+      ?proc a <http://data.europa.eu/a4g/ontology#Procedure> .
+    } UNION {
+      $this <http://data.europa.eu/m8g/participates> ?ip .
+      ?ip a <http://data.europa.eu/a4g/ontology#InnovativeProcurement> .
+    }
+  }
+}

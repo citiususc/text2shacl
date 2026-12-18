@@ -1,0 +1,64 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-62880d6f5b2f-C1 a sh:NodeShape ;
+    sh:sparql shape:req-62880d6f5b2f-C1-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#Batch> .
+
+shape:req-62880d6f5b2f-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?itemLink) AS ?itemCount) WHERE {
+      $this a <http://data.europa.eu/a4g/ontology#Batch> .
+      OPTIONAL {
+        $this <http://data.europa.eu/a4g/ontology#isProductionOf> ?itemLink .
+        ?itemLink a <http://data.europa.eu/a4g/ontology#AbstractItem> .
+      }
+    } GROUP BY $this
+    HAVING ( ?itemCount != 1 )
+  }
+  UNION
+  {
+    SELECT $this (COUNT(?batchID) AS ?batchIDCount) WHERE {
+      $this a <http://data.europa.eu/a4g/ontology#Batch> .
+      $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?batchID .
+    } GROUP BY $this
+    HAVING ( ?batchIDCount > 1 )
+  }
+  UNION
+  {
+    SELECT $this ?badBatchID WHERE {
+      $this a <http://data.europa.eu/a4g/ontology#Batch> .
+      $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?badBatchID .
+      FILTER ( !isIRI(?badBatchID) || !EXISTS { ?badBatchID a <http://www.w3.org/ns/adms#Identifier> } )
+    }
+  }
+  UNION
+  {
+    SELECT $this (COUNT(?manufactureDate) AS ?manufCount) WHERE {
+      $this a <http://data.europa.eu/a4g/ontology#Batch> .
+      $this <http://data.europa.eu/a4g/ontology#hasManufactureDate> ?manufactureDate .
+      FILTER ( datatype(?manufactureDate) = <http://www.w3.org/2001/XMLSchema#dateTime> )
+    } GROUP BY $this
+    HAVING ( ?manufCount > 1 )
+  }
+  UNION
+  {
+    SELECT $this (COUNT(?bestBefore) AS ?bestBeforeCount) WHERE {
+      $this a <http://data.europa.eu/a4g/ontology#Batch> .
+      $this <http://data.europa.eu/a4g/ontology#hasBestBeforeDate> ?bestBefore .
+      FILTER ( datatype(?bestBefore) = <http://www.w3.org/2001/XMLSchema#date> )
+    } GROUP BY $this
+    HAVING ( ?bestBeforeCount > 1 )
+  }
+  UNION
+  {
+    SELECT $this (COUNT(?expiry) AS ?expiryCount) WHERE {
+      $this a <http://data.europa.eu/a4g/ontology#Batch> .
+      $this <http://data.europa.eu/a4g/ontology#hasExpiryDate> ?expiry .
+      FILTER ( datatype(?expiry) = <http://www.w3.org/2001/XMLSchema#date> )
+    } GROUP BY $this
+    HAVING ( ?expiryCount > 1 )
+  }
+}""" .
+

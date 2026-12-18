@@ -1,0 +1,413 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "mention_id": "C1.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#E-Invoice",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-curating-details-for-an-invoice-record-you-must-specify-exactly-one-actual--f1f533dfcc34",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: unknown expression kind 'AND'",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating details for an Invoice record, you must specify exactly one actual delivery date formatted as a text string."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-1",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c3233f9719d5d602c9fcca48"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c3233f9719d5d602c9fcca48"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c3233f9719d5d602c9fcca48",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:EInvoiceShape",
+          "text": "shape:EInvoiceShape sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:343ab069b3e014520bb1a83b"
+      ],
+      "comment": "The constraint about specifying exactly one actual delivery date as a text string is uncertain, as the generated SHACL uses a FILTER, so please confirm if this implementation meets the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:343ab069b3e014520bb1a83b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:343ab069b3e014520bb1a83b",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EInvoiceSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER (datatype(?date) != <http://www.w3.org/2001/XMLSchema#string>) . FILTER (COUNT(DISTINCT ?date) != 1) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:7d6cbdb65525ab78c999f0d7"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7d6cbdb65525ab78c999f0d7"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:7d6cbdb65525ab78c999f0d7",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EInvoiceSparqlShape",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER (datatype(?date) != <http://www.w3.org/2001/XMLSchema#string>) . FILTER (COUNT(DISTINCT ?date) != 1) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c3233f9719d5d602c9fcca48",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-13ffaf3e1479-C1 a sh:NodeShape ;\n    sh:sparql shape:req-13ffaf3e1479-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-13ffaf3e1479-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "437b8de606f8c85461870f6c6715cb0c3e035571b8bc081e255f4700c6a3199b",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "ONTOLOGY_SUPPORTED",
+        "strategy": "T2",
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#E-Invoice",
+          "kind": "CLASS",
+          "label": "E-Invoice"
+        }
+      },
+      "reason_code": "T2",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://purl.org/edifact/ontology#E-Invoice"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:343ab069b3e014520bb1a83b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER (datatype(?date) != <http://www.w3.org/2001/XMLSchema#string>) . FILTER (COUNT(DISTINCT ?date) != 1) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-13ffaf3e1479-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The constraint about specifying exactly one actual delivery date as a text string is uncertain, as the generated SHACL uses a FILTER, so please confirm if this implementation meets the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7d6cbdb65525ab78c999f0d7",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . FILTER (datatype(?date) != <http://www.w3.org/2001/XMLSchema#string>) . FILTER (COUNT(DISTINCT ?date) != 1) }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-13ffaf3e1479-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://purl.org/dc/elements/1.1/date"
+          },
+          "token": {
+            "end": 74,
+            "line": 1,
+            "occurrence": 1,
+            "start": 36,
+            "text": "<http://purl.org/dc/elements/1.1/date>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "<http://purl.org/dc/elements/1.1/date> (\"date\") was selected for \"date\" (an exact label match after ontology linking failed). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "501408a335ead161cb78ed9d47b7a0471988d2f752d57f19e5258ebc85408e13",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "b0ae825a2c63849fcab1bf3593545f8426c8c7fda283a8e303b1295107c2a34d",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M1",
+          "text": "date"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://purl.org/dc/elements/1.1/date",
+          "label": "date"
+        },
+        "selection_basis": "LINKER_DEGRADED_EXACT_LABEL",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "LINKER_DEGRADED_EXACT_LABEL",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "http://purl.org/dc/elements/1.1/date",
+        "property",
+        "C1.M1"
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--invoice-1",
+  "scope": "single",
+  "shape": {
+    "bytes": 1000,
+    "path": "shapes.ttl",
+    "sha256": "aa01ead41451d21cc93b5b885270f10caa40454e2796f72ac7ed71cb466fe8af"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

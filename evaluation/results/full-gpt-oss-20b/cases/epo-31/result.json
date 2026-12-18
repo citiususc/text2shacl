@@ -1,0 +1,357 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap mention is not this constraint's",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: used_iris must list exactly the query's IRIs; missing ['http://data.europa.eu/a4g/ontology#AgentInRole', 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type'], extra ['<http://data.europa.eu/a4g/ontology#AgentInRole>', '<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>']",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining an Evaluator, the dataset must indicate who fulfills this specific function."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "max_count 1: this constraint's own text ('The played by relation is used to capture who fulfills this specific function.') does not state it; an upper bound comes from the constraint itself",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The played by relation is used to capture who fulfills this specific function."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"Person\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: 'most'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The played by relation is restricted to at most a single entry."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON: the key 'fact_ids' is repeated; one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The agent assigned to this role must be provided as a specific identifier URL that links directly to a Person."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The Person must be strictly defined as an individual real person rather than an imaginary character."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "epo-31",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:d1e6d6dfd557cbebd3a1c882"
+      ],
+      "comment": "The shape is a best‑effort draft that selects instances lacking a playedBy property. Confirm that this matches the requirement that the playedBy relation captures who fulfills the function.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d1e6d6dfd557cbebd3a1c882"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d1e6d6dfd557cbebd3a1c882",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EvaluatorNoPlayedByConstraint",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#playedBy> ?p . } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "436e278c957327600e9ebbba0ed7ca355c9f1d9935551ed317d2b0b080ac7c2e",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "436e278c957327600e9ebbba0ed7ca355c9f1d9935551ed317d2b0b080ac7c2e"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"imaginary character\". Suggestions, none selected: epo:AgentInRole (\"Agent In Role\"), epo:AuxiliaryParty (\"Auxiliary Party\"), epo:Manufacturer, epo:SecurityClearanceTerm (\"Security Clearance Term\"), epo:TransportMeansOperator (\"Transport Means Operator\"), <http://data.europa.eu/eli/ontology#Manifestation> (\"Manifestation\"), <http://data.europa.eu/eli/ontology#Person> (\"Person\"), <http://data.europa.eu/m8g/ImageObject> (\"Image Object\"), dcterms:PhysicalMedium (\"Physical Medium\"), <http://www.w3.org/ns/person#Person> (\"Person\").",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C5",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d1e6d6dfd557cbebd3a1c882",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#playedBy> ?p . } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-0f3dc07dce4d-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The shape is a best‑effort draft that selects instances lacking a playedBy property. Confirm that this matches the requirement that the playedBy relation captures who fulfills the function.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "436e278c957327600e9ebbba0ed7ca355c9f1d9935551ed317d2b0b080ac7c2e",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"imaginary character\". Suggestions, none selected: epo:AgentInRole (\"Agent In Role\"), epo:AuxiliaryParty (\"Auxiliary Party\"), epo:Manufacturer, epo:SecurityClearanceTerm (\"Security Clearance Term\"), epo:TransportMeansOperator (\"Transport Means Operator\"), <http://data.europa.eu/eli/ontology#Manifestation> (\"Manifestation\"), <http://data.europa.eu/eli/ontology#Person> (\"Person\"), <http://data.europa.eu/m8g/ImageObject> (\"Image Object\"), dcterms:PhysicalMedium (\"Physical Medium\"), <http://www.w3.org/ns/person#Person> (\"Person\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "f8a704f0e346d5b2fe96377e82292b4729a2f0a4663a4acc95f5b6927dd1546e",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#AgentInRole",
+            "label": "Agent In Role"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#AuxiliaryParty",
+            "label": "Auxiliary Party"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#Manufacturer",
+            "label": "Manufacturer"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#SecurityClearanceTerm",
+            "label": "Security Clearance Term"
+          },
+          {
+            "iri": "http://data.europa.eu/a4g/ontology#TransportMeansOperator",
+            "label": "Transport Means Operator"
+          },
+          {
+            "iri": "http://data.europa.eu/eli/ontology#Manifestation",
+            "label": "Manifestation"
+          },
+          {
+            "iri": "http://data.europa.eu/eli/ontology#Person",
+            "label": "Person"
+          },
+          {
+            "iri": "http://data.europa.eu/m8g/ImageObject",
+            "label": "Image Object"
+          },
+          {
+            "iri": "http://purl.org/dc/terms/PhysicalMedium",
+            "label": "Physical Medium"
+          },
+          {
+            "iri": "http://www.w3.org/ns/person#Person",
+            "label": "Person"
+          }
+        ],
+        "mention": {
+          "mention_id": "C5.M3",
+          "text": "imaginary character"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C5:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C5:MISSING_TERM:C5.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C5.M3"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--epo-31",
+  "scope": "single",
+  "shape": {
+    "bytes": 1017,
+    "path": "shapes.ttl",
+    "sha256": "d7c7ea606f2b68e8c46b721eb1dc3c3a4f361be33a8e8b7a860e5d30cfdf3877"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

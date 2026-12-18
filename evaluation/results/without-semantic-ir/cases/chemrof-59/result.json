@@ -1,0 +1,213 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/PreciseChemicalMixture",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:every-record-must-specify-exactly-one-required-identifier-as-a-text-string-b7649981e1c2",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C8:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C8",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/ChemicalInformation",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C8:VACUOUS_TARGET:if-provided-the-inchi-chemical-sublayer-representing-the-main-chemical-formula-m-8d27a18a5a7c",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Every record must specify exactly one required identifier as a text string."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Optionally, it may include at most one standard name, such as nickel or carbon-16, formatted as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Optionally, it may include up to one IUPAC name, formatted as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The mixture can be hierarchically categorized under at most one parent class using an internal nested record to represent its grouping or specific classification."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "It may also define up to one chemical role, similarly structured as an internal nested record."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may provide a single empirical formula denoting the relative proportion of atoms."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C7",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may provide a standard InChI string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C8",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If provided, the InChI chemical sublayer representing the main chemical formula must be a string consisting exclusively of uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If provided, the InChI atom connections sublayer—detailing non-hydrogen atomic bonding sequences—must be a string that begins with a lowercase 'c'."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C10",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record can specify at most one boolean value indicating whether the entity is a radical."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C11",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "correction_exhausted",
+          "detail": null,
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record can specify up to one general type designation."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C10",
+      "failure_category": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C11",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "correction_exhausted",
+      "status": "NOT_APPROVED"
+    }
+  ],
+  "id": "chemrof-59",
+  "review_reasons": [],
+  "review_required": true,
+  "run_id": "without-semantic-ir--chemrof-59",
+  "scope": "single",
+  "shape": {
+    "bytes": 4371,
+    "path": "shapes.ttl",
+    "sha256": "e1e92964a7297ba213d2a35c5bec83c951718f45b4d3e29a7867d56accf2506a"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

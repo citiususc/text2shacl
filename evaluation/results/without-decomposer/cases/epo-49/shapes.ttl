@@ -1,0 +1,65 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AwardCriterionShape a sh:NodeShape ;
+    rdfs:label "Award Criterion"@en ;
+    rdfs:comment "Criterion that describes a Requirement that the Tender needs to resolve and on which the Tender is evaluated and ranked."@en ;
+    sh:and ( shape:AwardCriterionShapeAnd1 shape:AwardCriterionShapeAnd2 shape:AwardCriterionShapeAnd3 shape:AwardCriterionShapeAnd4 ) ;
+    sh:targetClass epo:AwardCriterion .
+
+shape:AwardCriterionShapeAnd1 a sh:NodeShape ;
+    sh:property shape:AwardCriterionShapeAnd1HasAwardCriteriaStatedInProcurementDocuments,
+        shape:AwardCriterionShapeAnd1HasAwardCriteriaStatedInProcurementDocuments_2 .
+
+shape:AwardCriterionShapeAnd1HasAwardCriteriaStatedInProcurementDocuments a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasAwardCriteriaStatedInProcurementDocuments .
+
+shape:AwardCriterionShapeAnd1HasAwardCriteriaStatedInProcurementDocuments_2 a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:path epo:hasAwardCriteriaStatedInProcurementDocuments .
+
+shape:AwardCriterionShapeAnd2 a sh:NodeShape ;
+    sh:property shape:AwardCriterionShapeAnd2HasAwardCriterionType,
+        shape:AwardCriterionShapeAnd2HasAwardCriterionType_2 .
+
+shape:AwardCriterionShapeAnd2HasAwardCriterionType a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasAwardCriterionType .
+
+shape:AwardCriterionShapeAnd2HasAwardCriterionType_2 a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:path epo:hasAwardCriterionType .
+
+shape:AwardCriterionShapeAnd3 a sh:NodeShape ;
+    sh:property shape:AwardCriterionShapeAnd3HasFixedValue,
+        shape:AwardCriterionShapeAnd3HasFixedValue_2 .
+
+shape:AwardCriterionShapeAnd3HasFixedValue a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasFixedValue .
+
+shape:AwardCriterionShapeAnd3HasFixedValue_2 a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:path epo:hasFixedValue .
+
+shape:AwardCriterionShapeAnd4 a sh:NodeShape ;
+    sh:property shape:AwardCriterionShapeAnd4HasFixedValueType,
+        shape:AwardCriterionShapeAnd4HasFixedValueType_2 .
+
+shape:AwardCriterionShapeAnd4HasFixedValueType a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasFixedValueType .
+
+shape:AwardCriterionShapeAnd4HasFixedValueType_2 a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:path epo:hasFixedValueType .
+

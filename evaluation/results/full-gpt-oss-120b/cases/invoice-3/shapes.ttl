@@ -1,0 +1,46 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:InvoiceDetailsShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:sparql shape:InvoiceDetailsSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasDocumentType> ?v . }
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasDocumentType> ?v1 .
+    $this <https://purl.org/edifact/ontology#hasDocumentType> ?v2 .
+    FILTER ( ?v1 != ?v2 )
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasDocumentType> ?v .
+    FILTER ( datatype(?v) != <http://www.w3.org/2001/XMLSchema#string> )
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:InvoiceDetailsShape2 a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:property shape:InvoiceDetailsHasDocumentTypePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsHasDocumentTypePropertyShape a sh:PropertyShape ;
+    sh:description "Document/message identifier expressed" ;
+    sh:in ( "Commercial invoice" "Credit advice" "Value credit" "Value debit" "Handelsrechnung" "Gutschriftsanzeige" "Wertgutschrift" "Wertbelastung" ) ;
+    sh:name "hasDocumentType"@en ;
+    sh:path <https://purl.org/edifact/ontology#hasDocumentType> .
+

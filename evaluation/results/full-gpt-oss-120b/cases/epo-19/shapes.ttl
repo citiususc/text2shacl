@@ -1,0 +1,46 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_unauthorized_term, HITL_DRAFT_FALLBACK/hitl_draft
+shape:OrderResponseInformationShape a sh:NodeShape ;
+    rdfs:label "Order Response Information"@en ;
+    rdfs:comment "Information about an Order Response."@en ;
+    sh:sparql shape:OrderResponseInformationShapeSparql ;
+    sh:targetClass epo:OrderResponseInformation .
+
+shape:OrderResponseInformationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?status) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasResponseStatus> ?status .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OrderResponseInformationShape2 a sh:NodeShape ;
+    rdfs:label "Order Response Information"@en ;
+    rdfs:comment "Information about an Order Response."@en ;
+    sh:property shape:OrderResponseInformationStatusPropertyShape ;
+    sh:targetClass epo:OrderResponseInformation .
+
+shape:OrderResponseInformationStatusPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "Links to the status of the Asset or Asset Distribution in the context of a particular workflow process. Since Status is defined using a skos:Concept, that is the defined range for this property." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "status"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path adms:status .
+

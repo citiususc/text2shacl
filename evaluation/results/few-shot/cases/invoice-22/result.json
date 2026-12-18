@@ -1,0 +1,187 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/p2p-o/organization#VATIdentifier",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If the organization is classified specifically as a Buyer Role, it is mandatory to provide exactly one VAT identifier, and this value must not exceed fourteen characters in length."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The organization must either not be categorized as a buyer at all, or it must fulfill this exact VAT identifier requirement."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-22",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:4918d6ee1c89b44a6b22e9a1"
+      ],
+      "comment": "The SPARQL fragment selects organizations that are a BuyerRole and lack a hasVATIdentifierBuyer string; confirm this matches the requirement that a buyer must either not be categorized as a buyer or must meet the exact VAT identifier condition.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4918d6ee1c89b44a6b22e9a1"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:4918d6ee1c89b44a6b22e9a1",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this a <https://purl.org/edifact/ontology#BuyerRole> .\n  FILTER NOT EXISTS {\n    $this <https://purl.org/edifact/ontology#hasVATIdentifierBuyer> ?vat .\n    FILTER ( datatype(?vat) = <http://www.w3.org/2001/XMLSchema#string> )\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "7527f01f4b0903439753f96dccc4636d8ba929fa588cdfeb03d01fdf4267fe8c",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "7527f01f4b0903439753f96dccc4636d8ba929fa588cdfeb03d01fdf4267fe8c"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "NOT_SHACL_EXPRESSIBLE",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4918d6ee1c89b44a6b22e9a1",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this a <https://purl.org/edifact/ontology#BuyerRole> .\n  FILTER NOT EXISTS {\n    $this <https://purl.org/edifact/ontology#hasVATIdentifierBuyer> ?vat .\n    FILTER ( datatype(?vat) = <http://www.w3.org/2001/XMLSchema#string> )\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bcaab1cb5743-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment selects organizations that are a BuyerRole and lack a hasVATIdentifierBuyer string; confirm this matches the requirement that a buyer must either not be categorized as a buyer or must meet the exact VAT identifier condition.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "7527f01f4b0903439753f96dccc4636d8ba929fa588cdfeb03d01fdf4267fe8c",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-22",
+  "scope": "single",
+  "shape": {
+    "bytes": 2279,
+    "path": "shapes.ttl",
+    "sha256": "1ff9ba614a46b84bb35e290e97c71010f8857ce644fe351eec31f0c7f07f8847"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

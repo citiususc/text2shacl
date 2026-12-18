@@ -1,0 +1,45 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or shape:FormalOrganizationOrList ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationCountryCodeDatatypeShape a sh:PropertyShape ;
+    sh:maxLength 3 ;
+    sh:path <http://purl.org/cerif/frapo/hasCountryCode> .
+
+shape:FormalOrganizationCountryCodeMinCountShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <http://purl.org/cerif/frapo/hasCountryCode> .
+
+shape:FormalOrganizationCountryCodeShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <http://purl.org/cerif/frapo/hasCountryCode> .
+
+shape:FormalOrganizationHasSupplierInversePathShape a sh:NodeShape ;
+    sh:property shape:FormalOrganizationCountryCodeDatatypeShape,
+        shape:FormalOrganizationCountryCodeMinCountShape,
+        shape:FormalOrganizationCountryCodeShape .
+
+shape:FormalOrganizationNotShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath <https://purl.org/p2p-o/organization#hasSupplier> ] .
+
+shape:FormalOrganizationOrList rdf:first shape:FormalOrganizationOrOperand0 ;
+    rdf:rest shape:FormalOrganizationOrOperand1 .
+
+shape:FormalOrganizationOrOperand0 a sh:NodeShape ;
+    sh:not shape:FormalOrganizationNotShape .
+
+shape:FormalOrganizationOrOperand1 rdf:first shape:FormalOrganizationHasSupplierInversePathShape ;
+    rdf:rest () .
+

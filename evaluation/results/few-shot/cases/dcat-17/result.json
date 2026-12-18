@@ -1,0 +1,300 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining an Agent, which represents an entity such as a person, group, software, or physical artifact, you must provide at least one name as a literal text value."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may also specify a maximum of one type."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If a type is provided for an Agent, it must be formatted as a specific identifier URL that represents a concept."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The type concept of an Agent must be explicitly included in a concept scheme via a specific identifier URL."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "An Agent must have at least one name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Each name of an Agent must be a literal text value."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "An Agent may have at most one type."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C8",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "target_type_test: do not require $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme>: $this is already each focus node of the target, which includes instances of its subclasses that are not typed with <http://www.w3.org/2004/02/skos/core#Conce…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The concept scheme for the type concept of an Agent must be the ADMS publisher type 1.0 scheme."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C8",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "dcat-17",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:714ab31743bf15ac67cbacdb"
+      ],
+      "comment": "The draft SPARQL constraint is a best‑effort interpretation of the rule that an Agent’s type must be a URL identifying a Concept; Text2SHACL assumed the filter expresses this, but you should confirm the filter indeed enforces both the URL type and the SKOS Concept type as intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:714ab31743bf15ac67cbacdb"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:714ab31743bf15ac67cbacdb",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:AgentSparqlConstraintShape",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://schema.org/additionalType> ?type .\n  FILTER ( NOT EXISTS { ?type <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/URL> } || NOT EXISTS { ?type <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } )\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "90c319a0716fb3eb9cb0ba177f11226525f2eb910fcb9e04f067e5d556c75813",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "90c319a0716fb3eb9cb0ba177f11226525f2eb910fcb9e04f067e5d556c75813"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [],
+      "comment": "The requirement refers to a “type concept of an Agent”, but the term was not identified, so no SHACL shape could be generated. Please clarify which ontology class or property this phrase should map to.",
+      "constraint_id": "C8",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C8:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C8",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:714ab31743bf15ac67cbacdb",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://schema.org/additionalType> ?type .\n  FILTER ( NOT EXISTS { ?type <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://schema.org/URL> } || NOT EXISTS { ?type <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } )\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-b32436ada689-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The draft SPARQL constraint is a best‑effort interpretation of the rule that an Agent’s type must be a URL identifying a Concept; Text2SHACL assumed the filter expresses this, but you should confirm the filter indeed enforces both the URL type and the SKOS Concept type as intended.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "90c319a0716fb3eb9cb0ba177f11226525f2eb910fcb9e04f067e5d556c75813",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "The requirement refers to a “type concept of an Agent”, but the term was not identified, so no SHACL shape could be generated. Please clarify which ontology class or property this phrase should map to.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C8",
+      "fallback_reason": null,
+      "issue_key": "d0b79922d3ab6751549f2d8767a45728471aaf927cfc9fbae77a0afef277a1ce",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "phrase": "type concept of an Agent",
+        "reason": "OPEN_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "OPEN_GAP",
+      "review_id": "RV:C8:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C8:MISSING_TERM:type-concept-of-an-agent-2d126a1bab7a",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "OPEN_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        "type concept of an Agent",
+        "G:C8:MISSING_TERM:type-concept-of-an-agent-2d126a1bab7a"
+      ]
+    }
+  ],
+  "run_id": "few-shot--dcat-17",
+  "scope": "single",
+  "shape": {
+    "bytes": 2807,
+    "path": "shapes.ttl",
+    "sha256": "1dea5d4d374e0590c4404da99faaaeec725916b6876f4937a21666ff50541d83"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dcat",
+  "valid": false,
+  "warnings": []
+}

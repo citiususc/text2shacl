@@ -1,0 +1,33 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:18112926a215e4f1> a sh:NodeShape ;
+    rdfs:label "Candidate"@en ;
+    rdfs:comment "The Role of an Agent that has sought an invitation or has been invited to take part in a restricted Procedure, in a competitive Procedure with negotiation, in a negotiated Procedure without prior publication, in a competitive dialogue or in an innovation partnership."@en ;
+    sh:property <urn:text2shacl:ler:candidate:16e8d4084a169944>,
+        <urn:text2shacl:ler:candidate:2fa3f3956a66c23d> ;
+    sh:targetClass epo:Candidate .
+
+<urn:text2shacl:ler:candidate:c3708b347f2f6f7e> a sh:NodeShape ;
+    rdfs:label "Ordered Collection"@en ;
+    rdfs:comment "An ordered collection of concepts, where both the grouping and the ordering are meaningful."@en ;
+    sh:property <urn:text2shacl:ler:candidate:09cd7b8c3c8bffc2> ;
+    sh:targetClass skos:OrderedCollection .
+
+<urn:text2shacl:ler:candidate:09cd7b8c3c8bffc2> a sh:PropertyShape ;
+    sh:description "Relation indicating the beginning date."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Start Date"@en ;
+    sh:path epo:hasStartDate .
+
+<urn:text2shacl:ler:candidate:16e8d4084a169944> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath epo:containsCandidate ] .
+
+<urn:text2shacl:ler:candidate:2fa3f3956a66c23d> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath epo:containsCandidate ] .
+

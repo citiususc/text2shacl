@@ -1,0 +1,14 @@
+# Example ontology (vehicles) for the Text2SHACL batch example: an item with its own ontology. Synthetic.
+@prefix ve: <http://example.org/smoke/vehicles#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/smoke/vehicles> a owl:Ontology ; rdfs:label "Smoke-test vehicles ontology" .
+
+ve:Vehicle a owl:Class ; rdfs:label "Vehicle" .
+ve:Manufacturer a owl:Class ; rdfs:label "Manufacturer" .
+ve:manufacturer a owl:ObjectProperty ; rdfs:label "manufacturer" ; rdfs:domain ve:Vehicle ;
+    rdfs:range ve:Manufacturer .
+ve:maxSpeed a owl:DatatypeProperty ; rdfs:label "maximum speed" ; rdfs:domain ve:Vehicle ;
+    rdfs:range xsd:decimal .

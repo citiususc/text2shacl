@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#InvoiceeRole> }
+  UNION
+  { $this <https://purl.org/edifact/ontology#recipientIndicator> ?ri }
+  {
+    SELECT $this (COUNT(DISTINCT ?code) AS ?cnt) WHERE {
+      OPTIONAL { $this <http://purl.org/cerif/frapo/hasCountryCode> ?code . }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}""" .
+
+
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:property shape:FormalOrganizationHasCountryCodePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationHasCountryCodePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Cotains the country code name of a party involved in the invoice" ;
+    sh:maxLength 3 ;
+    sh:name "hasCountryCode"@en ;
+    sh:path <http://purl.org/cerif/frapo/hasCountryCode> .
+

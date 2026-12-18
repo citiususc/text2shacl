@@ -1,0 +1,38 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:LocationShape a sh:NodeShape ;
+    rdfs:label "Location"@en ;
+    rdfs:comment "A spatial region or named place."@en ;
+    sh:sparql shape:LocationShapeSparql ;
+    sh:targetClass dcterms:Location .
+
+shape:LocationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme .
+    ?scheme a <https://schema.org/LinkRole> .
+    ?scheme <https://schema.org/providesService> ?url .
+    ?url a <https://schema.org/URL> .
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:LocationShape2 a sh:NodeShape ;
+    rdfs:label "Location"@en ;
+    rdfs:comment "A spatial region or named place."@en ;
+    sh:property shape:LocationRelationshipPropertyShape ;
+    sh:targetClass dcterms:Location .
+
+shape:LocationRelationshipPropertyShape a sh:PropertyShape ;
+    sh:description "Defines a relationship between two SPDX elements. The SPDX element may be a Package, File, or SpdxDocument."@en ;
+    sh:hasValue <http://publications.europa.eu/resource/authority/place> ;
+    sh:path <http://spdx.org/rdf/terms#relationship> .
+

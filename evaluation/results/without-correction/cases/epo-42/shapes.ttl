@@ -1,0 +1,101 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ProcurementCriterionShape a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:property shape:ProcurementCriterionHasAdditionalInformationPropertyShape,
+        shape:ProcurementCriterionHasWeightValueTypePropertyShape ;
+    sh:targetClass epo:ProcurementCriterion .
+
+shape:AdditionalInformationLangStringShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:AdditionalInformationListCell rdf:first shape:AdditionalInformationLangStringShape ;
+    rdf:rest () .
+
+shape:AdditionalInformationStringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:AdditionalInformationValueList rdf:first shape:AdditionalInformationStringShape ;
+    rdf:rest shape:AdditionalInformationListCell .
+
+shape:AdditionalInformationValueShape a sh:NodeShape ;
+    sh:or shape:AdditionalInformationValueList .
+
+shape:ProcurementCriterionHasAdditionalInformationPropertyShape a sh:PropertyShape ;
+    sh:description "Supplementary data about the instance of the concept. (epo-cat:Line)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Additional Information"@en ;
+    sh:node shape:AdditionalInformationValueShape ;
+    sh:path epo:hasAdditionalInformation .
+
+shape:ProcurementCriterionHasWeightValueTypePropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "No definition. Waiting on CCCEV alignment."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Weight Value Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasWeightValueType .
+
+
+shape:CriterionShape a sh:NodeShape ;
+    rdfs:label "Criterion"@en ;
+    rdfs:comment "Condition for evaluation or assessment."@en ;
+    sh:property shape:CriterionLinkedToPropertyShape ;
+    sh:targetClass <http://data.europa.eu/m8g/Criterion> .
+
+shape:CriterionLinkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:node shape:LinkedToConstraintShape ;
+    sh:path org:linkedTo .
+
+shape:LinkedToClassConstraintShape a sh:NodeShape ;
+    sh:class <http://data.europa.eu/m8g/Constraint> .
+
+shape:LinkedToConstraintList rdf:first shape:LinkedToClassConstraintShape ;
+    rdf:rest shape:LinkedToListCell .
+
+shape:LinkedToConstraintShape a sh:NodeShape ;
+    sh:and shape:LinkedToConstraintList .
+
+shape:LinkedToIRIConstraintShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:LinkedToListCell rdf:first shape:LinkedToIRIConstraintShape ;
+    rdf:rest () .
+
+
+shape:ExpressionShape a sh:NodeShape ;
+    rdfs:label "Expression"@en ;
+    rdfs:comment """The intellectual realisation of a Work in the form of identifiable immaterial objects, such as, but not limited to, text.
+
+The substance of Expression is signs.
+
+An Expression cannot exist without a physical carrier but do not depend on a specific physical carrier and can exist on one or more carriers simultaneously."""@en ;
+    sh:or shape:ExpressionOrList ;
+    sh:targetClass <http://data.europa.eu/eli/ontology#Expression> .
+
+shape:ExpressionLangStringShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:ExpressionListCell rdf:first shape:ExpressionLangStringShape ;
+    rdf:rest () .
+
+shape:ExpressionOrList rdf:first shape:ExpressionStringShape ;
+    rdf:rest shape:ExpressionListCell .
+
+shape:ExpressionStringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+

@@ -1,0 +1,367 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "For any details of an Invoice record, the supplier's order number located in the header must be recorded as a standard text string."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://purl.org/edifact/ontology#hasDocumentNumber, https://purl.org/edifact/ontology#proformaInvoiceNumber",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This specific reference, commonly known as RFF+VN, is strictly limited to a maximum length of 35 characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://purl.org/edifact/ontology#hasDocumentNumber",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The supplier's order number located in the header, commonly known as RFF+VN, is strictly limited to a maximum length of 35 characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-6",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:803669b2ad7edc6fc79be3f7"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft inferring that orderNumberSupplier must be a string; confirm if this SPARQL filter correctly enforces the requirement that the supplier's order number is recorded as a standard text string.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:803669b2ad7edc6fc79be3f7"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:803669b2ad7edc6fc79be3f7",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShape-sparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#orderNumberSupplier> ?value . FILTER (!isLiteral(?value) || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "118d64fbbd90c7a93e7dd9d0ff3c108542f1c5f753a90e81bb48811f063e69ef",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "118d64fbbd90c7a93e7dd9d0ff3c108542f1c5f753a90e81bb48811f063e69ef"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"RFF+VN\".",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"RFF+VN\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasVATfirstValue> (\"hasVATfirstValue\"), <https://purl.org/edifact/ontology#effectiveDate> (\"effectiveDate\"), <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#hasFunctionInInvoice> (\"hasFunctionInInvoice\"), <https://purl.org/edifact/ontology#hasVATIdentifierInvoicee> (\"hasVATIdentifierInvoicee\"), <https://purl.org/edifact/ontology#hasVATamount> (\"hasVATamount\"), <https://purl.org/edifact/ontology#hasVATrate> (\"hasVATrate\"), <https://purl.org/edifact/ontology#internalVendorNumber> (\"internalVendorNumber\"), <https://purl.org/edifact/ontology#offerNumber> (\"offerNumber\"), <https://purl.org/p2p-o/organization#VATIdentifier> (\"VATIdentifier\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:803669b2ad7edc6fc79be3f7",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#orderNumberSupplier> ?value . FILTER (!isLiteral(?value) || !datatype(?value) = <http://www.w3.org/2001/XMLSchema#string>) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-d75b332384cf-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft inferring that orderNumberSupplier must be a string; confirm if this SPARQL filter correctly enforces the requirement that the supplier's order number is recorded as a standard text string.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "118d64fbbd90c7a93e7dd9d0ff3c108542f1c5f753a90e81bb48811f063e69ef",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"RFF+VN\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "RFF+VN"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"RFF+VN\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasVATfirstValue> (\"hasVATfirstValue\"), <https://purl.org/edifact/ontology#effectiveDate> (\"effectiveDate\"), <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#hasFunctionInInvoice> (\"hasFunctionInInvoice\"), <https://purl.org/edifact/ontology#hasVATIdentifierInvoicee> (\"hasVATIdentifierInvoicee\"), <https://purl.org/edifact/ontology#hasVATamount> (\"hasVATamount\"), <https://purl.org/edifact/ontology#hasVATrate> (\"hasVATrate\"), <https://purl.org/edifact/ontology#internalVendorNumber> (\"internalVendorNumber\"), <https://purl.org/edifact/ontology#offerNumber> (\"offerNumber\"), <https://purl.org/p2p-o/organization#VATIdentifier> (\"VATIdentifier\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "643dbed67e52868b5f9701ea6bfea138cd78485428af56a882297bbce8fbcf65",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://purl.org/edifact/ontology#hasVATfirstValue",
+            "label": "hasVATfirstValue"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#effectiveDate",
+            "label": "effectiveDate"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+            "label": "hasAdditionalProductIdentification"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasFunctionInInvoice",
+            "label": "hasFunctionInInvoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasVATIdentifierInvoicee",
+            "label": "hasVATIdentifierInvoicee"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasVATamount",
+            "label": "hasVATamount"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasVATrate",
+            "label": "hasVATrate"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#internalVendorNumber",
+            "label": "internalVendorNumber"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#offerNumber",
+            "label": "offerNumber"
+          },
+          {
+            "iri": "https://purl.org/p2p-o/organization#VATIdentifier",
+            "label": "VATIdentifier"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "RFF+VN"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M1"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--invoice-6",
+  "scope": "single",
+  "shape": {
+    "bytes": 1049,
+    "path": "shapes.ttl",
+    "sha256": "bd090664ec7fe5a2ea8dceabbd157c51de39b46aedf524d34c0a3c037cb14bb7"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

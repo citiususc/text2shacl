@@ -1,0 +1,281 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "a IF_THEN: this constraint's own text ('Within this record, you may specify at most one elemental charge to quantify the ion.') does not state it; use it only when the constraint says so (another constraint's logic is grounded on its own)",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Within this record, you may specify at most one elemental charge to quantify the ion."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "a DIRECT_SYNTHESIS_REQUIRED reply has exactly expression, reason_code, status, unrepresentable (and optionally detail, immaterial_mentions), not detail, expression, mentioned_entities, mentioned_properties, reason_code, status, unrepresentable, values",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If this elemental charge is provided, it must be expressed as a whole number of 1 or greater, accurately reflecting the number of protons minus the number of electrons in the entity."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-12",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:ec1c92c7377a2095bf82f783"
+      ],
+      "comment": "The SHACL uses a SPARQL query that forbids more than one elemental charge, but the draft was generated automatically; please verify that this matches the requirement that at most one charge may be specified.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ec1c92c7377a2095bf82f783"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:ec1c92c7377a2095bf82f783",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargedShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?charge) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/elemental_charge> ?charge . } GROUP BY $this HAVING(?cnt > 1) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "df36d071b75c8f43d255bb4d718fc8651be59cb649bf9c9c03886855b610e1b7",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "df36d071b75c8f43d255bb4d718fc8651be59cb649bf9c9c03886855b610e1b7"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:dfb27c96702d08e6c34506ad"
+      ],
+      "comment": "The SPARQL query checks that the elemental charge is an integer ≥1, but it does not verify that the value equals the proton–electron difference. Please confirm that this matches the requirement or adjust the shape.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:dfb27c96702d08e6c34506ad"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:dfb27c96702d08e6c34506ad",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:CationStateShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/elemental_charge> ?charge . FILTER NOT EXISTS { FILTER(datatype(?charge) = <http://www.w3.org/2001/XMLSchema#integer> && ?charge >= 1) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "5d0db16292ac6868af3dfaf23741faf3e51ee8f5db7b39ff4a6419b7756a5779",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "5d0db16292ac6868af3dfaf23741faf3e51ee8f5db7b39ff4a6419b7756a5779"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ec1c92c7377a2095bf82f783",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?charge) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/elemental_charge> ?charge . } GROUP BY $this HAVING(?cnt > 1) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-33c15fc2b4e5-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL uses a SPARQL query that forbids more than one elemental charge, but the draft was generated automatically; please verify that this matches the requirement that at most one charge may be specified.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "df36d071b75c8f43d255bb4d718fc8651be59cb649bf9c9c03886855b610e1b7",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:dfb27c96702d08e6c34506ad",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/elemental_charge> ?charge . FILTER NOT EXISTS { FILTER(datatype(?charge) = <http://www.w3.org/2001/XMLSchema#integer> && ?charge >= 1) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-33c15fc2b4e5-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL query checks that the elemental charge is an integer ≥1, but it does not verify that the value equals the proton–electron difference. Please confirm that this matches the requirement or adjust the shape.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "5d0db16292ac6868af3dfaf23741faf3e51ee8f5db7b39ff4a6419b7756a5779",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--chemrof-12",
+  "scope": "single",
+  "shape": {
+    "bytes": 1627,
+    "path": "shapes.ttl",
+    "sha256": "14a09953b477bdb69234bd5aad06070a809d4cfccd4a394af987dc959a499fc4"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

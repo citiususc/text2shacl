@@ -1,0 +1,119 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ProcurementCriterionShape a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:property shape:ProcurementCriterionHasAdditionalInformationMaxCountPropertyShape,
+        shape:ProcurementCriterionHasAdditionalInformationNodePropertyShape,
+        shape:ProcurementCriterionHasFormulaPropertyShape ;
+    sh:targetClass epo:ProcurementCriterion .
+
+shape:ProcurementCriterionHasAdditionalInformationMaxCountPropertyShape a sh:PropertyShape ;
+    sh:description "Supplementary data about the instance of the concept. (epo-cat:Line)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Additional Information"@en ;
+    sh:path epo:hasAdditionalInformation .
+
+shape:ProcurementCriterionHasAdditionalInformationNodePropertyShape a sh:PropertyShape ;
+    sh:description "Supplementary data about the instance of the concept. (epo-cat:Line)"@en ;
+    sh:name "has Additional Information"@en ;
+    sh:node shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNode ;
+    sh:path epo:hasAdditionalInformation .
+
+shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNodeOr1 shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNodeOr2 ) .
+
+shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ProcurementCriterionHasAdditionalInformationNodePropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:ProcurementCriterionHasFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "The mathematical equation or any other description used for complicated weighing of criteria (e.g. non-linear weighing, the analytic hierarchy process) when a weighing cannot be expressed per criterion. (epo:ProcurementCriterion)"@en ;
+    sh:name "has Formula"@en ;
+    sh:node shape:ProcurementCriterionHasFormulaPropertyShapeNode ;
+    sh:path epo:hasFormula .
+
+shape:ProcurementCriterionHasFormulaPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:ProcurementCriterionHasFormulaPropertyShapeNodeOr1 shape:ProcurementCriterionHasFormulaPropertyShapeNodeOr2 ) .
+
+shape:ProcurementCriterionHasFormulaPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ProcurementCriterionHasFormulaPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+shape:ProcurementCriterionShape2 a sh:NodeShape ;
+    rdfs:label "Procurement Criterion"@en ;
+    rdfs:comment "A criterion specific to Procurement."@en ;
+    sh:property shape:ProcurementCriterionLinkedToClassPropertyShape,
+        shape:ProcurementCriterionLinkedToNodeKindPropertyShape ;
+    sh:targetClass epo:ProcurementCriterion .
+
+shape:ProcurementCriterionLinkedToClassPropertyShape a sh:PropertyShape ;
+    sh:class <http://data.europa.eu/m8g/Constraint> ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+shape:ProcurementCriterionLinkedToNodeKindPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CriterionShape a sh:NodeShape ;
+    rdfs:label "Criterion"@en ;
+    rdfs:comment "Condition for evaluation or assessment."@en ;
+    sh:sparql shape:CriterionShapeSparql ;
+    sh:targetClass <http://data.europa.eu/m8g/Criterion> .
+
+shape:CriterionShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/hasPart> ?formula .
+  ?formula <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/eli/ontology#Expression> .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?formula) > 1)""" .
+
+
+shape:CriterionShape2 a sh:NodeShape ;
+    rdfs:label "Criterion"@en ;
+    rdfs:comment "Condition for evaluation or assessment."@en ;
+    sh:property shape:CriterionHasWeightValueTypeClassPropertyShape,
+        shape:CriterionHasWeightValueTypeMaxCountPropertyShape,
+        shape:CriterionHasWeightValueTypeNodeKindPropertyShape ;
+    sh:targetClass <http://data.europa.eu/m8g/Criterion> .
+
+shape:CriterionHasWeightValueTypeClassPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "No definition. Waiting on CCCEV alignment."@en ;
+    sh:name "has Weight Value Type"@en ;
+    sh:path epo:hasWeightValueType .
+
+shape:CriterionHasWeightValueTypeMaxCountPropertyShape a sh:PropertyShape ;
+    sh:description "No definition. Waiting on CCCEV alignment."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Weight Value Type"@en ;
+    sh:path epo:hasWeightValueType .
+
+shape:CriterionHasWeightValueTypeNodeKindPropertyShape a sh:PropertyShape ;
+    sh:description "No definition. Waiting on CCCEV alignment."@en ;
+    sh:name "has Weight Value Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasWeightValueType .
+

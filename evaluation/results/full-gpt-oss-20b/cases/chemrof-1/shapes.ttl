@@ -1,0 +1,70 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# All top-level constraints have a usable SHACL proposal.
+# One or more constraints require human review.
+# Document review: DECOMPOSITION / unresolved_validation_candidate
+# ============================================================
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-2d8af6c9bd2b-C1 a sh:NodeShape ;
+    sh:sparql shape:req-2d8af6c9bd2b-C1-sparql ;
+    sh:targetClass chemrof:AnionState .
+
+shape:req-2d8af6c9bd2b-C1-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { $this <https://w3id.org/chemrof/elemental_charge> ?c1 . $this <https://w3id.org/chemrof/elemental_charge> ?c2 . FILTER(?c1 != ?c2) } UNION { $this <https://w3id.org/chemrof/elemental_charge> ?c . FILTER( datatype(?c) != <http://www.w3.org/2001/XMLSchema#integer> ) } }" .
+
+
+# ============================================================
+# Constraint C2
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-2d8af6c9bd2b-C2 a sh:NodeShape ;
+    sh:or shape:req-2d8af6c9bd2b-C2-or-0 ;
+    sh:targetClass chemrof:AnionState .
+
+shape:req-2d8af6c9bd2b-C2-o0 a sh:NodeShape ;
+    sh:not shape:req-2d8af6c9bd2b-C2-o0-o0 .
+
+shape:req-2d8af6c9bd2b-C2-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:elemental_charge .
+
+shape:req-2d8af6c9bd2b-C2-o1 a sh:NodeShape ;
+    sh:and shape:req-2d8af6c9bd2b-C2-o1-and-0 .
+
+shape:req-2d8af6c9bd2b-C2-o1-and-0 rdf:first shape:req-2d8af6c9bd2b-C2-o1-o0 ;
+    rdf:rest shape:req-2d8af6c9bd2b-C2-o1-and-1 .
+
+shape:req-2d8af6c9bd2b-C2-o1-and-1 rdf:first shape:req-2d8af6c9bd2b-C2-o1-o1 ;
+    rdf:rest () .
+
+shape:req-2d8af6c9bd2b-C2-o1-o0 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:elemental_charge .
+
+shape:req-2d8af6c9bd2b-C2-o1-o1 a sh:PropertyShape ;
+    sh:maxInclusive -1 ;
+    sh:path chemrof:elemental_charge .
+
+shape:req-2d8af6c9bd2b-C2-or-0 rdf:first shape:req-2d8af6c9bd2b-C2-o0 ;
+    rdf:rest shape:req-2d8af6c9bd2b-C2-or-1 .
+
+shape:req-2d8af6c9bd2b-C2-or-1 rdf:first shape:req-2d8af6c9bd2b-C2-o1 ;
+    rdf:rest () .
+

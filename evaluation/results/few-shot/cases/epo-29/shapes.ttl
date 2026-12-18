@@ -1,0 +1,77 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CreditTransferInformationShape a sh:NodeShape ;
+    rdfs:label "Credit Transfer Information"@en ;
+    rdfs:comment "Information about a direct payment of money from one bank account into another."@en ;
+    sh:property shape:CreditTransferInformationPaymentAccountIdentifierPropertyShape,
+        shape:CreditTransferInformationPaymentAccountNamePropertyShape ;
+    sh:targetClass epo:CreditTransferInformation .
+
+shape:CreditTransferInformationPaymentAccountIdentifierPropertyShape a sh:PropertyShape ;
+    sh:class adms:Identifier ;
+    sh:description "A unique identifier of the financial payment account, at a payment service provider, to which payment should be made."@en ;
+    sh:minCount 1 ;
+    sh:name "has Payment Account Identifier"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasPaymentAccountIdentifier .
+
+shape:CreditTransferInformationPaymentAccountNamePropertyShape a sh:PropertyShape ;
+    sh:description "The name of the account that can send and receive payments to and from a payment service provider. (epo-inv:CreditTransferInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Payment Account Name"@en ;
+    sh:node shape:CreditTransferInformationPaymentAccountNamePropertyShapeNode ;
+    sh:path epo:hasPaymentAccountName .
+
+shape:CreditTransferInformationPaymentAccountNamePropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:CreditTransferInformationPaymentAccountNamePropertyShapeNodeOr1 shape:CreditTransferInformationPaymentAccountNamePropertyShapeNodeOr2 ) .
+
+shape:CreditTransferInformationPaymentAccountNamePropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:CreditTransferInformationPaymentAccountNamePropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CreditTransferInformationShape2 a sh:NodeShape ;
+    rdfs:label "Credit Transfer Information"@en ;
+    rdfs:comment "Information about a direct payment of money from one bank account into another."@en ;
+    sh:property shape:CreditTransferInformationPaymentAccountIdentifierPropertyShape2 ;
+    sh:targetClass epo:CreditTransferInformation .
+
+shape:CreditTransferInformationPaymentAccountIdentifierPropertyShape2 a sh:PropertyShape ;
+    sh:description "A unique identifier of the financial payment account, at a payment service provider, to which payment should be made."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Payment Account Identifier"@en ;
+    sh:path epo:hasPaymentAccountIdentifier .
+
+
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationPaymentServiceProviderIdentifierPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationPaymentServiceProviderIdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "An identifier for the payment service provider where a payment account is located."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Payment Service Provider Identifier"@en ;
+    sh:path epo:hasPaymentServiceProviderIdentifier .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:IdentifierShape a sh:NodeShape ;
+    rdfs:label "Identifier"@en ;
+    rdfs:comment "This class is based on the UN/CEFACT Identifier complex type defined in See Section 5.8 of Core Components Data Type Catalogue Version 3.1 (http://www.unece.org/fileadmin/DAM/cefact/codesfortrade/CCTS/CCTS-DTCatalogueVersion3p1.pdf) In RDF this is expressed using the following properties: - the content string should be provided using skos:notation, datatyped with the identifier scheme (inclduing the version number if appropriate); - use dcterms:creator to link to a class describing the agency that manages the identifier scheme or adms:schemaAgency to provide the name as a literal. Although not part of the ADMS conceptual model, it may be useful to provide further properties to the Identifier class such as dcterms:created to provide the date on which the identifier was issued." ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass adms:Identifier .
+

@@ -1,0 +1,331 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: has accepted the terms"
+      },
+      "gap_id": "G:C1:MISSING_TERM:has-accepted-the-terms-2fdb6cbe5252",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#agreedByBuyer",
+          "mention_id": "C1.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The agreement must specify at least one buyer who has accepted the terms."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The buyer must be represented by a specific identifier URL linking directly to the Buyer."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record must include at least one seller who has accepted the agreement."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the datatype ANY_URI: this constraint's own text ('The seller must be provided as a specific identifier URL pointing to the Seller.') does not state it; a datatype comes from the constraint itself, never from another clause of the requirement or an ontology range",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The seller must be provided as a specific identifier URL pointing to the Seller."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-14",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:9ac35875e581dea5362ae3ed"
+      ],
+      "comment": "The review flags a missing term in the requirement (the buyer who has accepted the terms); Text2SHACL could not determine the exact class or property to represent this, so you should verify and complete the corresponding property shape in the SHACL.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:9ac35875e581dea5362ae3ed"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:9ac35875e581dea5362ae3ed",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ShipmentAgreementShape",
+          "text": "shape:ShipmentAgreementShape a sh:NodeShape ;\n    sh:property shape:ShipmentAgreementAgreedByBuyerPropertyShape ;\n    sh:targetClass epo:ShipmentAgreement .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "6325a858073b6e7ff68be67f18bc24e742ff72028b51fb76fb3dc54c1d5871eb",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "6325a858073b6e7ff68be67f18bc24e742ff72028b51fb76fb3dc54c1d5871eb"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:d86d8147607cd3bfc1e63796"
+      ],
+      "comment": "The generated SPARQL shape was created as a best‑effort draft because no approved shape existed; please verify it enforces that the seller has a hasURL value of datatype anyURI as required.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d86d8147607cd3bfc1e63796"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d86d8147607cd3bfc1e63796",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:SellerShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> ) } } UNION { $this <http://data.europa.eu/a4g/ontology#hasURL> ?badUrl . FILTER ( datatype(?badUrl) != <http://www.w3.org/2001/XMLSchema#anyURI> ) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "bb2d40a82daac509b601ab90aa7dc303bda40e50c06c7e2b48560d1f1cbe4021",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "bb2d40a82daac509b601ab90aa7dc303bda40e50c06c7e2b48560d1f1cbe4021"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:9ac35875e581dea5362ae3ed",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-abf2e59d7894-C1 a sh:NodeShape ;\n    sh:property shape:req-abf2e59d7894-C1-prop ;\n    sh:targetClass epo:ShipmentAgreement ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The review flags a missing term in the requirement (the buyer who has accepted the terms); Text2SHACL could not determine the exact class or property to represent this, so you should verify and complete the corresponding property shape in the SHACL.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6325a858073b6e7ff68be67f18bc24e742ff72028b51fb76fb3dc54c1d5871eb",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d86d8147607cd3bfc1e63796",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> ) } } UNION { $this <http://data.europa.eu/a4g/ontology#hasURL> ?badUrl . FILTER ( datatype(?badUrl) != <http://www.w3.org/2001/XMLSchema#anyURI> ) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-abf2e59d7894-C4-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape was created as a best‑effort draft because no approved shape existed; please verify it enforces that the seller has a hasURL value of datatype anyURI as required.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6869d162395c9e7642acf0369f4dce01702bd4c294a0094bca41a694eaf82d6d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "bb2d40a82daac509b601ab90aa7dc303bda40e50c06c7e2b48560d1f1cbe4021",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C4:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C4",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "few-shot--epo-14",
+  "scope": "single",
+  "shape": {
+    "bytes": 4738,
+    "path": "shapes.ttl",
+    "sha256": "7b79dc0d95c3ef44f65a61d1fe52512b98c2d5b3c0d06f25f8eaa053ca00742f"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,6 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/format> ?fmt .
+  FILTER ( !isIRI(?fmt) ||
+           !STRSTARTS(STR(?fmt), "http://publications.europa.eu/resource/authority/file-type") ||
+           NOT EXISTS { ?fmt <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> } )
+}

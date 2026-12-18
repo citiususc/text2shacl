@@ -1,0 +1,60 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AtomGroupingClassShape a sh:NodeShape ;
+    rdfs:label "AtomGroupingClass" ;
+    rdfs:comment "A grouping class that classifies atoms. For example, metal atom" ;
+    sh:property shape:AtomGroupingClassIdPropertyShape,
+        shape:AtomGroupingClassSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:AtomGroupingClass .
+
+shape:AtomGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AtomGroupingClassSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:MoleculeGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ClassificationLevelEnumClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    sh:property shape:ClassificationLevelEnumClassOwlSubclassOfPropertyShape ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+shape:ClassificationLevelEnumClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+

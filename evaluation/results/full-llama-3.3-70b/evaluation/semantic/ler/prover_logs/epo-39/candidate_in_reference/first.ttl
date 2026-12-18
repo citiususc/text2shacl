@@ -1,0 +1,31 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:0b7dc35fa5bf6beb> a sh:NodeShape ;
+    rdfs:label "Offer"@en ;
+    rdfs:comment "Document providing the Monetary Value and the details to fulfill the Requirements set out in the Procurement Documents or Request for Offer. Additional information: A quotation is considered to be an Offer in the eProcurement Ontology."@en ;
+    sh:property <urn:text2shacl:ler:candidate:ce22a621b5da5359> ;
+    sh:targetClass epo:Offer .
+
+<urn:text2shacl:ler:candidate:63384c5fc227004e> a sh:NodeShape ;
+    rdfs:label "Evidence"@en ;
+    rdfs:comment "Proof that a Requirement is met."@en ;
+    sh:property <urn:text2shacl:ler:candidate:fb182e7e729a9426> ;
+    sh:targetClass <http://data.europa.eu/m8g/Evidence> .
+
+<urn:text2shacl:ler:candidate:ce22a621b5da5359> a sh:PropertyShape ;
+    sh:description "Location where the resource can be accessed. (epo-ord:DeliveryInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Access URL"@en ;
+    sh:path epo:hasAccessURL .
+
+<urn:text2shacl:ler:candidate:fb182e7e729a9426> a sh:PropertyShape ;
+    sh:description "A more specific Requirement that is part of the Requirement."@en ;
+    sh:in ( <http://data.europa.eu/m8g/Requirement> ) ;
+    sh:name "has requirement"@en ;
+    sh:path <http://data.europa.eu/m8g/hasRequirement> .
+

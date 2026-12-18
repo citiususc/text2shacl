@@ -1,0 +1,36 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:4db7f084ab8c075d> a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:or ( <urn:text2shacl:ler:candidate:25edfc1272acfd12> <urn:text2shacl:ler:candidate:a1c0d2555a698367> ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+<urn:text2shacl:ler:candidate:9d0e1aae8bc2ad80> a sh:NodeShape ;
+    rdfs:label "E-Invoice"@en ;
+    rdfs:comment "The root class of each invoice. Contains all the linked classes with information about the invoice" ;
+    sh:property <urn:text2shacl:ler:candidate:6cfd21e93a11b9b6> ;
+    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> .
+
+<urn:text2shacl:ler:candidate:25edfc1272acfd12> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:d884c595385f3e1c> .
+
+<urn:text2shacl:ler:candidate:6cfd21e93a11b9b6> a sh:PropertyShape ;
+    sh:description "Amount for tax calculation" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "hasTaxableAmount" ;
+    sh:path <https://purl.org/edifact/ontology#hasTaxableAmount> .
+
+<urn:text2shacl:ler:candidate:a1c0d2555a698367> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasTaxableAmount> .
+
+<urn:text2shacl:ler:candidate:d884c595385f3e1c> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasTaxableAmount> .
+

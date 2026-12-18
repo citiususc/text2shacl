@@ -1,0 +1,165 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5, Constraint_C8, Constraint_C10
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MolecularSubsequenceClosedShape a sh:NodeShape ;
+    rdfs:label "MolecularSubsequence" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MolecularSubsequenceClosedShapeAtomicallyConnectedToPropertyShape,
+        shape:MolecularSubsequenceClosedShapeClassifiesPropertyShape,
+        shape:MolecularSubsequenceClosedShapeHasPartPropertyShape,
+        shape:MolecularSubsequenceClosedShapeIdPropertyShape,
+        shape:MolecularSubsequenceClosedShapeInchiAtomConnectionsSublayerPropertyShape,
+        shape:MolecularSubsequenceClosedShapeInchiStringPropertyShape,
+        shape:MolecularSubsequenceClosedShapeOwlSubclassOfPropertyShape,
+        shape:MolecularSubsequenceClosedShapeTypePropertyShape ;
+    sh:targetClass chemrof:MolecularSubsequence .
+
+shape:MolecularSubsequenceClosedShapeAtomicallyConnectedToPropertyShape a sh:PropertyShape ;
+    sh:name "atomically_connected_to" ;
+    sh:path chemrof:atomically_connected_to .
+
+shape:MolecularSubsequenceClosedShapeClassifiesPropertyShape a sh:PropertyShape ;
+    sh:name "classifies" ;
+    sh:path chemrof:classifies .
+
+shape:MolecularSubsequenceClosedShapeHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:MolecularSubsequenceClosedShapeIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MolecularSubsequenceClosedShapeInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:MolecularSubsequenceClosedShapeInchiStringPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:MolecularSubsequenceClosedShapeOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MolecularSubsequenceClosedShapeTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MolecularSubsequenceShape a sh:NodeShape ;
+    rdfs:label "MolecularSubsequence" ;
+    sh:property shape:MolecularSubsequenceShapeInchiAtomConnectionsSublayerPropertyShape,
+        shape:MolecularSubsequenceShapeInchiStringPropertyShape,
+        shape:MolecularSubsequenceShapeOwlSubclassOfPropertyShape,
+        shape:MolecularSubsequenceShapeTypePropertyShape ;
+    sh:targetClass chemrof:MolecularSubsequence .
+
+shape:MolecularSubsequenceShapeInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:MolecularSubsequenceShapeInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:MolecularSubsequenceShapeOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:in ( chemrof:GroupingClass chemrof:OwlClass ) ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MolecularSubsequenceShapeTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:MolecularSubsequenceShapeReady a sh:NodeShape ;
+    rdfs:label "MolecularSubsequence" ;
+    sh:property shape:MolecularSubsequenceShapeReadyIdPropertyShape ;
+    sh:targetClass chemrof:MolecularSubsequence .
+
+shape:MolecularSubsequenceShapeReadyIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    sh:property shape:DomainEntityShapeNamePropertyShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntityShapeNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionShapeIupacNamePropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionShapeIupacNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MoleculeShape a sh:NodeShape ;
+    rdfs:label "Molecule" ;
+    rdfs:comment "A chemical entity that consists of two or more atoms where all atoms are connected via covalent bonds." ;
+    sh:property shape:MoleculeShapeEmpiricalFormulaPropertyShape ;
+    sh:targetClass chemrof:Molecule .
+
+shape:MoleculeShapeEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GeneralizedMolecularStructureClassShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:property shape:GeneralizedMolecularStructureClassShapeHasChemicalRolePropertyShape ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:GeneralizedMolecularStructureClassShapeHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+

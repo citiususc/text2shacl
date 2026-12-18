@@ -1,0 +1,40 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:29ca325267e3a0ef> a sh:NodeShape ;
+    rdfs:label "Goods Item"@en ;
+    rdfs:comment "An Item including its initial packaging during transportation. Additional information: For example, the Item being bought is the computer. The weight of the computer is X. The weight of the Goods Item is the weight of the computer plus the weight of the initial packaging. During transportation you have for example trace ID which is applied to the GoodsItem, rather than on the Item itself. The declared statistical value can only apply once you have a GoodsItem."@en ;
+    sh:property <urn:text2shacl:ler:candidate:985931bbcf76118e> ;
+    sh:targetClass epo:GoodsItem .
+
+<urn:text2shacl:ler:candidate:3c3d5cb7f4577af5> a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "A product, work, service or any combination of them. Additional Information: An Item can be an atomic Thing or a composition of things that together are seen as a unit, e.g. a tetrabrik of milk or an indivisible package of six tetrabriks. No distinction is provided between services, goods and works to leave room for innovation. An Item is used to fulfill a need which is described in an Item Request."@en ;
+    sh:property <urn:text2shacl:ler:candidate:ab44b308dd91c052> ;
+    sh:targetClass epo:Item .
+
+<urn:text2shacl:ler:candidate:985931bbcf76118e> a sh:PropertyShape ;
+    sh:description "The identifier used for tracking the Goods Item. Additional information: An example is the EPC number used in RFID."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Trace ID"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasTraceID .
+
+<urn:text2shacl:ler:candidate:ab44b308dd91c052> a sh:PropertyShape ;
+    sh:class epo:DespatchLine ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en,
+        "Relación arbitraria entre dos organizaciones. Las especializaciones de esta relación se pueden utilizar para denotar relaciones de financiación o suministro, entre otras."@es,
+        "Indique une relation arbitraire entre deux Organisations. Des spécialisations peuvent être utilisées pour, par exemple, qualifier une relation de fournisseur ou de financeur."@fr,
+        "2つの組織の任意の関係を示します。"@ja ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en,
+        "está relacionada con"@es,
+        "relié à"@fr,
+        "collegato a"@it ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+

@@ -1,0 +1,58 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DeliveryAgreementShape a sh:NodeShape ;
+    rdfs:label "Delivery Agreement"@en ;
+    rdfs:comment "Term applying to the delivery of goods, services and works. Additional Information: Delivery terms identifier can normally be Incoterms accompanied by the description of specific conditions related to the delivery."@en ;
+    sh:property shape:DeliveryAgreementHasPartPropertyShape ;
+    sh:targetClass epo:DeliveryAgreement .
+
+shape:DeliveryAgreementHasPartNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:DeliveryAgreementHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Has Part"@en ;
+    sh:node shape:DeliveryAgreementHasPartNodeShape ;
+    sh:path dcterms:hasPart .
+
+
+shape:ShipmentAgreementShape a sh:NodeShape ;
+    rdfs:label "Shipment Agreement"@en ;
+    rdfs:comment "The commercial agreement between the Buyer and the Seller. Additional Information: The Shipment Agreement describes the items being shipped."@en ;
+    sh:property shape:ShipmentAgreementHasRequestedShippingPriorityPropertyShape ;
+    sh:targetClass epo:ShipmentAgreement .
+
+shape:ShipmentAgreementHasRequestedShippingPriorityPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The level of importance or sequence assigned to the delivery. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Requested Shipping Priority"@en ;
+    sh:path epo:hasRequestedShippingPriority .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationHasPartIsPartialDeliveryAllowedDatatypePropertyShape,
+        shape:DocumentationHasPartIsPartialDeliveryAllowedMaxCountPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationHasPartIsPartialDeliveryAllowedDatatypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:path ( dcterms:hasPart epo:isPartialDeliveryAllowed ) .
+
+shape:DocumentationHasPartIsPartialDeliveryAllowedMaxCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( dcterms:hasPart epo:isPartialDeliveryAllowed ) .
+

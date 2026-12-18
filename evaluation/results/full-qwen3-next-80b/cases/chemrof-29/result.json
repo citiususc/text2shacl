@@ -1,0 +1,287 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "When curating an entity with stereochemistry specified, which serves as a mixin for chemical records where stereochemical details are explicitly declared corresponding to the /t, /m, and /s layers in an InChI string, the data model is open and permits the inclusion of additional unlisted properties."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Within this structure, curators may optionally define three specific text-based sublayers, each limited to a maximum of one entry per record."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If an InChI stereochemical double bond sublayer is specified, the text string must strictly begin with the letter 'b'."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence: pattern_source belongs to a pattern",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If an InChI tetrahedral stereochemical sublayer is included, the string must start with either 't' or 'm'."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: the pattern '^s' is not written in the constraint; a pattern the constraint describes needs \"pattern_source\": {\"derivation\", \"phrase\"}",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: PATTERN_OR_LENGTH: 'formatted'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Any provided InChI stereochemical type sublayer must be formatted as a text string that begins with the letter 's'."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-29",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"text-based sublayers\".",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:7c5be969b5cf111f1f556604"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft; it assumes that invalid InChI tetrahedral stereochemical sublayers must not start with 't' or 'm', but you must confirm this matches the requirement.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7c5be969b5cf111f1f556604"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:7c5be969b5cf111f1f556604",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-6f9003f68425-C4-sparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?sublayer . FILTER(!STRSTARTS(?sublayer, \"t\") && !STRSTARTS(?sublayer, \"m\")) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "6ff8016edf2c5175f5f85c8ed064bc6f4a73e6d208436d92153c78759085ca5b",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6ff8016edf2c5175f5f85c8ed064bc6f4a73e6d208436d92153c78759085ca5b"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"text-based sublayers\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f3dced60cb23df0fce0f1ed81b7529bb5db83dadcfde972bef175db87e79197d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "text-based sublayers"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7c5be969b5cf111f1f556604",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?sublayer . FILTER(!STRSTARTS(?sublayer, \"t\") && !STRSTARTS(?sublayer, \"m\")) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-6f9003f68425-C4-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft; it assumes that invalid InChI tetrahedral stereochemical sublayers must not start with 't' or 'm', but you must confirm this matches the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6869d162395c9e7642acf0369f4dce01702bd4c294a0094bca41a694eaf82d6d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6ff8016edf2c5175f5f85c8ed064bc6f4a73e6d208436d92153c78759085ca5b",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C4:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C4",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-29",
+  "scope": "single",
+  "shape": {
+    "bytes": 2470,
+    "path": "shapes.ttl",
+    "sha256": "14dee1a1d8672b951953bb1fbe4e3f21d9722a75aa1b3af115508ba0c26afaa7"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

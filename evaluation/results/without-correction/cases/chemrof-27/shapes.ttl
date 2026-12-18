@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:EntityWithIsotopeSpecifiedShape a sh:NodeShape ;
+    rdfs:label "EntityWithIsotopeSpecified" ;
+    rdfs:comment "A mixin for an entity where the charge is explicitly specified (corresponding to the /q layer in InChI)" ;
+    sh:or ( shape:EntityWithIsotopeSpecifiedShapeOr1 shape:EntityWithIsotopeSpecifiedShapeOr2 ) ;
+    sh:targetClass chemrof:EntityWithIsotopeSpecified .
+
+shape:EntityWithIsotopeSpecifiedShapeOr1 a sh:NodeShape ;
+    sh:not shape:EntityWithIsotopeSpecifiedShapeOr1Not .
+
+shape:EntityWithIsotopeSpecifiedShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_isotopic_layer .
+
+shape:EntityWithIsotopeSpecifiedShapeOr2 a sh:NodeShape ;
+    sh:property shape:EntityWithIsotopeSpecifiedShapeOr2InchiIsotopicLayer,
+        shape:EntityWithIsotopeSpecifiedShapeOr2InchiIsotopicLayer_2 .
+
+shape:EntityWithIsotopeSpecifiedShapeOr2InchiIsotopicLayer a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:inchi_isotopic_layer .
+
+shape:EntityWithIsotopeSpecifiedShapeOr2InchiIsotopicLayer_2 a sh:PropertyShape ;
+    sh:path chemrof:inchi_isotopic_layer ;
+    sh:pattern "^[ih]" .
+

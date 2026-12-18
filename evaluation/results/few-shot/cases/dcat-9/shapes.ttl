@@ -1,0 +1,55 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft, GENERATION/no_artifact
+shape:CountryShape a sh:NodeShape ;
+    rdfs:label "Country" ;
+    rdfs:comment "A country." ;
+    sh:sparql shape:CountryConstraint1SparqlShape,
+        shape:CountryConstraint2SparqlShape ;
+    sh:targetClass schema:Country .
+
+shape:CountryConstraint1SparqlShape a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <https://schema.org/inCodeSet> ?v .
+    ?v a ?type .
+    ?type (<http://www.w3.org/2000/01/rdf-schema#subClassOf>)* <https://schema.org/DefinedTermSet> .
+  }
+}""" .
+
+shape:CountryConstraint2SparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme . } }" .
+
+
+shape:JurisdictionShape a sh:NodeShape ;
+    rdfs:label "Jurisdiction"@en ;
+    rdfs:comment "The extent or range of judicial, law enforcement, or other authority."@en ;
+    sh:property shape:JurisdictionInSchemePropertyShape ;
+    sh:targetClass dcterms:Jurisdiction .
+
+shape:JurisdictionInSchemeNodeShape a sh:NodeShape ;
+    sh:class skos:ConceptScheme .
+
+shape:JurisdictionInSchemePropertyShape a sh:PropertyShape ;
+    sh:description "Relates a resource (for example a concept) to a concept scheme in which it is included."@en ;
+    sh:name "is in scheme"@en ;
+    sh:node shape:JurisdictionInSchemeNodeShape ;
+    sh:path skos:inScheme .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CountryNodeShape a sh:NodeShape ;
+    sh:sparql shape:CountryNodeConstraintSparqlShape ;
+    sh:targetNode <http://publications.europa.eu/resource/authority/country> .
+
+shape:CountryNodeConstraintSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { ?s <http://www.w3.org/2004/02/skos/core#inScheme> $this } }" .
+

@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:LotGroupAwardInformationShape a sh:NodeShape ;
+    rdfs:label "Lot Group Award Information"@en ;
+    rdfs:comment "Award information related to a given Group of Lots."@en ;
+    sh:property shape:LotGroupAwardInformationLinkedToPropertyShape ;
+    sh:targetClass epo:LotGroupAwardInformation .
+
+shape:LotGroupAwardInformationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:LotGroup ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:LotGroupAwardInformationShape2 a sh:NodeShape ;
+    rdfs:label "Lot Group Award Information"@en ;
+    rdfs:comment "Award information related to a given Group of Lots."@en ;
+    sh:property shape:LotGroupAwardInformationLinkedToPropertyShape2 ;
+    sh:targetClass epo:LotGroupAwardInformation .
+
+shape:LinkedToIRIShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:LotGroupAwardInformationLinkedToAndShape a sh:NodeShape ;
+    sh:and ( shape:MonetaryValueShape shape:LinkedToIRIShape ) .
+
+shape:LotGroupAwardInformationLinkedToPropertyShape2 a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:node shape:LotGroupAwardInformationLinkedToAndShape ;
+    sh:path org:linkedTo .
+
+shape:MonetaryValueShape a sh:NodeShape ;
+    sh:class epo:MonetaryValue .
+

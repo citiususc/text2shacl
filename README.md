@@ -1,305 +1,148 @@
-# text2shacl
+<p align="center">
+  <a href="https://github.com/citiususc/text2shacl">
+    <img src="logos/text2shacl_logo_positive.png" alt="Text2SHACL" width="420" style="max-width: 100%; height: auto;">
+  </a>
+</p>
 
-## An Ontology-Driven Multi-Agent System for Extracting SHACL from ERA Business Rules
+<p align="center">
+  <img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-informational">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-informational">
+  <img alt="Status: research" src="https://img.shields.io/badge/status-research-informational">
+  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-informational"></a>
+  <a href="https://pypi.org/project/text2shacl/"><img alt="PyPI" src="https://img.shields.io/pypi/v/text2shacl?label=PyPI"></a>
+  <a href="https://text2shacl.readthedocs.io/"><img alt="Documentation" src="https://readthedocs.org/projects/text2shacl/badge/?version=latest"></a>
+  <img alt="DOI: pending" src="https://img.shields.io/badge/DOI-pending-lightgrey">
+</p>
 
-**text2shacl** addresses the challenge of manually creating SHACL validation shapes for large OWL ontologies. Given the ERA (European Union Agency for Railways) ontology and its official technical documentation (the RINF Application Guide), the system automatically generates SHACL constraints in Turtle format that can be used to validate railway infrastructure data.
+## 🧩 Introduction
 
-The system has been evaluated on two versions of the RINF Application Guide: **v3.1.0** (native HTML) and **v1.6.1** (converted from PDF), against a manually curated gold standard (`era-shapes.ttl`), across five LLMs: Gemma 3 12B, GPT-OSS 120B, Llama 3.3 70B, Mixtral 8x7B, and Qwen3-Next 80B-A3B.
+Text2SHACL is an ontology-guided framework that translates data requirements written in natural language into
+[SHACL](https://www.w3.org/TR/shacl/) shapes. Given a requirement and a domain ontology (OWL/RDFS), it decomposes the
+requirement into atomic constraints, grounds each one in the ontology's vocabulary, implements it as SHACL Core or
+SHACL-SPARQL, checks it, and composes a single SHACL document with an explicit status and the decisions a person
+should review.
 
----
+Large language models interpret the requirement within fixed bounds: structured prompts, candidate terms retrieved
+from the ontology instead of free-form IRIs, code checks on every reply, and rule-based compilation wherever the
+meaning allows it. A `READY` result means that every applicable automatic check passed and nothing was left for
+review; it does not certify that the shapes express what the author intended.
 
-## How It Works
+## ⚙️ Key features
 
-The pipeline follows four main steps:
+- **Three-phase architecture.** Understanding, Generation and Composition.
+- **Ontology-guided translation.** Semantic grounding of natural-language requirements in domain ontologies.
+- **SHACL generation.** Support for SHACL Core and SHACL-SPARQL constraints.
+- **Validation and correction.** Automatic checks and iterative refinement of generated shapes.
+- **Human-in-the-loop.** Optional user interaction to resolve ambiguities and uncertainties.
+- **Six workflows.** The full architecture, a few-shot baseline and four ablation variants.
+- **Three interfaces.** Command-line interface, Python library and HTTP API.
+- **Execution traceability.** Configurable tracing levels and live execution progress.
+- **Reproducible evaluation.** Benchmark scripts, configurations and experimental results.
 
-1. **HTML preprocessing** — The RINF Application Guide is cleaned and split into semantic chunks. Text, tables and images are extracted for downstream processing.
+## 🚀 Getting started
 
-2. **RAG indexing** — Text and table chunks are summarized by an LLM, images are described by a vision model, and the resulting summaries are stored in Chroma. The original chunks are stored in Redis and retrieved when generating constraints.
-
-3. **SHACL generation** — For each ontology property, a LangGraph multi-agent workflow gathers evidence from the ontology, optional Astrea baseline and RAG context, then generates SHACL shapes in Turtle.
-
-4. **Post-processing and merging** — Generated shapes are validated, cleaned and optionally merged with Astrea using either `priority-llm` or `restrictive` strategies.
-
----
-
-## Project Structure
-
-```
-text2shacl_hf/
-│
-├── environment.yml                  # Conda environment definition
-├── LICENSE
-├── README.md
-│
-├── src/                             # Source code
-│   ├── main.py                      # Entry point
-│   ├── rag.py                       # RAG indexing and retrieval pipeline
-│   ├── multiagent.py                # LangGraph multi-agent pipeline
-│   ├── model_loader.py              # Unified HF/Databricks model router
-│   ├── model_loader_hf.py           # HuggingFace local inference
-│   ├── model_loader_databricks.py   # Databricks AI Gateway inference
-│   ├── preprocess_html.py           # HTML splitter for native HTML guide
-│   ├── preprocess_html_from_pdf.py  # HTML splitter for PDF-converted guide
-│   ├── utils.py                     # SHACL post-processing utilities
-│   ├── prompts.py                   # Prompt loader from JSON
-│   ├── Logger.py                    # Custom logger
-│   │
-│   ├── prompts/
-│   │   ├── rag.json                 # Summarization prompts
-│   │   └── multiagent.json          # Agent prompts and variants
-│   │
-│   └── scripts/
-│       ├── merge_shacl_shapes.py    # Merge strategies
-│       ├── evaluate_shacl_quality.py
-│       ├── evaluate_sparql_constraints.py
-│       ├── run_evaluation.py        # Batch evaluation → CSV
-│       ├── plot_results.py          # Bar+line charts
-│       ├── plot_heatmaps.py         # Heatmap figures
-│       ├── run_merges.sh            # Run all merges
-│       ├── run_experiments.sh       # Run all experiments
-│       └── shacl_consistency_validator_extended.py
-│
-├── resources/                       # Input resources
-│   ├── content/
-│   │   ├── rinf_application_guide_v3.2.1.html
-│   │   ├── rinf_application_guide_v3.2.1_files/
-│   │   └── previous_version/
-│   │       ├── rinf_application_guide_v1.6.1-from-pdf.html
-│   │       └── RINF_Application_guide_V1.6.1.pdf
-│   │
-│   └── knowledge/
-│       ├── ontology.ttl             # ERA OWL ontology
-│       ├── astrea-shapes.ttl        # Astrea baseline shapes
-│       ├── era-shapes.ttl           # Gold standard SHACL shapes
-│       └── previous_version/        # Same resources for v1.6.1
-│
-├── out/                             # Generated artifacts and results
-│   ├── generated_shapes/            # Generated TTLs
-│   ├── integrations/                # Merged TTLs
-│   │   ├── priority-llm/
-│   │   └── restrictive/
-│   ├── figures/                     # Generated evaluation figures
-│   ├── logs/                        # Execution logs
-│   ├── temperature_tests/           # Temperature sensitivity TTLs
-│   └── results.csv                  # Full evaluation results
-│
-└── cache/                           # Local cache artifacts
-    ├── chroma_db/                   # Chroma vector indexes
-    └── processing_cache/            # Pickled RAG summaries and extracted images
-```
-
----
-
-## Requirements
-
-### Environment
-
-Create the conda environment from the provided file:
+Text2SHACL requires Python 3.11 or newer. It is installed from [PyPI](https://pypi.org/project/text2shacl/) as the
+`text2shacl` package:
 
 ```bash
-conda env create -f environment.yml
-conda activate text2shacl
+pip install text2shacl             # library and command-line tool
+pip install "text2shacl[api]"      # with the optional HTTP service (text2shacl serve)
 ```
 
-### Services
-
-Two services must be running before executing the pipeline:
-
-**Redis** — used as the document store for the RAG pipeline:
-```bash
-# If installed via conda:
-redis-server
-
-# Or via conda install if not available:
-conda install -c conda-forge redis -y
-redis-server
-```
-
-**Databricks AI Gateway** — the system uses Databricks as the inference backend for all LLM calls. Ensure you have access to a Databricks workspace with the required models available.
-
-### Environment Variables
-
-Create a `.env` file in the project root:
+To work on the code, install it from GitHub:
 
 ```bash
-# Databricks (required)
-DATABRICKS_TOKEN=dapi...
-DATABRICKS_BASE_URL=https://<your-workspace>.cloud.databricks.com/ai-gateway/mlflow/v1
-
-# HuggingFace (required only for local inference)
-HF_TOKEN=hf_...
-HF_HOME=/path/to/hf/cache       # Override if home disk is limited
-
-# RAG tuning (optional)
-RAG_TEXT_MAX_NEW_TOKENS=256
-RAG_IMG_MAX_NEW_TOKENS=900
-RAG_MAX_CONCURRENCY=1
-
-# PyTorch memory (optional, recommended for large models)
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+git clone https://github.com/citiususc/text2shacl.git
+cd text2shacl
+python -m venv .venv && . .venv/bin/activate
+pip install .             # or: pip install -e .   (".[api]" adds the HTTP service)
 ```
 
----
-
-## Usage
-
-### Running a Single Experiment
+Model credentials are read from the environment or from a local `.env` file (see `.env.example`), never from a
+configuration file. Every configuration names its model explicitly. From a checkout:
 
 ```bash
-python3 src/main.py resources/content/rinf_application_guide_v3.2.1.html \
-  --html_version "3.2.1" \
-  --ontology resources/knowledge/ontology.ttl \
-  --astrea resources/knowledge/astrea-shapes.ttl \
-  --llm_model "databricks-meta-llama-3-3-70b-instruct" \
-  --vision_model "gemma_3_12b" \
-  --embedding_model "Qwen/Qwen3-Embedding-0.6B" \
-  --temperature 0.5 \
-  --prompting_technique "multiagent" \
-  --verbosity 3
+cp .env.example .env      # then set DATABRICKS_BASE_URL and DATABRICKS_TOKEN
+text2shacl generate --config examples/single/minimal.yaml
 ```
 
-To run **without the Astrea baseline** (the `--astrea` argument is optional):
+The run writes `runs/<run_id>/` with `result.json` (status, constraints, reviews and assumptions) and, when a usable
+document exists, `shapes.ttl`. In a terminal, the command shows the progress of each phase; `--verbose` adds technical
+detail. With `system.interaction_mode: hitl` (see `examples/single/advanced.yaml`), an interactive terminal asks
+the run's questions directly; elsewhere the run suspends (exit status 3) and continues with an answer file:
 
 ```bash
-python3 src/main.py resources/content/rinf_application_guide_v3.2.1.html \
-  --html_version "3.2.1" \
-  --ontology resources/knowledge/ontology.ttl \
-  --llm_model "databricks-gpt-oss-120b" \
-  --vision_model "gemma_3_12b" \
-  --embedding_model "Qwen/Qwen3-Embedding-0.6B" \
-  --temperature 0.5 \
-  --prompting_technique "multiagent" \
-  --verbosity 3
+text2shacl generate --config my-run.yaml --verbose
+text2shacl resume runs/<run_id> --answer answer.json
 ```
 
-Output is written to `out/generated_shapes/{version_slug}/{version_slug}_{model_tag}_t{temp}[_without_astrea].ttl`.
+The documentation covers configuration, ontologies, tracing levels, batches, human-in-the-loop runs, the Python
+library and the HTTP service.
 
-#### Key Arguments
+## 📚 Documentation
 
-| Argument | Description | Default |
-|---|---|---|
-| `file` | Path to the input HTML file to be processed | required |
-| `--ontology` | Path to the ontology TTL file | required |
-| `--astrea` | Path to the Astrea SHACL shapes TTL file. Optional | `None` |
-| `--html_version` | Input HTML version. Supported values: `"3.2.1"` and `"1.6.1"` | `"3.2.1"` |
-| `--llm_model` | LLM model ID, either a HuggingFace model ID or a Databricks short name | `databricks-gpt-oss-120b` |
-| `--vision_model` | Vision model ID, either a HuggingFace model ID or a Databricks short name | `databricks-gemma-3-12b` |
-| `--embedding_model` | Embedding model ID, either a HuggingFace model ID or a Databricks short name | `Qwen/Qwen3-Embedding-0.6B` |
-| `--temperature` | Generation temperature | `0.5` |
-| `--prompting_technique` | Prompt file stem under `src/prompts/`, without `.json` | `multiagent` |
-| `--force_process` | Force reprocessing even if cached results are available | `False` |
-| `--verbosity` | Log verbosity level: `0=errors`, `1=warnings`, `2=info`, `3=debug` | `1` |
+The complete documentation is available at [text2shacl.readthedocs.io](https://text2shacl.readthedocs.io/).
 
----
+## 📊 Experimental results
 
-## Used Models
+Nine campaigns on NL2SHACL-Bench (234 requirements over six ontologies, complete ontologies, zero-shot unless noted)
+are published in [`evaluation/results/`](evaluation/results/). The table reports global values; per-ontology values
+are in [`evaluation/results/SUMMARY.csv`](evaluation/results/SUMMARY.csv).
 
-| Model | Databricks name | Type |
-|---|---|---|
-| Llama 3.3 70B Instruct | `databricks-meta-llama-3-3-70b-instruct` | Text LLM |
-| GPT-OSS 120B | `databricks-gpt-oss-120b` | Text LLM |
-| Qwen3-Next 80B-A3B | `databricks-qwen3-next-80b-a3b-instruct` | Text LLM |
-| Mixtral 8x7B | `databricks-mixtral-8x7b-instruct` | Text LLM |
-| Gemma 3 12B | `gemma_3_12b` | Text LLM / Vision LLM |
-| Qwen3 Embedding 0.6B | `Qwen/Qwen3-Embedding-0.6B` | Embeddings (HF) |
+| Workflow | Model | RDF-VR | Spec-VR | ASER | ASER-E2E | FAILED |
+|---|---|---:|---:|---:|---:|---:|
+| Full | GPT-OSS-120B | 95.7% (224/234) | 99.6% (223/224) | 77.7% (150/193) | 64.1% (150/234) | 10 |
+| Full | GPT-OSS-20B | 83.8% (196/234) | 100.0% (196/196) | 70.2% (120/171) | 51.3% (120/234) | 38 |
+| Full | Llama 3.3 70B | 84.2% (197/234) | 94.9% (187/197) | 68.9% (115/167) | 49.1% (115/234) | 37 |
+| Full | Qwen3-Next-80B | 87.2% (204/234) | 98.0% (200/204) | 64.9% (113/174) | 48.3% (113/234) | 30 |
+| Few-shot | GPT-OSS-120B | 95.3% (223/234) | 99.6% (222/223) | 81.2% (155/191) | 66.2% (155/234) | 11 |
+| Without Understanding | GPT-OSS-120B | 37.2% (87/234) | 100.0% (87/87) | 82.1% (64/78) | 27.4% (64/234) | 147 |
+| Without Decomposer | GPT-OSS-120B | 75.2% (176/234) | 100.0% (176/176) | 75.2% (121/161) | 51.7% (121/234) | 58 |
+| Without Semantic IR | GPT-OSS-120B | 70.5% (165/234) | 99.4% (164/165) | 60.3% (88/146) | 37.6% (88/234) | 69 |
+| Without Correction | GPT-OSS-120B | 79.1% (185/234) | 99.5% (184/185) | 79.3% (130/164) | 55.6% (130/234) | 49 |
 
-In addition to the models listed above, the framework supports any compatible model available through Databricks Model Serving or HuggingFace. For Databricks, provide the corresponding serving endpoint name. For HuggingFace, provide the full model identifier, such as `meta-llama/Llama-3.3-70B-Instruct`, as long as the model is accessible and compatible with the selected inference backend.
+- **RDF-VR**: valid RDF over all 234 requirements. **Spec-VR**: valid SHACL among the RDF-valid outputs.
+- **ASER**: semantically equivalent shapes among the cases the evaluator could evaluate (a data graph was generated
+  for the comparison). **ASER-E2E**: the same equivalent shapes over all 234 requirements, so failed and unevaluated
+  cases count against it.
+- **FAILED**: runs that produced no usable document.
+- The campaigns were not run under identical conditions: they used different revisions of the framework and
+  different per-role output budgets (Full GPT-OSS-120B and Llama 3.3 70B: 3,000 tokens, 5,000 for some roles; Full
+  GPT-OSS-20B: 16,000; Full Qwen3-Next-80B: 10,000; few-shot and ablations: 25,000). Each campaign's exact settings
+  are in its `config.yaml`.
+- The few-shot campaign uses 32 demonstrations drawn from six benchmark records that are held out of every campaign.
+- The published campaign files keep every generated SHACL document, status and metric; only their presentation was
+  simplified for publication.
 
----
+The evaluation protocol, the metrics and how to reproduce the campaigns and figures are described in the
+documentation ([`docs/content/evaluation.md`](docs/content/evaluation.md)).
 
-## Running All Experiments
+## 👥 Authors and contact
 
-```bash
-chmod +x src/scripts/run_experiments.sh
-./src/scripts/run_experiments.sh
+- **Adrián Martínez Balea** ([ORCID 0009-0005-2185-400X](https://orcid.org/0009-0005-2185-400X)) — maintainer,
+  CiTIUS – Universidade de Santiago de Compostela, Spain. Contact: adrianmartinez.balea@usc.es
+- **David Chaves Fraga** ([ORCID 0000-0003-3236-2789](https://orcid.org/0000-0003-3236-2789)) — CiTIUS –
+  Universidade de Santiago de Compostela, Spain.
+
+## 📄 Citation
+
+If you use Text2SHACL in your research, please cite the software (see [`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@software{text2shacl,
+  author  = {Mart{\'i}nez Balea, Adri{\'a}n and Chaves Fraga, David},
+  title   = {Text2SHACL},
+  version = {2.0.0},
+  url     = {https://github.com/citiususc/text2shacl}
+}
 ```
 
-## Merging Generated Shapes with the Astrea Baseline
+## ⚖️ License
 
-```bash
-# Priority-LLM strategy (recommended)
-python3 src/scripts/merge_shacl_shapes.py \
-  resources/knowledge/astrea-shapes.ttl \
-  out/generated_shapes/rinf-application-guide-v3-2-1/rinf-application-guide-v3-2-1_gpt-oss-120b_t0.50.ttl \
-  --technique priority-llm
+Text2SHACL is licensed under the [Apache License 2.0](LICENSE).
 
-# Restrictive strategy
-python3 src/scripts/merge_shacl_shapes.py \
-  resources/knowledge/astrea-shapes.ttl \
-  out/generated_shapes/rinf-application-guide-v3-2-1/rinf-application-guide-v3-2-1_gpt-oss-120b_t0.50.ttl \
-  --technique restrictive
-
-# Run all merges at once
-chmod +x src/scripts/run_merges.sh
-./src/scripts/run_merges.sh
-```
-
-Output is placed in `out/integrations/priority-llm/` or `out/integrations/restrictive/`.
-
----
-
-## Evaluation
-
-### Quality Evaluation (Target Classes, Property Paths, Value Constraints)
-
-```bash
-python3 src/scripts/evaluate_shacl_quality.py \
-  --gold resources/knowledge/era-shapes.ttl \
-  --pred out/generated_shapes/rinf-application-guide-v3-2-1/rinf-application-guide-v3-2-1_gpt-oss-120b_t0.50.ttl
-```
-
-Reports Precision / Recall / F1 for three levels: target classes (structural), property paths (structural), and value constraints (semantic). Also computes a restrictiveness analysis (exact / stronger / weaker / incomparable vs. gold).
-
-### SPARQL Constraint Evaluation
-
-```bash
-python3 src/scripts/evaluate_sparql_constraints.py \
-  --gold resources/knowledge/era-shapes.ttl \
-  --pred out/generated_shapes/rinf-application-guide-v3-2-1/rinf-application-guide-v3-2-1_gpt-oss-120b_t0.50.ttl
-```
-
-Evaluates `sh:SPARQLConstraint` applicability shapes by matching `era:affectedClass` and `era:affectedProperty` metadata.
-
-### Batch Evaluation → CSV
-
-```bash
-python3 src/scripts/run_evaluation.py \
-  --gold_v321 resources/knowledge/era-shapes.ttl \
-  --gold_v161 resources/knowledge/previous_version/era-shapes.ttl \
-  --output out/results.csv
-```
-
-Scans the generated and integrated SHACL directories under `out/` and produces a single `out/results.csv` with all metrics.
-
-### Generating Figures
-
-```bash
-# Bar + line charts (P/R/F1 per model, 6 figures)
-python3 src/scripts/plot_results.py --csv out/results.csv --out out/figures/
-
-# Heatmaps (vs Astrea, vs Integration strategy, vs Guide version)
-python3 src/scripts/plot_heatmaps.py --csv out/results.csv --out out/figures/
-```
-
----
-
-## Evaluation Results
-
-Best result obtained with temperature `0.5` on the ERA ontology v3.2.1:
-
-| Configuration | Model | without Astrea | TC F1 | PP F1 | VC F1 |
-|---|---|---:|---:|---:|---:|
-| Generated Shapes (LLM) | GPT-OSS 120B | True | 0.904 | 0.934 | 0.699 |
-
-The best-performing configuration is the generated-only output produced by GPT-OSS 120B without merging with Astrea:
-
-`rinf-application-guide-v3-2-1_gpt-oss-120b_t0.50_without_astrea.ttl`
-
-This run achieves the strongest overall balance across target classes, property paths, and value constraints, with the highest value-constraint F1 among the evaluated configurations.
-
-## Authors
-
-**CiTIUS - Universidade de Santiago de Compostela**
-
-- Adrián Martínez Balea
-- David Chaves Fraga
+<p align="center">
+  <img src="logos/citius_logo_positive.png" alt="CiTIUS" height="44">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="logos/usc_logo.png" alt="Universidade de Santiago de Compostela" height="52">
+</p>

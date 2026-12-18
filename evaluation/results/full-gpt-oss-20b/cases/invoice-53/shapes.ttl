@@ -1,0 +1,108 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# All top-level constraints have a usable SHACL proposal.
+# One or more constraints require human review.
+# Document review: COMPLETION / unrepresented_mention
+# ============================================================
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-75af27a4cd58-C1 a sh:NodeShape ;
+    sh:or shape:req-75af27a4cd58-C1-or-0 ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-75af27a4cd58-C1-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#itemNumberManufacturer> .
+
+shape:req-75af27a4cd58-C1-o1 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#itemNumberSupplier> .
+
+shape:req-75af27a4cd58-C1-or-0 rdf:first shape:req-75af27a4cd58-C1-o0 ;
+    rdf:rest shape:req-75af27a4cd58-C1-or-1 .
+
+shape:req-75af27a4cd58-C1-or-1 rdf:first shape:req-75af27a4cd58-C1-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C2
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-75af27a4cd58-C2 a sh:NodeShape ;
+    sh:sparql shape:req-75af27a4cd58-C2-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-75af27a4cd58-C2-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://purl.org/dc/elements/1.1/identifier> ?id . } }" .
+
+
+# ============================================================
+# Constraint C3
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-75af27a4cd58-C3 a sh:NodeShape ;
+    sh:or shape:req-75af27a4cd58-C3-or-0 ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-75af27a4cd58-C3-o0 a sh:PropertyShape ;
+    sh:in shape:req-75af27a4cd58-C3-o0-c0-0 ;
+    sh:path <https://purl.org/edifact/ontology#hasProductIdentification> .
+
+shape:req-75af27a4cd58-C3-o0-c0-0 rdf:first "International Article Number" ;
+    rdf:rest () .
+
+shape:req-75af27a4cd58-C3-o1 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#itemNumberSupplier> .
+
+shape:req-75af27a4cd58-C3-or-0 rdf:first shape:req-75af27a4cd58-C3-o0 ;
+    rdf:rest shape:req-75af27a4cd58-C3-or-1 .
+
+shape:req-75af27a4cd58-C3-or-1 rdf:first shape:req-75af27a4cd58-C3-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C4
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-75af27a4cd58-C4 a sh:NodeShape ;
+    sh:or shape:req-75af27a4cd58-C4-or-0 ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-75af27a4cd58-C4-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#itemNumberManufacturer> .
+
+shape:req-75af27a4cd58-C4-o1 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#itemNumberSupplier> .
+
+shape:req-75af27a4cd58-C4-or-0 rdf:first shape:req-75af27a4cd58-C4-o0 ;
+    rdf:rest shape:req-75af27a4cd58-C4-or-1 .
+
+shape:req-75af27a4cd58-C4-or-1 rdf:first shape:req-75af27a4cd58-C4-o1 ;
+    rdf:rest () .
+

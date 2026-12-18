@@ -1,0 +1,21 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:itemNamePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:itemNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Description of the item" ;
+    sh:minCount 1 ;
+    sh:name "itemName"@en ;
+    sh:path <https://purl.org/p2p-o/item#itemName> .
+

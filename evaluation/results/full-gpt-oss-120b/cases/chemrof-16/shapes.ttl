@@ -1,0 +1,138 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltByAnionClosedShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltByAnion" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ChemicalSaltByAnionClosedShapeComposedOfPropertyShape,
+        shape:ChemicalSaltByAnionClosedShapeHasAnionicComponentPropertyShape,
+        shape:ChemicalSaltByAnionClosedShapeHasCationicComponentPropertyShape,
+        shape:ChemicalSaltByAnionClosedShapeHasPartPropertyShape,
+        shape:ChemicalSaltByAnionClosedShapeIdPropertyShape,
+        shape:ChemicalSaltByAnionClosedShapeNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalSaltByAnion .
+
+shape:ChemicalSaltByAnionClosedShapeComposedOfPropertyShape a sh:PropertyShape ;
+    sh:name "composed_of" ;
+    sh:path chemrof:composed_of .
+
+shape:ChemicalSaltByAnionClosedShapeHasAnionicComponentPropertyShape a sh:PropertyShape ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltByAnionClosedShapeHasCationicComponentPropertyShape a sh:PropertyShape ;
+    sh:name "has_cationic_component" ;
+    sh:path chemrof:has_cationic_component .
+
+shape:ChemicalSaltByAnionClosedShapeHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:ChemicalSaltByAnionClosedShapeIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltByAnionClosedShapeNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltByAnionShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltByAnion" ;
+    sh:property shape:ChemicalSaltByAnionShapeHasAnionicComponentCountPropertyShape,
+        shape:ChemicalSaltByAnionShapeHasAnionicComponentDatatypePropertyShape,
+        shape:ChemicalSaltByAnionShapeHasCationicComponentCountPropertyShape,
+        shape:ChemicalSaltByAnionShapeHasCationicComponentDatatypePropertyShape,
+        shape:ChemicalSaltByAnionShapeIdCountPropertyShape,
+        shape:ChemicalSaltByAnionShapeIdDatatypePropertyShape,
+        shape:ChemicalSaltByAnionShapeNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalSaltByAnion .
+
+shape:ChemicalSaltByAnionShapeHasAnionicComponentCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltByAnionShapeHasAnionicComponentDatatypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltByAnionShapeHasCationicComponentCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_cationic_component" ;
+    sh:path chemrof:has_cationic_component .
+
+shape:ChemicalSaltByAnionShapeHasCationicComponentDatatypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "has_cationic_component" ;
+    sh:path chemrof:has_cationic_component .
+
+shape:ChemicalSaltByAnionShapeIdCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltByAnionShapeIdDatatypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalSaltByAnionShapeNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChemicalSaltShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    sh:sparql shape:ChemicalSaltShapeSparql ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?c) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/classified_by> ?c .
+      ?c a <https://w3id.org/chemrof/GroupingClass> .
+    } GROUP BY $this
+    HAVING (COUNT(DISTINCT ?c) > 1)
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltSubtypeShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    sh:property shape:ChemicalSaltSubtypeShapeSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltSubtypeClassShape a sh:NodeShape ;
+    sh:class chemrof:MoleculeGroupingClass .
+
+shape:ChemicalSaltSubtypeConstraintShape a sh:NodeShape ;
+    sh:and ( shape:ChemicalSaltSubtypeClassShape shape:ChemicalSaltSubtypeIRIShape ) .
+
+shape:ChemicalSaltSubtypeIRIShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:ChemicalSaltSubtypeShapeSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:ChemicalSaltSubtypeConstraintShape ;
+    sh:path chemrof:subtype_of .
+

@@ -1,0 +1,100 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialShape a sh:NodeShape ;
+    rdfs:label "Material" ;
+    rdfs:comment "A substance composed of repeated chemical units that has a specific arrangement of atoms or molecules." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MaterialClassifiedByPropertyShape,
+        shape:MaterialHasPartPropertyShape,
+        shape:MaterialHasPolymerRepeatUnitsPropertyShape,
+        shape:MaterialIdPropertyShape,
+        shape:MaterialNamePropertyShape,
+        shape:MaterialTypePropertyShape ;
+    sh:targetClass chemrof:Material .
+
+shape:MaterialClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:MaterialHasPartPropertyShape a sh:PropertyShape ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:MaterialHasPolymerRepeatUnitsPropertyShape a sh:PropertyShape ;
+    sh:description "Relation between a polymer and all instances of a repeated polymeric unit" ;
+    sh:name "has_polymer_repeat_units" ;
+    sh:path chemrof:has_polymer_repeat_units .
+
+shape:MaterialIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MaterialNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialShape2 a sh:NodeShape ;
+    rdfs:label "Material" ;
+    rdfs:comment "A substance composed of repeated chemical units that has a specific arrangement of atoms or molecules." ;
+    sh:property shape:MaterialClassifiedByPropertyShape2,
+        shape:MaterialNamePropertyShape2,
+        shape:MaterialTypePropertyShape2 ;
+    sh:targetClass chemrof:Material .
+
+shape:MaterialClassifiedByPropertyShape2 a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:MaterialNamePropertyShape2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialTypePropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:MaterialShape3 a sh:NodeShape ;
+    rdfs:label "Material" ;
+    rdfs:comment "A substance composed of repeated chemical units that has a specific arrangement of atoms or molecules." ;
+    sh:property shape:MaterialHasPolymerRepeatUnitsPropertyShape2,
+        shape:MaterialIdPropertyShape2 ;
+    sh:targetClass chemrof:Material .
+
+shape:MaterialHasPolymerRepeatUnitsPropertyShape2 a sh:PropertyShape ;
+    sh:description "Relation between a polymer and all instances of a repeated polymeric unit" ;
+    sh:maxCount 1 ;
+    sh:name "has_polymer_repeat_units" ;
+    sh:path chemrof:has_polymer_repeat_units .
+
+shape:MaterialIdPropertyShape2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+

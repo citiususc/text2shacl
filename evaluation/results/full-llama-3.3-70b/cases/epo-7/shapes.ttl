@@ -1,0 +1,44 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C5
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:FundReviewShape a sh:NodeShape ;
+    rdfs:label "Fund"@en ;
+    sh:property shape:FundHasURLPropertyShape ;
+    sh:targetClass epo:Fund .
+
+shape:FundHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasURL .
+
+
+shape:FundShape a sh:NodeShape ;
+    rdfs:label "Fund"@en ;
+    sh:property shape:FundHasURLPropertyShape2 ;
+    sh:targetClass epo:Fund .
+
+shape:FundHasURLPropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasURL .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FundDraftShape a sh:NodeShape ;
+    rdfs:label "Fund"@en ;
+    sh:sparql shape:FundDraftShapeSparql ;
+    sh:targetClass epo:Fund .
+
+shape:FundDraftShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . FILTER (DATATYPE(?url) != <http://www.w3.org/2001/XMLSchema#anyURI>) }" .
+

@@ -1,0 +1,32 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChecksumShape a sh:NodeShape ;
+    rdfs:comment "A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented."@en ;
+    sh:property shape:ChecksumAlgorithmPropertyShape ;
+    sh:targetClass <http://spdx.org/rdf/terms#Checksum> .
+
+shape:ChecksumAlgorithmPropertyShape a sh:PropertyShape ;
+    sh:description "Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#algorithm> .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChecksumShape2 a sh:NodeShape ;
+    rdfs:comment "A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented."@en ;
+    sh:property shape:ChecksumChecksumValuePropertyShape ;
+    sh:targetClass <http://spdx.org/rdf/terms#Checksum> .
+
+shape:ChecksumChecksumValuePropertyShape a sh:PropertyShape ;
+    sh:description "The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#checksumValue> .
+

@@ -1,0 +1,11 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+  {
+    SELECT $this (COUNT(DISTINCT ?url) AS ?cnt)
+    WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    }
+    GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}

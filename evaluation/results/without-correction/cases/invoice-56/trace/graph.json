@@ -1,0 +1,756 @@
+{
+  "agents": [
+    {
+      "actions": [
+        "DECOMPOSE"
+      ],
+      "agent_id": "requirement_decomposer",
+      "agent_type": "LLM",
+      "display_name": "Requirement Decomposer",
+      "implementation": "RequirementDecomposerAgent",
+      "technical_nodes": [
+        "decompose"
+      ]
+    },
+    {
+      "actions": [
+        "LINK_ONTOLOGY"
+      ],
+      "agent_id": "ontology_linker",
+      "agent_type": "HYBRID",
+      "display_name": "Ontology Linker",
+      "implementation": "OntologyLinkerAgent",
+      "technical_nodes": [
+        "link_ontology"
+      ]
+    },
+    {
+      "actions": [
+        "SELECT_ONTOLOGY_TARGET"
+      ],
+      "agent_id": "ontology_target_selector",
+      "agent_type": "HYBRID",
+      "display_name": "Ontology Target Selector",
+      "implementation": "OntologyTargetSelectorAgent",
+      "technical_nodes": [
+        "select_ontology_target"
+      ]
+    },
+    {
+      "actions": [
+        "INITIAL_CONTEXT",
+        "EXPAND_CONTEXT"
+      ],
+      "agent_id": "ontology_context",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Ontology Context",
+      "implementation": "OntologyContextAgent",
+      "technical_nodes": [
+        "initial_context",
+        "expand_grounding_context",
+        "expand_direct_context"
+      ]
+    },
+    {
+      "actions": [
+        "GROUND"
+      ],
+      "agent_id": "semantic_grounder",
+      "agent_type": "LLM",
+      "display_name": "Semantic Grounder",
+      "implementation": "SemanticGrounderAgent",
+      "technical_nodes": [
+        "ground"
+      ]
+    },
+    {
+      "actions": [
+        "PLAN"
+      ],
+      "agent_id": "constraint_planner",
+      "agent_type": "HYBRID",
+      "display_name": "Constraint Planner",
+      "implementation": "ConstraintPlannerAgent",
+      "technical_nodes": [
+        "plan"
+      ]
+    },
+    {
+      "actions": [
+        "GENERATE_CORE"
+      ],
+      "agent_id": "core_generator",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Core Generator",
+      "implementation": "CoreGeneratorAgent",
+      "technical_nodes": [
+        "generate_core"
+      ]
+    },
+    {
+      "actions": [
+        "GENERATE_SPARQL"
+      ],
+      "agent_id": "sparql_generator",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "SPARQL Generator",
+      "implementation": "SparqlGeneratorAgent",
+      "technical_nodes": [
+        "generate_compiled_sparql"
+      ]
+    },
+    {
+      "actions": [
+        "SYNTHESIZE_FROM_REQUIREMENT"
+      ],
+      "agent_id": "direct_sparql_synthesizer",
+      "agent_type": "LLM",
+      "display_name": "Direct SPARQL Synthesizer",
+      "implementation": "DirectSparqlSynthesizerAgent",
+      "technical_nodes": [
+        "direct_synthesis"
+      ]
+    },
+    {
+      "actions": [
+        "INTEGRATE"
+      ],
+      "agent_id": "integrator",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Integrator",
+      "implementation": "IntegratorAgent",
+      "technical_nodes": [
+        "integrate"
+      ]
+    },
+    {
+      "actions": [
+        "SERIALIZE"
+      ],
+      "agent_id": "serializer",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Serializer",
+      "implementation": "SerializerAgent",
+      "technical_nodes": [
+        "serialize"
+      ]
+    },
+    {
+      "actions": [
+        "VALIDATE_DOCUMENT"
+      ],
+      "agent_id": "final_document_validator",
+      "agent_type": "DETERMINISTIC",
+      "display_name": "Final Document Validator",
+      "implementation": "FinalDocumentValidatorAgent",
+      "technical_nodes": [
+        "validate_document"
+      ]
+    },
+    {
+      "actions": [
+        "HITL_DRAFT_FALLBACK"
+      ],
+      "agent_id": "hitl_draft_fallback",
+      "agent_type": "LLM",
+      "display_name": "HITL Draft Fallback",
+      "implementation": "HitlDraftFallbackAgent",
+      "technical_nodes": [
+        "hitl_draft_fallback"
+      ]
+    }
+  ],
+  "display_name": "Text2SHACL w/o Validator-Corrector Loop",
+  "edges": [
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "requirement_decomposer",
+      "target": "ontology_linker",
+      "technical_edges": [
+        [
+          "decompose",
+          "link_ontology"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "ontology_linker",
+      "target": "ontology_target_selector",
+      "technical_edges": [
+        [
+          "link_ontology",
+          "select_ontology_target"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "ontology_target_selector",
+      "target": "ontology_context",
+      "technical_edges": [
+        [
+          "select_ontology_target",
+          "initial_context"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": true,
+      "source": "ontology_context",
+      "target": "semantic_grounder",
+      "technical_edges": [
+        [
+          "expand_grounding_context",
+          "ground"
+        ],
+        [
+          "initial_context",
+          "ground"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "ontology_context",
+      "target": "constraint_planner",
+      "technical_edges": [
+        [
+          "expand_grounding_context",
+          "plan"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": true,
+      "source": "ontology_context",
+      "target": "direct_sparql_synthesizer",
+      "technical_edges": [
+        [
+          "expand_direct_context",
+          "direct_synthesis"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "ontology_context",
+      "target": "integrator",
+      "technical_edges": [
+        [
+          "expand_direct_context",
+          "integrate"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "ontology_context",
+      "target": "hitl_draft_fallback",
+      "technical_edges": [
+        [
+          "expand_grounding_context",
+          "hitl_draft_fallback"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": true,
+      "source": "semantic_grounder",
+      "target": "ontology_context",
+      "technical_edges": [
+        [
+          "ground",
+          "expand_grounding_context"
+        ],
+        [
+          "ground",
+          "initial_context"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "semantic_grounder",
+      "target": "constraint_planner",
+      "technical_edges": [
+        [
+          "ground",
+          "plan"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "semantic_grounder",
+      "target": "hitl_draft_fallback",
+      "technical_edges": [
+        [
+          "ground",
+          "hitl_draft_fallback"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "constraint_planner",
+      "target": "core_generator",
+      "technical_edges": [
+        [
+          "plan",
+          "generate_core"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "core_generator",
+      "target": "sparql_generator",
+      "technical_edges": [
+        [
+          "generate_core",
+          "generate_compiled_sparql"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "sparql_generator",
+      "target": "direct_sparql_synthesizer",
+      "technical_edges": [
+        [
+          "generate_compiled_sparql",
+          "direct_synthesis"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": true,
+      "source": "direct_sparql_synthesizer",
+      "target": "ontology_context",
+      "technical_edges": [
+        [
+          "direct_synthesis",
+          "expand_direct_context"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "direct_sparql_synthesizer",
+      "target": "integrator",
+      "technical_edges": [
+        [
+          "direct_synthesis",
+          "integrate"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "integrator",
+      "target": "serializer",
+      "technical_edges": [
+        [
+          "integrate",
+          "serialize"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "serializer",
+      "target": "final_document_validator",
+      "technical_edges": [
+        [
+          "serialize",
+          "validate_document"
+        ]
+      ]
+    },
+    {
+      "conditional": true,
+      "loop": false,
+      "source": "final_document_validator",
+      "target": "hitl_draft_fallback",
+      "technical_edges": [
+        [
+          "validate_document",
+          "hitl_draft_fallback"
+        ]
+      ]
+    }
+  ],
+  "entry_agents": [
+    "requirement_decomposer"
+  ],
+  "exit_agents": [
+    "requirement_decomposer",
+    "ontology_linker",
+    "ontology_target_selector",
+    "ontology_context",
+    "semantic_grounder",
+    "constraint_planner",
+    "core_generator",
+    "sparql_generator",
+    "direct_sparql_synthesizer",
+    "integrator",
+    "serializer",
+    "final_document_validator",
+    "hitl_draft_fallback"
+  ],
+  "graph_schema_version": "1.0",
+  "system_id": "without_correction",
+  "technical": {
+    "edges": [
+      {
+        "conditional": false,
+        "source": "__start__",
+        "target": "decompose"
+      },
+      {
+        "conditional": true,
+        "source": "decompose",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "decompose",
+        "target": "link_ontology"
+      },
+      {
+        "conditional": true,
+        "source": "direct_synthesis",
+        "target": "expand_direct_context"
+      },
+      {
+        "conditional": true,
+        "source": "direct_synthesis",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "direct_synthesis",
+        "target": "integrate"
+      },
+      {
+        "conditional": true,
+        "source": "expand_direct_context",
+        "target": "direct_synthesis"
+      },
+      {
+        "conditional": true,
+        "source": "expand_direct_context",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "expand_direct_context",
+        "target": "integrate"
+      },
+      {
+        "conditional": true,
+        "source": "expand_grounding_context",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "expand_grounding_context",
+        "target": "ground"
+      },
+      {
+        "conditional": true,
+        "source": "expand_grounding_context",
+        "target": "resolve_semantic_gaps"
+      },
+      {
+        "conditional": false,
+        "source": "finalize",
+        "target": "__end__"
+      },
+      {
+        "conditional": true,
+        "source": "generate_compiled_sparql",
+        "target": "direct_synthesis"
+      },
+      {
+        "conditional": true,
+        "source": "generate_compiled_sparql",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "generate_core",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "generate_core",
+        "target": "generate_compiled_sparql"
+      },
+      {
+        "conditional": true,
+        "source": "ground",
+        "target": "expand_grounding_context"
+      },
+      {
+        "conditional": true,
+        "source": "ground",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "ground",
+        "target": "resolve_semantic_gaps"
+      },
+      {
+        "conditional": true,
+        "source": "hitl_draft_fallback",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "initial_context",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "initial_context",
+        "target": "ground"
+      },
+      {
+        "conditional": true,
+        "source": "integrate",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "integrate",
+        "target": "serialize"
+      },
+      {
+        "conditional": true,
+        "source": "link_ontology",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "link_ontology",
+        "target": "select_ontology_target"
+      },
+      {
+        "conditional": true,
+        "source": "plan",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "plan",
+        "target": "generate_core"
+      },
+      {
+        "conditional": true,
+        "source": "resolve_semantic_gaps",
+        "target": "hitl_draft_fallback"
+      },
+      {
+        "conditional": true,
+        "source": "resolve_semantic_gaps",
+        "target": "initial_context"
+      },
+      {
+        "conditional": true,
+        "source": "resolve_semantic_gaps",
+        "target": "plan"
+      },
+      {
+        "conditional": true,
+        "source": "select_ontology_target",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "select_ontology_target",
+        "target": "initial_context"
+      },
+      {
+        "conditional": true,
+        "source": "serialize",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "serialize",
+        "target": "validate_document"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document",
+        "target": "validate_document_profiles"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document_profiles",
+        "target": "finalize"
+      },
+      {
+        "conditional": true,
+        "source": "validate_document_profiles",
+        "target": "hitl_draft_fallback"
+      }
+    ],
+    "end": "__end__",
+    "nodes": [
+      {
+        "action": "DECOMPOSE",
+        "agent_id": "requirement_decomposer",
+        "execution_kind": "GLOBAL_AGENT_CALL",
+        "id": "decompose",
+        "visual": true
+      },
+      {
+        "action": "LINK_ONTOLOGY",
+        "agent_id": "ontology_linker",
+        "execution_kind": "AGENT_CALL",
+        "id": "link_ontology",
+        "visual": true
+      },
+      {
+        "action": "SELECT_ONTOLOGY_TARGET",
+        "agent_id": "ontology_target_selector",
+        "execution_kind": "AGENT_CALL",
+        "id": "select_ontology_target",
+        "visual": true
+      },
+      {
+        "action": "INITIAL_CONTEXT",
+        "agent_id": "ontology_context",
+        "execution_kind": "AGENT_CALL",
+        "id": "initial_context",
+        "visual": true
+      },
+      {
+        "action": "GROUND",
+        "agent_id": "semantic_grounder",
+        "execution_kind": "AGENT_CALL",
+        "id": "ground",
+        "visual": true
+      },
+      {
+        "action": "RESOLVE_SEMANTIC_GAPS",
+        "agent_id": null,
+        "execution_kind": "SYSTEM",
+        "id": "resolve_semantic_gaps",
+        "visual": false
+      },
+      {
+        "action": "PLAN",
+        "agent_id": "constraint_planner",
+        "execution_kind": "AGENT_CALL",
+        "id": "plan",
+        "visual": true
+      },
+      {
+        "action": "GENERATE_CORE",
+        "agent_id": "core_generator",
+        "execution_kind": "AGENT_CALL",
+        "id": "generate_core",
+        "visual": true
+      },
+      {
+        "action": "GENERATE_SPARQL",
+        "agent_id": "sparql_generator",
+        "execution_kind": "AGENT_CALL",
+        "id": "generate_compiled_sparql",
+        "visual": true
+      },
+      {
+        "action": "SYNTHESIZE_FROM_REQUIREMENT",
+        "agent_id": "direct_sparql_synthesizer",
+        "execution_kind": "AGENT_CALL",
+        "id": "direct_synthesis",
+        "visual": true
+      },
+      {
+        "action": "INTEGRATE",
+        "agent_id": "integrator",
+        "execution_kind": "GLOBAL_AGENT_CALL",
+        "id": "integrate",
+        "visual": true
+      },
+      {
+        "action": "SERIALIZE",
+        "agent_id": "serializer",
+        "execution_kind": "GLOBAL_AGENT_CALL",
+        "id": "serialize",
+        "visual": true
+      },
+      {
+        "action": "VALIDATE_DOCUMENT",
+        "agent_id": "final_document_validator",
+        "execution_kind": "GLOBAL_AGENT_CALL",
+        "id": "validate_document",
+        "visual": true
+      },
+      {
+        "action": "VALIDATE_DOCUMENT_PROFILES",
+        "agent_id": null,
+        "execution_kind": "SYSTEM",
+        "id": "validate_document_profiles",
+        "visual": false
+      },
+      {
+        "action": "HITL_DRAFT_FALLBACK",
+        "agent_id": "hitl_draft_fallback",
+        "execution_kind": "AGENT_CALL",
+        "id": "hitl_draft_fallback",
+        "visual": true
+      },
+      {
+        "action": "FINALIZE",
+        "agent_id": null,
+        "execution_kind": "SYSTEM",
+        "id": "finalize",
+        "visual": false
+      },
+      {
+        "action": "EXPAND_CONTEXT",
+        "agent_id": "ontology_context",
+        "execution_kind": "CONTEXT_EXPANSION",
+        "id": "expand_grounding_context",
+        "visual": true
+      },
+      {
+        "action": "EXPAND_CONTEXT",
+        "agent_id": "ontology_context",
+        "execution_kind": "CONTEXT_EXPANSION",
+        "id": "expand_direct_context",
+        "visual": true
+      }
+    ],
+    "start": "__start__"
+  }
+}

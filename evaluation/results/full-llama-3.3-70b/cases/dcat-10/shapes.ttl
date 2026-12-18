@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ConceptShape a sh:NodeShape ;
+    rdfs:label "Concept"@en ;
+    rdfs:comment "An idea or notion; a unit of thought."@en ;
+    sh:property shape:prefLabelPropertyShape ;
+    sh:targetClass skos:Concept .
+
+shape:prefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "The preferred lexical label for a resource, in a given language."@en ;
+    sh:minCount 1 ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:LabelShape a sh:NodeShape ;
+    rdfs:label "Label"@en ;
+    rdfs:comment "This class is deprecated"@en ;
+    sh:property shape:prefLabelPropertyShape2 ;
+    sh:targetClass vcard:Label .
+
+shape:prefLabelPropertyShape2 a sh:PropertyShape ;
+    sh:description "The preferred lexical label for a resource, in a given language."@en ;
+    sh:name "preferred label"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path skos:prefLabel .
+

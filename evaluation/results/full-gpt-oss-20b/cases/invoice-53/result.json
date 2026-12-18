@@ -1,0 +1,823 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:it-must-either-include-a-product-identification-explicitly-set-to-the-exact-valu-a16915530719",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C4:VACUOUS_TARGET:an-item-record-must-provide-either-the-lin-segment-for-the-ean-article-number-or-b604999212d0",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"LIN segment\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"PIA segment\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "origin": "RESOLVED_GAP_VALUE"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "value": {
+          "datatype": "STRING",
+          "lexical_form": "International Article Number"
+        }
+      },
+      "gap_id": "G:C3:MISSING_VALUE:exact-value-of-international-article-number-d55f1739e57f",
+      "kind": "VALUE",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"Item record\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:3",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"LIN segment\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:4",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"PIA segment\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining an Item record, the LIN segment for the EAN article number or the PIA segment for the supplier's article number must be present."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"itemNumberManufacturer\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The item must provide at least one of two acceptable text-based identifiers."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "It must either include a product identification explicitly set to the exact value of International Article Number, or alternatively, it must specify a supplier item number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "An Item record must provide either the LIN segment for the EAN article number or the PIA segment for the supplier's article number."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-53",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:20564994def2269850efce72"
+      ],
+      "comment": "The shape does not enforce \"LIN segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:20564994def2269850efce72"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:20564994def2269850efce72",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1",
+          "text": "shape:req-75af27a4cd58-C1 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C1-or-0 rdf:first shape:req-75af27a4cd58-C1-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C1-or-1 .\nshape:req-75af27a4cd58-C1-or-1 rdf:first shape:req-75af27a4cd58-C1-o1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "6ff8d812a622c746aed4640efeab1a5cfbb6aa2e8d25217350224279682b2ead",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "6ff8d812a622c746aed4640efeab1a5cfbb6aa2e8d25217350224279682b2ead"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:20564994def2269850efce72"
+      ],
+      "comment": "The shape does not enforce \"PIA segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:20564994def2269850efce72"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:20564994def2269850efce72",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1",
+          "text": "shape:req-75af27a4cd58-C1 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C1-or-0 rdf:first shape:req-75af27a4cd58-C1-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C1-or-1 .\nshape:req-75af27a4cd58-C1-or-1 rdf:first shape:req-75af27a4cd58-C1-o1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "6ff8d812a622c746aed4640efeab1a5cfbb6aa2e8d25217350224279682b2ead",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "6ff8d812a622c746aed4640efeab1a5cfbb6aa2e8d25217350224279682b2ead"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:00280b5de47a88b457569243"
+      ],
+      "comment": "The SPARQL shape selects items that lack any dc:identifier, but the requirement says at least one of two identifiers. Text2SHACL produced a best‑effort draft; please confirm that this shape correctly enforces the presence of one of the two identifiers.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:00280b5de47a88b457569243"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:00280b5de47a88b457569243",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C2-sparql",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://purl.org/dc/elements/1.1/identifier> ?id . } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "12ab4f2f7c85b8d55eb9d13b1b066b15285a7f8b1e3b9e7496adc5dd4df0606a",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "12ab4f2f7c85b8d55eb9d13b1b066b15285a7f8b1e3b9e7496adc5dd4df0606a"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:e04e3279d25ec0b7d4e604fe"
+      ],
+      "comment": "The shape does not enforce \"LIN segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e04e3279d25ec0b7d4e604fe"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:e04e3279d25ec0b7d4e604fe",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C4",
+          "text": "shape:req-75af27a4cd58-C4 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C4-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C4-or-0 rdf:first shape:req-75af27a4cd58-C4-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C4-or-1 .\nshape:req-75af27a4cd58-C4-or-1 rdf:first shape:req-75af27a4cd58-C4-o1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:e04e3279d25ec0b7d4e604fe"
+      ],
+      "comment": "The shape does not enforce \"PIA segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e04e3279d25ec0b7d4e604fe"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:e04e3279d25ec0b7d4e604fe",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C4",
+          "text": "shape:req-75af27a4cd58-C4 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C4-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C4-or-0 rdf:first shape:req-75af27a4cd58-C4-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C4-or-1 .\nshape:req-75af27a4cd58-C4-or-1 rdf:first shape:req-75af27a4cd58-C4-o1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:e04e3279d25ec0b7d4e604fe"
+      ],
+      "comment": "The shape does not enforce \"Item record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e04e3279d25ec0b7d4e604fe"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:e04e3279d25ec0b7d4e604fe",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C4",
+          "text": "shape:req-75af27a4cd58-C4 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C4-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C4-or-0 rdf:first shape:req-75af27a4cd58-C4-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C4-or-1 .\nshape:req-75af27a4cd58-C4-or-1 rdf:first shape:req-75af27a4cd58-C4-o1 ;\n    rdf:rest () .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:3",
+      "source": {
+        "artifact_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:20564994def2269850efce72",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-75af27a4cd58-C1 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C1-or-0 rdf:first shape:req-75af27a4cd58-C1-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C1-or-1 .\nshape:req-75af27a4cd58-C1-or-1 rdf:first shape:req-75af27a4cd58-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"LIN segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2b22c92a5e87708dc53a579f6947cfcbfc4612293617a536182ae2dd8d4ac93d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "6ff8d812a622c746aed4640efeab1a5cfbb6aa2e8d25217350224279682b2ead",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "LIN segment"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:20564994def2269850efce72",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-75af27a4cd58-C1 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C1-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C1-or-0 rdf:first shape:req-75af27a4cd58-C1-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C1-or-1 .\nshape:req-75af27a4cd58-C1-or-1 rdf:first shape:req-75af27a4cd58-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The shape does not enforce \"PIA segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "939b76f6644208b653363f64c8e2fba0b3ed0b78b0385091d1eb7ac34d521077",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "6ff8d812a622c746aed4640efeab1a5cfbb6aa2e8d25217350224279682b2ead",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M4",
+          "text": "PIA segment"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:00280b5de47a88b457569243",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://purl.org/dc/elements/1.1/identifier> ?id . } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape selects items that lack any dc:identifier, but the requirement says at least one of two identifiers. Text2SHACL produced a best‑effort draft; please confirm that this shape correctly enforces the presence of one of the two identifiers.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "12ab4f2f7c85b8d55eb9d13b1b066b15285a7f8b1e3b9e7496adc5dd4df0606a",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e04e3279d25ec0b7d4e604fe",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-75af27a4cd58-C4 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C4-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C4-or-0 rdf:first shape:req-75af27a4cd58-C4-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C4-or-1 .\nshape:req-75af27a4cd58-C4-or-1 rdf:first shape:req-75af27a4cd58-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:3"
+      ],
+      "comment": "The shape does not enforce \"LIN segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6ce2e9a75446a7e52201974a5fad82a0d5d45ed5efde1fbbdf645829705720d6",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M2",
+          "text": "LIN segment"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e04e3279d25ec0b7d4e604fe",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-75af27a4cd58-C4 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C4-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C4-or-0 rdf:first shape:req-75af27a4cd58-C4-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C4-or-1 .\nshape:req-75af27a4cd58-C4-or-1 rdf:first shape:req-75af27a4cd58-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:4"
+      ],
+      "comment": "The shape does not enforce \"PIA segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "74cb016c0e7d9a6fb59bc8e410d709693e9095758405cbd758cddc064d61e915",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M4",
+          "text": "PIA segment"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C4:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:4",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e04e3279d25ec0b7d4e604fe",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-75af27a4cd58-C4 a sh:NodeShape ;\n    sh:or shape:req-75af27a4cd58-C4-or-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-75af27a4cd58-C4-or-0 rdf:first shape:req-75af27a4cd58-C4-o0 ;\n    rdf:rest shape:req-75af27a4cd58-C4-or-1 .\nshape:req-75af27a4cd58-C4-or-1 rdf:first shape:req-75af27a4cd58-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-75af27a4cd58-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:2"
+      ],
+      "comment": "The shape does not enforce \"Item record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "7a64b6442b8eaeda9b4a522b5e5609b1fd6139a2b6facb76273f383bbd0a2c1d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "86cf77c3c365dbb0ab4bdad909498b2cffdd3d28b53cc3956cf1bf0a945ab23e",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M1",
+          "text": "Item record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C4:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-53",
+  "scope": "single",
+  "shape": {
+    "bytes": 4143,
+    "path": "shapes.ttl",
+    "sha256": "c4b41f370eb69d773585eb5050ce71216d4b8ad66c45cf20a9fc26e007fe23ac"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

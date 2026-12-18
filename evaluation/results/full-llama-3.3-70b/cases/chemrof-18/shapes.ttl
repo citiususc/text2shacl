@@ -1,0 +1,74 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C6, Constraint_C7, Constraint_C8, Constraint_C12
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix gc: <http://purl.org/gc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChemicalSaltShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    sh:property shape:ChemicalSaltInchiStringPropertyShape,
+        shape:ChemicalSaltNamePropertyShape,
+        shape:ChemicalSaltTypePropertyShape ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalSaltNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ChemicalSaltTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:SingleShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:property shape:SingleBooleanValuePropertyShape,
+        shape:SingleValuePropertyShape ;
+    sh:targetClass gc:Single .
+
+shape:SingleBooleanValuePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:name "value" ;
+    sh:path chemrof:value .
+
+shape:SingleValuePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "value" ;
+    sh:path chemrof:value .
+
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:ChemicalSaltReviewShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    sh:property shape:ChemicalSaltEmpiricalFormulaPropertyShape,
+        shape:ChemicalSaltHasChemicalRoleBlankNodePropertyShape,
+        shape:ChemicalSaltHasChemicalRolePropertyShape ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+shape:ChemicalSaltEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalSaltHasChemicalRoleBlankNodePropertyShape a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalSaltHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+

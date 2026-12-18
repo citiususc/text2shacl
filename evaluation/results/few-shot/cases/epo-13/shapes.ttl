@@ -1,0 +1,70 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DynamicPurchaseSystemTechniqueShape a sh:NodeShape ;
+    rdfs:label "Dynamic Purchase System Technique"@en ;
+    rdfs:comment "A Technique that allows the selection of Candidates throughout the Procedure via the Qualification Criteria, followed by individual Mini-Competitions for the Award of Purchase Contracts."@en ;
+    sh:property shape:DynamicPurchaseSystemTechniqueHasEstimatedDurationPropertyShape ;
+    sh:targetClass epo:DynamicPurchaseSystemTechnique .
+
+shape:DynamicPurchaseSystemTechniqueHasEstimatedDurationPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating a Dynamic Purchase System has an estimated Duration."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Duration"@en ;
+    sh:path epo:hasEstimatedDuration .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DynamicPurchaseSystemTechniqueShape2 a sh:NodeShape ;
+    rdfs:label "Dynamic Purchase System Technique"@en ;
+    rdfs:comment "A Technique that allows the selection of Candidates throughout the Procedure via the Qualification Criteria, followed by individual Mini-Competitions for the Award of Purchase Contracts."@en ;
+    sh:sparql shape:DynamicPurchaseSystemTechniqueShape2Sparql ;
+    sh:targetClass epo:DynamicPurchaseSystemTechnique .
+
+shape:DynamicPurchaseSystemTechniqueShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . }
+  FILTER ( !bound(?url) || !( isIRI(?url) && EXISTS { ?url a <http://www.w3.org/2004/02/skos/core#Concept> } ) )
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DynamicPurchaseSystemTechniqueShape3 a sh:NodeShape ;
+    rdfs:label "Dynamic Purchase System Technique"@en ;
+    rdfs:comment "A Technique that allows the selection of Candidates throughout the Procedure via the Qualification Criteria, followed by individual Mini-Competitions for the Award of Purchase Contracts."@en ;
+    sh:property shape:DynamicPurchaseSystemTechniqueHasEstimatedDurationPropertyShape2 ;
+    sh:targetClass epo:DynamicPurchaseSystemTechnique .
+
+shape:DynamicPurchaseSystemTechniqueHasEstimatedDurationPropertyShape2 a sh:PropertyShape ;
+    sh:class time:Duration ;
+    sh:description "Relation indicating a Dynamic Purchase System has an estimated Duration."@en ;
+    sh:name "has Estimated Duration"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasEstimatedDuration .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:TimeIntervalShape a sh:NodeShape ;
+    rdfs:label "Time interval"@en,
+        "intervalo de tiempo"@es ;
+    rdfs:comment "A temporal entity with an extent or duration"@en,
+        "Una entidad temporal con una extensión o duración."@es ;
+    sh:sparql shape:TimeIntervalShapeSparql ;
+    sh:targetClass time:Interval .
+
+shape:TimeIntervalShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasUnlimitedDuration> ?val .
+  FILTER (datatype(?val) = <http://www.w3.org/2001/XMLSchema#boolean>)
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?val) > 1)""" .
+

@@ -1,0 +1,81 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C6, Constraint_C7, Constraint_C9
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# READY
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityShape_namePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShape_namePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:property shape:MoleculeGroupingClassShape_subtype_ofPropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassShape_subtype_ofPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:subtype_of .
+
+
+# Review
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MolecularDerivativeGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MolecularDerivativeGroupingClass" ;
+    rdfs:comment "A grouping class defined as a derivative of another molecule or molecular grouping class" ;
+    sh:property shape:MolecularDerivativeGroupingClassShape_idPropertyShape ;
+    sh:targetClass chemrof:MolecularDerivativeGroupingClass .
+
+shape:MolecularDerivativeGroupingClassShape_idPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ChemicalEntityShape2 a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityShape2_alternate_form_ofPropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShape2_alternate_form_ofPropertyShape a sh:PropertyShape ;
+    sh:description "A relationship between two entities of the same type" ;
+    sh:maxCount 1 ;
+    sh:name "alternate_form_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:alternate_form_of .
+
+
+# Draft
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MolecularDerivativeGroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "MolecularDerivativeGroupingClass" ;
+    rdfs:comment "A grouping class defined as a derivative of another molecule or molecular grouping class" ;
+    sh:sparql shape:MolecularDerivativeGroupingClassShape2Sparql ;
+    sh:targetClass chemrof:MolecularDerivativeGroupingClass .
+
+shape:MolecularDerivativeGroupingClassShape2Sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/owl_subclass_of> ?o1 . $this <https://w3id.org/chemrof/owl_subclass_of> ?o2 . FILTER(?o1 != ?o2) }" .
+

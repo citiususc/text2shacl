@@ -1,0 +1,14 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-305f093ae7b3-C1 a sh:NodeShape ;
+    sh:sparql shape:req-305f093ae7b3-C1-sparql ;
+    sh:targetClass dcat:Dataset .
+
+shape:req-305f093ae7b3-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  FILTER NOT EXISTS { ?instance <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/dcat#Dataset> }
+  BIND(<urn:text2shacl:generated-shapes:req-305f093ae7b3-C1> AS $this)
+}""" .
+

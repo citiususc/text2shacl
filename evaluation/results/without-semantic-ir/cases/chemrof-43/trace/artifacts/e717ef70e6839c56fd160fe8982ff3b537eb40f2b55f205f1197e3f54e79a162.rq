@@ -1,0 +1,23 @@
+SELECT $this WHERE {
+  {
+    # missing identifier
+    FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?id . }
+  }
+  UNION
+  {
+    # more than one identifier
+    SELECT $this (COUNT(?id) AS ?cnt) WHERE {
+      $this a <https://w3id.org/chemrof/MolecularComponent> .
+      $this <https://w3id.org/chemrof/id> ?id .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+  UNION
+  {
+    # duplicate identifier across different instances
+    $this <https://w3id.org/chemrof/id> ?id .
+    ?other a <https://w3id.org/chemrof/MolecularComponent> .
+    ?other <https://w3id.org/chemrof/id> ?id .
+    FILTER ( ?other != $this )
+  }
+}

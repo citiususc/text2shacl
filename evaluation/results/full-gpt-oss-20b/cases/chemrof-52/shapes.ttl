@@ -1,0 +1,31 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PhysicochemicalEntityShape a sh:NodeShape ;
+    rdfs:label "PhysicochemicalEntity" ;
+    rdfs:comment "A discrete chemical structure, material structure, or subatomic particle type" ;
+    sh:property shape:PhysicochemicalEntityClassifiedByPropertyShape,
+        shape:PhysicochemicalEntityIdPropertyShape ;
+    sh:targetClass chemrof:PhysicochemicalEntity .
+
+shape:PhysicochemicalEntityClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ClassificationLevelEnum ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:PhysicochemicalEntityIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+

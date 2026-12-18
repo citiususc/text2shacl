@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?fn) AS ?cnt) WHERE {
+      OPTIONAL { $this <https://purl.org/p2p-o/organization#formalName> ?fn . }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}

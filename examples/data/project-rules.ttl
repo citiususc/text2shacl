@@ -1,0 +1,6 @@
+# A custom SHACL-for-SHACL profile: shapes over the GENERATED shapes (here: every NodeShape has a target).
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:example:rules#Targeted> a sh:NodeShape ;
+  sh:targetClass sh:NodeShape ;
+  sh:or ( [ sh:path sh:targetClass ; sh:minCount 1 ] [ sh:path sh:targetNode ; sh:minCount 1 ]
+          [ sh:path sh:targetSubjectsOf ; sh:minCount 1 ] [ sh:path sh:targetObjectsOf ; sh:minCount 1 ] ) .

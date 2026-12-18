@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?val .
+    } GROUP BY $this
+    HAVING (COUNT(DISTINCT ?val) > 1)
+  }
+}

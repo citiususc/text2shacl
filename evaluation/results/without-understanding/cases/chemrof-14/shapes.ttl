@@ -1,0 +1,46 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChemicalGroupingByChargeShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroupingByCharge" ;
+    rdfs:comment "A grouping class that refines a charge-neutral entity" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type rdfs:subClassOf ) ;
+    sh:property shape:ChemicalGroupingByCharge_chemical_formulaPropertyShape,
+        shape:ChemicalGroupingByCharge_subClassOfPropertyShape,
+        shape:ChemicalGroupingByCharge_subtype_ofPropertyShape,
+        shape:ChemicalGroupingByCharge_symbolPropertyShape ;
+    sh:targetClass chemrof:ChemicalGroupingByCharge .
+
+shape:ChemicalGroupingByCharge_chemical_formulaPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "A generic grouping for molecular formulae and empirical formulae" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "chemical_formula" ;
+    sh:path chemrof:chemical_formula .
+
+shape:ChemicalGroupingByCharge_subClassOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path rdfs:subClassOf .
+
+shape:ChemicalGroupingByCharge_subtype_ofPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:MoleculeGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+
+shape:ChemicalGroupingByCharge_symbolPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "short symbol for chemical entity, e.g. K, C-16" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "symbol" ;
+    sh:path chemrof:symbol .
+

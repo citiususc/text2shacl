@@ -1,0 +1,10 @@
+SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?obj) AS ?cnt) WHERE {
+      { $this ?p ?obj . ?obj a <https://w3id.org/chemrof/InchiObject> }
+      UNION
+      { ?obj ?p $this . ?obj a <https://w3id.org/chemrof/InchiObject> }
+    } GROUP BY $this
+    HAVING ( ?cnt > 1 )
+  }
+}

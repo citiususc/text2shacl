@@ -1,0 +1,71 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ReviewInformationShape a sh:NodeShape ;
+    rdfs:label "Review Information"@en ;
+    rdfs:comment "Information about the Review Decision or the Review Request."@en ;
+    sh:property shape:ReviewInformationLinkedToPropertyShape ;
+    sh:targetClass epo:ReviewInformation .
+
+shape:ReviewInformationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en,
+        "Relación arbitraria entre dos organizaciones. Las especializaciones de esta relación se pueden utilizar para denotar relaciones de financiación o suministro, entre otras."@es,
+        "Indique une relation arbitraire entre deux Organisations. Des spécialisations peuvent être utilisées pour, par exemple, qualifier une relation de fournisseur ou de financeur."@fr,
+        "2つの組織の任意の関係を示します。"@ja ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en,
+        "está relacionada con"@es,
+        "relié à"@fr,
+        "collegato a"@it ;
+    sh:node shape:ReviewInformationLinkedToPropertyShapeNode ;
+    sh:path org:linkedTo .
+
+shape:ReviewInformationLinkedToPropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:ReviewInformationLinkedToPropertyShapeNodeAnd1 shape:ReviewInformationLinkedToPropertyShapeNodeAnd2 ) .
+
+shape:ReviewInformationLinkedToPropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class epo:ReviewDecision .
+
+shape:ReviewInformationLinkedToPropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ReviewInformationShape2 a sh:NodeShape ;
+    rdfs:label "Review Information"@en ;
+    rdfs:comment "Information about the Review Decision or the Review Request."@en ;
+    sh:property shape:ReviewInformationHasElementReferencePropertyShape,
+        shape:ReviewInformationRefersToReviewRequestPropertyShape ;
+    sh:targetClass epo:ReviewInformation .
+
+shape:ReviewInformationHasElementReferencePropertyShape a sh:PropertyShape ;
+    sh:description "Reference to the class instance in the current notice. (epo:ReviewInformation)"@en ;
+    sh:name "has Element Reference"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasElementReference .
+
+shape:ReviewInformationRefersToReviewRequestPropertyShape a sh:PropertyShape ;
+    sh:description "Reference to a Review Request."@en ;
+    sh:maxCount 1 ;
+    sh:name "refers To Review Request"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:refersToReviewRequest .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ReviewInformationShape3 a sh:NodeShape ;
+    rdfs:label "Review Information"@en ;
+    rdfs:comment "Information about the Review Decision or the Review Request."@en ;
+    sh:sparql shape:ReviewInformationShape3Sparql ;
+    sh:targetClass epo:ReviewInformation .
+
+shape:ReviewInformationShape3Sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?id) AS ?cnt) WHERE { $this <http://www.w3.org/ns/org#linkedTo> ?id . ?id a <http://www.w3.org/ns/adms#Identifier> . } GROUP BY $this HAVING (?cnt > 1) } }" .
+

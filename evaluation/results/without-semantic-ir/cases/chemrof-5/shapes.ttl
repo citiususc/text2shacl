@@ -1,0 +1,71 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C5, Constraint_C6
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AcidBaseConflationClassClosedShape a sh:NodeShape ;
+    rdfs:label "AcidBaseConflationClass" ;
+    rdfs:comment "A molecule grouping class that can groups an acid together with all its conjugate bases. physiological" ;
+    sh:closed true ;
+    sh:property shape:AcidBaseConflationClassRdfTypePropertyShape,
+        shape:AcidBaseConflationClassTypePropertyShape ;
+    sh:targetClass chemrof:AcidBaseConflationClass .
+
+shape:AcidBaseConflationClassRdfTypePropertyShape a sh:PropertyShape ;
+    sh:hasValue chemrof:AcidBaseConflationClass ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path rdf:type .
+
+shape:AcidBaseConflationClassTypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:AcidBaseConflationClassShape a sh:NodeShape ;
+    rdfs:label "AcidBaseConflationClass" ;
+    rdfs:comment "A molecule grouping class that can groups an acid together with all its conjugate bases. physiological" ;
+    sh:property shape:AcidBaseConflationClassIdPropertyShape,
+        shape:AcidBaseConflationClassNamePropertyShape ;
+    sh:sparql shape:AcidBaseConflationClassSparqlConstraint ;
+    sh:targetClass chemrof:AcidBaseConflationClass .
+
+shape:AcidBaseConflationClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AcidBaseConflationClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:AcidBaseConflationClassSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://w3id.org/chemrof/AcidBaseConflationClass> .
+  {
+    $this <https://w3id.org/chemrof/owl_subclass_of> ?obj1 .
+    $this <https://w3id.org/chemrof/owl_subclass_of> ?obj2 .
+    FILTER(?obj1 != ?obj2)
+  } UNION {
+    $this <https://w3id.org/chemrof/subtype_of> ?obj1 .
+    $this <https://w3id.org/chemrof/subtype_of> ?obj2 .
+    FILTER(?obj1 != ?obj2)
+  } UNION {
+    $this <https://w3id.org/chemrof/owl_subclass_of> ?obj1 .
+    $this <https://w3id.org/chemrof/subtype_of> ?obj2 .
+    FILTER(?obj1 != ?obj2)
+  }
+}""" .
+

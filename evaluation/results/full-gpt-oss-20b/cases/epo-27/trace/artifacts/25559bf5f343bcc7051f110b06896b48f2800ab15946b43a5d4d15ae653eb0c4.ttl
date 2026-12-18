@@ -1,0 +1,13 @@
+SELECT DISTINCT $this WHERE {
+  $this ?p ?loc .
+  FILTER(isIRI(?loc))
+  ?loc a <http://purl.org/dc/terms/Location> .
+  {
+    SELECT $this (COUNT(DISTINCT ?loc) AS ?cnt) WHERE {
+      $this ?p ?loc .
+      FILTER(isIRI(?loc))
+      ?loc a <http://purl.org/dc/terms/Location> .
+    } GROUP BY $this
+  }
+  FILTER(?cnt > 1)
+}

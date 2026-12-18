@@ -1,0 +1,210 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RNASequenceIntervalShape1 a sh:NodeShape ;
+    rdfs:label "RNASequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:RNASequenceInterval_IUPAC_name_PropertyShape,
+        shape:RNASequenceInterval_has_part_PropertyShape,
+        shape:RNASequenceInterval_has_sequence_representation_PropertyShape,
+        shape:RNASequenceInterval_id_PropertyShape,
+        shape:RNASequenceInterval_inchi_atom_connections_sublayer_PropertyShape,
+        shape:RNASequenceInterval_inchi_chemical_sublayer_PropertyShape,
+        shape:RNASequenceInterval_inchi_string_PropertyShape,
+        shape:RNASequenceInterval_name_PropertyShape,
+        shape:RNASequenceInterval_type_PropertyShape ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:RNASequenceInterval_IUPAC_name_PropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:RNASequenceInterval_has_part_PropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:RNASequenceInterval_has_sequence_representation_PropertyShape a sh:PropertyShape ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:RNASequenceInterval_id_PropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:RNASequenceInterval_inchi_atom_connections_sublayer_PropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:RNASequenceInterval_inchi_chemical_sublayer_PropertyShape a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:RNASequenceInterval_inchi_string_PropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:RNASequenceInterval_name_PropertyShape a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:RNASequenceInterval_type_PropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RNASequenceIntervalShape2 a sh:NodeShape ;
+    rdfs:label "RNASequenceInterval" ;
+    sh:property shape:RNASequenceInterval_IUPAC_name_PropertyShape2,
+        shape:RNASequenceInterval_name_PropertyShape2,
+        shape:RNASequenceInterval_type_PropertyShape2 ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:RNASequenceInterval_IUPAC_name_PropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:RNASequenceInterval_name_PropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:RNASequenceInterval_type_PropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:RNASequenceIntervalShape3 a sh:NodeShape ;
+    rdfs:label "RNASequenceInterval" ;
+    sh:sparql shape:RNASequenceIntervalShape3Sparql ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:RNASequenceIntervalShape3Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  # 1. Missing identifier or not exactly one
+  {
+    SELECT $this (COUNT(DISTINCT ?id) AS ?cnt) WHERE {
+      OPTIONAL { $this <https://w3id.org/chemrof/id> ?id }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+  UNION
+  # 2. Identifier value is not an xsd:string literal
+  {
+    $this <https://w3id.org/chemrof/id> ?id .
+    FILTER ( datatype(?id) != <http://www.w3.org/2001/XMLSchema#string> )
+  }
+  UNION
+  # 3. Identifier is not globally unique (appears on another individual)
+  {
+    $this <https://w3id.org/chemrof/id> ?id .
+    ?other <https://w3id.org/chemrof/id> ?id .
+    FILTER ( ?other != $this )
+  }
+}""" .
+
+
+shape:RNASequenceIntervalShape4 a sh:NodeShape ;
+    rdfs:label "RNASequenceInterval" ;
+    sh:property shape:RNASequenceInterval_has_sequence_representation_PropertyShape2,
+        shape:RNASequenceInterval_inchi_atom_connections_sublayer_MaxCount_PropertyShape,
+        shape:RNASequenceInterval_inchi_atom_connections_sublayer_Pattern_PropertyShape,
+        shape:RNASequenceInterval_inchi_chemical_sublayer_MaxCount_PropertyShape,
+        shape:RNASequenceInterval_inchi_chemical_sublayer_Pattern_PropertyShape,
+        shape:RNASequenceInterval_inchi_string_PropertyShape2 ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:RNASequenceInterval_has_sequence_representation_PropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:RNASequenceInterval_inchi_atom_connections_sublayer_MaxCount_PropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:RNASequenceInterval_inchi_atom_connections_sublayer_Pattern_PropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:RNASequenceInterval_inchi_chemical_sublayer_MaxCount_PropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:RNASequenceInterval_inchi_chemical_sublayer_Pattern_PropertyShape a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:RNASequenceInterval_inchi_string_PropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CollectionShape1 a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    sh:property shape:Collection_empirical_formula_PropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:Collection_empirical_formula_PropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+shape:SequenceIntervalShape1 a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    sh:property shape:SequenceInterval_has_chemical_role_BlankNode_PropertyShape,
+        shape:SequenceInterval_has_chemical_role_Class_PropertyShape,
+        shape:SequenceInterval_has_chemical_role_MaxCount_PropertyShape,
+        shape:SequenceInterval_owl_subclass_of_BlankNode_PropertyShape,
+        shape:SequenceInterval_owl_subclass_of_MaxCount_PropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceInterval_has_chemical_role_BlankNode_PropertyShape a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:SequenceInterval_has_chemical_role_Class_PropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:SequenceInterval_has_chemical_role_MaxCount_PropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:SequenceInterval_owl_subclass_of_BlankNode_PropertyShape a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:SequenceInterval_owl_subclass_of_MaxCount_PropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+

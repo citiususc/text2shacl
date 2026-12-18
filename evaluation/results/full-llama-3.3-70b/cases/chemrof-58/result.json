@@ -1,0 +1,676 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/name",
+          "mention_id": "C2.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/gc/Single",
+          "mention_id": "C3.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/type",
+          "mention_id": "C3.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C9:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C9",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/Atom",
+          "mention_id": "C9.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C9:MISSING_TERM:C9.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C9:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C9",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/gc/HydrogenBond",
+          "mention_id": "C9.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C9:MISSING_TERM:C9.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Each record must specify exactly one string identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may optionally include up to one string name for the chemical entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may optionally include a single type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may optionally include up to one string IUPAC name, which must strictly begin with the prefix 'rac-'."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.condition.NOT[1]: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: IMPLICIT_NEGATION: 'without'",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The molecular structure can be detailed using any number of SMILES strings to encode the molecular graph without chiral or isotopic information."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C6",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression step 1: 'empirical_formula' is not a ref of authorized_terms (A1..A0)",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/PreciseChemicalMixture",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may optionally include up to one empirical formula denoting the relative proportion of atoms."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record may optionally include up to one standard InChI string."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C8",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[1]: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_literals_accounted: this reply has several problems; fix them all in one reply:\n- unaccounted query literals: ^[A-Z0-9.]+$\n- IRIs outside allowed_iris: https://w3id.org/chemrof/IUPAC_name",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may optionally include up to one main chemical formula sublayer, which must consist entirely of uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C9",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[1]: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_parse_error: ParseException: Expected SelectQuery, found 'FILTER'  (at char 131), (line:1, col:132)",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may optionally include up to one atom connections sublayer detailing non-hydrogen bonds, which must start with a lowercase 'c'."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C10",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "prefixed_name: write every IRI in full, in angle brackets; no prefixed names",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The mixture may include up to one boolean flag indicating if it is a radical."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C11",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression step 1: 'chemical_role' is not a ref of authorized_terms (A1..A0)",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/IUPAC_name",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The mixture may include up to one chemical role, formatted as an internal nested record."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C12",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the constraint states a bound (\"up to\"): it constrains something, so it is GROUNDED (or a gap), never NO_CONSTRAINT",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing ['https://w3id.org/chemrof/has_part'], extra ['<https://w3id.org/chemrof/RacemicMixture>', '<https://w3id.org/chemrof/has_part>']\n- IRIs outside allowed_iris: http…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The mixture may include up to one hierarchical categorization to group or classify the entity, formatted as an internal nested record."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C13",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/IUPAC_name, https://w3id.org/chemrof/chirality_agnostic_form, https://w3id.org/chemrof/has_left_enantiomer, https://w3id.org/chemrof/has_right_enantiomer",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "No outside properties are permitted other than standard system types."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C8",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C9",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C10",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C11",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C12",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C13",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "chemrof-58",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:RacemicMixtureShapeReview",
+          "text": "shape:RacemicMixtureShapeReview a sh:NodeShape ;\n    sh:property shape:idPropertyShapeReview ;\n    sh:targetClass chemrof:RacemicMixture .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "2e673c44cc92ffec12bdb70f969196b358492d45f8da329514b1204391fe9740",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "2e673c44cc92ffec12bdb70f969196b358492d45f8da329514b1204391fe9740"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"properties\".",
+      "constraint_id": "C13",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C13:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C13",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"system types\". Suggestions, none selected: chemrof:ReactionTypeEnum, chemrof:AtomGroupingClass, chemrof:ChemicalGroupingClass, chemrof:ClassificationLevelEnum, <https://w3id.org/chemrof/ClassificationLevelEnum#Species> (\"Species\"), <https://w3id.org/chemrof/ClassificationLevelEnum#Subspecies> (\"Subspecies\"), chemrof:GroupingClass, chemrof:MaterialGroupingClass, chemrof:MolecularComponentGroupingClass, chemrof:PhysicochemicalEntityGroupingClass, chemrof:BondTypeEnum, chemrof:EnzymeModificationTypeEnum, chemrof:IngredientRoleTypeEnum.",
+      "constraint_id": "C13",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C13:2",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C13",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "linker_degraded_no_term",
+      "detail": null,
+      "stage": "LINKING"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-7cac49467a1e-C1 a sh:NodeShape ;\n    sh:and shape:req-7cac49467a1e-C1-and-0 ;\n    sh:targetClass chemrof:RacemicMixture .\nshape:req-7cac49467a1e-C1-and-0 rdf:first shape:req-7cac49467a1e-C1-o0 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-1 .\nshape:req-7cac49467a1e-C1-and-1 rdf:first shape:req-7cac49467a1e-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-7cac49467a1e-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "4565a0e1b3384682d5cec3722f989112f5f1b7a0106b5d7d095d758fa1971286",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "2e673c44cc92ffec12bdb70f969196b358492d45f8da329514b1204391fe9740",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"properties\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C13",
+      "fallback_reason": null,
+      "issue_key": "65e86491f7cb3566ac0edcaf5d0bdce93284ece72aea0cbacdbd2b0942248527",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C13.M1",
+          "text": "properties"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C13:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C13:MISSING_TERM:C13.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C13.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"system types\". Suggestions, none selected: chemrof:ReactionTypeEnum, chemrof:AtomGroupingClass, chemrof:ChemicalGroupingClass, chemrof:ClassificationLevelEnum, <https://w3id.org/chemrof/ClassificationLevelEnum#Species> (\"Species\"), <https://w3id.org/chemrof/ClassificationLevelEnum#Subspecies> (\"Subspecies\"), chemrof:GroupingClass, chemrof:MaterialGroupingClass, chemrof:MolecularComponentGroupingClass, chemrof:PhysicochemicalEntityGroupingClass, chemrof:BondTypeEnum, chemrof:EnzymeModificationTypeEnum, chemrof:IngredientRoleTypeEnum.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C13",
+      "fallback_reason": null,
+      "issue_key": "84347bda4693c2f48acd276ca23b91f60102ed579cb85b75aeaaa6f49bad377d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://w3id.org/chemrof/ReactionTypeEnum",
+            "label": "ReactionTypeEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/AtomGroupingClass",
+            "label": "AtomGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ChemicalGroupingClass",
+            "label": "ChemicalGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ClassificationLevelEnum",
+            "label": "ClassificationLevelEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ClassificationLevelEnum#Species",
+            "label": "Species"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ClassificationLevelEnum#Subspecies",
+            "label": "Subspecies"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/GroupingClass",
+            "label": "GroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/MaterialGroupingClass",
+            "label": "MaterialGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/MolecularComponentGroupingClass",
+            "label": "MolecularComponentGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass",
+            "label": "PhysicochemicalEntityGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/BondTypeEnum",
+            "label": "BondTypeEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/EnzymeModificationTypeEnum",
+            "label": "EnzymeModificationTypeEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/IngredientRoleTypeEnum",
+            "label": "IngredientRoleTypeEnum"
+          }
+        ],
+        "mention": {
+          "mention_id": "C13.M2",
+          "text": "system types"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C13:2",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C13:MISSING_TERM:C13.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C13.M2"
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--chemrof-58",
+  "scope": "single",
+  "shape": {
+    "bytes": 2248,
+    "path": "shapes.ttl",
+    "sha256": "71c6f8bd2beb122a67b8bf14476f9a7ad05e178e4e7370f7f7048ae398ab539a"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

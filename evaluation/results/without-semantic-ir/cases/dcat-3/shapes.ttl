@@ -1,0 +1,20 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChecksumShape a sh:NodeShape ;
+    sh:property shape:ChecksumChecksumValuePropertyShape ;
+    sh:targetClass <http://spdx.org/rdf/terms#Checksum> .
+
+shape:ChecksumChecksumValuePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#checksumValue> ;
+    sh:pattern "^[0-9a-f]+$" .
+

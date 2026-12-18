@@ -1,0 +1,30 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EvidenceInformationShape a sh:NodeShape ;
+    rdfs:label "Evidence Information"@en ;
+    rdfs:comment "Information about a Certificate."@en ;
+    sh:property shape:EvidenceInformationCoversAllSelectionCriteriaPropertyShape,
+        shape:EvidenceInformationSummarisesInformationAboutEvidencePropertyShape ;
+    sh:targetClass epo:EvidenceInformation .
+
+shape:EvidenceInformationCoversAllSelectionCriteriaPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicator that the Certificate proves whether the Organization fulfils all Selection Criteria. (epo-sub:EvidenceInformation)"@en ;
+    sh:maxCount 1 ;
+    sh:name "covers All Selection Criteria"@en ;
+    sh:path epo:coversAllSelectionCriteria .
+
+shape:EvidenceInformationSummarisesInformationAboutEvidencePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Certificate that the information refers to."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "summarises Information About Evidence"@en ;
+    sh:path epo:summarisesInformationAboutEvidence .
+

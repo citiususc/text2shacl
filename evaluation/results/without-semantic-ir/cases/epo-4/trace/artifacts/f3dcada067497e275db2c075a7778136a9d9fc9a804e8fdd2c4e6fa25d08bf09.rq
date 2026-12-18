@@ -1,0 +1,8 @@
+SELECT $this WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Documentation> .
+  FILTER NOT EXISTS {
+    $this <http://data.europa.eu/eli/ontology#format> ?url .
+    FILTER(isIRI(?url)) .
+    ?url a <http://data.europa.eu/a4g/ontology#Documentation> .
+  }
+}

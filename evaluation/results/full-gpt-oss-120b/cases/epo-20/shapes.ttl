@@ -1,0 +1,40 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DirectContractShape a sh:NodeShape ;
+    rdfs:label "Direct Contract"@en ;
+    rdfs:comment "A Contract resulting from Lot Award Outcome. Additional information: A Framework Agreement is not a Direct Contract."@en ;
+    sh:property shape:DirectContractLinkedToPropertyShape ;
+    sh:targetClass epo:DirectContract .
+
+shape:DirectContractLinkedToLotAwardOutcomeShape a sh:NodeShape ;
+    sh:class epo:LotAwardOutcome .
+
+shape:DirectContractLinkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en,
+        "Relación arbitraria entre dos organizaciones. Las especializaciones de esta relación se pueden utilizar para denotar relaciones de financiación o suministro, entre otras."@es,
+        "Indique une relation arbitraire entre deux Organisations. Des spécialisations peuvent être utilisées pour, par exemple, qualifier une relation de fournisseur ou de financeur."@fr,
+        "Indica una relazione arbitraria tra due organizzazioni. Ad esempio, specializzazioni di questa proprietà possono essere usate per denotare relazioni particolari tipo il finanziamento o la fornitura."@it,
+        "2つの組織の任意の関係を示します。"@ja ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en,
+        "está relacionada con"@es,
+        "relié à"@fr,
+        "collegato a"@it ;
+    sh:node shape:DirectContractLinkedToLotAwardOutcomeShape ;
+    sh:path org:linkedTo .
+
+
+shape:ItemRelationShape a sh:NodeShape ;
+    rdfs:label "Item Relation"@en ;
+    rdfs:comment "Connection between two Items."@en ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass epo:ItemRelation .
+

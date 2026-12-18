@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . }
+}
+GROUP BY $this
+HAVING (COUNT(?vat) != 1)""" .
+

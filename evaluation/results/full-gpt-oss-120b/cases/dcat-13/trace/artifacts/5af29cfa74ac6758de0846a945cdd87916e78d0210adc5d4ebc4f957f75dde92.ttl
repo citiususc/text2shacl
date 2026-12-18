@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://schema.org/spatialCoverage> ?sc .
+  FILTER NOT EXISTS {
+    $this <https://schema.org/relatedLink> ?c .
+    ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+    ?c <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type .
+    FILTER(?type IN (<https://schema.org/Country>, <https://schema.org/Place>, <https://schema.org/Continent>))
+  }
+}

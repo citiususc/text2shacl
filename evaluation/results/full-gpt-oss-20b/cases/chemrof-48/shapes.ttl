@@ -1,0 +1,54 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C7, Constraint_C9, Constraint_C10
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MonomerShape a sh:NodeShape ;
+    rdfs:label "Monomer" ;
+    sh:property shape:MonomerIUPACNamePropertyShape,
+        shape:MonomerIdPropertyShape,
+        shape:MonomerInchiAtomConnectionsSublayerPropertyShape,
+        shape:MonomerInchiStringPropertyShape ;
+    sh:targetClass chemrof:Monomer .
+
+shape:MonomerIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:MonomerIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MonomerInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:MonomerInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonomerShape2 a sh:NodeShape ;
+    rdfs:label "Monomer" ;
+    sh:property shape:MonomerEmpiricalFormulaPropertyShape ;
+    sh:targetClass chemrof:Monomer .
+
+shape:MonomerEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+

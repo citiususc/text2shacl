@@ -1,0 +1,90 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltShape a sh:NodeShape ;
+    rdfs:label "ChemicalSalt" ;
+    rdfs:comment "a chemical compound consisting of an ionic assembly of cations and anions." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:ChemicalSalt .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalSaltByCationShape a sh:NodeShape ;
+    rdfs:label "ChemicalSaltByCation" ;
+    rdfs:comment "A grouping class for a chemical salt named by cation" ;
+    sh:property shape:ChemicalSaltByCationShape_classifiedByProperty,
+        shape:ChemicalSaltByCationShape_idProperty ;
+    sh:targetClass chemrof:ChemicalSaltByCation .
+
+shape:ChemicalSaltByCationShape_classifiedByProperty a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classified_by .
+
+shape:ChemicalSaltByCationShape_idProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+shape:ChemicalSaltByCationShape2 a sh:NodeShape ;
+    rdfs:label "ChemicalSaltByCation" ;
+    rdfs:comment "A grouping class for a chemical salt named by cation" ;
+    sh:property shape:ChemicalSaltByCationShape2_hasAnionicComponentProperty,
+        shape:ChemicalSaltByCationShape2_hasCationicComponentProperty ;
+    sh:targetClass chemrof:ChemicalSaltByCation .
+
+shape:ChemicalSaltByCationShape2_hasAnionicComponentProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "has_anionic_component" ;
+    sh:path chemrof:has_anionic_component .
+
+shape:ChemicalSaltByCationShape2_hasCationicComponentProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "has_cationic_component" ;
+    sh:path chemrof:has_cationic_component .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:and shape:MoleculeGroupingClassAndList ;
+    sh:property shape:ChemicalEntityShape_nameProperty,
+        shape:ChemicalEntityShape_subtypeOfProperty ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShape_nameProperty a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ChemicalEntityShape_subtypeOfProperty a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:MoleculeGroupingClassShape ;
+    sh:path chemrof:subtype_of .
+
+shape:MoleculeGroupingClassAndList rdf:first shape:MoleculeGroupingClassShape2 ;
+    rdf:rest () .
+
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    sh:class chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassShape2 a sh:NodeShape ;
+    sh:class chemrof:MoleculeGroupingClass .
+

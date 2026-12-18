@@ -1,0 +1,216 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix gc: <http://purl.org/gc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ImpreciseChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "ImpreciseChemicalMixture" ;
+    rdfs:comment "A macroscopic polyatomic entity that consists of multiple chemical entities where the stoichiometry is not specified and the spatial arrangement of the ingredients is not defined. Examples include coal, tea tree oil, toothpaste, organometallic compounds, heterogeneous metals" ;
+    sh:property shape:ImpreciseChemicalMixtureEmpiricalFormulaPropertyShape,
+        shape:ImpreciseChemicalMixtureHasChemicalRolePropertyShape,
+        shape:ImpreciseChemicalMixtureHasMinchiRepresentationPropertyShape,
+        shape:ImpreciseChemicalMixtureHasMixfileLocationPropertyShape,
+        shape:ImpreciseChemicalMixtureIUPACNamePropertyShape,
+        shape:ImpreciseChemicalMixtureIdPropertyShape,
+        shape:ImpreciseChemicalMixtureInchiAtomConnectionsSublayerPropertyShape,
+        shape:ImpreciseChemicalMixtureInchiStringPropertyShape,
+        shape:ImpreciseChemicalMixtureInchiSublayerInMainLayerPropertyShape,
+        shape:ImpreciseChemicalMixtureNamePropertyShape,
+        shape:ImpreciseChemicalMixtureTypePropertyShape ;
+    sh:targetClass chemrof:ImpreciseChemicalMixture .
+
+shape:ImpreciseChemicalMixtureEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ImpreciseChemicalMixtureHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:IngredientRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ImpreciseChemicalMixtureHasMinchiRepresentationPropertyShape a sh:PropertyShape ;
+    sh:description "Proposed new Mixtures InChI" ;
+    sh:maxCount 1 ;
+    sh:name "has_minchi_representation" ;
+    sh:path chemrof:has_minchi_representation .
+
+shape:ImpreciseChemicalMixtureHasMixfileLocationPropertyShape a sh:PropertyShape ;
+    sh:description "Location of a MixFile representing a chemical mixture" ;
+    sh:maxCount 1 ;
+    sh:name "has_mixfile_location" ;
+    sh:path chemrof:has_mixfile_location .
+
+shape:ImpreciseChemicalMixtureIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ImpreciseChemicalMixtureIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ImpreciseChemicalMixtureInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:ImpreciseChemicalMixtureInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ImpreciseChemicalMixtureInchiSublayerInMainLayerPropertyShape a sh:PropertyShape ;
+    sh:description "The main layer consists of chemical formula, atom connections, and hydrogen atoms. Example: CH3O/c1-2/h1H3/q-1" ;
+    sh:maxCount 1 ;
+    sh:name "inchi_sublayer_in_main_layer" ;
+    sh:path chemrof:inchi_sublayer_in_main_layer ;
+    sh:pattern "[A-Z0-9.]+" .
+
+shape:ImpreciseChemicalMixtureNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ImpreciseChemicalMixtureTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ImpreciseChemicalMixtureReviewShape a sh:NodeShape ;
+    rdfs:label "ImpreciseChemicalMixture" ;
+    rdfs:comment "A macroscopic polyatomic entity that consists of multiple chemical entities where the stoichiometry is not specified and the spatial arrangement of the ingredients is not defined. Examples include coal, tea tree oil, toothpaste, organometallic compounds, heterogeneous metals" ;
+    sh:property shape:ImpreciseChemicalMixtureClassifiedByPropertyShape,
+        shape:ImpreciseChemicalMixtureReviewTypePropertyShape ;
+    sh:targetClass chemrof:ImpreciseChemicalMixture .
+
+shape:ImpreciseChemicalMixtureClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:in ( chemrof:OwlClass chemrof:GroupingClass ) ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path chemrof:classified_by .
+
+shape:ImpreciseChemicalMixtureReviewTypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ImpreciseChemicalMixtureClosedShape a sh:NodeShape ;
+    rdfs:label "ImpreciseChemicalMixture" ;
+    rdfs:comment "A macroscopic polyatomic entity that consists of multiple chemical entities where the stoichiometry is not specified and the spatial arrangement of the ingredients is not defined. Examples include coal, tea tree oil, toothpaste, organometallic compounds, heterogeneous metals" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ImpreciseChemicalMixtureClosedClassifiedByPropertyShape,
+        shape:ImpreciseChemicalMixtureClosedEmpiricalFormulaPropertyShape,
+        shape:ImpreciseChemicalMixtureClosedHasChemicalRolePropertyShape,
+        shape:ImpreciseChemicalMixtureClosedHasMinchiRepresentationPropertyShape,
+        shape:ImpreciseChemicalMixtureClosedHasMixfileLocationPropertyShape,
+        shape:ImpreciseChemicalMixtureClosedIUPACNamePropertyShape,
+        shape:ImpreciseChemicalMixtureClosedIdPropertyShape,
+        shape:ImpreciseChemicalMixtureClosedInchiAtomConnectionsSublayerPropertyShape,
+        shape:ImpreciseChemicalMixtureClosedInchiStringPropertyShape,
+        shape:ImpreciseChemicalMixtureClosedInchiSublayerInMainLayerPropertyShape,
+        shape:ImpreciseChemicalMixtureClosedNamePropertyShape,
+        shape:ImpreciseChemicalMixtureClosedTypePropertyShape ;
+    sh:targetClass chemrof:ImpreciseChemicalMixture .
+
+shape:ImpreciseChemicalMixtureClosedClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:ImpreciseChemicalMixtureClosedEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ImpreciseChemicalMixtureClosedHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ImpreciseChemicalMixtureClosedHasMinchiRepresentationPropertyShape a sh:PropertyShape ;
+    sh:name "has_minchi_representation" ;
+    sh:path chemrof:has_minchi_representation .
+
+shape:ImpreciseChemicalMixtureClosedHasMixfileLocationPropertyShape a sh:PropertyShape ;
+    sh:name "has_mixfile_location" ;
+    sh:path chemrof:has_mixfile_location .
+
+shape:ImpreciseChemicalMixtureClosedIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ImpreciseChemicalMixtureClosedIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ImpreciseChemicalMixtureClosedInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:ImpreciseChemicalMixtureClosedInchiStringPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ImpreciseChemicalMixtureClosedInchiSublayerInMainLayerPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_sublayer_in_main_layer" ;
+    sh:path chemrof:inchi_sublayer_in_main_layer .
+
+shape:ImpreciseChemicalMixtureClosedNamePropertyShape a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ImpreciseChemicalMixtureClosedTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    rdfs:comment "A discrete, specific named entity in the domain of chemistry." ;
+    sh:property shape:DomainEntityNamePropertyShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:SingleShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:property shape:SingleValuePropertyShape ;
+    sh:targetClass gc:Single .
+
+shape:SingleValuePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "The numeric value of the concentration." ;
+    sh:maxCount 1 ;
+    sh:name "value" ;
+    sh:path chemrof:value .
+

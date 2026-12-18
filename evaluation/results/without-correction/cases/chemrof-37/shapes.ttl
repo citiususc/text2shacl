@@ -1,0 +1,67 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:IsomeraseReactionShape a sh:NodeShape ;
+    rdfs:label "IsomeraseReaction" ;
+    rdfs:comment "A reaction that converts a molecule from one isomer to another." ;
+    sh:property shape:IsomeraseReactionHasReactionSmilesRepresentationPropertyShape,
+        shape:IsomeraseReactionHasRinchiRepresentationPropertyShape,
+        shape:IsomeraseReactionIdPropertyShape,
+        shape:IsomeraseReactionNamePropertyShape,
+        shape:IsomeraseReactionReactionRateCoefficientPropertyShape,
+        shape:IsomeraseReactionReactionRatePropertyShape,
+        shape:IsomeraseReactionTypePropertyShape ;
+    sh:targetClass chemrof:IsomeraseReaction .
+
+shape:IsomeraseReactionHasReactionSmilesRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_reaction_smiles_representation" ;
+    sh:path chemrof:has_reaction_smiles_representation .
+
+shape:IsomeraseReactionHasRinchiRepresentationPropertyShape a sh:PropertyShape ;
+    sh:description "Proposed Reactions InChI" ;
+    sh:maxCount 1 ;
+    sh:name "has_rinchi_representation" ;
+    sh:path chemrof:has_rinchi_representation .
+
+shape:IsomeraseReactionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:IsomeraseReactionNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:IsomeraseReactionReactionRateCoefficientPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "a proportionality constant that relates the reaction rate to reactant concentrations." ;
+    sh:maxCount 1 ;
+    sh:name "reaction_rate_coefficient" ;
+    sh:path chemrof:reaction_rate_coefficient .
+
+shape:IsomeraseReactionReactionRatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "the overall speed of a reaction, typically measured in concentration change per unit time" ;
+    sh:maxCount 1 ;
+    sh:name "reaction_rate" ;
+    sh:path chemrof:reaction_rate .
+
+shape:IsomeraseReactionTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

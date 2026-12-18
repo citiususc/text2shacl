@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-7cac49467a1e-C11 a sh:NodeShape ;
+    sh:sparql shape:req-7cac49467a1e-C11-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/ChemicalMixture> .
+
+shape:req-7cac49467a1e-C11-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this ?p ?v .
+  FILTER ( datatype(?v) = <http://www.w3.org/2001/XMLSchema#boolean> )
+}
+GROUP BY $this
+HAVING ( COUNT(?v) > 1 )""" .
+

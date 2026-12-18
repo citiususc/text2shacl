@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ReviewInformationShape a sh:NodeShape ;
+    rdfs:label "Review Information"@en ;
+    rdfs:comment "Information about the Review Decision or the Review Request."@en ;
+    sh:property shape:relatesToEFormSectionIdentifierPropertyShape ;
+    sh:targetClass epo:ReviewInformation .
+
+shape:relatesToEFormSectionIdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "Is about a specific eForms section."@en ;
+    sh:maxCount 1 ;
+    sh:name "relates To E Form Section Identifier"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:relatesToEFormSectionIdentifier .
+

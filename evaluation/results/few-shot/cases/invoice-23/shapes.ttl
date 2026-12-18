@@ -1,0 +1,53 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:property shape:FormalOrganizationHasCountryCodePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationHasCountryCodePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Cotains the country code name of a party involved in the invoice" ;
+    sh:minCount 1 ;
+    sh:name "hasCountryCode"@en ;
+    sh:path <http://purl.org/cerif/frapo/hasCountryCode> .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft, GENERATION/no_artifact
+shape:FormalOrganizationDraftShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationDraftShapeSparql,
+        shape:FormalOrganizationDraftShapeSparql_2,
+        shape:FormalOrganizationDraftShapeSparql_3 ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationDraftShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  # Organization appears as buyer in an invoice
+  ?invoice <https://purl.org/p2p-o/invoice#hasBuyer> $this .
+  {
+    SELECT $this (COUNT(DISTINCT ?code) AS ?cnt) WHERE {
+      $this <http://purl.org/cerif/frapo/hasCountryCode> ?code .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}""" .
+
+shape:FormalOrganizationDraftShapeSparql_2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/cerif/frapo/hasCountryCode> ?code . FILTER ( datatype(?code) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?code) > 3 ) }" .
+
+shape:FormalOrganizationDraftShapeSparql_3 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role a <https://purl.org/edifact/ontology#BuyerRole> .
+  # NOTE: the specific geographic constraint (e.g., hasCountryCode, hasStreetAddress, postalCode) cannot be expressed because those IRIs are not in the allowed list.
+}""" .
+

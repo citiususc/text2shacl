@@ -1,0 +1,143 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C8, Constraint_C10, Constraint_C13
+# Constraint C5: NO_CONSTRAINT (nothing to enforce)
+# Constraint C7: NO_CONSTRAINT (nothing to enforce)
+# Constraint C11: NO_CONSTRAINT (nothing to enforce)
+# Constraint C12: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AminoAcidSequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AminoAcidSequenceIntervalShape_IUPAC_name,
+        shape:AminoAcidSequenceIntervalShape_empirical_formula,
+        shape:AminoAcidSequenceIntervalShape_id,
+        shape:AminoAcidSequenceIntervalShape_inchi_string,
+        shape:AminoAcidSequenceIntervalShape_type ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalShape_IUPAC_name a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:AminoAcidSequenceIntervalShape_empirical_formula a sh:PropertyShape ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:AminoAcidSequenceIntervalShape_id a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AminoAcidSequenceIntervalShape_inchi_string a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:AminoAcidSequenceIntervalShape_type a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AminoAcidSequenceIntervalShape_Review a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:property shape:AminoAcidSequenceIntervalShape_Review_id ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalShape_Review_id a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AminoAcidSequenceIntervalShape_Draft1 a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:sparql shape:AminoAcidSequenceIntervalShape_Draft1Sparql ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalShape_Draft1Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER (
+    NOT EXISTS { $this <https://w3id.org/chemrof/id> ?id } ||
+    EXISTS {
+      SELECT ?p WHERE {
+        $this ?p ?o .
+        FILTER(?p != <https://w3id.org/chemrof/id>)
+      } GROUP BY ?p HAVING (COUNT(DISTINCT ?o) > 1)
+    }
+  )
+}""" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AminoAcidSequenceIntervalShape_Draft2 a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:sparql shape:AminoAcidSequenceIntervalShape_Draft2Sparql ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalShape_Draft2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/type> ?val .
+  FILTER ( ! ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#anyURI> ) )
+}""" .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    sh:property shape:ChemicalEntityShape_name ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShape_name a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:AminoAcidSequenceIntervalShape_Empty a sh:NodeShape ;
+    rdfs:label "AminoAcidSequenceInterval" ;
+    sh:property shape:AminoAcidSequenceIntervalShape_Empty_inchi_atom_connections_sublayer ;
+    sh:targetClass chemrof:AminoAcidSequenceInterval .
+
+shape:AminoAcidSequenceIntervalShape_Empty_inchi_atom_connections_sublayer a sh:PropertyShape ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    sh:property shape:SequenceIntervalShape_classified_by,
+        shape:SequenceIntervalShape_has_chemical_role ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalShape_classified_by a sh:PropertyShape ;
+    sh:name "classified_by" ;
+    sh:node shape:SequenceIntervalShape_classified_byNode ;
+    sh:path chemrof:classified_by .
+
+shape:SequenceIntervalShape_classified_byNode a sh:NodeShape ;
+    sh:and ( shape:SequenceIntervalShape_classified_byNodeAnd1 shape:SequenceIntervalShape_classified_byNodeAnd2 ) .
+
+shape:SequenceIntervalShape_classified_byNodeAnd1 a sh:NodeShape ;
+    sh:class <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+shape:SequenceIntervalShape_classified_byNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:SequenceIntervalShape_has_chemical_role a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+

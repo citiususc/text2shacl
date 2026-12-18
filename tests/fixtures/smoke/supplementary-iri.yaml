@@ -1,0 +1,22 @@
+# Text2SHACL real-model smoke scenario — supplementary value resolved as an IRI
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (supplementary-iri).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/supplementary-iri.yaml
+
+input:
+  constraint: "The genre of every book must be the given genre."
+  ontology_file: inputs/library.ttl
+  supplementary_values:
+    - value: "http://example.org/smoke/library#fiction"
+      rdf_term_kind: AMBIGUOUS
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-supplementary-iri

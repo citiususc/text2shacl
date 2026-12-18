@@ -1,0 +1,22 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemDatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "contains a date" ;
+    sh:maxLength 8 ;
+    sh:name "date"@en ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+

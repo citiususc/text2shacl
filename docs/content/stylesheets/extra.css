@@ -1,0 +1,282 @@
+/* Text2SHACL documentation: the palette of the Text2SHACL paper on top of Material for MkDocs.
+   A white header in both schemes; white (light) or #23262E (dark) reading background; a dark neutral sidebar; orange
+   for headings and navigation accents; blue for links and informative notes; green only for real confirmations; red
+   only for genuine warnings and errors. Contrast ratios are against the background each colour is used on (WCAG AA:
+   4.5:1 for normal text, 3:1 for large text and interface components). */
+
+:root {
+  --t2s-ink: #1F1F1F;            /* header text; dark neutral of the sidebar and footer */
+  --t2s-nav: #E5E5E5;            /* sidebar links, 13.1:1 on the sidebar */
+  --t2s-orange: #DF8E3B;         /* accent on dark: 6.3:1 on the sidebar, 5.8:1 on the dark background */
+  --t2s-orange-on-light: #A85F17;/* the same accent on white, 4.9:1 */
+  --t2s-surface: #F3F2F2;        /* secondary backgrounds */
+  --t2s-border: #DDDBDB;
+  --t2s-sidebar-hover: #2E2E2E;
+}
+
+/* ---- Light scheme (default) ---- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #FFFFFF;          /* header and tabs: white */
+  --md-primary-fg-color--light: #FFFFFF;
+  --md-primary-fg-color--dark: #FFFFFF;
+  --md-primary-bg-color: #1F1F1F;          /* text and icons of the header, 16.5:1 */
+  --md-primary-bg-color--light: #333333;
+  --md-accent-fg-color: #2B5480;           /* link hover and focus, 7.7:1 */
+  --md-accent-fg-color--transparent: #38699D1A;
+  --md-default-fg-color: #1F1F1F;
+  --md-default-fg-color--light: #333333;   /* body text, 12.6:1 */
+  --md-default-fg-color--lighter: #5E5B63;
+  --md-default-fg-color--lightest: #DDDBDB;
+  --md-default-bg-color: #FFFFFF;
+  --md-typeset-color: #333333;
+  --md-typeset-a-color: #38699D;           /* links, 5.7:1 */
+  --md-code-bg-color: #F3F2F2;
+  --md-code-fg-color: #1F1F1F;
+  --md-typeset-table-color: #DDDBDB;
+  --md-typeset-table-color--light: #F3F2F2;
+  --md-footer-bg-color: #1F1F1F;
+  --md-footer-bg-color--dark: #171717;
+  --md-footer-fg-color: #E5E5E5;
+  --md-footer-fg-color--light: #E5E5E5;
+  --md-footer-fg-color--lighter: #B5B5B5;  /* 8.0:1 */
+  --t2s-heading: var(--t2s-orange-on-light);
+  --t2s-info: #5B8CC0;                     /* informative rules and borders only (3.5:1), never text */
+  --t2s-info-bg: #F0F5FA;                  /* links on it 5.2:1 */
+  --t2s-ok: #28754A;                       /* real confirmations, 5.6:1 */
+  --t2s-warn: #B3261E;                     /* genuine warnings and errors only, 6.5:1 */
+  --t2s-warn-bg: #FCF1F0;
+  --t2s-search-bg: #F3F2F2;
+  --t2s-caption: #5E5B63;                  /* figure captions, 6.7:1 */
+}
+
+/* ---- Dark scheme (slate) ---- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #FFFFFF;          /* the header stays white */
+  --md-primary-fg-color--light: #FFFFFF;
+  --md-primary-fg-color--dark: #FFFFFF;
+  --md-primary-bg-color: #1F1F1F;
+  --md-primary-bg-color--light: #333333;
+  --md-accent-fg-color: #B5D3F0;           /* link hover and focus, 10.5:1 */
+  --md-accent-fg-color--transparent: #8AB8E61A;
+  --md-default-bg-color: #23262E;          /* reading background */
+  --md-default-fg-color: #E8E9ED;          /* 12.5:1 */
+  --md-default-fg-color--light: #CDD0D8;   /* body text, 9.8:1 */
+  --md-default-fg-color--lighter: #A9ADB8;
+  --md-default-fg-color--lightest: #3A3E48;
+  --md-typeset-color: #CDD0D8;
+  --md-typeset-a-color: #8AB8E6;           /* links, 7.3:1 */
+  --md-code-bg-color: #2B2F38;             /* code text 11.1:1 */
+  --md-code-fg-color: #E8E9ED;
+  --md-typeset-table-color: #3A3E48;
+  --md-typeset-table-color--light: #2B2F38;
+  --md-footer-bg-color: #1F1F1F;
+  --md-footer-bg-color--dark: #171717;
+  --md-footer-fg-color: #E5E5E5;
+  --md-footer-fg-color--light: #E5E5E5;
+  --md-footer-fg-color--lighter: #B5B5B5;
+  --t2s-heading: var(--t2s-orange);        /* 5.8:1 */
+  --t2s-info: #5B8CC0;
+  --t2s-info-bg: #293746;                  /* text 7.9:1, links 5.8:1 */
+  --t2s-ok: #7BD3A0;                       /* 8.4:1 */
+  --t2s-warn: #F28B82;                     /* 6.3:1 */
+  --t2s-warn-bg: #3A2A2C;
+  --t2s-search-bg: #F3F2F2;                /* the search field lives in the white header */
+  --t2s-caption: #CDD0D8;
+}
+
+/* ---- Header: the white bar with the Text2SHACL logo, the controls and the GitHub link ---- */
+.md-header {
+  border-bottom: 1px solid var(--t2s-border);
+}
+/* The logo is the project's name: the header title is not repeated next to it (the link keeps the site name as its
+   accessible name and the page keeps its <title>). */
+.md-header__title { visibility: hidden; }
+.md-header__button.md-logo { margin: 0.2rem 0.4rem 0.2rem 0; padding: 0.3rem 0.4rem; }
+.md-header__button.md-logo img { height: 1.8rem; width: auto; }
+/* Below the desktop breakpoint Material moves the logo into the drawer; keep it in the header, after the menu button. */
+@media screen and (max-width: 76.234375em) {
+  .md-header__button.md-logo { display: block; order: 0; }
+  .md-header__button[for="__drawer"] { order: -1; }
+}
+@media screen and (max-width: 30em) {
+  .md-header__title { margin: 0; min-width: 0; }
+  .md-header__button.md-logo { margin: 0.2rem 0; padding: 0.3rem 0.2rem; }
+  .md-header__button.md-logo img { height: 1.1rem; }
+}
+@media screen and (max-width: 22.5em) {
+  .md-header__button.md-logo img { height: 0.95rem; }
+}
+.md-search__form { background-color: var(--t2s-search-bg); }
+.md-search__form:hover { background-color: #E9E7E7; }
+.md-search__input,
+.md-search__input::placeholder,
+.md-search__input ~ .md-search__icon { color: #1F1F1F; }
+.md-search__input { caret-color: currentcolor; }
+/* Open, the search takes the scheme's background (Material), so its text, caret, icons and placeholder follow the
+   scheme too: dark on white in the light scheme, light on #23262E in the dark one. */
+[data-md-toggle="search"]:checked ~ .md-header .md-search__input,
+[data-md-toggle="search"]:checked ~ .md-header .md-search__icon { color: var(--md-default-fg-color); }
+@media screen and (max-width: 59.984375em) {
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__input::placeholder {
+    color: var(--md-default-fg-color--light);
+  }
+}
+.md-header .md-source { color: #1F1F1F; }
+
+/* Tabs: the five sections; the current one is bold with an orange rule, so it does not depend on colour alone. */
+.md-tabs { border-bottom: 1px solid var(--t2s-border); }
+.md-tabs__link { opacity: 1; color: #333333; font-weight: 500; }
+.md-tabs__item--active .md-tabs__link { color: #1F1F1F; font-weight: 700; }
+.md-tabs__item--active { box-shadow: inset 0 -3px 0 var(--t2s-orange-on-light); }
+.md-tabs__link:hover { color: var(--t2s-orange-on-light); }
+
+/* ---- Sidebar (desktop): dark neutral panel, light links, orange for the current page ---- */
+@media screen and (min-width: 76.25em) {
+  /* Material sizes the scroll wrapper of the sticky sidebar to the viewport: the panel is that wrapper. */
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    background: var(--t2s-ink);
+    border-radius: 0.2rem;
+    margin: 0 0.4rem 0 0;
+  }
+  /* The section of the current tab, at the top of the panel. */
+  .md-sidebar--primary .md-nav--primary .md-nav__title,
+  .md-sidebar--primary .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link {
+    color: var(--t2s-orange);
+    background: var(--t2s-ink);
+    box-shadow: 0 0 0.4rem 0.4rem var(--t2s-ink);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .md-sidebar--primary .md-nav { padding-top: 0.4rem; }
+  .md-sidebar--primary .md-nav__link,
+  .md-sidebar--primary .md-nav__link:visited { color: var(--t2s-nav); }
+  .md-sidebar--primary .md-nav__link:hover,
+  .md-sidebar--primary .md-nav__link:focus-visible { color: #FFFFFF; background: var(--t2s-sidebar-hover); }
+  .md-sidebar--primary .md-nav__link--active,
+  .md-sidebar--primary .md-nav__item .md-nav__link--active {
+    color: var(--t2s-orange);
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--t2s-orange);
+  }
+  .md-sidebar--primary .md-nav__link { padding: 0.1rem 0.6rem; margin-top: 0.4em; border-radius: 0.1rem; }
+  .md-sidebar--primary :focus-visible { outline-color: var(--t2s-orange); }
+}
+
+/* ---- Content ---- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 { color: var(--t2s-heading); }
+.md-typeset h1 { font-weight: 700; }
+.md-typeset h2 { font-weight: 600; }
+.md-typeset h3 { font-weight: 600; }
+.md-typeset a:hover { text-decoration: underline; }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+label:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+.md-header a:focus-visible,
+.md-header label:focus-visible,
+.md-header input:focus-visible,
+.md-tabs a:focus-visible { outline-color: #2B5480; }
+
+/* Code and tables scroll inside their box; long inline paths wrap on phones. */
+.md-typeset pre > code { overflow-x: auto; }
+.md-typeset :not(pre) > code { overflow-wrap: break-word; }
+.md-typeset table:not([class]) { max-width: 100%; overflow-x: auto; }
+.md-typeset table:not([class]) th { background: var(--md-typeset-table-color--light); color: var(--md-default-fg-color); }
+.md-typeset table:not([class]) code { overflow-wrap: anywhere; }
+
+/* Notes: informative boxes are blue and quiet (soft background, thin left rule, plain title, no icon). Genuine
+   warnings keep a restrained red; nothing else is red. */
+.md-typeset .admonition[class],
+.md-typeset details[class] {
+  background: var(--t2s-info-bg);
+  border: 0;
+  border-left: 3px solid var(--t2s-info);
+  border-radius: 2px;
+  box-shadow: none;
+  color: var(--md-typeset-color);
+  font-size: 0.7rem;
+  padding: 0.7rem 1rem;
+}
+.md-typeset .admonition[class] > .admonition-title,
+.md-typeset details[class] > summary {
+  background: transparent;
+  border: 0;
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  padding: 0;
+}
+[dir] .md-typeset .admonition[class] > .admonition-title,
+[dir] .md-typeset details[class] > summary { padding: 0; }
+.md-typeset .admonition[class] > .admonition-title::before,
+.md-typeset details[class] > summary::before { display: none; }
+.md-typeset .admonition > :last-child { margin-bottom: 0; }
+.md-typeset .admonition.warning[class],
+.md-typeset .admonition.danger[class],
+.md-typeset .admonition.error[class],
+.md-typeset .admonition.caution[class],
+.md-typeset .admonition.attention[class] {
+  background: var(--t2s-warn-bg);
+  border-left-color: var(--t2s-warn);
+}
+.md-typeset .admonition.warning[class] > .admonition-title,
+.md-typeset .admonition.danger[class] > .admonition-title,
+.md-typeset .admonition.error[class] > .admonition-title,
+.md-typeset .admonition.caution[class] > .admonition-title,
+.md-typeset .admonition.attention[class] > .admonition-title { color: var(--t2s-warn); }
+
+/* Architecture figures: the diagrams keep their own colours on a white card in both schemes (never inverted). */
+figure.t2s-figure { margin: 1.5rem 0; max-width: 100%; }
+figure.t2s-figure img {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--t2s-border);
+  border-radius: 2px;
+  padding: 0.4rem;
+}
+figure.t2s-figure figcaption { color: var(--t2s-caption); font-size: 0.65rem; margin-top: 0.4rem; max-width: none; }
+
+/* Institutional logos at the end of the Introduction: one centred row, similar visual height, never distorted. The
+   CiTIUS logo has a negative variant for the dark scheme; the USC logo only exists for light backgrounds, so in the
+   dark scheme it sits on a discreet light background of its own. */
+.md-typeset .t2s-partners,
+.md-typeset .t2s-partners > p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 28px;
+  margin: 2.5rem 0 0.5rem;
+}
+.md-typeset .t2s-partners > p { margin: 0; }
+.md-typeset .t2s-partners img {
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+  margin: 0;
+  object-fit: contain;
+}
+.md-typeset .t2s-partners img.t2s-usc { height: 52px; }  /* the USC artwork has more internal space */
+[data-md-color-scheme="slate"] .md-typeset .t2s-partners img.t2s-usc {
+  background: #F3F2F2;
+  border-radius: 3px;
+  padding: 3px 8px;
+  box-sizing: content-box;
+  height: 46px;
+}
+@media screen and (max-width: 30em) {
+  .md-typeset .t2s-partners,
+  .md-typeset .t2s-partners > p { gap: 0.75rem 24px; }
+  .md-typeset .t2s-partners img { height: 36px; }
+  .md-typeset .t2s-partners img.t2s-usc { height: 42px; }
+  [data-md-color-scheme="slate"] .md-typeset .t2s-partners img.t2s-usc { height: 38px; }
+}

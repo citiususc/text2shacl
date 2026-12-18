@@ -1,0 +1,31 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SupplierRoleShape a sh:NodeShape ;
+    rdfs:label "SupplierRole"@en ;
+    rdfs:comment "The role of the party which manufactures or otherwise has possession of goods, and consigns or makes them available in trade." ;
+    sh:sparql shape:SupplierRoleSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#SupplierRole> .
+
+shape:SupplierRoleSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc . } . FILTER EXISTS { SELECT ?this WHERE { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc1 . $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc2 . FILTER (?pc1 != ?pc2) } } }" .
+
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:property shape:FormalOrganizationPostalCodePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationPostalCodePropertyShape a sh:PropertyShape ;
+    rdfs:comment "Cotains the postal code of a party involved in the invoice" ;
+    sh:maxLength 9 ;
+    sh:name "postalCode"@en ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+

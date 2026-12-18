@@ -1,0 +1,40 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ESPDShape a sh:NodeShape ;
+    rdfs:label "ESPD"@en ;
+    rdfs:comment "A self-declaration of an economic operator, stating that it does not fall under the Exclusion Grounds and that it meets the Selection Criteria for a specific procurement."@en ;
+    sh:property shape:ESPDRelatesToESPDRequestPropertyShape ;
+    sh:targetClass epo:ESPD .
+
+shape:ESPDRelatesToESPDRequestPropertyShape a sh:PropertyShape ;
+    sh:class epo:ESPDRequest ;
+    sh:description "Is about an European Single Procurement Document (ESPD) Request."@en ;
+    sh:maxCount 1 ;
+    sh:name "relates To ESPD Request"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:relatesToESPDRequest .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ESPDShape2 a sh:NodeShape ;
+    rdfs:label "ESPD"@en ;
+    rdfs:comment "A self-declaration of an economic operator, stating that it does not fall under the Exclusion Grounds and that it meets the Selection Criteria for a specific procurement."@en ;
+    sh:sparql shape:ESPDShape2Sparql ;
+    sh:targetClass epo:ESPD .
+
+shape:ESPDShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <http://www.w3.org/ns/org#linkedTo> ?resp .
+    ?resp a <http://data.europa.eu/a4g/ontology#Response> .
+  }
+}""" .
+

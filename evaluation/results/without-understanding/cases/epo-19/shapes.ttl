@@ -1,0 +1,32 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:OrderResponseInformationShape a sh:NodeShape ;
+    rdfs:label "Order Response Information"@en ;
+    rdfs:comment "Information about an Order Response."@en ;
+    sh:property shape:OrderResponseInformationHasResponseStatusProperty,
+        shape:OrderResponseInformationIsSpecificToOrderResponseLineProperty ;
+    sh:targetClass epo:OrderResponseInformation .
+
+shape:OrderResponseInformationHasResponseStatusProperty a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:description "Relation indicating the response status."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Response Status"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path epo:hasResponseStatus .
+
+shape:OrderResponseInformationIsSpecificToOrderResponseLineProperty a sh:PropertyShape ;
+    sh:class epo:OrderResponseLine ;
+    sh:description "Information that is particular to an Order Response Line."@en ;
+    sh:maxCount 1 ;
+    sh:name "is Specific To Order Response Line"@en ;
+    sh:path epo:isSpecificToOrderResponseLine .
+

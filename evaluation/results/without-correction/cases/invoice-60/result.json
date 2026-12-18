@@ -1,0 +1,344 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"MOA+203 segment\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"net position price\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"delivered quantity\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining an Item record, the data model strictly requires three specific numeric values to accurately capture calculated quantities and pricing."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[2]: a pattern is a non-empty regular expression",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The item must specify exactly one delivered quantity, formatted as a decimal number no longer than 15 characters, which serves as the specification of the calculated quantity typically found in the QTY+12 segment."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[2]: the phrase '15-character decimal number' does not state a FORMAT pattern",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record must contain exactly one invoiced quantity, also restricted to a 15-character decimal number, to represent the calculated invoiced quantity from the QTY+47 segment."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The item must include exactly one line item amount, formatted as a decimal number up to 14 characters in length, which explicitly indicates the net position price derived from the MOA+203 segment."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-60",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:41f49446467afdb9f091f586"
+      ],
+      "comment": "The shape does not enforce \"net position price\", linked to <https://purl.org/edifact/ontology#hasNetPriceOfItem> (\"hasNetPriceOfItem\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:41f49446467afdb9f091f586"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:41f49446467afdb9f091f586",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShape",
+          "text": "shape:ItemShape a sh:NodeShape ;\n    sh:and ( shape:ItemShapeAnd1 ) ;\n    sh:property shape:ItemHasLineItemAmountPropertyShape ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "c21a64887a6b2c0291c0e6803279f1dd521cf10f998446d2b4c87c9348afdf7e",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "c21a64887a6b2c0291c0e6803279f1dd521cf10f998446d2b4c87c9348afdf7e"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:41f49446467afdb9f091f586"
+      ],
+      "comment": "The shape does not enforce \"MOA+203 segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:41f49446467afdb9f091f586"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:41f49446467afdb9f091f586",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShape",
+          "text": "shape:ItemShape a sh:NodeShape ;\n    sh:and ( shape:ItemShapeAnd1 ) ;\n    sh:property shape:ItemHasLineItemAmountPropertyShape ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "c21a64887a6b2c0291c0e6803279f1dd521cf10f998446d2b4c87c9348afdf7e",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "c21a64887a6b2c0291c0e6803279f1dd521cf10f998446d2b4c87c9348afdf7e"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:41f49446467afdb9f091f586",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-fa9e466a1d02-C4 a sh:NodeShape ;\n    sh:and shape:req-fa9e466a1d02-C4-and-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-fa9e466a1d02-C4-and-0 rdf:first shape:req-fa9e466a1d02-C4-o0 ;\n    rdf:rest shape:req-fa9e466a1d02-C4-and-1 .\nshape:req-fa9e466a1d02-C4-and-1 rdf:first shape:req-fa9e466a1d02-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-fa9e466a1d02-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:2"
+      ],
+      "comment": "The shape does not enforce \"net position price\", linked to <https://purl.org/edifact/ontology#hasNetPriceOfItem> (\"hasNetPriceOfItem\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "1408f903fccab81c85b2bb6e6526ef9a08b0d2b367c4e5e9aeb7a1116943d0e1",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "c21a64887a6b2c0291c0e6803279f1dd521cf10f998446d2b4c87c9348afdf7e",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://purl.org/edifact/ontology#hasNetPriceOfItem",
+          "label": "hasNetPriceOfItem"
+        },
+        "mention": {
+          "mention_id": "C4.M3",
+          "text": "net position price"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:41f49446467afdb9f091f586",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-fa9e466a1d02-C4 a sh:NodeShape ;\n    sh:and shape:req-fa9e466a1d02-C4-and-0 ;\n    sh:targetClass <https://purl.org/edifact/ontology#Item> .\nshape:req-fa9e466a1d02-C4-and-0 rdf:first shape:req-fa9e466a1d02-C4-o0 ;\n    rdf:rest shape:req-fa9e466a1d02-C4-and-1 .\nshape:req-fa9e466a1d02-C4-and-1 rdf:first shape:req-fa9e466a1d02-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-fa9e466a1d02-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "The shape does not enforce \"MOA+203 segment\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "74cb016c0e7d9a6fb59bc8e410d709693e9095758405cbd758cddc064d61e915",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "c21a64887a6b2c0291c0e6803279f1dd521cf10f998446d2b4c87c9348afdf7e",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M4",
+          "text": "MOA+203 segment"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C4:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M4"
+      ]
+    }
+  ],
+  "run_id": "without-correction--invoice-60",
+  "scope": "single",
+  "shape": {
+    "bytes": 1514,
+    "path": "shapes.ttl",
+    "sha256": "02e1cb557540815763a5149c9cef74619f350347f0c2390d33314b8c297701b7"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

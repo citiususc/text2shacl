@@ -1,0 +1,26 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-7105d231c1d5-C1 a sh:NodeShape ;
+    sh:sparql shape:req-7105d231c1d5-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-7105d231c1d5-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#BuyerRole> .
+  {
+    # missing country code or invalid datatype/length
+    FILTER NOT EXISTS {
+      $this <http://purl.org/cerif/frapo/hasCountryCode> ?code .
+      FILTER (datatype(?code) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?code) <= 3)
+    }
+  }
+  UNION {
+    # more than one distinct country code
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?c1 .
+    $this <http://purl.org/cerif/frapo/hasCountryCode> ?c2 .
+    FILTER (?c1 != ?c2)
+  }
+}""" .
+

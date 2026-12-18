@@ -1,0 +1,141 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:CatalogRecordConformsToShape,
+        shape:CatalogRecordIssuedShape,
+        shape:CatalogRecordLanguageShape,
+        shape:CatalogRecordModifiedShape,
+        shape:CatalogRecordPrimaryTopicShape,
+        shape:CatalogRecordSourceShape,
+        shape:CatalogRecordStatusShape,
+        shape:CatalogRecordTitleShape ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordConformsToShape a sh:PropertyShape ;
+    sh:description "An established standard to which the described resource conforms."@en ;
+    sh:maxCount 1 ;
+    sh:name "Conforms To"@en ;
+    sh:node shape:ConformsToOrShape ;
+    sh:path dcterms:conformsTo .
+
+shape:CatalogRecordIssuedShape a sh:PropertyShape ;
+    sh:description "Date of formal issuance of the resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Date Issued"@en ;
+    sh:node shape:IssuedOrShape ;
+    sh:path dcterms:issued .
+
+shape:CatalogRecordLanguageShape a sh:PropertyShape ;
+    sh:description "A language of the resource."@en ;
+    sh:name "Language"@en ;
+    sh:node shape:LanguageValueShape ;
+    sh:path dcterms:language .
+
+shape:CatalogRecordModifiedShape a sh:PropertyShape ;
+    sh:description "Date on which the resource was changed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Date Modified"@en ;
+    sh:node shape:ModifiedOrShape ;
+    sh:path dcterms:modified .
+
+shape:CatalogRecordPrimaryTopicShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node shape:PrimaryTopicNodeShape ;
+    sh:path foaf:primaryTopic .
+
+shape:CatalogRecordSourceShape a sh:PropertyShape ;
+    sh:description "A related resource from which the described resource is derived."@en ;
+    sh:maxCount 1 ;
+    sh:name "Source"@en ;
+    sh:node shape:SourceNodeShape ;
+    sh:path dcterms:source .
+
+shape:CatalogRecordStatusShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "status"@en ;
+    sh:node shape:StatusNodeShape ;
+    sh:path adms:status .
+
+shape:CatalogRecordTitleShape a sh:PropertyShape ;
+    sh:description "A name given to the resource."@en ;
+    sh:name "Title"@en ;
+    sh:node shape:TitleValueShape ;
+    sh:path dcterms:title .
+
+shape:ConformsToIRIOperand a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:ConformsToIRIShape rdf:first shape:ConformsToIRIOperand ;
+    rdf:rest () .
+
+shape:ConformsToOrList rdf:first shape:ConformsToStructuredValueShape ;
+    rdf:rest shape:ConformsToIRIShape .
+
+shape:ConformsToOrShape a sh:NodeShape ;
+    sh:or shape:ConformsToOrList .
+
+shape:ConformsToStructuredValueShape a sh:NodeShape ;
+    sh:class schema:StructuredValue .
+
+shape:IssuedDateShape a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:IssuedDateTimeOperand a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:IssuedDateTimeShape rdf:first shape:IssuedDateTimeOperand ;
+    rdf:rest () .
+
+shape:IssuedOrList rdf:first shape:IssuedDateShape ;
+    rdf:rest shape:IssuedDateTimeShape .
+
+shape:IssuedOrShape a sh:NodeShape ;
+    sh:or shape:IssuedOrList .
+
+shape:LanguageValueShape a sh:NodeShape ;
+    sh:class dcterms:LinguisticSystem .
+
+shape:ModifiedDateShape a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:ModifiedDateTimeOperand a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:ModifiedDateTimeShape rdf:first shape:ModifiedDateTimeOperand ;
+    rdf:rest () .
+
+shape:ModifiedOrList rdf:first shape:ModifiedDateShape ;
+    rdf:rest shape:ModifiedDateTimeShape .
+
+shape:ModifiedOrShape a sh:NodeShape ;
+    sh:or shape:ModifiedOrList .
+
+shape:PrimaryTopicNodeShape a sh:NodeShape ;
+    sh:class dcat:Dataset .
+
+shape:SourceNodeShape a sh:NodeShape ;
+    sh:class dcat:CatalogRecord .
+
+shape:StatusNodeShape a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:TitleValueShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+

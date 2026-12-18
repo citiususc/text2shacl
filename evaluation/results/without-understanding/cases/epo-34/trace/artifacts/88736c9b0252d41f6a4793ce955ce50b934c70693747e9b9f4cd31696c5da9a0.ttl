@@ -1,0 +1,37 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:req-89dd2f0fd30f-C1 a sh:NodeShape ;
+    sh:property shape:req-89dd2f0fd30f-C1-prop1,
+        shape:req-89dd2f0fd30f-C1-prop2,
+        shape:req-89dd2f0fd30f-C1-prop3 ;
+    sh:targetClass epo:Certificate .
+
+shape:req-89dd2f0fd30f-C1-b6fa67bf7171d rdf:first shape:req-89dd2f0fd30f-C1-bb83bf2752cc8 ;
+    rdf:rest shape:req-89dd2f0fd30f-C1-b8940f2cc6912 .
+
+shape:req-89dd2f0fd30f-C1-b8940f2cc6912 rdf:first shape:req-89dd2f0fd30f-C1-bc1c59ab4042e ;
+    rdf:rest () .
+
+shape:req-89dd2f0fd30f-C1-bb83bf2752cc8 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:req-89dd2f0fd30f-C1-bc1c59ab4042e a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:req-89dd2f0fd30f-C1-prop1 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:attestedByLabel .
+
+shape:req-89dd2f0fd30f-C1-prop2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:or shape:req-89dd2f0fd30f-C1-b6fa67bf7171d ;
+    sh:path epo:hasCertificationNumber .
+
+shape:req-89dd2f0fd30f-C1-prop3 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:issuedByCertifier .
+

@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?func) AS ?cnt) WHERE {
+      OPTIONAL { $this <https://purl.org/edifact/ontology#hasDocumentFunction> ?func . }
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}

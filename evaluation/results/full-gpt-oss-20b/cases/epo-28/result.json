@@ -1,0 +1,573 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/m8g/currency",
+          "mention_id": "C3.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/m8g/code",
+          "mention_id": "C3.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M2",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:3",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/dc/terms/Standard",
+          "mention_id": "C3.M3",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M3",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:4",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/eli/ontology#Language",
+          "mention_id": "C3.M4",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M4",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"standard code list\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M5",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:5",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#hasCurrencyCodeListAgencyID",
+          "mention_id": "C3.M5",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:currency-code-list-agency-id-fcc2ccc14c91",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record must specify exactly one amount value, formatted as a decimal number, to capture the numeric value of the amount including any decimals."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "It must also include exactly one currency, provided as a specific identifier URL linking to a concept that identifies the currency according to a standard code list."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_feature_invalid] unrepresentable.feature must be one of QUALIFIED_VALUE_COUNT, AGGREGATE, ARITHMETIC, CROSS_NODE_COMPARISON, PATH_CLOSURE, STRING_RELATION, CHECK_DIGIT",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 3 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may optionally include a currency code list agency ID to identify the agency that maintains the code list; it must be expressed as either standard or language-tagged strings."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record may optionally include a currency code list agency name; it must be expressed as either standard or language-tagged strings."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "max_count 1: this constraint's own text ('The record may optionally include a currency code list ID to indicate the concept scheme URI used for the list; it must be expressed as either standard or language-tagged strings. / a currency code list ID to indicate the concept scheme URI used for the lis…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may optionally include a currency code list ID to indicate the concept scheme URI used for the list; it must be expressed as either standard or language-tagged strings."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-28",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:fac2601c2ade09ee0cb6874a"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:fac2601c2ade09ee0cb6874a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:fac2601c2ade09ee0cb6874a",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MonetaryValueShape",
+          "text": "shape:MonetaryValueShape a sh:NodeShape ;\n    sh:property shape:MonetaryValueHasAmountValuePropertyShape ;\n    sh:targetClass epo:MonetaryValue .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "8d598a6ef592ab95ff5405750dde1e84a39383a08d0c61feb8990127dce45422",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "8d598a6ef592ab95ff5405750dde1e84a39383a08d0c61feb8990127dce45422"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:1ab66ac2cee6c982d6955dad"
+      ],
+      "comment": "The shape does not enforce \"standard code list\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:1ab66ac2cee6c982d6955dad"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:1ab66ac2cee6c982d6955dad",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MonetaryValueShape",
+          "text": "shape:MonetaryValueShape a sh:NodeShape ;\n    sh:property shape:MonetaryValueCurrencyPropertyShape ;\n    sh:targetClass epo:MonetaryValue .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "ee7615054a50db191b0858d04e88b1acb8b2349214e0fdb64219c985fd1f7347",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "ee7615054a50db191b0858d04e88b1acb8b2349214e0fdb64219c985fd1f7347"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:653dde9fc2ab729daaffb32b"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:653dde9fc2ab729daaffb32b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:653dde9fc2ab729daaffb32b",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MonetaryValueShape",
+          "text": "shape:MonetaryValueShape a sh:NodeShape ;\n    sh:or ( shape:MonetaryValueShapeOr1 shape:MonetaryValueShapeOr2 ) ;\n    sh:targetClass epo:MonetaryValue .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "a01176e1aaf1d4a2d68d18fcb14e664fa9200a54b828e03f9bf7caa5a7786357",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "a01176e1aaf1d4a2d68d18fcb14e664fa9200a54b828e03f9bf7caa5a7786357"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:fac2601c2ade09ee0cb6874a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-1f6ac20da5af-C1 a sh:NodeShape ;\n    sh:and shape:req-1f6ac20da5af-C1-and-0 ;\n    sh:targetClass epo:MonetaryValue .\nshape:req-1f6ac20da5af-C1-and-0 rdf:first shape:req-1f6ac20da5af-C1-o0 ;\n    rdf:rest shape:req-1f6ac20da5af-C1-and-1 .\nshape:req-1f6ac20da5af-C1-and-1 rdf:first shape:req-1f6ac20da5af-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-1f6ac20da5af-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "4565a0e1b3384682d5cec3722f989112f5f1b7a0106b5d7d095d758fa1971286",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "8d598a6ef592ab95ff5405750dde1e84a39383a08d0c61feb8990127dce45422",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:1ab66ac2cee6c982d6955dad",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-1f6ac20da5af-C2 a sh:NodeShape ;\n    sh:and shape:req-1f6ac20da5af-C2-and-0 ;\n    sh:targetClass epo:MonetaryValue .\nshape:req-1f6ac20da5af-C2-and-0 rdf:first shape:req-1f6ac20da5af-C2-o0 ;\n    rdf:rest shape:req-1f6ac20da5af-C2-and-1 .\nshape:req-1f6ac20da5af-C2-and-1 rdf:first shape:req-1f6ac20da5af-C2-o1 ;\n    rdf:rest shape:req-1f6ac20da5af-C2-and-2 .\nshape:req-1f6ac20da5af-C2-and-2 rdf:first shape:req-1f6ac20da5af-C2-o2 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-1f6ac20da5af-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape does not enforce \"standard code list\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "48da916ac585808754c1d36f8020933c3521ab6a6a13afb93e92143e4003106a",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "ee7615054a50db191b0858d04e88b1acb8b2349214e0fdb64219c985fd1f7347",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M5",
+          "text": "standard code list"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M5"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:653dde9fc2ab729daaffb32b",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-1f6ac20da5af-C4 a sh:NodeShape ;\n    sh:or shape:req-1f6ac20da5af-C4-or-0 ;\n    sh:targetClass epo:MonetaryValue .\nshape:req-1f6ac20da5af-C4-or-0 rdf:first shape:req-1f6ac20da5af-C4-o0 ;\n    rdf:rest shape:req-1f6ac20da5af-C4-or-1 .\nshape:req-1f6ac20da5af-C4-or-1 rdf:first shape:req-1f6ac20da5af-C4-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-1f6ac20da5af-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "7a64b6442b8eaeda9b4a522b5e5609b1fd6139a2b6facb76273f383bbd0a2c1d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "a01176e1aaf1d4a2d68d18fcb14e664fa9200a54b828e03f9bf7caa5a7786357",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--epo-28",
+  "scope": "single",
+  "shape": {
+    "bytes": 2051,
+    "path": "shapes.ttl",
+    "sha256": "00c8d7c4e6f6a2f2fe353970eef74d5394869c188733d5f544354dc95fc98d1c"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

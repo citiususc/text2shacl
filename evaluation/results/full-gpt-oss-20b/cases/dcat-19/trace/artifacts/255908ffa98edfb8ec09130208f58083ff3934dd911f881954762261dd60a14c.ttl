@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  { $this <http://purl.org/dc/terms/issued> ?issued1 .
+    $this <http://purl.org/dc/terms/issued> ?issued2 .
+    FILTER(?issued1 != ?issued2) }
+  UNION
+  { $this <http://purl.org/dc/terms/modified> ?mod1 .
+    $this <http://purl.org/dc/terms/modified> ?mod2 .
+    FILTER(?mod1 != ?mod2) }
+}

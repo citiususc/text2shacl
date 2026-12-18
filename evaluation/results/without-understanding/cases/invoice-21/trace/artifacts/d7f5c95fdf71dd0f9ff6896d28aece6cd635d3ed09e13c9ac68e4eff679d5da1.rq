@@ -1,0 +1,12 @@
+SELECT $this WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#BuyerRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?g . }
+  FILTER (
+    !bound(?g) ||
+    datatype(?g) != <http://www.w3.org/2001/XMLSchema#integer> ||
+    ?g < 1000000000000 ||
+    ?g > 9999999999999 ||
+    EXISTS { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?g2 . FILTER(?g2 != ?g) }
+  )
+}

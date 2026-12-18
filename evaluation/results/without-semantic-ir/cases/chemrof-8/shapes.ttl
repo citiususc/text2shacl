@@ -1,0 +1,47 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AtomGroupingClassShape a sh:NodeShape ;
+    rdfs:label "AtomGroupingClass" ;
+    rdfs:comment "A grouping class that classifies atoms. For example, metal atom" ;
+    sh:property shape:AtomGroupingClassIdPropertyShape,
+        shape:AtomGroupingClassNamePropertyShape ;
+    sh:targetClass chemrof:AtomGroupingClass .
+
+shape:AtomGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AtomGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:ClassificationLevelClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    sh:property shape:ClassificationLevelClassOwlSubclassOfPropertyShape ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+shape:ClassificationLevelClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:OwlSubclassOfNodeShape ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:OwlSubclassOfNodeShape a sh:NodeShape ;
+    sh:class chemrof:OwlClass .
+

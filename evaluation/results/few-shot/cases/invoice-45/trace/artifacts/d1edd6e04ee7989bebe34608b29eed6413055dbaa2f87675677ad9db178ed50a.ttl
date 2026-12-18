@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  {
+    SELECT $this (COUNT(DISTINCT ?code) AS ?cnt) WHERE {
+      OPTIONAL { $this <http://purl.org/cerif/frapo/hasCountryCode> ?code }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}

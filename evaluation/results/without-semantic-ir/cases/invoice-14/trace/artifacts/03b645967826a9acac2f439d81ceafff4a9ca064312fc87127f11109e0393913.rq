@@ -1,0 +1,8 @@
+SELECT $this WHERE {
+  $this ?p ?v .
+  FILTER(
+    isLiteral(?v) &&
+    (datatype(?v) = <http://www.w3.org/2001/XMLSchema#string> || datatype(?v) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>) &&
+    STRLEN(str(?v)) > 35
+  )
+}

@@ -1,0 +1,455 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: organization is classified under a Supplier Role"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the condition text names X2, which it does not list: every term the condition needs is an authorized term listed in mentioned_properties or mentioned_entities, and a term that is not authorized cannot be used",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is classified under a Supplier Role, it must include exactly one city specification to satisfy the EDIFACT NAD+SU segment requirements."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This city value must be formatted as a standard text string and cannot exceed a maximum length of 35 characters."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "target_type_test: do not require $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#FormalOrganization>: $this is already each focus node of the target, which includes instances of its subclasses that are not typed with <https://purl.org/edifact/ontology#Form…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is not designated as a supplier, it is exempt from this rule."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-31",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:08f6f280a55c6377a153b31a"
+      ],
+      "comment": null,
+      "constraint_id": "C1",
+      "failure_reason": "VALIDATION_FAILED",
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": null,
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "a56e7ed2e3af6e113ffeec18b717c06e0526b986e3e2a0b73e65dad101340adc",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "a56e7ed2e3af6e113ffeec18b717c06e0526b986e3e2a0b73e65dad101340adc"
+      },
+      "status": "UNAVAILABLE"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:2b39e38481f9de1dad915860"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft that assumes the COUNT check enforces the ‘exactly one city’ rule for organizations performing a Supplier Role, but you should confirm it correctly captures the requirement and uses the intended role and city properties.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2b39e38481f9de1dad915860"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:2b39e38481f9de1dad915860",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> .\n  OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city . }\n}\nGROUP BY $this\nHAVING (COUNT(DISTINCT ?city) != 1)",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "a56e7ed2e3af6e113ffeec18b717c06e0526b986e3e2a0b73e65dad101340adc",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "a56e7ed2e3af6e113ffeec18b717c06e0526b986e3e2a0b73e65dad101340adc"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"this rule\".",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"is exempt from\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasAllowanceReason> (\"hasAllowanceReason\"), <https://purl.org/edifact/ontology#hasDiscountPercentagePaymentConditions> (\"hasDiscountPercentagePaymentConditions\"), <https://purl.org/edifact/ontology#hasDueDeductionAmount> (\"hasDueDeductionAmount\"), <https://purl.org/edifact/ontology#hasGeneralInformation> (\"hasGeneralInformation\"), <https://purl.org/edifact/ontology#hasTaxableAmount> (\"hasTaxableAmount\"), <https://purl.org/edifact/ontology#hasTransportRestriction> (\"hasTransportRestriction\"), <https://purl.org/edifact/ontology#isItemOf> (\"isItemOf\"), <https://purl.org/edifact/ontology#noDiscountAllowance> (\"noDiscountAllowance\"), <https://purl.org/edifact/ontology#withoutCalculationQuantity> (\"withoutCalculationQuantity\"), <https://purl.org/edifact/ontology#withoutCalculationQuantityWithUnit> (\"withoutCalculationQuantityWithUnit\").",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C3",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:08f6f280a55c6377a153b31a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-ef83a4230eb1-C1 a sh:NodeShape ;\n    sh:sparql shape:req-ef83a4230eb1-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-ef83a4230eb1-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "An uncertainty about this constraint (a missing term) was never settled; check the shape against the requirement.",
+      "comment_source": "FALLBACK",
+      "constraint_id": "C1",
+      "fallback_reason": "VALIDATION_FAILED",
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "a56e7ed2e3af6e113ffeec18b717c06e0526b986e3e2a0b73e65dad101340adc",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2b39e38481f9de1dad915860",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> .\n  OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city . }\n}\nGROUP BY $this\nHAVING (COUNT(DISTINCT ?city) != 1)"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-ef83a4230eb1-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft that assumes the COUNT check enforces the ‘exactly one city’ rule for organizations performing a Supplier Role, but you should confirm it correctly captures the requirement and uses the intended role and city properties.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "a56e7ed2e3af6e113ffeec18b717c06e0526b986e3e2a0b73e65dad101340adc",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"this rule\".",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "392ad8899b10942beb7771bd8ba9c90cd44e43ba592c652845af034fb2816e31",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M4",
+          "text": "this rule"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M4",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M4"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"is exempt from\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasAllowanceReason> (\"hasAllowanceReason\"), <https://purl.org/edifact/ontology#hasDiscountPercentagePaymentConditions> (\"hasDiscountPercentagePaymentConditions\"), <https://purl.org/edifact/ontology#hasDueDeductionAmount> (\"hasDueDeductionAmount\"), <https://purl.org/edifact/ontology#hasGeneralInformation> (\"hasGeneralInformation\"), <https://purl.org/edifact/ontology#hasTaxableAmount> (\"hasTaxableAmount\"), <https://purl.org/edifact/ontology#hasTransportRestriction> (\"hasTransportRestriction\"), <https://purl.org/edifact/ontology#isItemOf> (\"isItemOf\"), <https://purl.org/edifact/ontology#noDiscountAllowance> (\"noDiscountAllowance\"), <https://purl.org/edifact/ontology#withoutCalculationQuantity> (\"withoutCalculationQuantity\"), <https://purl.org/edifact/ontology#withoutCalculationQuantityWithUnit> (\"withoutCalculationQuantityWithUnit\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "90f8bdfc7f63417cca50a93284c6e158f06caf06fbd4890621eb9dd7c6aa4a1e",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://purl.org/edifact/ontology#hasAllowanceReason",
+            "label": "hasAllowanceReason"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasDiscountPercentagePaymentConditions",
+            "label": "hasDiscountPercentagePaymentConditions"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasDueDeductionAmount",
+            "label": "hasDueDeductionAmount"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasGeneralInformation",
+            "label": "hasGeneralInformation"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasTaxableAmount",
+            "label": "hasTaxableAmount"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasTransportRestriction",
+            "label": "hasTransportRestriction"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#isItemOf",
+            "label": "isItemOf"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#noDiscountAllowance",
+            "label": "noDiscountAllowance"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#withoutCalculationQuantity",
+            "label": "withoutCalculationQuantity"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#withoutCalculationQuantityWithUnit",
+            "label": "withoutCalculationQuantityWithUnit"
+          }
+        ],
+        "mention": {
+          "mention_id": "C3.M3",
+          "text": "is exempt from"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C3:2",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C3:MISSING_TERM:C3.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C3.M3"
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-31",
+  "scope": "single",
+  "shape": {
+    "bytes": 1945,
+    "path": "shapes.ttl",
+    "sha256": "b158e899ecbf6f54a754aecf6547c81f63b075f34e2432bad35d6f79dcd3fb0d"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

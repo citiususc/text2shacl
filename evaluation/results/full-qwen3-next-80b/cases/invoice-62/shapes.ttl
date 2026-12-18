@@ -1,0 +1,32 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:InvoiceDetailsShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:or ( shape:InvoiceDetailsValutaDateNotPresentShape shape:InvoiceDetailsValutaDateIsStringShape ) ;
+    sh:property shape:InvoiceDetailsValutaDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsValutaDateIsStringShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <https://purl.org/edifact/ontology#valutaDate> .
+
+shape:InvoiceDetailsValutaDateMustExistShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#valutaDate> .
+
+shape:InvoiceDetailsValutaDateNotPresentShape a sh:NodeShape ;
+    sh:not shape:InvoiceDetailsValutaDateMustExistShape .
+
+shape:InvoiceDetailsValutaDatePropertyShape a sh:PropertyShape ;
+    sh:description "Document date in the future from which the agreed payment period begins" ;
+    sh:maxCount 1 ;
+    sh:name "valutaDate"@en ;
+    sh:path <https://purl.org/edifact/ontology#valutaDate> .
+

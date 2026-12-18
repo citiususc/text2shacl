@@ -1,0 +1,37 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DeliveryAgreementShape a sh:NodeShape ;
+    rdfs:label "Delivery Agreement"@en ;
+    rdfs:comment "Term applying to the delivery of goods, services and works. Additional Information: Delivery terms identifier can normally be Incoterms accompanied by the description of specific conditions related to the delivery."@en ;
+    sh:property shape:DeliveryAgreementHasRequestedShippingPriorityPropertyShape,
+        shape:DeliveryAgreementIsPartialDeliveryAllowedPropertyShape,
+        shape:DeliveryAgreementSpecifiesDeliveryAgreementLocationPropertyShape ;
+    sh:targetClass epo:DeliveryAgreement .
+
+shape:DeliveryAgreementHasRequestedShippingPriorityPropertyShape a sh:PropertyShape ;
+    sh:description "The level of importance or sequence assigned to the delivery. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Requested Shipping Priority"@en ;
+    sh:path epo:hasRequestedShippingPriority .
+
+shape:DeliveryAgreementIsPartialDeliveryAllowedPropertyShape a sh:PropertyShape ;
+    sh:description "An indicator to state if partial delivery is allowed or not. (epo-ord:DeliveryAgreement)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Partial Delivery Allowed"@en ;
+    sh:path epo:isPartialDeliveryAllowed .
+
+shape:DeliveryAgreementSpecifiesDeliveryAgreementLocationPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Location from the Delivery Agreement."@en ;
+    sh:maxCount 1 ;
+    sh:name "specifies Delivery Agreement Location"@en ;
+    sh:path epo:specifiesDeliveryAgreementLocation .
+

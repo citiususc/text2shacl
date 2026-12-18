@@ -1,0 +1,171 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5, Constraint_C13
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RacemicMixtureShape a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:property shape:RacemicMixtureChemicalFormulaPropertyShape,
+        shape:RacemicMixtureEmpiricalFormulaPropertyShape,
+        shape:RacemicMixtureHasPartPropertyShape,
+        shape:RacemicMixtureIUPACNamePropertyShape,
+        shape:RacemicMixtureIdPropertyShape,
+        shape:RacemicMixtureNamePropertyShape,
+        shape:RacemicMixtureTypePropertyShape ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:RacemicMixtureChemicalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A generic grouping for molecular formulae and empirical formulae" ;
+    sh:maxCount 1 ;
+    sh:minLength 1 ;
+    sh:name "chemical_formula" ;
+    sh:path chemrof:chemical_formula ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:RacemicMixtureEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:RacemicMixtureHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:node shape:StandardInchiObjectShape ;
+    sh:path chemrof:has_part .
+
+shape:RacemicMixtureIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name ;
+    sh:pattern "^rac-" .
+
+shape:RacemicMixtureIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:RacemicMixtureNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:RacemicMixtureTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+shape:StandardInchiObjectShape a sh:NodeShape ;
+    sh:class chemrof:StandardInchiObject .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RacemicMixtureClosedShape a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:RacemicMixtureClosedChemicalFormulaPropertyShape,
+        shape:RacemicMixtureClosedComposedOfPropertyShape,
+        shape:RacemicMixtureClosedEmpiricalFormulaPropertyShape,
+        shape:RacemicMixtureClosedHasPartPropertyShape,
+        shape:RacemicMixtureClosedHasProportionalPartsPropertyShape,
+        shape:RacemicMixtureClosedIUPACNamePropertyShape,
+        shape:RacemicMixtureClosedIdPropertyShape,
+        shape:RacemicMixtureClosedNamePropertyShape,
+        shape:RacemicMixtureClosedTypePropertyShape ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:RacemicMixtureClosedChemicalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A generic grouping for molecular formulae and empirical formulae" ;
+    sh:name "chemical_formula" ;
+    sh:path chemrof:chemical_formula .
+
+shape:RacemicMixtureClosedComposedOfPropertyShape a sh:PropertyShape ;
+    sh:name "composed_of" ;
+    sh:path chemrof:composed_of .
+
+shape:RacemicMixtureClosedEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:RacemicMixtureClosedHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:RacemicMixtureClosedHasProportionalPartsPropertyShape a sh:PropertyShape ;
+    sh:description "Relationship between a complex mixture and its parts" ;
+    sh:name "has_proportional_parts" ;
+    sh:path chemrof:has_proportional_parts .
+
+shape:RacemicMixtureClosedIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:RacemicMixtureClosedIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:RacemicMixtureClosedNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:RacemicMixtureClosedTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:GeneralizedMolecularStructureClassShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:property shape:GeneralizedMolecularStructureClassSmilesStringPropertyShape ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:GeneralizedMolecularStructureClassSmilesStringPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "A string encoding of a molecular graph, no chiral or isotopic information. There are usually a large number of valid SMILES which represent a given structure. For example, CCO, OCC and C(O)C all specify the structure of ethanol." ;
+    sh:name "smiles_string" ;
+    sh:path chemrof:smiles_string .
+
+
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    rdfs:comment "A discrete, specific named entity in the domain of chemistry." ;
+    sh:property shape:DomainEntityInchiAtomConnectionsSublayerPropertyShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntityInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+
+shape:ChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "ChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, may be of known or unknown stoichiometry" ;
+    sh:property shape:ChemicalMixtureHasIngredientRolePropertyShape ;
+    sh:targetClass chemrof:ChemicalMixture .
+
+shape:ChemicalMixtureHasIngredientRolePropertyShape a sh:PropertyShape ;
+    sh:description "The role that an ingredient plays in a mixture." ;
+    sh:maxCount 1 ;
+    sh:name "has_ingredient_role" ;
+    sh:path chemrof:has_ingredient_role .
+

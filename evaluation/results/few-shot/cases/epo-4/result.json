@@ -1,0 +1,435 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#providesDocumentation",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"process\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M6",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_phrase_without_feature] DIRECT: \"must be formatted as a specific identifier URL that links directly to a valid Documentation entity\" states no CROSS_NODE_COMPARISON — a comparison with OTHER focus nodes no path from this node reaches (no two books share an ISBN, a composite key). A value co…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If this provision of documentation is recorded, it must be formatted as a specific identifier URL that links directly to a valid Documentation entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "This linked entity must represent a structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within the procurement activity."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-4",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:8bb0028bc4ca1c7b3e78f2f6"
+      ],
+      "comment": "The SPARQL fragment is a best‑effort draft generated because no approved shape was found; please confirm it correctly enforces that a recorded documentation provision is a URL identifier linking to a valid Documentation entity.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:8bb0028bc4ca1c7b3e78f2f6"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:8bb0028bc4ca1c7b3e78f2f6",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:DocumentationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this ?p ?id . ?id a <http://www.w3.org/ns/adms#Identifier> . ?id a <http://data.europa.eu/a4g/ontology#Documentation> . FILTER(isIRI(?id)) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "afd5303099abbc37cc78177ff8009c2b529a65176ddba832e13e46c8a31376a8",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "afd5303099abbc37cc78177ff8009c2b529a65176ddba832e13e46c8a31376a8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:5a869d167ff2a2866202ea7a"
+      ],
+      "comment": "The shape does not enforce \"process\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5a869d167ff2a2866202ea7a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:5a869d167ff2a2866202ea7a",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ContextDescriptionShape",
+          "text": "shape:ContextDescriptionShape a sh:NodeShape ;\n    sh:property shape:ContextDescriptionProvidesDocumentationPropertyShape ;\n    sh:targetClass epo:ContextDescription .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "68ee0f094fa5009f2d8b28f252171d0d79e39fca1c8e6d9ffbf048811d37c753",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "68ee0f094fa5009f2d8b28f252171d0d79e39fca1c8e6d9ffbf048811d37c753"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:fd386c134eda0e2e3c179b15"
+      ],
+      "comment": "epo:providesDocumentation was selected for \"represent\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:fd386c134eda0e2e3c179b15"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:fd386c134eda0e2e3c179b15",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:ContextDescriptionProvidesDocumentationPropertyShape",
+          "text": "shape:ContextDescriptionShape sh:property shape:ContextDescriptionProvidesDocumentationPropertyShape .\nshape:ContextDescriptionProvidesDocumentationPropertyShape a sh:PropertyShape ;\n    sh:node shape:ContextDescriptionProvidesDocumentationPropertyShapeNode ;\n    sh:path epo:providesDocumentation .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "68ee0f094fa5009f2d8b28f252171d0d79e39fca1c8e6d9ffbf048811d37c753",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "68ee0f094fa5009f2d8b28f252171d0d79e39fca1c8e6d9ffbf048811d37c753"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:8bb0028bc4ca1c7b3e78f2f6",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this ?p ?id . ?id a <http://www.w3.org/ns/adms#Identifier> . ?id a <http://data.europa.eu/a4g/ontology#Documentation> . FILTER(isIRI(?id)) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-b2e6019a1c32-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment is a best‑effort draft generated because no approved shape was found; please confirm it correctly enforces that a recorded documentation provision is a URL identifier linking to a valid Documentation entity.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "afd5303099abbc37cc78177ff8009c2b529a65176ddba832e13e46c8a31376a8",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5a869d167ff2a2866202ea7a",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-b2e6019a1c32-C2 a sh:NodeShape ;\n    sh:property shape:req-b2e6019a1c32-C2-prop ;\n    sh:targetClass epo:ContextDescription ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-b2e6019a1c32-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"process\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "e0c5a804872d33ff4f3b21472f3a601eabf4df985537dc714a518c98b30eab10",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "68ee0f094fa5009f2d8b28f252171d0d79e39fca1c8e6d9ffbf048811d37c753",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M6",
+          "text": "process"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M6"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:fd386c134eda0e2e3c179b15",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-b2e6019a1c32-C2-prop a sh:PropertyShape ;\n    sh:node shape:req-b2e6019a1c32-C2-prop-c0 ;\n    sh:path epo:providesDocumentation ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-b2e6019a1c32-C2-prop",
+            "path": "<http://data.europa.eu/a4g/ontology#providesDocumentation>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/a4g/ontology#providesDocumentation"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "epo:providesDocumentation was selected for \"represent\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "c9ab9ba8b84ce4f41e8e2badccc93ef00f64e01344361ea13ad7b23134966a25",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "68ee0f094fa5009f2d8b28f252171d0d79e39fca1c8e6d9ffbf048811d37c753",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "represent"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#providesDocumentation",
+          "label": null
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:0",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://data.europa.eu/a4g/ontology#providesDocumentation",
+        "property",
+        "C2.M2"
+      ]
+    }
+  ],
+  "run_id": "few-shot--epo-4",
+  "scope": "single",
+  "shape": {
+    "bytes": 2123,
+    "path": "shapes.ttl",
+    "sha256": "6b36158f8713b9594eeaf044d1987ab66fc563269ef96c5868b062256d605894"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

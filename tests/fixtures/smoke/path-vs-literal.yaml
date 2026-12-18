@@ -1,0 +1,19 @@
+# Text2SHACL real-model smoke scenario — path versus literal comparison
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (path-vs-literal).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/path-vs-literal.yaml
+
+input:
+  constraint: "The number of pages of every book must be greater than 10."
+  ontology_file: inputs/library.ttl
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-path-vs-literal

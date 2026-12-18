@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-bcaab1cb5743-C1 a sh:NodeShape ;
+    sh:sparql shape:req-bcaab1cb5743-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-bcaab1cb5743-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?vat) AS ?cnt) (MAX(STRLEN(STR(?vat))) AS ?maxlen) WHERE {
+      $this a <https://purl.org/edifact/ontology#BuyerRole> .
+      OPTIONAL { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 || ?maxlen > 14 )
+  }
+}""" .
+

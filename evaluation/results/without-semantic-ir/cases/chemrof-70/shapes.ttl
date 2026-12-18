@@ -1,0 +1,37 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C4
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:property shape:MoleculeGroupingClassNamePropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:MoleculeGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:minCount 0 ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+

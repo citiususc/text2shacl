@@ -1,0 +1,4 @@
+SELECT DISTINCT $this WHERE {
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . }
+  FILTER ( !bound(?url) || !( isIRI(?url) && EXISTS { ?url a <http://www.w3.org/2004/02/skos/core#Concept> } ) )
+}

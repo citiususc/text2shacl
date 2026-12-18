@@ -1,0 +1,36 @@
+SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#Item> .
+  # exactly one hasLineItemAmount
+  {
+    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v . }
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v1 .
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v2 .
+    FILTER(?v1 != ?v2)
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v .
+    FILTER ( DATATYPE(?v) != <http://www.w3.org/2001/XMLSchema#decimal> || STRLEN(STR(?v)) > 14 )
+  }
+  # exactly one hasNetPriceOfItem (must exist)
+  UNION
+  {
+    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasNetPriceOfItem> ?np . }
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasNetPriceOfItem> ?np1 .
+    $this <https://purl.org/edifact/ontology#hasNetPriceOfItem> ?np2 .
+    FILTER(?np1 != ?np2)
+  }
+  # lineItemAmount must equal netPrice (explicitly indicates net position price)
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v .
+    $this <https://purl.org/edifact/ontology#hasNetPriceOfItem> ?np .
+    FILTER(?v != ?np)
+  }
+}

@@ -1,0 +1,38 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationSparqlConstraint1,
+        shape:FormalOrganizationSparqlConstraint2 ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationSparqlConstraint1 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+    ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+    FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr }
+  }
+  UNION
+  {
+    $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+    ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+    $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr1 .
+    $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr2 .
+    FILTER(?addr1 != ?addr2)
+  }
+}""" .
+
+shape:FormalOrganizationSparqlConstraint2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr .
+  FILTER ( !(datatype(?addr) = <http://www.w3.org/2001/XMLSchema#string>) || STRLEN(STR(?addr)) > 35 )
+}""" .
+

@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-62a957b3283d-C1 a sh:NodeShape ;
+    sh:sparql shape:req-62a957b3283d-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-62a957b3283d-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln }
+}
+GROUP BY $this
+HAVING (COUNT(?gln) != 1)""" .
+

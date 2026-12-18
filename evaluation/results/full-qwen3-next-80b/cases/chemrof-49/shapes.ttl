@@ -1,0 +1,97 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# WARNING: No usable SHACL proposal could be produced for:
+# - Constraint_C2
+# See result.json for diagnostics.
+# One or more constraints require human review.
+# Document review: COMPLETION / semantic_assumption
+# Document review: COMPLETION / unrepresented_mention
+# ============================================================
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-43ed2aef07ef-C1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties shape:req-43ed2aef07ef-C1-c0-ignored-0 ;
+    sh:property shape:req-43ed2aef07ef-C1-c0-declared-0,
+        shape:req-43ed2aef07ef-C1-c0-declared-1,
+        shape:req-43ed2aef07ef-C1-c0-declared-2,
+        shape:req-43ed2aef07ef-C1-c0-declared-3,
+        shape:req-43ed2aef07ef-C1-c0-declared-4 ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:req-43ed2aef07ef-C1-c0-declared-0 a sh:PropertyShape ;
+    sh:path chemrof:unit .
+
+shape:req-43ed2aef07ef-C1-c0-declared-1 a sh:PropertyShape ;
+    sh:path chemrof:inchi_key_string .
+
+shape:req-43ed2aef07ef-C1-c0-declared-2 a sh:PropertyShape ;
+    sh:path chemrof:name .
+
+shape:req-43ed2aef07ef-C1-c0-declared-3 a sh:PropertyShape ;
+    sh:path chemrof:classification_relationship .
+
+shape:req-43ed2aef07ef-C1-c0-declared-4 a sh:PropertyShape ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:req-43ed2aef07ef-C1-c0-ignored-0 rdf:first rdf:type ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C3
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-43ed2aef07ef-C3 a sh:NodeShape ;
+    sh:property shape:req-43ed2aef07ef-C3-prop ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:req-43ed2aef07ef-C3-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:name .
+
+
+# ============================================================
+# Constraint C4
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-43ed2aef07ef-C4 a sh:NodeShape ;
+    sh:property shape:req-43ed2aef07ef-C4-prop ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:req-43ed2aef07ef-C4-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:classification_relationship .
+
+
+# ============================================================
+# Constraint C5
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_unauthorized_term
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-43ed2aef07ef-C5 a sh:NodeShape ;
+    sh:sparql shape:req-43ed2aef07ef-C5-sparql ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:req-43ed2aef07ef-C5-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_repeat_unit> ?unit . FILTER (COUNT(DISTINCT ?unit) > 1) }" .
+

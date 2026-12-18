@@ -1,0 +1,571 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://publications.europa.eu/resource/authority/place",
+          "mention_id": "C2.M7",
+          "role": "individual"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:http-publications-europa-eu-resource-authority-place-a183288da520",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"point\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C2:3",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"categorized within\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M5",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://schema.org/URL",
+          "mention_id": "C1.M5",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M5",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the condition text names X26, which it does not list: every term the condition needs is an authorized term listed in mentioned_properties or mentioned_entities, and a term that is not authorized cannot be used",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Place restriction resource, the restriction must include at least one is in scheme relationship that provides a direct link to a specific identifier URL."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "This relationship must point exactly to the concept scheme located at http://publications.europa.eu/resource/authority/place, ensuring the place is properly categorized within that specific authoritative set of concepts."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "dcat-4",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:9abb68305c7883e2551d1e2a"
+      ],
+      "comment": "Text2SHACL produced this SPARQL draft as a best‑effort when no approved shape was found; please confirm that the query correctly enforces the requirement that a Place restriction includes at least one scheme relationship that provides a URL.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:9abb68305c7883e2551d1e2a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:9abb68305c7883e2551d1e2a",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:LocationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  FILTER NOT EXISTS {\n    $this <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme .\n    ?scheme a <https://schema.org/LinkRole> .\n    ?scheme <https://schema.org/providesService> ?url .\n    ?url a <https://schema.org/URL> .\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "9b2037bbbc4fd2f507eb0167916a7b3559cdf20db94c0b26d8ef685805926b0e",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "9b2037bbbc4fd2f507eb0167916a7b3559cdf20db94c0b26d8ef685805926b0e"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:3df04616429b9b48d3c78d12"
+      ],
+      "comment": "schema:URL was selected for \"specific identifier URL\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3df04616429b9b48d3c78d12"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:3df04616429b9b48d3c78d12",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:LocationShapeSparql",
+          "text": "?url a <https://schema.org/URL> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "9b2037bbbc4fd2f507eb0167916a7b3559cdf20db94c0b26d8ef685805926b0e",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "9b2037bbbc4fd2f507eb0167916a7b3559cdf20db94c0b26d8ef685805926b0e"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:5b933281ecf8bc0825863fd3"
+      ],
+      "comment": "The shape does not enforce \"categorized within\", linked to schema:inCodeSet, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5b933281ecf8bc0825863fd3"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:5b933281ecf8bc0825863fd3",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:LocationShape2",
+          "text": "shape:LocationShape2 a sh:NodeShape ;\n    sh:property shape:LocationRelationshipPropertyShape ;\n    sh:targetClass dcterms:Location .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "6f97f7d9dd82b402336aeb0813e79f0ae87b41d59eeba2ce8d5dbb7d5467972b",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "6f97f7d9dd82b402336aeb0813e79f0ae87b41d59eeba2ce8d5dbb7d5467972b"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:5b933281ecf8bc0825863fd3"
+      ],
+      "comment": "The shape does not enforce \"point\", linked to <http://www.w3.org/2009/pointers#endPointer>, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5b933281ecf8bc0825863fd3"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:5b933281ecf8bc0825863fd3",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:LocationShape2",
+          "text": "shape:LocationShape2 a sh:NodeShape ;\n    sh:property shape:LocationRelationshipPropertyShape ;\n    sh:targetClass dcterms:Location .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "6f97f7d9dd82b402336aeb0813e79f0ae87b41d59eeba2ce8d5dbb7d5467972b",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "6f97f7d9dd82b402336aeb0813e79f0ae87b41d59eeba2ce8d5dbb7d5467972b"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:9abb68305c7883e2551d1e2a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  FILTER NOT EXISTS {\n    $this <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme .\n    ?scheme a <https://schema.org/LinkRole> .\n    ?scheme <https://schema.org/providesService> ?url .\n    ?url a <https://schema.org/URL> .\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-161edf84c117-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Text2SHACL produced this SPARQL draft as a best‑effort when no approved shape was found; please confirm that the query correctly enforces the requirement that a Place restriction includes at least one scheme relationship that provides a URL.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "9b2037bbbc4fd2f507eb0167916a7b3559cdf20db94c0b26d8ef685805926b0e",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3df04616429b9b48d3c78d12",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "?url a <https://schema.org/URL> ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-161edf84c117-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://schema.org/URL"
+          },
+          "token": {
+            "end": 256,
+            "line": 6,
+            "occurrence": 1,
+            "start": 232,
+            "text": "<https://schema.org/URL>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "schema:URL was selected for \"specific identifier URL\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "6e908fe92b42f4134f48c338d6c95491a3a898eb2ea4f50561dfa4f1cedebca2",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "9b2037bbbc4fd2f507eb0167916a7b3559cdf20db94c0b26d8ef685805926b0e",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M5",
+          "text": "specific identifier URL"
+        },
+        "role": "class",
+        "selected_term": {
+          "iri": "https://schema.org/URL",
+          "label": "URL"
+        },
+        "selection_basis": "DRAFT_FALLBACK",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "DRAFT_FALLBACK",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://schema.org/URL",
+        "class",
+        "C1.M5"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5b933281ecf8bc0825863fd3",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-161edf84c117-C2 a sh:NodeShape ;\n    sh:property shape:req-161edf84c117-C2-prop ;\n    sh:targetClass dcterms:Location ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-161edf84c117-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:3"
+      ],
+      "comment": "The shape does not enforce \"categorized within\", linked to schema:inCodeSet, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "48da916ac585808754c1d36f8020933c3521ab6a6a13afb93e92143e4003106a",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "6f97f7d9dd82b402336aeb0813e79f0ae87b41d59eeba2ce8d5dbb7d5467972b",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://schema.org/inCodeSet",
+          "label": "inCodeSet"
+        },
+        "mention": {
+          "mention_id": "C2.M5",
+          "text": "categorized within"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M5"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5b933281ecf8bc0825863fd3",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-161edf84c117-C2 a sh:NodeShape ;\n    sh:property shape:req-161edf84c117-C2-prop ;\n    sh:targetClass dcterms:Location ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-161edf84c117-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"point\", linked to <http://www.w3.org/2009/pointers#endPointer>, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f3dced60cb23df0fce0f1ed81b7529bb5db83dadcfde972bef175db87e79197d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "6f97f7d9dd82b402336aeb0813e79f0ae87b41d59eeba2ce8d5dbb7d5467972b",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://www.w3.org/2009/pointers#endPointer",
+          "label": null
+        },
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "point"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M2"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--dcat-4",
+  "scope": "single",
+  "shape": {
+    "bytes": 1632,
+    "path": "shapes.ttl",
+    "sha256": "6c5dfecce4ce5b167d7105ce4b8c6582fbef4c552093dd8cd928844be174a4c3"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dcat",
+  "valid": false,
+  "warnings": []
+}

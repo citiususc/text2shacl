@@ -1,0 +1,40 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:property shape:FormalOrganizationPostalCodePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationPostalCodePropertyShape a sh:PropertyShape ;
+    sh:description "Cotains the postal code of a party involved in the invoice" ;
+    sh:maxLength 9 ;
+    sh:name "postalCode"@en ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or ( shape:FormalOrganizationShape2Or1 shape:FormalOrganizationShape2Or2 ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShape2Or1 a sh:NodeShape ;
+    sh:not shape:FormalOrganizationShape2Or1Not .
+
+shape:FormalOrganizationShape2Or1Not a sh:NodeShape ;
+    sh:class <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+
+shape:FormalOrganizationShape2Or2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+

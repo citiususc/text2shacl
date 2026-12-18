@@ -1,0 +1,70 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C7
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix gc: <http://purl.org/gc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubatomicParticleShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticle" ;
+    sh:property shape:SubatomicParticleIdPropertyShape ;
+    sh:targetClass chemrof:SubatomicParticle .
+
+shape:SubatomicParticleIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SubatomicParticleSparqlConstraintShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticle" ;
+    sh:sparql shape:SubatomicParticleSparqlConstraint ;
+    sh:targetClass chemrof:SubatomicParticle .
+
+shape:SubatomicParticleSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/subatomic_particle_type> ?type .
+  {
+    SELECT $this (COUNT(DISTINCT ?type) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/subatomic_particle_type> ?type .
+    } GROUP BY $this
+  }
+  FILTER (?cnt > 1)
+  ?type a ?class .
+  ?class <http://www.w3.org/2000/01/rdf-schema#subClassOf>* <https://w3id.org/chemrof/SubatomicParticleEnum> .
+}""" .
+
+
+shape:SingleShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:property shape:SingleTypePropertyShape ;
+    sh:targetClass gc:Single .
+
+shape:SingleTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

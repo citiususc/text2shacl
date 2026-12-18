@@ -1,0 +1,24 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SystemShape a sh:NodeShape ;
+    rdfs:label "System"@en ;
+    rdfs:comment "Software application used for performing Procurement activities."@en ;
+    sh:property shape:SystemHasEstimatedDurationPropertyShape ;
+    sh:targetClass epo:System .
+
+shape:SystemHasEstimatedDurationPropertyShape a sh:PropertyShape ;
+    sh:class time:Duration ;
+    sh:description "Relation indicating a Dynamic Purchase System has an estimated Duration."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Duration"@en ;
+    sh:path epo:hasEstimatedDuration .
+

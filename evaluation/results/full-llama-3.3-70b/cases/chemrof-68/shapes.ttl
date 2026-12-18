@@ -1,0 +1,31 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C4, Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix gc: <http://purl.org/gc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionShape a sh:NodeShape ;
+    rdfs:label "Reaction" ;
+    rdfs:comment "Reaction" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:Reaction .
+
+
+shape:SingleShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:property shape:NamePropertyShape ;
+    sh:targetClass gc:Single .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

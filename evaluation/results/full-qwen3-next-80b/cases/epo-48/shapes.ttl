@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BusinessShape a sh:NodeShape ;
+    rdfs:label "Business"@en ;
+    rdfs:comment "A private law company registered in a national registry."@en ;
+    sh:property shape:BusinessIsListedCompanyPropertyShape ;
+    sh:targetClass epo:Business .
+
+shape:BusinessIsListedCompanyPropertyShape a sh:PropertyShape ;
+    sh:description "Public companies listed on a stock exchange and subject to disclosure requirements (either by stock exchange rules or through law or enforceable means), which impose requirements to ensure adequate transparency of beneficial ownership. <u>Additional Information:</u> In eForms this indicator is used when the nationality of beneficial owner is not provided because the Economic Operator is registered in a regulated market that is subject to disclosure requirements consistent with Union law or subject to equivalent international standards which ensure adequate transparency of ownership information. (epo:Business)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Listed Company"@en ;
+    sh:path epo:isListedCompany .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:BusinessShape2 a sh:NodeShape ;
+    rdfs:label "Business"@en ;
+    rdfs:comment "A private law company registered in a national registry."@en ;
+    sh:property shape:BusinessHasBusinessSizePropertyShape ;
+    sh:targetClass epo:Business .
+
+shape:BusinessHasBusinessSizePropertyShape a sh:PropertyShape ;
+    sh:description "The category of the business depending on number of employees and turnover. Additional information: See Commission Recommendation of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Business Size"@en ;
+    sh:path epo:hasBusinessSize .
+

@@ -1,0 +1,8 @@
+SELECT $this (COUNT(?obj) AS ?total) (COUNT(?ct) AS ?ctCount) WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Documentation> .
+  OPTIONAL { $this <http://www.w3.org/ns/org#linkedTo> ?obj . }
+  OPTIONAL { $this <http://www.w3.org/ns/org#linkedTo> ?ct .
+             ?ct a <http://data.europa.eu/a4g/ontology#ContractTerm> . }
+}
+GROUP BY $this
+HAVING ( ?total != 1 || ?ctCount != 1 )

@@ -1,0 +1,1290 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/Nanomaterial",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:every-valid-record-must-specify-exactly-one-string-based-identifier-5a1d286a71b3",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"nickel\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:3",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"carbon-16\"."
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M5",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C8:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C8",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C8:MISSING_TERM:C8.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply stops before its JSON is complete (Expecting ',' delimiter: line 1 column 682 (char 681)): it was most likely cut off at the output length limit. Reply again with a shorter JSON object: only the required fields, no optional ones, compact values; one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: used_iris must list exactly the query's IRIs; missing ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'http://www.w3.org/2000/01/rdf-schema#subClassOf', 'http://www.w3.org/2001/XMLSchema#anyURI', 'http://www.w3.org/2001/XMLSchema#boolean', 'http://www.w3.org/2001/XMLSchema#d…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When curating a nanomaterial, defined as a material where a single unit is sized between 1 and 100 nanometers in at least one dimension, the data model is strictly closed, meaning no unlisted properties are permitted aside from standard system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Every valid record must specify exactly one string-based identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record may optionally include a single string representing the name of the chemical entity, such as nickel or carbon-16."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may optionally include at most one general type classification."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence: unknown expression kind 'AND'",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the nanomaterial has a repeating structure, the record may include at most one direct link to a specific identifier for the chemical entity that serves as its repeat unit."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C6",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "A nanomaterial must have a single unit sized between 1 and 100 nanometers in at least one dimension."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C7",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[2] step 1: R1 is usable only in a CLOSED shape's declared_properties",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type', 'https://w3id.org/chemrof/classified_by', 'https://w3id.org/chemrof/classifies', 'https://w3id.org/chemrof/has_…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "No unlisted properties are permitted aside from standard system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C8",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record may include at most one string representing the name of the chemical entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "a DIRECT_SYNTHESIS_REQUIRED meaning is a COMPLEX_CONDITION",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The record may include at most one general type classification."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C9",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-49",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:0be9ea663dd04a6397fd9ab5"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:0be9ea663dd04a6397fd9ab5"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:0be9ea663dd04a6397fd9ab5",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:NanomaterialShape",
+          "text": "shape:NanomaterialShape a sh:NodeShape ;\n    sh:property shape:NanomaterialIdPropertyShape ;\n    sh:targetClass chemrof:Nanomaterial .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "808d73d224bb2cf8c7663a492427cd597d922fa159e4513049bba83067ab8b03",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "808d73d224bb2cf8c7663a492427cd597d922fa159e4513049bba83067ab8b03"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:7987e5c2a138817dcf66ec81"
+      ],
+      "comment": "The shape does not enforce \"nickel\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7987e5c2a138817dcf66ec81"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:7987e5c2a138817dcf66ec81",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:NanomaterialShape",
+          "text": "shape:NanomaterialShape a sh:NodeShape ;\n    sh:property shape:NanomaterialNamePropertyShape ;\n    sh:targetClass chemrof:Nanomaterial .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:7987e5c2a138817dcf66ec81"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7987e5c2a138817dcf66ec81"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:7987e5c2a138817dcf66ec81",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:NanomaterialShape",
+          "text": "shape:NanomaterialShape a sh:NodeShape ;\n    sh:property shape:NanomaterialNamePropertyShape ;\n    sh:targetClass chemrof:Nanomaterial .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:2",
+      "source": {
+        "artifact_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:7987e5c2a138817dcf66ec81"
+      ],
+      "comment": "The shape does not enforce \"carbon-16\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7987e5c2a138817dcf66ec81"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:7987e5c2a138817dcf66ec81",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:NanomaterialShape",
+          "text": "shape:NanomaterialShape a sh:NodeShape ;\n    sh:property shape:NanomaterialNamePropertyShape ;\n    sh:targetClass chemrof:Nanomaterial .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:3",
+      "source": {
+        "artifact_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [],
+      "comment": "The constraint mentions a 'general type classification' property, but no SHACL was generated because the property was not identified. Please confirm the exact property URI or class that should be used.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C4",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:936673110526ea7dacc796ec"
+      ],
+      "comment": "The SHACL uses a SPARQL query that flags nanomaterials with more than one repeat unit; confirm that this matches the requirement of at most one direct link.",
+      "constraint_id": "C5",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:936673110526ea7dacc796ec"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:936673110526ea7dacc796ec",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:NanomaterialRepeatUnitConstraint",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/has_repeat_unit> ?unit . } GROUP BY $this HAVING (COUNT(DISTINCT ?unit) > 1)",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C5:1",
+      "source": {
+        "artifact_digest": "fb006f14e4814c4c1770baca9ab43f1ddda541b46735df65749da616765bdecb",
+        "constraint_id": "C5",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "fb006f14e4814c4c1770baca9ab43f1ddda541b46735df65749da616765bdecb"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"dimension\". Suggestions, none selected: <http://purl.obolibrary.org/obo/CHEBI_36345> (\"meson\"), <http://purl.obolibrary.org/obo/CHEBI_36348> (\"pi meson\"), chemrof:ChemicalRole, chemrof:ClassificationLevelEnum, chemrof:Concentration, chemrof:ConcentrationUnitEnum, chemrof:DomainEntity, chemrof:MaterialGroupingClass, chemrof:PhysicochemicalEntity, chemrof:PhysicochemicalEntityGroupingClass.",
+      "constraint_id": "C6",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C6:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C6",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"nanometers\". Suggestions, none selected: <http://purl.obolibrary.org/obo/CHEBI_50796> (\"nanotube\"), <http://purl.obolibrary.org/obo/CHEBI_50803> (\"nanoparticle\"), <http://purl.obolibrary.org/obo/CHEBI_50805> (\"nanorod\"), <http://purl.obolibrary.org/obo/CHEBI_52518> (\"nanofibre\"), <http://purl.obolibrary.org/obo/CHEBI_52529> (\"nanocrystal\"), <http://purl.obolibrary.org/obo/CHEBI_52531> (\"nanosheet\"), <http://purl.obolibrary.org/obo/CHEBI_52593> (\"nanowire\"), <https://w3id.org/chemrof/ConcentrationUnitEnum#nM> (\"nM\"), chemrof:Nanomaterial, chemrof:NanostructureMorphologyEnum.",
+      "constraint_id": "C6",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C6:2",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C6",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:55f5b52c7a2119513a8eba7b"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C8",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:55f5b52c7a2119513a8eba7b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:55f5b52c7a2119513a8eba7b",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:NanomaterialShape",
+          "text": "shape:NanomaterialShape a sh:NodeShape ;\n    sh:property shape:NanomaterialNamePropertyShape ;\n    sh:targetClass chemrof:Nanomaterial .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C8:1",
+      "source": {
+        "artifact_digest": "8826703eabb9117e14b9722ca12e53a5e5000a5a6fec9d98959d926f607fa994",
+        "constraint_id": "C8",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "8826703eabb9117e14b9722ca12e53a5e5000a5a6fec9d98959d926f607fa994"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:3f54b45b435eaa42159594c8"
+      ],
+      "comment": "The shape selects records with more than one GroupingClass via has_part, but it is unclear if GroupingClass is the intended class for \"general type classification\"; confirm the mapping.",
+      "constraint_id": "C9",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3f54b45b435eaa42159594c8"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:3f54b45b435eaa42159594c8",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:NanomaterialGroupingConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://w3id.org/chemrof/has_part> ?gp .\n  ?gp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .\n  {\n    SELECT $this (COUNT(DISTINCT ?gp) AS ?cnt) WHERE {\n      $this <https://w3id.org/chemrof/has_part> ?gp .\n      ?gp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .\n    } GROUP BY $this HAVING (?cnt > 1)\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C9:1",
+      "source": {
+        "artifact_digest": "46310c9e57b7f18ede3db8e6db7b995bac8c51409f959cdee8d8000d82eb6e94",
+        "constraint_id": "C9",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "46310c9e57b7f18ede3db8e6db7b995bac8c51409f959cdee8d8000d82eb6e94"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:0be9ea663dd04a6397fd9ab5",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-43ed2aef07ef-C2 a sh:NodeShape ;\n    sh:and shape:req-43ed2aef07ef-C2-and-0 ;\n    sh:targetClass chemrof:Nanomaterial .\nshape:req-43ed2aef07ef-C2-and-0 rdf:first shape:req-43ed2aef07ef-C2-o0 ;\n    rdf:rest shape:req-43ed2aef07ef-C2-and-1 .\nshape:req-43ed2aef07ef-C2-and-1 rdf:first shape:req-43ed2aef07ef-C2-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-43ed2aef07ef-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "808d73d224bb2cf8c7663a492427cd597d922fa159e4513049bba83067ab8b03",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7987e5c2a138817dcf66ec81",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-43ed2aef07ef-C3 a sh:NodeShape ;\n    sh:property shape:req-43ed2aef07ef-C3-prop ;\n    sh:targetClass chemrof:Nanomaterial ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-43ed2aef07ef-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:2"
+      ],
+      "comment": "The shape does not enforce \"nickel\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "392ad8899b10942beb7771bd8ba9c90cd44e43ba592c652845af034fb2816e31",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M4",
+          "text": "nickel"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7987e5c2a138817dcf66ec81",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-43ed2aef07ef-C3 a sh:NodeShape ;\n    sh:property shape:req-43ed2aef07ef-C3-prop ;\n    sh:targetClass chemrof:Nanomaterial ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-43ed2aef07ef-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "643dbed67e52868b5f9701ea6bfea138cd78485428af56a882297bbce8fbcf65",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C3:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7987e5c2a138817dcf66ec81",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-43ed2aef07ef-C3 a sh:NodeShape ;\n    sh:property shape:req-43ed2aef07ef-C3-prop ;\n    sh:targetClass chemrof:Nanomaterial ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-43ed2aef07ef-C3",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:3"
+      ],
+      "comment": "The shape does not enforce \"carbon-16\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "d59d8fad8e499a62542dc11d6e7e4712214d350b6c31b2407cbe33f57f2bd41a",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "4fdcb0035665bd97b217062a2d37d6793dd2ef4cc5027e1f469d61c46292bbd1",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M5",
+          "text": "carbon-16"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C3:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C3.M5"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "The constraint mentions a 'general type classification' property, but no SHACL was generated because the property was not identified. Please confirm the exact property URI or class that should be used.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "4118bf9aadfe8cca77fa5e7b6eb9af832f7d92f06f568c142610f310d2b1f954",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "phrase": "general type classification",
+        "reason": "OPEN_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "OPEN_GAP",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:general-type-classification-adfb6e13c2e2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "OPEN_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        "general type classification",
+        "G:C4:MISSING_TERM:general-type-classification-adfb6e13c2e2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:936673110526ea7dacc796ec",
+          "blank_shape": null,
+          "constraint_id": "C5",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/has_repeat_unit> ?unit . } GROUP BY $this HAVING (COUNT(DISTINCT ?unit) > 1)"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-43ed2aef07ef-C5-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL uses a SPARQL query that flags nanomaterials with more than one repeat unit; confirm that this matches the requirement of at most one direct link.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C5",
+      "fallback_reason": null,
+      "issue_key": "5fd0b91e16504d99a0d43a2f045970e4fe3731c673779cc707735bb64baaa14d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "fb006f14e4814c4c1770baca9ab43f1ddda541b46735df65749da616765bdecb",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C5:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C5",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"dimension\". Suggestions, none selected: <http://purl.obolibrary.org/obo/CHEBI_36345> (\"meson\"), <http://purl.obolibrary.org/obo/CHEBI_36348> (\"pi meson\"), chemrof:ChemicalRole, chemrof:ClassificationLevelEnum, chemrof:Concentration, chemrof:ConcentrationUnitEnum, chemrof:DomainEntity, chemrof:MaterialGroupingClass, chemrof:PhysicochemicalEntity, chemrof:PhysicochemicalEntityGroupingClass.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C6",
+      "fallback_reason": null,
+      "issue_key": "00f2b6ba05b12e98684fffaffc3c2e040144172132ca57a57088f543107fa88d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_36345",
+            "label": "meson"
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_36348",
+            "label": "pi meson"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ChemicalRole",
+            "label": "ChemicalRole"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ClassificationLevelEnum",
+            "label": "ClassificationLevelEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/Concentration",
+            "label": "Concentration"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ConcentrationUnitEnum",
+            "label": "ConcentrationUnitEnum"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/DomainEntity",
+            "label": "DomainEntity"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/MaterialGroupingClass",
+            "label": "MaterialGroupingClass"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/PhysicochemicalEntity",
+            "label": "PhysicochemicalEntity"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass",
+            "label": "PhysicochemicalEntityGroupingClass"
+          }
+        ],
+        "mention": {
+          "mention_id": "C6.M4",
+          "text": "dimension"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C6:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C6:MISSING_TERM:C6.M4",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C6.M4"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"nanometers\". Suggestions, none selected: <http://purl.obolibrary.org/obo/CHEBI_50796> (\"nanotube\"), <http://purl.obolibrary.org/obo/CHEBI_50803> (\"nanoparticle\"), <http://purl.obolibrary.org/obo/CHEBI_50805> (\"nanorod\"), <http://purl.obolibrary.org/obo/CHEBI_52518> (\"nanofibre\"), <http://purl.obolibrary.org/obo/CHEBI_52529> (\"nanocrystal\"), <http://purl.obolibrary.org/obo/CHEBI_52531> (\"nanosheet\"), <http://purl.obolibrary.org/obo/CHEBI_52593> (\"nanowire\"), <https://w3id.org/chemrof/ConcentrationUnitEnum#nM> (\"nM\"), chemrof:Nanomaterial, chemrof:NanostructureMorphologyEnum.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C6",
+      "fallback_reason": null,
+      "issue_key": "a9da7efde308fcf943b25ac5ed48b8df032ba45fddcc84e696fdb6229f25490c",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_50796",
+            "label": "nanotube"
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_50803",
+            "label": "nanoparticle"
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_50805",
+            "label": "nanorod"
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_52518",
+            "label": "nanofibre"
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_52529",
+            "label": "nanocrystal"
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_52531",
+            "label": "nanosheet"
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/CHEBI_52593",
+            "label": "nanowire"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/ConcentrationUnitEnum#nM",
+            "label": "nM"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/Nanomaterial",
+            "label": "Nanomaterial"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/NanostructureMorphologyEnum",
+            "label": "NanostructureMorphologyEnum"
+          }
+        ],
+        "mention": {
+          "mention_id": "C6.M3",
+          "text": "nanometers"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C6:2",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C6:MISSING_TERM:C6.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C6.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:55f5b52c7a2119513a8eba7b",
+          "blank_shape": null,
+          "constraint_id": "C8",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-43ed2aef07ef-C8 a sh:NodeShape ;\n    sh:and shape:req-43ed2aef07ef-C8-and-0 ;\n    sh:targetClass chemrof:Nanomaterial .\nshape:req-43ed2aef07ef-C8-and-0 rdf:first shape:req-43ed2aef07ef-C8-o0 ;\n    rdf:rest shape:req-43ed2aef07ef-C8-and-1 .\nshape:req-43ed2aef07ef-C8-and-1 rdf:first shape:req-43ed2aef07ef-C8-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-43ed2aef07ef-C8",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C8:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C8",
+      "fallback_reason": null,
+      "issue_key": "766c6dbb7db0cb8faa069f9fb2e2a2f3663c3948d132166b56aa9b9dbf4d567d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "8826703eabb9117e14b9722ca12e53a5e5000a5a6fec9d98959d926f607fa994",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C8.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C8:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C8:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C8.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3f54b45b435eaa42159594c8",
+          "blank_shape": null,
+          "constraint_id": "C9",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://w3id.org/chemrof/has_part> ?gp .\n  ?gp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .\n  {\n    SELECT $this (COUNT(DISTINCT ?gp) AS ?cnt) WHERE {\n      $this <https://w3id.org/chemrof/has_part> ?gp .\n      ?gp <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .\n    } GROUP BY $this HAVING (?cnt > 1)\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-43ed2aef07ef-C9-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The shape selects records with more than one GroupingClass via has_part, but it is unclear if GroupingClass is the intended class for \"general type classification\"; confirm the mapping.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C9",
+      "fallback_reason": null,
+      "issue_key": "6dfb569624403a612a6bdc1cfd00687fd29dffdc7ce861801774214454ff6578",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "46310c9e57b7f18ede3db8e6db7b995bac8c51409f959cdee8d8000d82eb6e94",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C9:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C9",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--chemrof-49",
+  "scope": "single",
+  "shape": {
+    "bytes": 2478,
+    "path": "shapes.ttl",
+    "sha256": "90593fcd8d150c373ca10c833abd7bca139130c4edd11ae65e0ad06201392643"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

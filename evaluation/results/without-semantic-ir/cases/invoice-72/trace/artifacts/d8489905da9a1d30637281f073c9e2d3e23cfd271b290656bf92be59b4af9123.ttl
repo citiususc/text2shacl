@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-1d3747867a73-C3 a sh:NodeShape ;
+    sh:sparql shape:req-1d3747867a73-C3-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-1d3747867a73-C3-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#Item> .
+  FILTER NOT EXISTS { $this ?p ?o . FILTER(datatype(?o) = <http://www.w3.org/2001/XMLSchema#string>) }
+}""" .
+

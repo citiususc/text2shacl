@@ -1,0 +1,210 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+# Constraint C8: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NucleotideSequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:NucleotideSequenceIntervalShape_id_PropertyShape,
+        shape:NucleotideSequenceIntervalShape_inchi_atom_connections_sublayer_PropertyShape,
+        shape:NucleotideSequenceIntervalShape_inchi_chemical_sublayer_PropertyShape,
+        shape:NucleotideSequenceIntervalShape_role_type_PropertyShape,
+        shape:NucleotideSequenceIntervalShape_type_PropertyShape ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalShape_id_PropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:NucleotideSequenceIntervalShape_inchi_atom_connections_sublayer_PropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:NucleotideSequenceIntervalShape_inchi_chemical_sublayer_PropertyShape a sh:PropertyShape ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:NucleotideSequenceIntervalShape_role_type_PropertyShape a sh:PropertyShape ;
+    sh:name "role_type" ;
+    sh:path chemrof:role_type .
+
+shape:NucleotideSequenceIntervalShape_type_PropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NucleotideSequenceIntervalShape2 a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:property shape:NucleotideSequenceIntervalShape2_id_PropertyShape ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalShape2_id_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+shape:NucleotideSequenceIntervalShape3 a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:property shape:NucleotideSequenceIntervalShape3_inchi_atom_connections_sublayer_PropertyShape,
+        shape:NucleotideSequenceIntervalShape3_inchi_chemical_sublayer_PropertyShape ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalShape3_inchi_atom_connections_sublayer_PropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:NucleotideSequenceIntervalShape3_inchi_chemical_sublayer_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:NucleotideSequenceIntervalShape4 a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:sparql shape:NucleotideSequenceIntervalShape4_SPARQL ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalShape4_SPARQL a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?v1 .
+  $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?v2 .
+  FILTER(?v1 != ?v2)
+}""" .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityShape_name_PropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShape_name_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NucleotideSequenceIntervalShape5 a sh:NodeShape ;
+    rdfs:label "NucleotideSequenceInterval" ;
+    sh:property shape:NucleotideSequenceIntervalShape5_type_PropertyShape ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:NucleotideSequenceIntervalShape5_type_PropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GeneralizedMolecularStructureClassShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:property shape:GeneralizedMolecularStructureClassShape_inchi_string_PropertyShape ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:GeneralizedMolecularStructureClassShape_inchi_string_PropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+
+shape:GeneralizedMolecularStructureClassShape2 a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:property shape:GeneralizedMolecularStructureClassShape2_IUPAC_name_PropertyShape ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:GeneralizedMolecularStructureClassShape2_IUPAC_name_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:InchiObjectShape a sh:NodeShape ;
+    rdfs:label "InchiObject" ;
+    rdfs:comment "A representation of an InChI string as an object, composed of distinct sublayers" ;
+    sh:property shape:InchiObjectShape_inchi_chemical_sublayer_PropertyShape ;
+    sh:targetClass chemrof:InchiObject .
+
+shape:InchiObjectShape_inchi_chemical_sublayer_PropertyShape a sh:PropertyShape ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalShape_is_radical_PropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalShape_is_radical_PropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+
+shape:SequenceIntervalShape2 a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalShape2_classifies_PropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalShape2_classifies_PropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "classifies" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classifies .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SequenceIntervalShape3 a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:sparql shape:SequenceIntervalShape3_SPARQL1,
+        shape:SequenceIntervalShape3_SPARQL2 ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalShape3_SPARQL1 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/empirical_formula> ?v1 .
+  $this <https://w3id.org/chemrof/empirical_formula> ?v2 .
+  FILTER(?v1 != ?v2)
+}""" .
+
+shape:SequenceIntervalShape3_SPARQL2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/owl_subclass_of> ?parent .
+  ?parent <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?parent) > 1)""" .
+

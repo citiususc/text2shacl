@@ -1,0 +1,22 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EInvoiceShape a sh:NodeShape ;
+    rdfs:label "E-Invoice"@en ;
+    rdfs:comment "The root class of each invoice. Contains all the linked classes with information about the invoice" ;
+    sh:property shape:currencyPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> .
+
+shape:currencyPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "shows the currency" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "currency"@en ;
+    sh:path <http://schema.org/currency> .
+

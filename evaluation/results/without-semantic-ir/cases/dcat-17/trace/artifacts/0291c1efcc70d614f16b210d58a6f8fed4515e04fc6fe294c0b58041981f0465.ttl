@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:req-b32436ada689-C6 a sh:NodeShape ;
+    sh:sparql shape:req-b32436ada689-C6-sparql ;
+    sh:targetClass skos:ConceptScheme .
+
+shape:req-b32436ada689-C6-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  { $this a <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+    FILTER ( $this != <http://purl.org/adms/publishertype/1.0> )
+  } UNION {
+    FILTER NOT EXISTS { <http://purl.org/adms/publishertype/1.0> a <http://www.w3.org/2004/02/skos/core#ConceptScheme> }
+    BIND ( <http://purl.org/adms/publishertype/1.0> AS $this )
+  }
+}""" .
+

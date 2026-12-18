@@ -1,0 +1,7 @@
+SELECT DISTINCT $this WHERE {
+  ?dist <http://purl.org/dc/terms/conformsTo> $this .
+  FILTER NOT EXISTS {
+    $this <https://schema.org/recordedAs> ?rec .
+    { ?rec a <https://schema.org/URL> } UNION { ?rec a <https://schema.org/StructuredValue> }
+  }
+}

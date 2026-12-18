@@ -1,0 +1,239 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogDatasetPropertyShape,
+        shape:CatalogDescriptionPropertyShape,
+        shape:CatalogTitlePropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogDatasetPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "dataset"@en ;
+    sh:path dcat:dataset .
+
+shape:CatalogDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "An account of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Description"@en ;
+    sh:path dcterms:description .
+
+shape:CatalogTitlePropertyShape a sh:PropertyShape ;
+    sh:description "A name given to the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Title"@en ;
+    sh:path dcterms:title .
+
+
+shape:CatalogShape2 a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:DescriptionStringPropertyShape,
+        shape:HasPartCatalogNodeShape,
+        shape:IsPartOfMaxCountShape,
+        shape:LinkRelationshipCardinalityShape,
+        shape:LinkRelationshipLicenseShape,
+        shape:PublisherCardinalityShape,
+        shape:PublisherIRINodePropertyShape,
+        shape:PublisherURLPropertyShape,
+        shape:RelatedLinkCardinalityShape16,
+        shape:RelatedLinkCardinalityShape17,
+        shape:RelatedLinkCardinalityShape6,
+        shape:RelatedLinkCardinalityShape7,
+        shape:RelatedLinkCardinalityShape8,
+        shape:RelatedLinkLicenseDocumentShape,
+        shape:RelatedLinkRightsStatementShape,
+        shape:RelatedLinkRightsStatementShape16,
+        shape:RelatedLinkWebPageShape,
+        shape:RelatedLinkWebPageShape17,
+        shape:SpatialPropertyShape,
+        shape:TitleStringPropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:DescriptionStringPropertyShape a sh:PropertyShape ;
+    sh:description "An account of the resource."@en ;
+    sh:name "Description"@en ;
+    sh:node shape:DescriptionStringPropertyShapeNode ;
+    sh:path dcterms:description .
+
+shape:DescriptionStringPropertyShapeNode a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:HasPartCatalogNodeShape a sh:PropertyShape ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:node shape:HasPartCatalogNodeShapeNode ;
+    sh:path dcterms:hasPart .
+
+shape:HasPartCatalogNodeShapeNode a sh:NodeShape ;
+    sh:class dcat:Catalog .
+
+shape:IsPartOfMaxCountShape a sh:PropertyShape ;
+    sh:description "A related resource in which the described resource is physically or logically included."@en ;
+    sh:maxCount 1 ;
+    sh:path dcterms:isPartOf .
+
+shape:LinkRelationshipCardinalityShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:linkRelationship .
+
+shape:LinkRelationshipLicenseShape a sh:PropertyShape ;
+    sh:node shape:LinkRelationshipLicenseShapeNode ;
+    sh:path schema:linkRelationship .
+
+shape:LinkRelationshipLicenseShapeNode a sh:NodeShape ;
+    sh:class dcterms:LicenseDocument .
+
+shape:PublisherCardinalityShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path dcterms:publisher .
+
+shape:PublisherIRINodePropertyShape a sh:PropertyShape ;
+    sh:node shape:PublisherIRINodePropertyShapeNode ;
+    sh:path dcterms:publisher .
+
+shape:PublisherIRINodePropertyShapeNode a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:PublisherURLPropertyShape a sh:PropertyShape ;
+    sh:description "An entity responsible for making the resource available."@en ;
+    sh:node shape:PublisherURLPropertyShapeNode ;
+    sh:path dcterms:publisher .
+
+shape:PublisherURLPropertyShapeNode a sh:NodeShape ;
+    sh:class schema:URL .
+
+shape:RelatedLinkCardinalityShape16 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkCardinalityShape17 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkCardinalityShape6 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkCardinalityShape7 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkCardinalityShape8 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkLicenseDocumentShape a sh:PropertyShape ;
+    sh:class dcterms:LicenseDocument ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkRightsStatementShape a sh:PropertyShape ;
+    sh:node shape:RelatedLinkRightsStatementShapeNode ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkRightsStatementShape16 a sh:PropertyShape ;
+    sh:node shape:RelatedLinkRightsStatementShape16Node ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkRightsStatementShape16Node a sh:NodeShape ;
+    sh:class dcterms:RightsStatement .
+
+shape:RelatedLinkRightsStatementShapeNode a sh:NodeShape ;
+    sh:class dcterms:RightsStatement .
+
+shape:RelatedLinkWebPageShape a sh:PropertyShape ;
+    sh:node shape:RelatedLinkWebPageShapeNode ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkWebPageShape17 a sh:PropertyShape ;
+    sh:node shape:RelatedLinkWebPageShape17Node ;
+    sh:path schema:relatedLink .
+
+shape:RelatedLinkWebPageShape17Node a sh:NodeShape ;
+    sh:class schema:WebPage .
+
+shape:RelatedLinkWebPageShapeNode a sh:NodeShape ;
+    sh:class schema:WebPage .
+
+shape:SpatialPropertyShape a sh:PropertyShape ;
+    sh:description "Spatial characteristics of the resource."@en ;
+    sh:name "Spatial Coverage"@en ;
+    sh:node shape:SpatialPropertyShapeNode ;
+    sh:path dcterms:spatial .
+
+shape:SpatialPropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:SpatialPropertyShapeNodeAnd1 shape:SpatialPropertyShapeNodeAnd2 ) .
+
+shape:SpatialPropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class schema:URL .
+
+shape:SpatialPropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:TitleStringPropertyShape a sh:PropertyShape ;
+    sh:description "A name given to the resource."@en ;
+    sh:name "Title"@en ;
+    sh:node shape:TitleStringPropertyShapeNode ;
+    sh:path dcterms:title .
+
+shape:TitleStringPropertyShapeNode a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CatalogShape3 a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:sparql shape:CatalogShape3Sparql ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogShape3Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    $this <http://purl.org/dc/terms/issued> ?v1 .
+    $this <http://purl.org/dc/terms/issued> ?v2 .
+    FILTER(?v1 != ?v2)
+  }
+  UNION
+  {
+    $this <http://purl.org/dc/terms/modified> ?v1 .
+    $this <http://purl.org/dc/terms/modified> ?v2 .
+    FILTER(?v1 != ?v2)
+  }
+  UNION
+  {
+    $this <http://purl.org/dc/terms/issued> ?v .
+    FILTER( !isLiteral(?v) || !(datatype(?v) = <http://www.w3.org/2001/XMLSchema#date> || datatype(?v) = <http://www.w3.org/2001/XMLSchema#dateTime>) )
+  }
+  UNION
+  {
+    $this <http://purl.org/dc/terms/modified> ?v .
+    FILTER( !isLiteral(?v) || !(datatype(?v) = <http://www.w3.org/2001/XMLSchema#date> || datatype(?v) = <http://www.w3.org/2001/XMLSchema#dateTime>) )
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:class schema:URL ;
+    sh:targetClass skos:ConceptScheme .
+
+
+shape:LanguageShape a sh:NodeShape ;
+    sh:class schema:URL ;
+    sh:targetClass schema:Language .
+

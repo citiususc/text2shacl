@@ -1,0 +1,91 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C9
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChecksumShape a sh:NodeShape ;
+    sh:or ( shape:ChecksumShapeOr1 shape:ChecksumShapeOr2 ) ;
+    sh:property shape:ChecksumAlgorithmPropertyShape,
+        shape:ChecksumChecksumValuePropertyShape,
+        shape:ChecksumRecordedAsPropertyShape ;
+    sh:targetClass <http://spdx.org/rdf/terms#Checksum> .
+
+shape:ChecksumAlgorithmPropertyShape a sh:PropertyShape ;
+    rdfs:comment "Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time."@en ;
+    sh:description "Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node shape:ChecksumAlgorithmPropertyShapeNode ;
+    sh:path <http://spdx.org/rdf/terms#algorithm> .
+
+shape:ChecksumAlgorithmPropertyShapeNode a sh:NodeShape ;
+    sh:class schema:URL .
+
+shape:ChecksumChecksumValuePropertyShape a sh:PropertyShape ;
+    rdfs:comment "The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm."@en ;
+    sh:description "The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:node shape:ChecksumChecksumValuePropertyShapeNode ;
+    sh:path <http://spdx.org/rdf/terms#checksumValue> .
+
+shape:ChecksumChecksumValuePropertyShapeNode a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ChecksumRecordedAsPropertyShape a sh:PropertyShape ;
+    rdfs:label "recordedAs" ;
+    rdfs:comment "An audio recording of the work." ;
+    sh:description "An audio recording of the work." ;
+    sh:node shape:ChecksumRecordedAsPropertyShapeNode ;
+    sh:path schema:recordedAs .
+
+shape:ChecksumRecordedAsPropertyShapeNode a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ChecksumShapeOr1 a sh:NodeShape ;
+    sh:not shape:ChecksumShapeOr1Not .
+
+shape:ChecksumShapeOr1Not a sh:NodeShape ;
+    sh:class <http://spdx.org/rdf/terms#Checksum> .
+
+shape:ChecksumShapeOr2 a sh:NodeShape ;
+    sh:property shape:ChecksumShapeOr2Algorithm,
+        shape:ChecksumShapeOr2Algorithm_2 .
+
+shape:ChecksumShapeOr2Algorithm a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#algorithm> .
+
+shape:ChecksumShapeOr2AlgorithmNode a sh:NodeShape ;
+    sh:class schema:URL .
+
+shape:ChecksumShapeOr2Algorithm_2 a sh:PropertyShape ;
+    sh:node shape:ChecksumShapeOr2AlgorithmNode ;
+    sh:path <http://spdx.org/rdf/terms#algorithm> .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChecksumShape2 a sh:NodeShape ;
+    sh:sparql shape:ChecksumShape2Sparql ;
+    sh:targetClass <http://spdx.org/rdf/terms#Checksum> .
+
+shape:ChecksumShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <http://spdx.org/rdf/terms#checksumValue> ?any . }
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+      $this <http://spdx.org/rdf/terms#checksumValue> ?val .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}""" .
+

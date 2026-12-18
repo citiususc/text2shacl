@@ -1,0 +1,58 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ContractorShape a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:property shape:ContractorLinkedToPropertyShape ;
+    sh:targetClass epo:Contractor .
+
+shape:ContractorLinkedToAndOperand1 a sh:NodeShape ;
+    sh:class epo:Subcontractor .
+
+shape:ContractorLinkedToAndOperand2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:ContractorLinkedToNodeShape a sh:NodeShape ;
+    sh:and ( shape:ContractorLinkedToAndOperand1 shape:ContractorLinkedToAndOperand2 ) .
+
+shape:ContractorLinkedToPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:node shape:ContractorLinkedToNodeShape ;
+    sh:path org:linkedTo .
+
+
+shape:SubcontractorShape a sh:NodeShape ;
+    rdfs:label "Subcontractor"@en ;
+    rdfs:comment "A Role of an Agent that has an agreement to perform part or all of the obligations of another Agents's Contract. Additional information For some Procedures, the Subcontractor signs as well the Contract between the Buyer and the Contractor. At tendering time, entities relied upon by the Economic Operators can be Subcontractors or not. When modelling ESPD we will analyze whether we need or not a Role named \"relied upon\"."@en ;
+    sh:property shape:SubcontractorHasURLPropertyShape ;
+    sh:targetClass epo:Subcontractor .
+
+shape:SubcontractorHasURLPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ContractorShape2 a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:property shape:ContractorHasURLPropertyShape ;
+    sh:targetClass epo:Contractor .
+
+shape:ContractorHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+

@@ -1,0 +1,484 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C9:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C9",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/SequenceInterval",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C9:VACUOUS_TARGET:the-model-also-permits-smiles-strings-which-encode-the-molecular-graph-without-c-7c3ec4c8db85",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C10:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C10",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/SequenceInterval",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C10:VACUOUS_TARGET:if-detailing-specific-inchi-components-you-may-provide-at-most-one-inchi-chemica-29423d6d822e",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C12:1",
+      "basis": {
+        "alternatives": [
+          "https://w3id.org/chemrof/owl_subclass_of",
+          "https://w3id.org/chemrof/subtype_of"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C12",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/type",
+          "mention_id": "C12.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C12:MISSING_TERM:C12.M2",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression step 1: X8 is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "used_iris_mismatch: this reply has several problems; fix them all in one reply:\n- used_iris must list exactly the query's IRIs; missing [], extra ['http://www.w3.org/1999/02/22-rdf-syntax-ns#type']\n- IRIs outside allowed_iris: https://w3id.org/chemrof/has_sequence_representation",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Every sequence interval must specify exactly one string-based identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may optionally provide at most one string-based name for the chemical entity, such as nickel or carbon-16."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may optionally provide at most one string-based IUPAC name."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_unauthorized_term",
+          "detail": "expression step 1: https://w3id.org/chemrof/is_radical is not an authorized term (evidence describes it; that does not make it usable); use only A refs",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_parse_error: ParseException: Expected SelectQuery, found 'FILTER'  (at char 44), (line:1, col:45)",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The interval can be flagged by at most one boolean value indicating if it is a radical."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "DOMAIN_RANGE asks about properties; A1 is not a property",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://w3id.org/chemrof/has_chemical_role",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "It may define at most one chemical role, which must be provided as an internal nested record categorized under the Chemical Role class."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may include at most one sequence representation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may include at most one standard InChI string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C8",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may include at most one empirical formula, which denotes the relative proportion of atoms like CH2O for glucose."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "NO_CONSTRAINT PERMISSION_ONLY: the constraint states no permission",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The model also permits SMILES strings, which encode the molecular graph without chiral or isotopic information."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C10",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.consequence: unknown expression kind 'AND'",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If detailing specific InChI components, you may provide at most one InChI chemical sublayer to represent the main chemical formula, which must be a string containing only uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C11",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Additionally, you can include at most one InChI atom connections sublayer, which describes the bond connectivity between sequentially numbered non-hydrogen atoms; this must be a string that begins with a lowercase 'c'."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C12",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The sequence interval may include at most one general type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C13",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The sequence interval may include at most one hierarchical subclass relationship, formatted as an internal nested record, to connect the specific element to a broader grouping or metaclass."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_unauthorized_term",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C9",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C10",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-60",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:9d1c6268774073470f160bfd"
+      ],
+      "comment": "The shape applies to instances of chemrof:SequenceInterval (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "constraint_id": "C9",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:9d1c6268774073470f160bfd"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:9d1c6268774073470f160bfd",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:SequenceIntervalSparqlConstraintShape",
+          "text": "shape:SequenceIntervalSparqlConstraintShape sh:targetClass chemrof:SequenceInterval .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C9:1",
+      "source": {
+        "artifact_digest": "c77a39f4cc9959daaa1c6ed29f844a25e143753bed87fe938bbe495e2313a034",
+        "constraint_id": "C9",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "c77a39f4cc9959daaa1c6ed29f844a25e143753bed87fe938bbe495e2313a034"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:a3378b9be0249579d51780a0"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft from model inference; it checks for SMILES strings but does not enforce non-chiral/isotopic encoding as stated. Confirm if this SPARQL filter correctly captures the requirement.",
+      "constraint_id": "C9",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a3378b9be0249579d51780a0"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:a3378b9be0249579d51780a0",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:SequenceIntervalSparqlConstraintShape-sparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/smiles_string> ?val . FILTER(!isLiteral(?val) || lang(?val) != \"\" || datatype(?val) != <http://www.w3.org/2001/XMLSchema#string>) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C9:2",
+      "source": {
+        "artifact_digest": "c77a39f4cc9959daaa1c6ed29f844a25e143753bed87fe938bbe495e2313a034",
+        "constraint_id": "C9",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "c77a39f4cc9959daaa1c6ed29f844a25e143753bed87fe938bbe495e2313a034"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:9d1c6268774073470f160bfd",
+          "blank_shape": null,
+          "constraint_id": "C9",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-aaa2d2a9df16-C9 a sh:NodeShape ;\n    sh:sparql shape:req-aaa2d2a9df16-C9-sparql ;\n    sh:targetClass chemrof:SequenceInterval ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-aaa2d2a9df16-C9",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/SequenceInterval"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C9:1"
+      ],
+      "comment": "The shape applies to instances of chemrof:SequenceInterval (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C9",
+      "fallback_reason": null,
+      "issue_key": "f526bda607c133bf6dab40351e20799d47ce8cfb27f2de8d4d2d658d36192c8c",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "c77a39f4cc9959daaa1c6ed29f844a25e143753bed87fe938bbe495e2313a034",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T1",
+        "target": {
+          "iri": "https://w3id.org/chemrof/SequenceInterval",
+          "kind": "CLASS",
+          "label": "SequenceInterval"
+        }
+      },
+      "reason_code": "T1",
+      "review_id": "RV:C9:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C9:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://w3id.org/chemrof/SequenceInterval"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a3378b9be0249579d51780a0",
+          "blank_shape": null,
+          "constraint_id": "C9",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/smiles_string> ?val . FILTER(!isLiteral(?val) || lang(?val) != \"\" || datatype(?val) != <http://www.w3.org/2001/XMLSchema#string>) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-aaa2d2a9df16-C9-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft from model inference; it checks for SMILES strings but does not enforce non-chiral/isotopic encoding as stated. Confirm if this SPARQL filter correctly captures the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C9",
+      "fallback_reason": null,
+      "issue_key": "6dfb569624403a612a6bdc1cfd00687fd29dffdc7ce861801774214454ff6578",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "c77a39f4cc9959daaa1c6ed29f844a25e143753bed87fe938bbe495e2313a034",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C9:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C9",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-60",
+  "scope": "single",
+  "shape": {
+    "bytes": 4723,
+    "path": "shapes.ttl",
+    "sha256": "5f1884894391eaab441feddfbcbd8352c0ed75852b37562965e5ed9af921f469"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

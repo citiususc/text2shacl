@@ -1,0 +1,35 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:sparql shape:DocumentationShapeSparql ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this ?p ?id . ?id a <http://www.w3.org/ns/adms#Identifier> . ?id a <http://data.europa.eu/a4g/ontology#Documentation> . FILTER(isIRI(?id)) } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ContextDescriptionShape a sh:NodeShape ;
+    rdfs:label "Context Description"@en ;
+    rdfs:comment "A description concerning a Procurement Object or a Notice in a specific Situation Context. Additional Information: The description has its own identity (+I) but is dependent (+D) on the concerned Entity. We say that ContextDescription *concerns* an Entity."@en ;
+    sh:property shape:ContextDescriptionProvidesDocumentationPropertyShape ;
+    sh:targetClass epo:ContextDescription .
+
+shape:ContextDescriptionProvidesDocumentationPropertyShape a sh:PropertyShape ;
+    sh:description "Makes available the Documentation."@en ;
+    sh:name "provides Documentation"@en ;
+    sh:node shape:ContextDescriptionProvidesDocumentationPropertyShapeNode ;
+    sh:path epo:providesDocumentation .
+
+shape:ContextDescriptionProvidesDocumentationPropertyShapeNode a sh:NodeShape ;
+    sh:class epo:Documentation .
+

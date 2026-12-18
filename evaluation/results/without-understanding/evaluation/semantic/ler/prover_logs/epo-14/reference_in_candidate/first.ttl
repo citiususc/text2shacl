@@ -1,0 +1,32 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epo-shape: <http://data.europa.eu/a4g/data-shape#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:reference:208d2f5b9f3e5b3e> a sh:NodeShape ;
+    rdfs:label "Shipment Agreement" ;
+    rdfs:comment "The commercial agreement between the Buyer and the Seller. Additional Information: The Shipment Agreement describes the items being shipped." ;
+    rdfs:isDefinedBy epo-shape:ful-shape ;
+    sh:property <urn:text2shacl:ler:reference:587e424930a9b61b>,
+        <urn:text2shacl:ler:reference:92de4bd021270c48> ;
+    sh:targetClass epo:ShipmentAgreement .
+
+<urn:text2shacl:ler:reference:587e424930a9b61b> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ful-shape ;
+    sh:class epo:Seller ;
+    sh:description "Accepted by Seller." ;
+    sh:minCount 1 ;
+    sh:name "Agreed by seller" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:agreedBySeller .
+
+<urn:text2shacl:ler:reference:92de4bd021270c48> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ful-shape ;
+    sh:class epo:Buyer ;
+    sh:description "Accepted by Buyer." ;
+    sh:minCount 1 ;
+    sh:name "Agreed by buyer" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:agreedByBuyer .
+

@@ -1,0 +1,181 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/IngredientRoleTypeEnum#mineral",
+          "mention_id": "C1.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/IngredientRoleTypeEnum#mineral",
+          "mention_id": "C2.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/unit",
+          "mention_id": "C4.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C5:2",
+      "basis": {
+        "alternatives": [
+          "https://w3id.org/chemrof/ClassificationLevelEnum",
+          "https://w3id.org/chemrof/MaterialGroupingClass"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/ChemicalGroupingClass",
+          "mention_id": "C5.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C5:MISSING_TERM:C5.M1",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C5:3",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/ChemicalGroupingClass",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C5:VACUOUS_TARGET:you-are-permitted-to-provide-at-most-one-optional-designation-for-the-mineral-s--ced6dbe65456",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining a mineral, the data model is strictly closed, meaning no outside properties are allowed except for standard system types."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_parse_error: ParseException: Expected SelectQuery, found 'GROUP'  (at char 232), (line:1, col:233)",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Each mineral record must specify exactly one string to serve as its unique identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may optionally provide a single string for the name of the chemical entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The record can include at most one direct link to a specific chemical entity that represents its repeat unit."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You are permitted to provide at most one optional designation for the mineral's type."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-40",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "full-llama-3.3-70b--chemrof-40",
+  "scope": "single",
+  "shape": {
+    "bytes": 2439,
+    "path": "shapes.ttl",
+    "sha256": "8e97ed9cdced8218842a5e3b7b9f4589ff770322c38c63e164ba8a8887940b8f"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

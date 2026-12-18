@@ -1,0 +1,196 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:or ( shape:CatalogShapeOr1 shape:CatalogShapeOr2 ) ;
+    sh:property shape:CatalogTitlePropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogShapeOr1 a sh:NodeShape ;
+    sh:not shape:CatalogShapeOr1Not .
+
+shape:CatalogShapeOr1Not a sh:NodeShape ;
+    sh:or ( shape:CatalogShapeOr1NotOr1 shape:CatalogShapeOr1NotOr2 ) .
+
+shape:CatalogShapeOr1NotOr1 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:issued .
+
+shape:CatalogShapeOr1NotOr2 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:modified .
+
+shape:CatalogShapeOr2 a sh:NodeShape ;
+    sh:property shape:CatalogShapeOr2Issued,
+        shape:CatalogShapeOr2Issued_2,
+        shape:CatalogShapeOr2Modified,
+        shape:CatalogShapeOr2Modified_2 .
+
+shape:CatalogShapeOr2Issued a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:issued .
+
+shape:CatalogShapeOr2IssuedNode a sh:NodeShape ;
+    sh:or ( shape:CatalogShapeOr2IssuedNodeOr1 shape:CatalogShapeOr2IssuedNodeOr2 ) .
+
+shape:CatalogShapeOr2IssuedNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:CatalogShapeOr2IssuedNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:CatalogShapeOr2Issued_2 a sh:PropertyShape ;
+    sh:node shape:CatalogShapeOr2IssuedNode ;
+    sh:path dcterms:issued .
+
+shape:CatalogShapeOr2Modified a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:modified .
+
+shape:CatalogShapeOr2ModifiedNode a sh:NodeShape ;
+    sh:or ( shape:CatalogShapeOr2ModifiedNodeOr1 shape:CatalogShapeOr2ModifiedNodeOr2 ) .
+
+shape:CatalogShapeOr2ModifiedNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:CatalogShapeOr2ModifiedNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:CatalogShapeOr2Modified_2 a sh:PropertyShape ;
+    sh:node shape:CatalogShapeOr2ModifiedNode ;
+    sh:path dcterms:modified .
+
+shape:CatalogTitleNodeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:CatalogTitlePropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:node shape:CatalogTitleNodeShape ;
+    sh:path dcterms:title .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft, GENERATION/no_artifact
+shape:CatalogShape2 a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:sparql shape:CatalogShape2Sparql,
+        shape:CatalogShape2Sparql_2 ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  OPTIONAL { $this <https://schema.org/publisher> ?pub . }
+  OPTIONAL { ?pub <https://schema.org/url> ?url . FILTER(datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI>) }
+}
+GROUP BY $this
+HAVING ( (COUNT(DISTINCT ?pub) != 1) || (COUNT(DISTINCT ?url) != 1) )""" .
+
+shape:CatalogShape2Sparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?rs) AS ?cnt) WHERE {
+      $this ?p ?rs .
+      ?rs <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/RightsStatement> .
+    } GROUP BY $this
+    HAVING (COUNT(DISTINCT ?rs) > 1)
+  }
+}""" .
+
+
+shape:CatalogShape3 a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogDatasetPropertyShape,
+        shape:CatalogDescriptionPropertyShape,
+        shape:CatalogHasPartPropertyShape,
+        shape:CatalogIsPartOfPropertyShape,
+        shape:CatalogLinkRelationshipPropertyShape,
+        shape:CatalogRelatedLinkPropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogDatasetPropertyShape a sh:PropertyShape ;
+    sh:description "A dataset that is listed in the catalog."@en ;
+    sh:minCount 1 ;
+    sh:name "dataset"@en ;
+    sh:path dcat:dataset .
+
+shape:CatalogDescriptionNodeShape a sh:NodeShape ;
+    sh:class schema:Text .
+
+shape:CatalogDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "An account of the resource."@en ;
+    sh:minCount 1 ;
+    sh:name "Description"@en ;
+    sh:node shape:CatalogDescriptionNodeShape ;
+    sh:path dcterms:description .
+
+shape:CatalogHasPartNodeShape a sh:NodeShape ;
+    sh:class dcat:Catalog .
+
+shape:CatalogHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:node shape:CatalogHasPartNodeShape ;
+    sh:path dcterms:hasPart .
+
+shape:CatalogIsPartOfPropertyShape a sh:PropertyShape ;
+    sh:class dcat:Catalog ;
+    sh:maxCount 1 ;
+    sh:path dcterms:isPartOf .
+
+shape:CatalogLinkRelationshipNodeShape a sh:NodeShape ;
+    sh:class schema:WebPage .
+
+shape:CatalogLinkRelationshipPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:node shape:CatalogLinkRelationshipNodeShape ;
+    sh:path schema:linkRelationship .
+
+shape:CatalogRelatedLinkPropertyShape a sh:PropertyShape ;
+    sh:class dcterms:LicenseDocument ;
+    sh:maxCount 1 ;
+    sh:path schema:relatedLink .
+
+
+shape:LanguageShape a sh:NodeShape ;
+    rdfs:comment "Natural languages such as Spanish, Tamil, Hindi, English, etc. Formal language code tags expressed in [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag) can be used via the [[alternateName]] property. The Language type previously also covered programming languages such as Scheme and Lisp, which are now best represented using [[ComputerLanguage]]." ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass schema:Language .
+
+
+shape:DefinedRegionShape a sh:NodeShape ;
+    rdfs:label "DefinedRegion" ;
+    rdfs:comment """A DefinedRegion is a geographic area defined by potentially arbitrary (rather than political, administrative or natural geographical) criteria. Properties are provided for defining a region by reference to sets of postal codes.
+
+Examples: a delivery destination when shopping. Region where regional pricing is configured.
+
+Requirement 1:
+Country: US
+States: "NY", "CA"
+
+Requirement 2:
+Country: US
+PostalCode Set: { [94000-94585], [97000, 97999], [13000, 13599]}
+{ [12345, 12345], [78945, 78945], }
+Region = state, canton, prefecture, autonomous community...""" ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass schema:DefinedRegion .
+
+
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass skos:ConceptScheme .
+

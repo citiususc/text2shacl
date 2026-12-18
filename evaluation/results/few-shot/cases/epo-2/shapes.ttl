@@ -1,0 +1,94 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ParticipationConditionsSummaryShape a sh:NodeShape ;
+    sh:property shape:HasPartPropertyShape ;
+    sh:targetClass epo:ParticipationConditionsSummary .
+
+shape:HasPartPropertyShape a sh:PropertyShape ;
+    sh:class epo:ContextDescription ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:maxCount 1 ;
+    sh:name "Has Part"@en ;
+    sh:path dcterms:hasPart .
+
+
+shape:ParticipationConditionsSummaryShape2 a sh:NodeShape ;
+    sh:property shape:AbstractPropertyShape,
+        shape:DescribesVerificationMethodPropertyShape ;
+    sh:targetClass epo:ParticipationConditionsSummary .
+
+shape:AbstractPropertyShape a sh:PropertyShape ;
+    sh:description "A summary of the resource."@en ;
+    sh:name "Abstract"@en ;
+    sh:node shape:AbstractPropertyShapeNode ;
+    sh:path dcterms:abstract .
+
+shape:AbstractPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:AbstractPropertyShapeNodeOr1 shape:AbstractPropertyShapeNodeOr2 ) .
+
+shape:AbstractPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:AbstractPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:DescribesVerificationMethodPropertyShape a sh:PropertyShape ;
+    sh:description "General explanatory text on the means used to validate the Participation Conditions. (epo:ParticipationConditionsSummary)"@en ;
+    sh:name "describes Verification Method"@en ;
+    sh:node shape:DescribesVerificationMethodPropertyShapeNode ;
+    sh:path epo:describesVerificationMethod .
+
+shape:DescribesVerificationMethodPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:DescribesVerificationMethodPropertyShapeNodeOr1 shape:DescribesVerificationMethodPropertyShapeNodeOr2 ) .
+
+shape:DescribesVerificationMethodPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:DescribesVerificationMethodPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+shape:ContextDescriptionShape a sh:NodeShape ;
+    rdfs:label "Context Description"@en ;
+    rdfs:comment "A description concerning a Procurement Object or a Notice in a specific Situation Context. Additional Information: The description has its own identity (+I) but is dependent (+D) on the concerned Entity. We say that ContextDescription *concerns* an Entity."@en ;
+    sh:or ( shape:ContextDescriptionShapeOr1 shape:ContextDescriptionShapeOr2 ) ;
+    sh:targetClass epo:ContextDescription .
+
+shape:ContextDescriptionShapeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ContextDescriptionShapeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ParticipationConditionsSummaryShape3 a sh:NodeShape ;
+    sh:sparql shape:ParticipationConditionsSummaryShape3Sparql,
+        shape:ParticipationConditionsSummaryShape3Sparql_2 ;
+    sh:targetClass epo:ParticipationConditionsSummary .
+
+shape:ParticipationConditionsSummaryShape3Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?explanatory) AS ?cnt) WHERE {
+      $this <http://purl.org/dc/terms/hasPart> ?explanatory .
+      ?explanatory <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ContextDescription> .
+      ?explanatory <http://purl.org/dc/terms/description> ?desc .
+    } GROUP BY $this
+    HAVING ( ?cnt > 1 )
+  }
+}""" .
+
+shape:ParticipationConditionsSummaryShape3Sparql_2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/ns/org#linkedTo> ?c . ?c a <http://www.w3.org/2004/02/skos/core#Concept> . ?c a <http://data.europa.eu/a4g/ontology#Term> } }" .
+

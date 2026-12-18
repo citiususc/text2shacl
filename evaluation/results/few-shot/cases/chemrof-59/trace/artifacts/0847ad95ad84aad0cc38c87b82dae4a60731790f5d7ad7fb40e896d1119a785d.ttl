@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?parent) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/owl_subclass_of> ?parent .
+      ?parent a <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+    } GROUP BY $this
+    HAVING ( ?cnt > 1 )
+  }
+}

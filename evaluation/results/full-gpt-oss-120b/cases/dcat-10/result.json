@@ -1,0 +1,163 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the node kind LITERAL: this constraint's own text ('When defining a Concept, which represents a specific idea, notion, or unit of thought within the catalog, you must provide at least one preferred label.') does not state it; a node kind comes from the constraint itself",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Concept, which represents a specific idea, notion, or unit of thought within the catalog, you must provide at least one preferred label."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To ensure proper formatting, this preferred label must be recorded as a literal text value rather than a web link or identifier."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "dcat-10",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:8b48167748e5270aa94d586a"
+      ],
+      "comment": "The SPARQL shape was generated as a best‑effort draft because no standard pattern was found, and it checks that a Concept has at least one preferred label; please confirm this draft correctly enforces the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:8b48167748e5270aa94d586a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:8b48167748e5270aa94d586a",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ConceptSparqlConstraintShape",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?pl . } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "9b2e076aeafd3a833aecfd2f2c751f45d989d6ff91c19392607c0b2e2f4e6337",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "9b2e076aeafd3a833aecfd2f2c751f45d989d6ff91c19392607c0b2e2f4e6337"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:8b48167748e5270aa94d586a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2004/02/skos/core#prefLabel> ?pl . } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-c71f180f18dc-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape was generated as a best‑effort draft because no standard pattern was found, and it checks that a Concept has at least one preferred label; please confirm this draft correctly enforces the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "9b2e076aeafd3a833aecfd2f2c751f45d989d6ff91c19392607c0b2e2f4e6337",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--dcat-10",
+  "scope": "single",
+  "shape": {
+    "bytes": 1492,
+    "path": "shapes.ttl",
+    "sha256": "af0bf3507e27d9ee57003a26fcceca92515d647899c1b4dc0b2bdcf33c3481e8"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dcat",
+  "valid": false,
+  "warnings": []
+}

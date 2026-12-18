@@ -1,0 +1,39 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CountShape a sh:NodeShape ;
+    sh:property shape:CountPropertyShape ;
+    sh:targetSubjectsOf chemrof:Count .
+
+shape:CountPropertyShape a sh:PropertyShape ;
+    sh:description "Count" ;
+    sh:maxCount 1 ;
+    sh:name "Count" ;
+    sh:path chemrof:Count .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_unauthorized_term, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    rdfs:comment "Class" ;
+    sh:sparql shape:ClassSparql ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+shape:ClassSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?class . ?class <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ClassificationLevelEnum#Class> . { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?class1 . ?class1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ClassificationLevelEnum#Class> . $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?class2 . ?class2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ClassificationLevelEnum#Class> . FILTER (?class1 != ?class2) } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, LINKING/linker_degraded_no_term
+shape:TypeShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetSubjectsOf rdf:type .
+

@@ -1,0 +1,40 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ESPDShape a sh:NodeShape ;
+    rdfs:label "ESPD"@en ;
+    rdfs:comment "A self-declaration of an economic operator, stating that it does not fall under the Exclusion Grounds and that it meets the Selection Criteria for a specific procurement."@en ;
+    sh:property shape:ESPDIsContainedInTenderPropertyShape,
+        shape:ESPDProvidesInformationOnPropertyShape,
+        shape:ESPDRelatesToESPDRequestPropertyShape,
+        shape:ESPDSpecifiesResponsePropertyShape ;
+    sh:targetClass epo:ESPD .
+
+shape:ESPDIsContainedInTenderPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating that the instance of the concept is part of a Tender."@en ;
+    sh:name "is Contained In Tender"@en ;
+    sh:path epo:isContainedInTender .
+
+shape:ESPDProvidesInformationOnPropertyShape a sh:PropertyShape ;
+    sh:description "Offers information about an instance of a concept."@en ;
+    sh:name "provides Information On"@en ;
+    sh:path epo:providesInformationOn .
+
+shape:ESPDRelatesToESPDRequestPropertyShape a sh:PropertyShape ;
+    sh:description "Is about an European Single Procurement Document (ESPD) Request."@en ;
+    sh:maxCount 1 ;
+    sh:name "relates To ESPD Request"@en ;
+    sh:path epo:relatesToESPDRequest .
+
+shape:ESPDSpecifiesResponsePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating that an ESPD Response contains a Response."@en ;
+    sh:minCount 1 ;
+    sh:name "specifies Response"@en ;
+    sh:path epo:specifiesResponse .
+

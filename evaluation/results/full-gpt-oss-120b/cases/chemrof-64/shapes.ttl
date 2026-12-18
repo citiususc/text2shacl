@@ -1,0 +1,120 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MolecularComponentGroupingClassShape1 a sh:NodeShape ;
+    rdfs:label "MolecularComponentGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecular components. Example: inorganic anion group" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MolecularComponentGroupingClassShape1IdProperty,
+        shape:MolecularComponentGroupingClassShape1NameProperty,
+        shape:MolecularComponentGroupingClassShape1OwlSubclassOfProperty,
+        shape:MolecularComponentGroupingClassShape1SubtypeOfProperty ;
+    sh:targetClass chemrof:MolecularComponentGroupingClass .
+
+shape:MolecularComponentGroupingClassShape1IdProperty a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MolecularComponentGroupingClassShape1NameProperty a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MolecularComponentGroupingClassShape1OwlSubclassOfProperty a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:MolecularComponentGroupingClassShape1SubtypeOfProperty a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:MolecularComponentGroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "MolecularComponentGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecular components. Example: inorganic anion group" ;
+    sh:property shape:MolecularComponentGroupingClassShape2IdProperty,
+        shape:MolecularComponentGroupingClassShape2OwlSubclassOfProperty ;
+    sh:targetClass chemrof:MolecularComponentGroupingClass .
+
+shape:MolecularComponentGroupingClassShape2IdProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MolecularComponentGroupingClassShape2OwlSubclassOfProperty a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+shape:MolecularComponentGroupingClassShape3 a sh:NodeShape ;
+    rdfs:label "MolecularComponentGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecular components. Example: inorganic anion group" ;
+    sh:property shape:MolecularComponentGroupingClassShape3NameProperty ;
+    sh:targetClass chemrof:MolecularComponentGroupingClass .
+
+shape:MolecularComponentGroupingClassNameDatatypeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:MolecularComponentGroupingClassShape3NameProperty a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:node shape:MolecularComponentGroupingClassNameDatatypeShape ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MolecularComponentGroupingClassShape4 a sh:NodeShape ;
+    rdfs:label "MolecularComponentGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecular components. Example: inorganic anion group" ;
+    sh:sparql shape:MolecularComponentGroupingClassSparqlConstraint ;
+    sh:targetClass chemrof:MolecularComponentGroupingClass .
+
+shape:MolecularComponentGroupingClassSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/subtype_of> ?parent .
+  ?parent <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+  FILTER NOT EXISTS {
+    ?parent <https://w3id.org/chemrof/id> ?parentId .
+    $this <https://w3id.org/chemrof/subtype_of> ?parentId .
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ChemicalRelationshipShape a sh:NodeShape ;
+    rdfs:label "ChemicalRelationship" ;
+    rdfs:comment "A reified relationship" ;
+    sh:property shape:ChemicalRelationshipShapeSubtypeOfProperty ;
+    sh:targetClass chemrof:ChemicalRelationship .
+
+shape:ChemicalRelationshipShapeSubtypeOfProperty a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:ChemicalRelationshipSubtypeNodeShape ;
+    sh:path chemrof:subtype_of .
+
+shape:ChemicalRelationshipSubtypeIdProperty a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:id .
+
+shape:ChemicalRelationshipSubtypeNodeShape a sh:NodeShape ;
+    sh:property shape:ChemicalRelationshipSubtypeIdProperty .
+

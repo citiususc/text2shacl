@@ -1,0 +1,7 @@
+SELECT $this (COUNT(?pc) AS ?count) WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  OPTIONAL { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc . }
+}
+GROUP BY $this
+HAVING (COUNT(?pc) != 1)

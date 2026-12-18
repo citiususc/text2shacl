@@ -1,0 +1,14 @@
+SELECT $this WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#DeliveryAgreement> .
+  {
+    SELECT $this (COUNT(?url) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( !isIRI(?url) || NOT EXISTS { ?url a/<http://www.w3.org/2000/01/rdf-schema#subClassOf>* <http://purl.org/dc/terms/Location> } )
+  }
+}

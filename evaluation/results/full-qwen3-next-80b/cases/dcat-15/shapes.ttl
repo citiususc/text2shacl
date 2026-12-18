@@ -1,0 +1,55 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C5, Constraint_C6, Constraint_C7, Constraint_C8, Constraint_C11, Constraint_C12, Constraint_C13, Constraint_C15
+# Constraint C9: NO_CONSTRAINT (nothing to enforce)
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog" ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)." ;
+    sh:property shape:CatalogDescriptionPropertyShape,
+        shape:CatalogLinkRelationshipPropertyShape,
+        shape:CatalogPublisherUrlPropertyShape,
+        shape:CatalogTitlePropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "A description of the item." ;
+    sh:minCount 1 ;
+    sh:name "description" ;
+    sh:path schema:description .
+
+shape:CatalogLinkRelationshipPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates the relationship type of a Web link. " ;
+    sh:maxCount 1 ;
+    sh:name "linkRelationship" ;
+    sh:path schema:linkRelationship .
+
+shape:CatalogPublisherUrlPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ( schema:publisher schema:url ) .
+
+shape:CatalogTitlePropertyShape a sh:PropertyShape ;
+    sh:description "The title of the job." ;
+    sh:minCount 1 ;
+    sh:name "title" ;
+    sh:path schema:title .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DatasetShape a sh:NodeShape ;
+    rdfs:label "Dataset" ;
+    rdfs:comment "A collection of data, published or curated by a single source, and available for access or download in one or more representations." ;
+    sh:sparql shape:DatasetSparqlConstraint ;
+    sh:targetClass dcat:Dataset .
+
+shape:DatasetSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { ?this ?p ?o . FILTER(?p IN (<http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing>)) . FILTER(!isIRI(?o)) }" .
+

@@ -1,0 +1,23 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-c2cb3aa53214-C4 a sh:NodeShape ;
+    sh:sparql shape:req-c2cb3aa53214-C4-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#DeliveryAgreement> .
+
+shape:req-c2cb3aa53214-C4-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  {
+    SELECT $this WHERE {
+      $this a <http://data.europa.eu/a4g/ontology#DeliveryAgreement> .
+      $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    } GROUP BY $this HAVING (COUNT(?url) > 1)
+  }
+  UNION
+  {
+    $this a <http://data.europa.eu/a4g/ontology#DeliveryAgreement> .
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER NOT EXISTS { ?url a <http://purl.org/dc/terms/Location> }
+  }
+}""" .
+

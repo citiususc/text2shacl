@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this ?p ?id .
+    ?id a <http://www.w3.org/ns/adms#Identifier> .
+    FILTER(isIRI(?id)) .
+    ?id ?p2 ?concept .
+    ?concept a <http://www.w3.org/2004/02/skos/core#Concept> .
+  }
+}

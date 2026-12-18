@@ -1,0 +1,9 @@
+SELECT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> .
+  {
+    SELECT $this (COUNT(?gln) AS ?cnt) WHERE {
+      OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln }
+    }
+    HAVING (?cnt != 1)
+  }
+}

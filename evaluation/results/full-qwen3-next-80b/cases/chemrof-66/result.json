@@ -1,0 +1,665 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/id",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C6:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C6",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/owl_subclass_of",
+          "mention_id": "C6.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C6:MISSING_TERM:C6.M1",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining a material grouping class, which serves to classify various materials, the data model is strict and no outside properties are allowed except for explicitly ignored system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Each record must specify exactly one string-based identifier."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_literals_accounted: this reply has several problems; fix them all in one reply:\n- unaccounted query literals: 0\n- IRIs outside allowed_iris: https://w3id.org/chemrof/IUPAC_name, https://w3id.org/chemrof/cxsmiles_string, https://w3id.org/chemrof/empirical_formula, https://w3id.org/chemrof/inch…",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "You may also provide a single optional string to represent the name of the chemical entity, such as nickel or carbon-16."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "To establish hierarchical relationships, the entity can be designated as a subtype of another material grouping class to indicate it is a more specialized form; this relationship must be provided as a direct link to the parent grouping class."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [],
+      "status": "NO_CONSTRAINT",
+      "text": "The entity may be categorized under a broader metaclass using an OWL subclass relationship."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "min_count 1: this constraint's own text ('If provided, this subclass categorization is limited to a single entry and must be structured as an internal nested record.') does not state it; add a CARDINALITY min_count only when the constraint requires a value; a type, format or range requires none",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If provided, this subclass categorization is limited to a single entry and must be structured as an internal nested record."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "no_enforceable_constraint",
+      "status": "NO_CONSTRAINT"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-66",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:326907db9c6983b0c972d23c"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:326907db9c6983b0c972d23c"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:326907db9c6983b0c972d23c",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C2",
+          "text": "shape:req-b43512b1fc8a-C2 a sh:NodeShape ;\n    sh:property shape:req-b43512b1fc8a-C2-prop ;\n    sh:targetClass chemrof:MaterialGroupingClass .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "ac2a93586f3a2735bbd2279cf2b6297a982d60d7e8c07b179cba7edd0b451c58",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "ac2a93586f3a2735bbd2279cf2b6297a982d60d7e8c07b179cba7edd0b451c58"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:9b0d1ab3050bca20ebc5f20d"
+      ],
+      "comment": "chemrof:id was selected for \"string-based identifier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:9b0d1ab3050bca20ebc5f20d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:9b0d1ab3050bca20ebc5f20d",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C2-prop",
+          "text": "shape:req-b43512b1fc8a-C2 sh:property shape:req-b43512b1fc8a-C2-prop .\nshape:req-b43512b1fc8a-C2-prop a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path chemrof:id .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "ac2a93586f3a2735bbd2279cf2b6297a982d60d7e8c07b179cba7edd0b451c58",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "ac2a93586f3a2735bbd2279cf2b6297a982d60d7e8c07b179cba7edd0b451c58"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:6cb472b3f3aad48824f4289e"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft that assumes any two different owl:subClassOf values violate the single-entry rule; confirm this interpretation matches the requirement that subclass categorization must be a single internal nested record.",
+      "constraint_id": "C6",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:6cb472b3f3aad48824f4289e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:6cb472b3f3aad48824f4289e",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C6-sparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/owl_subclass_of> ?o1 . ?this <https://w3id.org/chemrof/owl_subclass_of> ?o2 . FILTER(?o1 != ?o2) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C6:1",
+      "source": {
+        "artifact_digest": "260f3cd3a1cebdb44448bb6fafe7df4bf79e0edbed6d3b2c136ef6794d051933",
+        "constraint_id": "C6",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "260f3cd3a1cebdb44448bb6fafe7df4bf79e0edbed6d3b2c136ef6794d051933"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:2de0e655faf32df30ea4dde4",
+        "A:d787de9ea3255ee9b12859b1"
+      ],
+      "comment": "chemrof:owl_subclass_of was selected for \"subclass categorization\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C6",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2de0e655faf32df30ea4dde4",
+        "A:d787de9ea3255ee9b12859b1"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:2de0e655faf32df30ea4dde4",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C6-sparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/owl_subclass_of> ?o1 . ?this <https://w3id.org/chemrof/owl_subclass_of> ?o2 . FILTER(?o1 != ?o2) }",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d787de9ea3255ee9b12859b1",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C6-sparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/owl_subclass_of> ?o1 . ?this <https://w3id.org/chemrof/owl_subclass_of> ?o2 . FILTER(?o1 != ?o2) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C6:2",
+      "source": {
+        "artifact_digest": "260f3cd3a1cebdb44448bb6fafe7df4bf79e0edbed6d3b2c136ef6794d051933",
+        "constraint_id": "C6",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "260f3cd3a1cebdb44448bb6fafe7df4bf79e0edbed6d3b2c136ef6794d051933"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:326907db9c6983b0c972d23c",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-b43512b1fc8a-C2 a sh:NodeShape ;\n    sh:property shape:req-b43512b1fc8a-C2-prop ;\n    sh:targetClass chemrof:MaterialGroupingClass ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "ac2a93586f3a2735bbd2279cf2b6297a982d60d7e8c07b179cba7edd0b451c58",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:9b0d1ab3050bca20ebc5f20d",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-b43512b1fc8a-C2-prop a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path chemrof:id ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C2-prop",
+            "path": "<https://w3id.org/chemrof/id>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/id"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "chemrof:id was selected for \"string-based identifier\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "ad6c6eccb285af93d08e0217f36d789823835b672d8850d04e027e74a7291dc1",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "ac2a93586f3a2735bbd2279cf2b6297a982d60d7e8c07b179cba7edd0b451c58",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "string-based identifier"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/id",
+          "label": "id"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/id",
+        "property",
+        "C2.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:6cb472b3f3aad48824f4289e",
+          "blank_shape": null,
+          "constraint_id": "C6",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/owl_subclass_of> ?o1 . ?this <https://w3id.org/chemrof/owl_subclass_of> ?o2 . FILTER(?o1 != ?o2) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C6-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft that assumes any two different owl:subClassOf values violate the single-entry rule; confirm this interpretation matches the requirement that subclass categorization must be a single internal nested record.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C6",
+      "fallback_reason": null,
+      "issue_key": "94e76d4ce181da1299c295650a99f5ed54778ed4bc3913da8b889314bf4dab61",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "260f3cd3a1cebdb44448bb6fafe7df4bf79e0edbed6d3b2c136ef6794d051933",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C6:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C6",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2de0e655faf32df30ea4dde4",
+          "blank_shape": null,
+          "constraint_id": "C6",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/owl_subclass_of> ?o1 . ?this <https://w3id.org/chemrof/owl_subclass_of> ?o2 . FILTER(?o1 != ?o2) }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C6-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/owl_subclass_of"
+          },
+          "token": {
+            "end": 78,
+            "line": 1,
+            "occurrence": 1,
+            "start": 36,
+            "text": "<https://w3id.org/chemrof/owl_subclass_of>"
+          }
+        },
+        {
+          "anchor_id": "A:d787de9ea3255ee9b12859b1",
+          "blank_shape": null,
+          "constraint_id": "C6",
+          "fragment": {
+            "query_line": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/owl_subclass_of> ?o1 . ?this <https://w3id.org/chemrof/owl_subclass_of> ?o2 . FILTER(?o1 != ?o2) }"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-b43512b1fc8a-C6-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/owl_subclass_of"
+          },
+          "token": {
+            "end": 133,
+            "line": 1,
+            "occurrence": 2,
+            "start": 91,
+            "text": "<https://w3id.org/chemrof/owl_subclass_of>"
+          }
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C6:1"
+      ],
+      "comment": "chemrof:owl_subclass_of was selected for \"subclass categorization\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C6",
+      "fallback_reason": null,
+      "issue_key": "6f02dfd588b03d984c4cbacd88d803b2bdea7ab278c7a2aa40056295ad1c7767",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "260f3cd3a1cebdb44448bb6fafe7df4bf79e0edbed6d3b2c136ef6794d051933",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C6.M1",
+          "text": "subclass categorization"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/owl_subclass_of",
+          "label": "owl_subclass_of"
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C6:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C6:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/owl_subclass_of",
+        "property",
+        "C6.M1"
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-66",
+  "scope": "single",
+  "shape": {
+    "bytes": 3574,
+    "path": "shapes.ttl",
+    "sha256": "c06df178d0351c3385ab2731096f15881487e09ad73f3bd2312c2812b05edac9"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

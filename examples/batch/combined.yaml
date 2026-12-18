@@ -1,0 +1,31 @@
+# Text2SHACL run configuration v1: combined batch.
+# Each JSONL item is generated and validated on its own; the validated shapes are then integrated
+# into ONE document, composed and validated once. All items share the ontology below (per-item
+# ontology / ontology_file are refused); an item may still give its own target, domain context,
+# generation guidance, supplementary values and clarifications. Complete-only: if any item fails
+# terminally the final document is not valid and is empty, and per-item diagnostics are kept.
+# The document phase has no checkpoint of its own: if it is interrupted, resume refuses it
+# (document_phase_not_resumable); the item records are kept.
+# Paths here are relative to this file; paths inside the JSONL are relative to the JSONL.
+# Every key not written takes its default (see ../single/advanced.yaml).
+#   text2shacl generate --config examples/batch/combined.yaml
+
+system:
+  interaction_mode: automatic   # required: a combined batch never waits for a person
+
+input:
+  batch: true
+  batch_mode: combined
+  constraints_file: combined.jsonl
+  ontology_file: ../data/library.ttl   # the one shared ontology
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+  # No global max_new_tokens: critic_cases and document_composer keep their 5000-token default.
+
+tracing:
+  mode: SUMMARY
+
+output:
+  run_id: null                  # a new id per run

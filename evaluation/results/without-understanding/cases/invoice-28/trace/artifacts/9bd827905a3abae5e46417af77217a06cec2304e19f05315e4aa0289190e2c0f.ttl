@@ -1,0 +1,29 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-abae85f2106b-C1 a sh:NodeShape ;
+    sh:sparql shape:req-abae85f2106b-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-abae85f2106b-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  FILTER EXISTS {
+    ?role a <https://purl.org/edifact/ontology#BuyerRole> .
+    ?role <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> $this .
+  }
+  {
+    # missing street address
+    FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr . }
+  } UNION {
+    # more than one distinct street address
+    $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr1 .
+    $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr2 .
+    FILTER(?addr1 != ?addr2)
+  } UNION {
+    # street address violates length or datatype constraints
+    $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr .
+    FILTER ( strlen(?addr) > 35 || datatype(?addr) != <http://www.w3.org/2001/XMLSchema#string> )
+  }
+}""" .
+

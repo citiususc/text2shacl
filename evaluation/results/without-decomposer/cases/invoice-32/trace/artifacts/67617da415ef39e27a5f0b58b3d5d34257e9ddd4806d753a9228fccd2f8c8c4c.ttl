@@ -1,0 +1,12 @@
+SELECT DISTINCT $this WHERE {
+  # organization linked to a SupplierRole via any property
+  $this ?roleLink ?role .
+  ?role a <https://purl.org/edifact/ontology#SupplierRole> .
+  # violation: missing, multiple, or too‑long country code
+  {
+    SELECT $this (COUNT(DISTINCT ?code) AS ?cnt) (MAX(STRLEN(STR(?code))) AS ?maxLen) WHERE {
+      OPTIONAL { $this <http://purl.org/cerif/frapo/hasCountryCode> ?code . }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 || (BOUND(?maxLen) && ?maxLen > 3) )
+  }
+}

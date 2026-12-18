@@ -1,0 +1,483 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: specify at least one Procurement Criterion"
+      },
+      "gap_id": "G:C1:MISSING_TERM:specify-at-least-one-procurement-criterion-1b1c11c8a4dd",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: may refer to a Notice"
+      },
+      "gap_id": "G:C1:MISSING_TERM:may-refer-to-a-notice-8842e25652bc",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: any such reference must similarly be recorded using a specific identifier URL"
+      },
+      "gap_id": "G:C1:MISSING_TERM:any-such-reference-must-similarly-be-recorded-using-a-specific-identifier-url-1345ef87414f",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:4",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: refer to a Notice"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M15",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:5",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#Notice",
+          "mention_id": "C1.M15",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M15",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating an ESPD Request, which is a document issued by a buyer defining how the exclusion grounds and selection criteria should be addressed in a European Single Procurement Document for a specific procurement, several strict relationships must be established. The request must concern exactly one Procedure, representing the legally defined set of administrative activities conducted to conclude one or more contracts, and this relationship must be provided as a specific identifier URL. Furthermore, the request must specify at least one Procurement Criterion to be used, which must also be linked via a specific identifier URL. Finally, the ESPD Request may refer to a Notice, which is a document published by the buyer about market opportunities and results, and any such reference must similarly be recorded using a specific identifier URL."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "epo-1",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:936b00e8643d42f751dce3c0"
+      ],
+      "comment": "The shape only declares a root node and a SPARQL constraint; it lacks property shapes for the required identifier URLs such as the mandatory Procurement Criterion. Text2SHACL could not decide which property to use, so confirm how to model that missing term.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:936b00e8643d42f751dce3c0"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:936b00e8643d42f751dce3c0",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ESPDRequestShape",
+          "text": "shape:ESPDRequestShape a sh:NodeShape ;\n    sh:sparql shape:ESPDRequestSparqlConstraint ;\n    sh:targetClass epo:ESPDRequest .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:780a1b0f490e2cfc29caf833"
+      ],
+      "comment": "Text2SHACL generated this SPARQL shape as a best‑effort draft because no definitive pattern was found; it assumes exactly one Procedure with a URL and at least one ProcurementCriterion with a URL, but the completeness of these checks is uncertain—please verify it fully satisfies the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:780a1b0f490e2cfc29caf833"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:780a1b0f490e2cfc29caf833",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ESPDRequestSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  # exactly one Procedure and it must have a URL\n  {\n    $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?proc .\n    ?proc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Procedure> .\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?otherProc . FILTER(?otherProc != ?proc) }\n    FILTER NOT EXISTS { ?proc <http://data.europa.eu/a4g/ontology#hasURL> ?procUrl . FILTER(datatype(?procUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }\n  }\n  UNION\n  # missing Procedure (no concernsProcedure to a Procedure)\n  {\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?proc . ?proc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Procedure> }\n  }\n  UNION\n  # at least one ProcurementCriterion must be specified and each must have a URL\n  {\n    $this <http://data.europa.eu/a4g/ontology#specifiesProcurementCriterion> ?crit .\n    ?crit <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ProcurementCriterion> .\n    FILTER NOT EXISTS { ?crit <http://data.europa.eu/a4g/ontology#hasURL> ?critUrl . FILTER(datatype(?critUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }\n  }\n  UNION\n  # missing any ProcurementCriterion\n  {\n# [fragment truncated: 10 more line(s) of a 1843-character view not shown]",
+          "truncated": true,
+          "truncation": {
+            "boundary": "LINE",
+            "displayed_chars": 1412,
+            "omitted_lines": 10,
+            "original_chars": 1843,
+            "reason": "PRESENTATION_TRUNCATED"
+          }
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:b5abe76c7190d786ffafeda1"
+      ],
+      "comment": "epo:Notice was selected for \"Notice\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b5abe76c7190d786ffafeda1"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b5abe76c7190d786ffafeda1",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ESPDRequestSparqlConstraint",
+          "text": "?notice <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Notice> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:936b00e8643d42f751dce3c0",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e696be1039cf-C1 a sh:NodeShape ;\n    sh:sparql shape:req-e696be1039cf-C1-sparql ;\n    sh:targetClass epo:ESPDRequest ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-e696be1039cf-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1",
+        "SA:C1:2",
+        "SA:C1:3",
+        "SA:C1:4"
+      ],
+      "comment": "The shape only declares a root node and a SPARQL constraint; it lacks property shapes for the required identifier URLs such as the mandatory Procurement Criterion. Text2SHACL could not decide which property to use, so confirm how to model that missing term.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "SA:C1:4",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:780a1b0f490e2cfc29caf833",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "LINE",
+              "displayed_chars": 1412,
+              "omitted_lines": 10,
+              "original_chars": 1843,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "SELECT DISTINCT $this WHERE {\n  # exactly one Procedure and it must have a URL\n  {\n    $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?proc .\n    ?proc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Procedure> .\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?otherProc . FILTER(?otherProc != ?proc) }\n    FILTER NOT EXISTS { ?proc <http://data.europa.eu/a4g/ontology#hasURL> ?procUrl . FILTER(datatype(?procUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }\n  }\n  UNION\n  # missing Procedure (no concernsProcedure to a Procedure)\n  {\n    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?proc . ?proc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Procedure> }\n  }\n  UNION\n  # at least one ProcurementCriterion must be specified and each must have a URL\n  {\n    $this <http://data.europa.eu/a4g/ontology#specifiesProcurementCriterion> ?crit .\n    ?crit <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ProcurementCriterion> .\n    FILTER NOT EXISTS { ?crit <http://data.europa.eu/a4g/ontology#hasURL> ?critUrl . FILTER(datatype(?critUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }\n  }\n  UNION\n  # missing any ProcurementCriterion\n  {\n# [fragment truncated: 10 more line(s) of a 1843-character view not shown]"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-e696be1039cf-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Text2SHACL generated this SPARQL shape as a best‑effort draft because no definitive pattern was found; it assumes exactly one Procedure with a URL and at least one ProcurementCriterion with a URL, but the completeness of these checks is uncertain—please verify it fully satisfies the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b5abe76c7190d786ffafeda1",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "?notice <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Notice> ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-e696be1039cf-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/a4g/ontology#Notice"
+          },
+          "token": {
+            "end": 1681,
+            "line": 30,
+            "occurrence": 1,
+            "start": 1638,
+            "text": "<http://data.europa.eu/a4g/ontology#Notice>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:5"
+      ],
+      "comment": "epo:Notice was selected for \"Notice\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "03e516cd916d0a65e9c02e7a740a4ec80034c21834d5fc9c78af904e42f7e80a",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "39e8cef395a46fa6d0a4f1195fe26e9bb31122584bcbcfb42a6b4a9ace183149",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M15",
+          "text": "Notice"
+        },
+        "role": "class",
+        "selected_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#Notice",
+          "label": null
+        },
+        "selection_basis": "DRAFT_FALLBACK",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "DRAFT_FALLBACK",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:5",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:3",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "http://data.europa.eu/a4g/ontology#Notice",
+        "class",
+        "C1.M15"
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-1",
+  "scope": "single",
+  "shape": {
+    "bytes": 2774,
+    "path": "shapes.ttl",
+    "sha256": "7f5189e6d89d9ec7e3f7eb936081e8e0423940e6f5e337748376697e2b55d6d2"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

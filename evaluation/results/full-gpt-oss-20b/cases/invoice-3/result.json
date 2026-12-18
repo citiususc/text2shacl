@@ -1,0 +1,204 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-curating-details-for-an-invoice-record-you-must-specify-exactly-one-documen-40d827ba6cd1",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[2] value 1: 'Commercial invoice' is not written in the constraint",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When curating details for an Invoice record, you must specify exactly one document type as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "min_count 1: this constraint's own text ('The document type must be one of the following accepted values: Commercial invoice, Credit advice, Value credit, Value debit, Handelsrechnung, Gutschriftsanzeige, Wertgutschrift, or Wertbelastung.') does not state it; add a CARDINALITY min_count only when t…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The document type must be one of the following accepted values: Commercial invoice, Credit advice, Value credit, Value debit, Handelsrechnung, Gutschriftsanzeige, Wertgutschrift, or Wertbelastung."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-3",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:30e59438990da86fe56d3d4d"
+      ],
+      "comment": "The SPARQL query uses FILTER NOT EXISTS with an inner FILTER (?dt IN (...)) which may not be valid; Text2SHACL assumed this syntax will enforce the listed document types. Please verify that the query correctly restricts the document type to the specified values.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:30e59438990da86fe56d3d4d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:30e59438990da86fe56d3d4d",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsDocumentTypeConstraint",
+          "text": "SELECT DISTINCT $this WHERE { { $this <https://purl.org/edifact/ontology#hasDocumentType> ?dt . FILTER NOT EXISTS { FILTER (?dt IN (\"Commercial invoice\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Credit advice\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Value credit\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Value debit\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Handelsrechnung\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Gutschriftsanzeige\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Wertgutschrift\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Wertbelastung\"^^<http://www.w3.org/2001/XMLSchema#string>)) } } UNION { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasDocumentType> ?dt } } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "04a6514179fd327ca1f03f84da55aa9a97f7c6862343c0e7441cddfc4c3ff848",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "04a6514179fd327ca1f03f84da55aa9a97f7c6862343c0e7441cddfc4c3ff848"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:30e59438990da86fe56d3d4d",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { $this <https://purl.org/edifact/ontology#hasDocumentType> ?dt . FILTER NOT EXISTS { FILTER (?dt IN (\"Commercial invoice\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Credit advice\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Value credit\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Value debit\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Handelsrechnung\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Gutschriftsanzeige\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Wertgutschrift\"^^<http://www.w3.org/2001/XMLSchema#string>, \"Wertbelastung\"^^<http://www.w3.org/2001/XMLSchema#string>)) } } UNION { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasDocumentType> ?dt } } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-75ed218f4736-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL query uses FILTER NOT EXISTS with an inner FILTER (?dt IN (...)) which may not be valid; Text2SHACL assumed this syntax will enforce the listed document types. Please verify that the query correctly restricts the document type to the specified values.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "04a6514179fd327ca1f03f84da55aa9a97f7c6862343c0e7441cddfc4c3ff848",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-3",
+  "scope": "single",
+  "shape": {
+    "bytes": 1597,
+    "path": "shapes.ttl",
+    "sha256": "89167825510246540b048212bf1ae572d33ccce7e9d41c6f3a839970fdb20a55"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

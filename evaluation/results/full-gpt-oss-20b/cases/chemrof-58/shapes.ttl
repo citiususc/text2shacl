@@ -1,0 +1,73 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C5, Constraint_C8, Constraint_C11, Constraint_C12, Constraint_C14
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RacemicMixtureShape a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:property shape:RacemicMixtureEmpiricalFormulaPropertyShape,
+        shape:RacemicMixtureIUPACNamePropertyShape,
+        shape:RacemicMixtureIdPropertyShape,
+        shape:RacemicMixtureInchiStringPropertyShape,
+        shape:RacemicMixtureIsRadicalPropertyShape,
+        shape:RacemicMixtureNamePropertyShape ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:RacemicMixtureEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:RacemicMixtureIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name ;
+    sh:pattern "^rac-" .
+
+shape:RacemicMixtureIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:RacemicMixtureInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:RacemicMixtureIsRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:RacemicMixtureNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:RacemicMixtureShape2 a sh:NodeShape ;
+    rdfs:label "RacemicMixture" ;
+    rdfs:comment "a chemical compound that has equal amounts of left- and right-handed enantiomers of a chiral molecule. An example is Thalidomide" ;
+    sh:sparql shape:RacemicMixtureHasPartSparqlConstraint ;
+    sh:targetClass chemrof:RacemicMixture .
+
+shape:RacemicMixtureHasPartSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/has_part> ?value .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?value) > 1)""" .
+

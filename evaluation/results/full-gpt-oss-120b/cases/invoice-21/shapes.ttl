@@ -1,0 +1,52 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:OrgFormalOrganizationShape a sh:NodeShape ;
+    sh:sparql shape:OrgFormalOrganizationShapeSparql ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:OrgFormalOrganizationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  ?invoice <https://purl.org/p2p-o/invoice#hasBuyer> $this .
+  {
+    SELECT (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {
+      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln .
+    }
+  }
+  FILTER(?cnt != 1)
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:EdifactFormalOrganizationShape a sh:NodeShape ;
+    sh:property shape:EdifactFormalOrganizationGlobalLocationNumberPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:EdifactFormalOrganizationGlobalLocationNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The Global Location Number of a party involved in the invoice"@en ;
+    sh:maxLength 13 ;
+    sh:minLength 13 ;
+    sh:name "globalLocationNumber"@en ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> ;
+    sh:pattern "^[0-9]{13}$" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:EdifactFormalOrganizationShape2 a sh:NodeShape ;
+    sh:sparql shape:EdifactFormalOrganizationShape2Sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:EdifactFormalOrganizationShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+    ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .
+  }
+}""" .
+

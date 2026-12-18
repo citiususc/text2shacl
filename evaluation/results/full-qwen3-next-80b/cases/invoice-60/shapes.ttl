@@ -1,0 +1,44 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ItemShape1 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemDeliveredQuantityPropertyShape,
+        shape:ItemInvoicedQuantityPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemDeliveredQuantityPropertyShape a sh:PropertyShape ;
+    rdfs:label "deliveredQuantity"@en ;
+    rdfs:comment "Number of pieces actually received at the final destination." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#deliveredQuantity> .
+
+shape:ItemInvoicedQuantityPropertyShape a sh:PropertyShape ;
+    rdfs:label "invoicedQuantity"@en ;
+    rdfs:comment "The quantity as per invoice." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/p2p-o/documentline#invoicedQuantity> .
+
+
+shape:ItemShape2 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasLineItemAmountPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasLineItemAmountPropertyShape a sh:PropertyShape ;
+    rdfs:label "hasLineItemAmount" ;
+    rdfs:comment "Goods item total minus allowances plus charges for line item." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasLineItemAmount> .
+

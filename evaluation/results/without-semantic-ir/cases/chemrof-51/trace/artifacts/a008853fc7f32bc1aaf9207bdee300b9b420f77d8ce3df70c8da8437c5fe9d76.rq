@@ -1,0 +1,6 @@
+SELECT $this WHERE {
+  $this ?prop ?val .
+  FILTER (datatype(?val) = <http://www.w3.org/2001/XMLSchema#boolean>)
+}
+GROUP BY $this
+HAVING (COUNT(?val) > 1)

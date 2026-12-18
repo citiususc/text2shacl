@@ -1,0 +1,26 @@
+SELECT DISTINCT $this WHERE {
+  { FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?anyId } }
+  UNION
+  { $this <https://w3id.org/chemrof/id> ?id1 . $this <https://w3id.org/chemrof/id> ?id2 . FILTER(?id1 != ?id2) }
+  UNION
+  { $this <https://w3id.org/chemrof/name> ?name1 . $this <https://w3id.org/chemrof/name> ?name2 . FILTER(?name1 != ?name2) }
+  UNION
+  { $this <https://w3id.org/chemrof/conjugate_base_of> ?base1 . $this <https://w3id.org/chemrof/conjugate_base_of> ?base2 . FILTER(?base1 != ?base2) }
+  UNION
+  { $this <https://w3id.org/chemrof/direct_conjugatated_form_of> ?acid1 . $this <https://w3id.org/chemrof/direct_conjugatated_form_of> ?acid2 . FILTER(?acid1 != ?acid2) }
+  UNION
+  { $this <https://w3id.org/chemrof/conjugate_base_of> ?base . FILTER NOT EXISTS { ?base a <https://w3id.org/chemrof/ChemicalEntity> } }
+  UNION
+  { $this <https://w3id.org/chemrof/direct_conjugatated_form_of> ?acid . FILTER NOT EXISTS { ?acid a <https://w3id.org/chemrof/ChemicalEntity> } }
+  UNION
+  { $this <https://w3id.org/chemrof/subtype_of> ?parent . FILTER NOT EXISTS { ?parent a <https://w3id.org/chemrof/MoleculeGroupingClass> } }
+  UNION
+  { $this ?p ?o . FILTER(?p NOT IN (
+      <https://w3id.org/chemrof/id>,
+      <https://w3id.org/chemrof/name>,
+      <https://w3id.org/chemrof/conjugate_base_of>,
+      <https://w3id.org/chemrof/direct_conjugatated_form_of>,
+      <https://w3id.org/chemrof/subtype_of>,
+      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>
+    )) }
+}

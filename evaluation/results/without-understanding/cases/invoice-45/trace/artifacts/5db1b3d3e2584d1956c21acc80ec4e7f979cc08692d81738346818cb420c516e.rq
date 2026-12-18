@@ -1,0 +1,13 @@
+SELECT $this WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  FILTER EXISTS {
+    ?role <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> $this .
+  }
+  {
+    SELECT $this (COUNT(?code) AS ?cnt) WHERE {
+      $this <http://purl.org/cerif/frapo/hasCountryCode> ?code .
+      FILTER ( (datatype(?code) = <http://www.w3.org/2001/XMLSchema#string> || datatype(?code) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString>) && STRLEN(str(?code)) <= 3 )
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}

@@ -1,0 +1,35 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    rdfs:comment "A discrete, specific named entity in the domain of chemistry." ;
+    sh:property shape:DomainEntityClassificationRelationshipPropertyShape,
+        shape:DomainEntityIdPropertyShape,
+        shape:DomainEntityNamePropertyShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntityClassificationRelationshipPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "classification_relationship" ;
+    sh:path chemrof:classification_relationship .
+
+shape:DomainEntityIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:DomainEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

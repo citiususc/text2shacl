@@ -1,0 +1,1683 @@
+{
+  "artifact_versions": [],
+  "constraint_corrections": [],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C1",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C1",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "insufficient_evidence",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_validations": [
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C1",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [],
+      "ontology_iris": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "https://w3id.org/chemrof/AcidAnionGroupingClass",
+        "https://w3id.org/chemrof/AminoAcidSequenceInterval",
+        "https://w3id.org/chemrof/Atom",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTableBlock",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTableGroup",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTablePlacement",
+        "https://w3id.org/chemrof/AtomGroupingClass",
+        "https://w3id.org/chemrof/ChemicalEntity",
+        "https://w3id.org/chemrof/ChemicalEntityOrGrouping",
+        "https://w3id.org/chemrof/ChemicalGroupingClass",
+        "https://w3id.org/chemrof/ChemicalInformation",
+        "https://w3id.org/chemrof/ChemicalSaltGroupingClass",
+        "https://w3id.org/chemrof/DNASequenceInterval",
+        "https://w3id.org/chemrof/DomainEntity",
+        "https://w3id.org/chemrof/EntityWithAtomsEnumerated",
+        "https://w3id.org/chemrof/EntityWithChargeSpecified",
+        "https://w3id.org/chemrof/EntityWithConnectivitySpecificied",
+        "https://w3id.org/chemrof/EntityWithIsotopeSpecified",
+        "https://w3id.org/chemrof/EntityWithStereochemistrySpecified",
+        "https://w3id.org/chemrof/FullySpecifiedAtom",
+        "https://w3id.org/chemrof/GeneralAcidBaseGroupingClass",
+        "https://w3id.org/chemrof/GeneralizedMolecularStructureClass",
+        "https://w3id.org/chemrof/GroupingClassForAcidsOrBases",
+        "https://w3id.org/chemrof/IUPAC_name",
+        "https://w3id.org/chemrof/InchiObject",
+        "https://w3id.org/chemrof/Location",
+        "https://w3id.org/chemrof/MolecularComplex",
+        "https://w3id.org/chemrof/MolecularComponentGroupingClass",
+        "https://w3id.org/chemrof/MolecularDerivativeGroupingClass",
+        "https://w3id.org/chemrof/MoleculeClassificationEnum",
+        "https://w3id.org/chemrof/MoleculeGroupingClass",
+        "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByAdditionOfAGroup",
+        "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByComponents",
+        "https://w3id.org/chemrof/MonomericPolymericGroupingClass",
+        "https://w3id.org/chemrof/NonSpeciesMolecule",
+        "https://w3id.org/chemrof/NucleotideSequenceInterval",
+        "https://w3id.org/chemrof/PhysicochemicalEntity",
+        "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass",
+        "https://w3id.org/chemrof/PolyatomicEntity",
+        "https://w3id.org/chemrof/RNASequenceInterval",
+        "https://w3id.org/chemrof/ReactionParticipant",
+        "https://w3id.org/chemrof/SequenceInterval",
+        "https://w3id.org/chemrof/StandardInchiObject",
+        "https://w3id.org/chemrof/canonical_smiles_string",
+        "https://w3id.org/chemrof/carbohydrate_representation",
+        "https://w3id.org/chemrof/chebi_formula",
+        "https://w3id.org/chemrof/chemical_formula",
+        "https://w3id.org/chemrof/chemical_representation",
+        "https://w3id.org/chemrof/chemical_to_chemical_relationship",
+        "https://w3id.org/chemrof/curly_smiles_string",
+        "https://w3id.org/chemrof/cxsmiles_string",
+        "https://w3id.org/chemrof/empirical_formula",
+        "https://w3id.org/chemrof/extended_smiles_string",
+        "https://w3id.org/chemrof/functional_isomer_of",
+        "https://w3id.org/chemrof/glycominds_linearcode_representation",
+        "https://w3id.org/chemrof/has_atoms",
+        "https://w3id.org/chemrof/has_chemical_role",
+        "https://w3id.org/chemrof/has_minchi_representation",
+        "https://w3id.org/chemrof/has_monosaccharide_residues",
+        "https://w3id.org/chemrof/has_rauxinfo_representation",
+        "https://w3id.org/chemrof/has_reaction_representation",
+        "https://w3id.org/chemrof/has_reaction_smarts_representation",
+        "https://w3id.org/chemrof/has_reaction_smiles_representation",
+        "https://w3id.org/chemrof/has_rinchi_representation",
+        "https://w3id.org/chemrof/has_sequence_representation",
+        "https://w3id.org/chemrof/has_smirks_representation",
+        "https://w3id.org/chemrof/hashed_chemical_formula",
+        "https://w3id.org/chemrof/inchi2d_key_string",
+        "https://w3id.org/chemrof/inchi2d_string",
+        "https://w3id.org/chemrof/inchi_atom_connections_sublayer",
+        "https://w3id.org/chemrof/inchi_charge_sublayer",
+        "https://w3id.org/chemrof/inchi_chemical_sublayer",
+        "https://w3id.org/chemrof/inchi_component",
+        "https://w3id.org/chemrof/inchi_hydrogen_connections_sublayer",
+        "https://w3id.org/chemrof/inchi_isotopic_layer",
+        "https://w3id.org/chemrof/inchi_key_string",
+        "https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer",
+        "https://w3id.org/chemrof/inchi_stereochemical_type_sublayer",
+        "https://w3id.org/chemrof/inchi_string",
+        "https://w3id.org/chemrof/inchi_sublayer_in_main_layer",
+        "https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer",
+        "https://w3id.org/chemrof/inchi_version_string",
+        "https://w3id.org/chemrof/isomeric_smiles_string",
+        "https://w3id.org/chemrof/iupac_condensed_representation",
+        "https://w3id.org/chemrof/kegg_chemical_function_representation",
+        "https://w3id.org/chemrof/lychi_string",
+        "https://w3id.org/chemrof/molecular_electronic_absorption_spectroscopy",
+        "https://w3id.org/chemrof/molecular_electronic_spectroscopy",
+        "https://w3id.org/chemrof/molecular_formula",
+        "https://w3id.org/chemrof/molecular_property",
+        "https://w3id.org/chemrof/molecular_spectroscopy_by_energy_state",
+        "https://w3id.org/chemrof/molecular_structure",
+        "https://w3id.org/chemrof/name",
+        "https://w3id.org/chemrof/number_of_hydrogen_bond_acceptors",
+        "https://w3id.org/chemrof/reaction_type",
+        "https://w3id.org/chemrof/smarts_string",
+        "https://w3id.org/chemrof/smiles_string",
+        "https://w3id.org/chemrof/symbol",
+        "https://w3id.org/chemrof/topological_polar_surface_area",
+        "https://w3id.org/chemrof/wurcs_representation"
+      ],
+      "retrieval": {
+        "fused": true,
+        "kept": [
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 1,
+            "uri": "https://w3id.org/chemrof/DNASequenceInterval"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 2,
+            "uri": "https://w3id.org/chemrof/inchi_component"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 3,
+            "uri": "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByAdditionOfAGroup"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 4,
+            "uri": "https://w3id.org/chemrof/has_sequence_representation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 5,
+            "uri": "https://w3id.org/chemrof/NucleotideSequenceInterval"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 6,
+            "uri": "https://w3id.org/chemrof/isomeric_smiles_string"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 7,
+            "uri": "https://w3id.org/chemrof/SequenceInterval"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 8,
+            "uri": "https://w3id.org/chemrof/wurcs_representation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 9,
+            "uri": "https://w3id.org/chemrof/AminoAcidSequenceInterval"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 10,
+            "uri": "https://w3id.org/chemrof/chemical_formula"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 11,
+            "uri": "https://w3id.org/chemrof/InchiObject"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 12,
+            "uri": "https://w3id.org/chemrof/chemical_representation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 13,
+            "uri": "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByComponents"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 14,
+            "uri": "https://w3id.org/chemrof/inchi2d_string"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 15,
+            "uri": "https://w3id.org/chemrof/EntityWithStereochemistrySpecified"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 16,
+            "uri": "https://w3id.org/chemrof/ChemicalEntityOrGrouping"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 17,
+            "uri": "https://w3id.org/chemrof/Atom"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 18,
+            "uri": "https://w3id.org/chemrof/chebi_formula"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 19,
+            "uri": "https://w3id.org/chemrof/inchi_string"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 20,
+            "uri": "https://w3id.org/chemrof/molecular_electronic_absorption_spectroscopy"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 21,
+            "uri": "https://w3id.org/chemrof/GeneralizedMolecularStructureClass"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 22,
+            "uri": "https://w3id.org/chemrof/RNASequenceInterval"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 23,
+            "uri": "https://w3id.org/chemrof/inchi_key_string"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 24,
+            "uri": "https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 25,
+            "uri": "https://w3id.org/chemrof/cxsmiles_string"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 26,
+            "uri": "https://w3id.org/chemrof/AtomGroupingByPeriodicTablePlacement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 27,
+            "uri": "https://w3id.org/chemrof/DomainEntity"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 28,
+            "uri": "https://w3id.org/chemrof/EntityWithConnectivitySpecificied"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 29,
+            "uri": "https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 30,
+            "uri": "https://w3id.org/chemrof/ChemicalGroupingClass"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 31,
+            "uri": "https://w3id.org/chemrof/has_reaction_smiles_representation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 32,
+            "uri": "https://w3id.org/chemrof/inchi_atom_connections_sublayer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 33,
+            "uri": "https://w3id.org/chemrof/inchi2d_key_string"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 34,
+            "uri": "https://w3id.org/chemrof/hashed_chemical_formula"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 35,
+            "uri": "https://w3id.org/chemrof/molecular_spectroscopy_by_energy_state"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 36,
+            "uri": "https://w3id.org/chemrof/symbol"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 37,
+            "uri": "https://w3id.org/chemrof/canonical_smiles_string"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 38,
+            "uri": "https://w3id.org/chemrof/EntityWithIsotopeSpecified"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 39,
+            "uri": "https://w3id.org/chemrof/inchi_hydrogen_connections_sublayer"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 40,
+            "uri": "https://w3id.org/chemrof/MolecularDerivativeGroupingClass"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 41,
+            "uri": "https://w3id.org/chemrof/has_minchi_representation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 42,
+            "uri": "https://w3id.org/chemrof/EntityWithChargeSpecified"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 43,
+            "uri": "https://w3id.org/chemrof/has_rauxinfo_representation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 44,
+            "uri": "https://w3id.org/chemrof/inchi_stereochemical_type_sublayer"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 45,
+            "uri": "https://w3id.org/chemrof/EntityWithAtomsEnumerated"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 46,
+            "uri": "https://w3id.org/chemrof/has_rinchi_representation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 47,
+            "uri": "https://w3id.org/chemrof/AtomGroupingByPeriodicTableBlock"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 48,
+            "uri": "https://w3id.org/chemrof/kegg_chemical_function_representation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 49,
+            "uri": "https://w3id.org/chemrof/MolecularComponentGroupingClass"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 50,
+            "uri": "https://w3id.org/chemrof/PolyatomicEntity"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 51,
+            "uri": "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 52,
+            "uri": "https://w3id.org/chemrof/AtomGroupingByPeriodicTableGroup"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 53,
+            "uri": "https://w3id.org/chemrof/molecular_structure"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 54,
+            "uri": "https://w3id.org/chemrof/ChemicalEntity"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 55,
+            "uri": "https://w3id.org/chemrof/inchi_isotopic_layer"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 56,
+            "uri": "https://w3id.org/chemrof/StandardInchiObject"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 57,
+            "uri": "https://w3id.org/chemrof/has_reaction_smarts_representation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 58,
+            "uri": "https://w3id.org/chemrof/smiles_string"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 59,
+            "uri": "https://w3id.org/chemrof/molecular_formula"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 60,
+            "uri": "https://w3id.org/chemrof/IUPAC_name"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 61,
+            "uri": "https://w3id.org/chemrof/smarts_string"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 62,
+            "uri": "https://w3id.org/chemrof/MoleculeClassificationEnum"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 63,
+            "uri": "https://w3id.org/chemrof/PhysicochemicalEntity"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 64,
+            "uri": "https://w3id.org/chemrof/inchi_sublayer_in_main_layer"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 65,
+            "uri": "https://w3id.org/chemrof/chemical_to_chemical_relationship"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 66,
+            "uri": "https://w3id.org/chemrof/carbohydrate_representation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 67,
+            "uri": "https://w3id.org/chemrof/extended_smiles_string"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 68,
+            "uri": "https://w3id.org/chemrof/ChemicalSaltGroupingClass"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 69,
+            "uri": "https://w3id.org/chemrof/MoleculeGroupingClass"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 70,
+            "uri": "https://w3id.org/chemrof/has_reaction_representation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 71,
+            "uri": "https://w3id.org/chemrof/inchi_version_string"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 72,
+            "uri": "https://w3id.org/chemrof/inchi_chemical_sublayer"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 73,
+            "uri": "https://w3id.org/chemrof/glycominds_linearcode_representation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 74,
+            "uri": "https://w3id.org/chemrof/has_atoms"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 75,
+            "uri": "https://w3id.org/chemrof/ChemicalInformation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 76,
+            "uri": "https://w3id.org/chemrof/MonomericPolymericGroupingClass"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 77,
+            "uri": "https://w3id.org/chemrof/curly_smiles_string"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 78,
+            "uri": "https://w3id.org/chemrof/has_chemical_role"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 79,
+            "uri": "https://w3id.org/chemrof/iupac_condensed_representation"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 80,
+            "uri": "https://w3id.org/chemrof/has_smirks_representation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 81,
+            "uri": "https://w3id.org/chemrof/Location"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 82,
+            "uri": "https://w3id.org/chemrof/inchi_charge_sublayer"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 83,
+            "uri": "https://w3id.org/chemrof/FullySpecifiedAtom"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 84,
+            "uri": "https://w3id.org/chemrof/name"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 85,
+            "uri": "https://w3id.org/chemrof/molecular_electronic_spectroscopy"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 86,
+            "uri": "https://w3id.org/chemrof/GeneralAcidBaseGroupingClass"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 87,
+            "uri": "https://w3id.org/chemrof/has_monosaccharide_residues"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 88,
+            "uri": "https://w3id.org/chemrof/AtomGroupingClass"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 89,
+            "uri": "https://w3id.org/chemrof/NonSpeciesMolecule"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 90,
+            "uri": "https://w3id.org/chemrof/AcidAnionGroupingClass"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 91,
+            "uri": "https://w3id.org/chemrof/GroupingClassForAcidsOrBases"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 92,
+            "uri": "https://w3id.org/chemrof/MolecularComplex"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 93,
+            "uri": "https://w3id.org/chemrof/ReactionParticipant"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 94,
+            "uri": "https://w3id.org/chemrof/molecular_property"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 95,
+            "uri": "https://w3id.org/chemrof/lychi_string"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 96,
+            "uri": "https://w3id.org/chemrof/reaction_type"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 97,
+            "uri": "https://w3id.org/chemrof/functional_isomer_of"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 98,
+            "uri": "https://w3id.org/chemrof/number_of_hydrogen_bond_acceptors"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 99,
+            "uri": "https://w3id.org/chemrof/empirical_formula"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 100,
+            "uri": "https://w3id.org/chemrof/topological_polar_surface_area"
+          }
+        ],
+        "limits": {
+          "channels": {
+            "hybrid_candidate_limit": 100,
+            "hybrid_depth": 100,
+            "lexical_limit": null,
+            "mode": "hybrid",
+            "semantic_limit": null
+          },
+          "max_entities": 100,
+          "max_facts": 200,
+          "max_hops": 2,
+          "max_terms": 100
+        },
+        "methods_run": [
+          "exact",
+          "lexical",
+          "semantic"
+        ],
+        "omitted_terms": 0,
+        "query": "When defining a DNA sequence interval, the data model is strictly closed, meaning no outside properties are permitted other than explicitly ignored system types. Every record must specify exactly one string-based identifier. You may optionally provide a single name for the chemical entity, such as nickel or carbon-16, as well as a single IUPAC name and a single type designation. The interval can include a single sequence representation, which by convention is always the DNA sequence, or the cDNA sequence in the case of RNA intervals. To describe its chemical makeup, the record allows for a single boolean flag indicating if it is a radical, and a single empirical formula where numbers denote the relative proportion of atoms, such as CH2O for glucose. For structural representations, you can provide a single InChI string along with its specific sublayers. The InChI chemical sublayer, representing the main chemical formula, is limited to a single string that must consist entirely of uppercase letters, numbers, and periods. The InChI atom connections sublayer, which describes how non-hydrogen atoms are bonded in sequence, must be a single string that strictly begins with a lowercase 'c'. Additionally, you may include SMILES strings to provide a molecular graph encoding without chiral or isotopic information, keeping in mind that multiple valid SMILES can represent the same structure. The interval can also specify a single chemical role, which must be formatted as an internal nested record. Finally, it may be categorized under a single hierarchical relationship, also structured as an internal nested record, to define its subclass. This categorization connects the entity to broader grouping classes or specific metaclasses, such as defining how a specific element is classified by a group or how one grouping is a subtype of another.",
+        "retrieved": 100,
+        "version": "requirement-retrieval/3"
+      },
+      "source": "requirement_retrieval",
+      "target": null,
+      "target_candidates": [
+        "https://w3id.org/chemrof/AcidAnionGroupingClass",
+        "https://w3id.org/chemrof/AminoAcidSequenceInterval",
+        "https://w3id.org/chemrof/Atom",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTableBlock",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTableGroup",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTablePlacement",
+        "https://w3id.org/chemrof/AtomGroupingClass",
+        "https://w3id.org/chemrof/ChemicalEntity",
+        "https://w3id.org/chemrof/ChemicalEntityOrGrouping",
+        "https://w3id.org/chemrof/ChemicalGroupingClass",
+        "https://w3id.org/chemrof/ChemicalInformation",
+        "https://w3id.org/chemrof/ChemicalSaltGroupingClass",
+        "https://w3id.org/chemrof/DNASequenceInterval",
+        "https://w3id.org/chemrof/DomainEntity",
+        "https://w3id.org/chemrof/EntityWithAtomsEnumerated",
+        "https://w3id.org/chemrof/EntityWithChargeSpecified",
+        "https://w3id.org/chemrof/EntityWithConnectivitySpecificied",
+        "https://w3id.org/chemrof/EntityWithIsotopeSpecified",
+        "https://w3id.org/chemrof/EntityWithStereochemistrySpecified",
+        "https://w3id.org/chemrof/FullySpecifiedAtom",
+        "https://w3id.org/chemrof/GeneralAcidBaseGroupingClass",
+        "https://w3id.org/chemrof/GeneralizedMolecularStructureClass",
+        "https://w3id.org/chemrof/GroupingClassForAcidsOrBases",
+        "https://w3id.org/chemrof/InchiObject",
+        "https://w3id.org/chemrof/Location",
+        "https://w3id.org/chemrof/MolecularComplex",
+        "https://w3id.org/chemrof/MolecularComponentGroupingClass",
+        "https://w3id.org/chemrof/MolecularDerivativeGroupingClass",
+        "https://w3id.org/chemrof/MoleculeClassificationEnum",
+        "https://w3id.org/chemrof/MoleculeGroupingClass",
+        "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByAdditionOfAGroup",
+        "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByComponents",
+        "https://w3id.org/chemrof/MonomericPolymericGroupingClass",
+        "https://w3id.org/chemrof/NonSpeciesMolecule",
+        "https://w3id.org/chemrof/NucleotideSequenceInterval",
+        "https://w3id.org/chemrof/PhysicochemicalEntity",
+        "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass",
+        "https://w3id.org/chemrof/PolyatomicEntity",
+        "https://w3id.org/chemrof/RNASequenceInterval",
+        "https://w3id.org/chemrof/ReactionParticipant",
+        "https://w3id.org/chemrof/SequenceInterval",
+        "https://w3id.org/chemrof/StandardInchiObject"
+      ],
+      "term_details": [
+        {
+          "iri": "https://w3id.org/chemrof/AcidAnionGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:AcidAnionGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/AminoAcidSequenceInterval",
+          "kind": "Class",
+          "qname": "chemrof:AminoAcidSequenceInterval"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/Atom",
+          "kind": "Class",
+          "qname": "chemrof:Atom"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/AtomGroupingByPeriodicTableBlock",
+          "kind": "Class",
+          "qname": "chemrof:AtomGroupingByPeriodicTableBlock"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/AtomGroupingByPeriodicTableGroup",
+          "kind": "Class",
+          "qname": "chemrof:AtomGroupingByPeriodicTableGroup"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/AtomGroupingByPeriodicTablePlacement",
+          "kind": "Class",
+          "qname": "chemrof:AtomGroupingByPeriodicTablePlacement"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/AtomGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:AtomGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/ChemicalEntity",
+          "kind": "Class",
+          "qname": "chemrof:ChemicalEntity"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/ChemicalEntityOrGrouping",
+          "kind": "Class",
+          "qname": "chemrof:ChemicalEntityOrGrouping"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/ChemicalGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:ChemicalGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/ChemicalInformation",
+          "kind": "Class",
+          "qname": "chemrof:ChemicalInformation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/ChemicalSaltGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:ChemicalSaltGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/DNASequenceInterval",
+          "kind": "Class",
+          "qname": "chemrof:DNASequenceInterval"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/DomainEntity",
+          "kind": "Class",
+          "qname": "chemrof:DomainEntity"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/EntityWithAtomsEnumerated",
+          "kind": "Class",
+          "qname": "chemrof:EntityWithAtomsEnumerated"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/EntityWithChargeSpecified",
+          "kind": "Class",
+          "qname": "chemrof:EntityWithChargeSpecified"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/EntityWithConnectivitySpecificied",
+          "kind": "Class",
+          "qname": "chemrof:EntityWithConnectivitySpecificied"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/EntityWithIsotopeSpecified",
+          "kind": "Class",
+          "qname": "chemrof:EntityWithIsotopeSpecified"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/EntityWithStereochemistrySpecified",
+          "kind": "Class",
+          "qname": "chemrof:EntityWithStereochemistrySpecified"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/FullySpecifiedAtom",
+          "kind": "Class",
+          "qname": "chemrof:FullySpecifiedAtom"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/GeneralAcidBaseGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:GeneralAcidBaseGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/GeneralizedMolecularStructureClass",
+          "kind": "Class",
+          "qname": "chemrof:GeneralizedMolecularStructureClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/GroupingClassForAcidsOrBases",
+          "kind": "Class",
+          "qname": "chemrof:GroupingClassForAcidsOrBases"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/IUPAC_name",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:IUPAC_name"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/InchiObject",
+          "kind": "Class",
+          "qname": "chemrof:InchiObject"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/Location",
+          "kind": "Class",
+          "qname": "chemrof:Location"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/MolecularComplex",
+          "kind": "Class",
+          "qname": "chemrof:MolecularComplex"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/MolecularComponentGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:MolecularComponentGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/MolecularDerivativeGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:MolecularDerivativeGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/MoleculeClassificationEnum",
+          "kind": "Class",
+          "qname": "chemrof:MoleculeClassificationEnum"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/MoleculeGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:MoleculeGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByAdditionOfAGroup",
+          "kind": "Class",
+          "qname": "chemrof:MoleculeGroupingClassDefinedByAdditionOfAGroup"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByComponents",
+          "kind": "Class",
+          "qname": "chemrof:MoleculeGroupingClassDefinedByComponents"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/MonomericPolymericGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:MonomericPolymericGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/NonSpeciesMolecule",
+          "kind": "Class",
+          "qname": "chemrof:NonSpeciesMolecule"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/NucleotideSequenceInterval",
+          "kind": "Class",
+          "qname": "chemrof:NucleotideSequenceInterval"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/PhysicochemicalEntity",
+          "kind": "Class",
+          "qname": "chemrof:PhysicochemicalEntity"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass",
+          "kind": "Class",
+          "qname": "chemrof:PhysicochemicalEntityGroupingClass"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/PolyatomicEntity",
+          "kind": "Class",
+          "qname": "chemrof:PolyatomicEntity"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/RNASequenceInterval",
+          "kind": "Class",
+          "qname": "chemrof:RNASequenceInterval"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/ReactionParticipant",
+          "kind": "Class",
+          "qname": "chemrof:ReactionParticipant"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/SequenceInterval",
+          "kind": "Class",
+          "qname": "chemrof:SequenceInterval"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/StandardInchiObject",
+          "kind": "Class",
+          "qname": "chemrof:StandardInchiObject"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/canonical_smiles_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:canonical_smiles_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/carbohydrate_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:carbohydrate_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/chebi_formula",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:chebi_formula"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/chemical_formula",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:chemical_formula"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/chemical_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:chemical_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/chemical_to_chemical_relationship",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:chemical_to_chemical_relationship"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/curly_smiles_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:curly_smiles_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/cxsmiles_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:cxsmiles_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/empirical_formula",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:empirical_formula"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/extended_smiles_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:extended_smiles_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/functional_isomer_of",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:functional_isomer_of"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/glycominds_linearcode_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:glycominds_linearcode_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_atoms",
+          "kind": "ObjectProperty",
+          "qname": "chemrof:has_atoms"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_chemical_role",
+          "kind": "ObjectProperty",
+          "qname": "chemrof:has_chemical_role"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_minchi_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:has_minchi_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_monosaccharide_residues",
+          "kind": "ObjectProperty",
+          "qname": "chemrof:has_monosaccharide_residues"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_rauxinfo_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:has_rauxinfo_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_reaction_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:has_reaction_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_reaction_smarts_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:has_reaction_smarts_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_reaction_smiles_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:has_reaction_smiles_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_rinchi_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:has_rinchi_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_sequence_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:has_sequence_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/has_smirks_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:has_smirks_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/hashed_chemical_formula",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:hashed_chemical_formula"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi2d_key_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi2d_key_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi2d_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi2d_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_atom_connections_sublayer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_atom_connections_sublayer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_charge_sublayer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_charge_sublayer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_chemical_sublayer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_chemical_sublayer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_component",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_component"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_hydrogen_connections_sublayer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_hydrogen_connections_sublayer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_isotopic_layer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_isotopic_layer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_key_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_key_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_stereochemical_double_bond_sublayer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_stereochemical_type_sublayer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_stereochemical_type_sublayer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_sublayer_in_main_layer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_sublayer_in_main_layer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_tetrahedral_stereochemical_sublayer"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/inchi_version_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:inchi_version_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/isomeric_smiles_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:isomeric_smiles_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/iupac_condensed_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:iupac_condensed_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/kegg_chemical_function_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:kegg_chemical_function_representation"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/lychi_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:lychi_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/molecular_electronic_absorption_spectroscopy",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:molecular_electronic_absorption_spectroscopy"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/molecular_electronic_spectroscopy",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:molecular_electronic_spectroscopy"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/molecular_formula",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:molecular_formula"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/molecular_property",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:molecular_property"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/molecular_spectroscopy_by_energy_state",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:molecular_spectroscopy_by_energy_state"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/molecular_structure",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:molecular_structure"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/name",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:name"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/number_of_hydrogen_bond_acceptors",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:number_of_hydrogen_bond_acceptors"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/reaction_type",
+          "kind": "ObjectProperty",
+          "qname": "chemrof:reaction_type"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/smarts_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:smarts_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/smiles_string",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:smiles_string"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/symbol",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:symbol"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/topological_polar_surface_area",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:topological_polar_surface_area"
+        },
+        {
+          "iri": "https://w3id.org/chemrof/wurcs_representation",
+          "kind": "DatatypeProperty",
+          "qname": "chemrof:wurcs_representation"
+        }
+      ],
+      "terms": [
+        "https://w3id.org/chemrof/AcidAnionGroupingClass",
+        "https://w3id.org/chemrof/AminoAcidSequenceInterval",
+        "https://w3id.org/chemrof/Atom",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTableBlock",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTableGroup",
+        "https://w3id.org/chemrof/AtomGroupingByPeriodicTablePlacement",
+        "https://w3id.org/chemrof/AtomGroupingClass",
+        "https://w3id.org/chemrof/ChemicalEntity",
+        "https://w3id.org/chemrof/ChemicalEntityOrGrouping",
+        "https://w3id.org/chemrof/ChemicalGroupingClass",
+        "https://w3id.org/chemrof/ChemicalInformation",
+        "https://w3id.org/chemrof/ChemicalSaltGroupingClass",
+        "https://w3id.org/chemrof/DNASequenceInterval",
+        "https://w3id.org/chemrof/DomainEntity",
+        "https://w3id.org/chemrof/EntityWithAtomsEnumerated",
+        "https://w3id.org/chemrof/EntityWithChargeSpecified",
+        "https://w3id.org/chemrof/EntityWithConnectivitySpecificied",
+        "https://w3id.org/chemrof/EntityWithIsotopeSpecified",
+        "https://w3id.org/chemrof/EntityWithStereochemistrySpecified",
+        "https://w3id.org/chemrof/FullySpecifiedAtom",
+        "https://w3id.org/chemrof/GeneralAcidBaseGroupingClass",
+        "https://w3id.org/chemrof/GeneralizedMolecularStructureClass",
+        "https://w3id.org/chemrof/GroupingClassForAcidsOrBases",
+        "https://w3id.org/chemrof/IUPAC_name",
+        "https://w3id.org/chemrof/InchiObject",
+        "https://w3id.org/chemrof/Location",
+        "https://w3id.org/chemrof/MolecularComplex",
+        "https://w3id.org/chemrof/MolecularComponentGroupingClass",
+        "https://w3id.org/chemrof/MolecularDerivativeGroupingClass",
+        "https://w3id.org/chemrof/MoleculeClassificationEnum",
+        "https://w3id.org/chemrof/MoleculeGroupingClass",
+        "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByAdditionOfAGroup",
+        "https://w3id.org/chemrof/MoleculeGroupingClassDefinedByComponents",
+        "https://w3id.org/chemrof/MonomericPolymericGroupingClass",
+        "https://w3id.org/chemrof/NonSpeciesMolecule",
+        "https://w3id.org/chemrof/NucleotideSequenceInterval",
+        "https://w3id.org/chemrof/PhysicochemicalEntity",
+        "https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass",
+        "https://w3id.org/chemrof/PolyatomicEntity",
+        "https://w3id.org/chemrof/RNASequenceInterval",
+        "https://w3id.org/chemrof/ReactionParticipant",
+        "https://w3id.org/chemrof/SequenceInterval",
+        "https://w3id.org/chemrof/StandardInchiObject",
+        "https://w3id.org/chemrof/canonical_smiles_string",
+        "https://w3id.org/chemrof/carbohydrate_representation",
+        "https://w3id.org/chemrof/chebi_formula",
+        "https://w3id.org/chemrof/chemical_formula",
+        "https://w3id.org/chemrof/chemical_representation",
+        "https://w3id.org/chemrof/chemical_to_chemical_relationship",
+        "https://w3id.org/chemrof/curly_smiles_string",
+        "https://w3id.org/chemrof/cxsmiles_string",
+        "https://w3id.org/chemrof/empirical_formula",
+        "https://w3id.org/chemrof/extended_smiles_string",
+        "https://w3id.org/chemrof/functional_isomer_of",
+        "https://w3id.org/chemrof/glycominds_linearcode_representation",
+        "https://w3id.org/chemrof/has_atoms",
+        "https://w3id.org/chemrof/has_chemical_role",
+        "https://w3id.org/chemrof/has_minchi_representation",
+        "https://w3id.org/chemrof/has_monosaccharide_residues",
+        "https://w3id.org/chemrof/has_rauxinfo_representation",
+        "https://w3id.org/chemrof/has_reaction_representation",
+        "https://w3id.org/chemrof/has_reaction_smarts_representation",
+        "https://w3id.org/chemrof/has_reaction_smiles_representation",
+        "https://w3id.org/chemrof/has_rinchi_representation",
+        "https://w3id.org/chemrof/has_sequence_representation",
+        "https://w3id.org/chemrof/has_smirks_representation",
+        "https://w3id.org/chemrof/hashed_chemical_formula",
+        "https://w3id.org/chemrof/inchi2d_key_string",
+        "https://w3id.org/chemrof/inchi2d_string",
+        "https://w3id.org/chemrof/inchi_atom_connections_sublayer",
+        "https://w3id.org/chemrof/inchi_charge_sublayer",
+        "https://w3id.org/chemrof/inchi_chemical_sublayer",
+        "https://w3id.org/chemrof/inchi_component",
+        "https://w3id.org/chemrof/inchi_hydrogen_connections_sublayer",
+        "https://w3id.org/chemrof/inchi_isotopic_layer",
+        "https://w3id.org/chemrof/inchi_key_string",
+        "https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer",
+        "https://w3id.org/chemrof/inchi_stereochemical_type_sublayer",
+        "https://w3id.org/chemrof/inchi_string",
+        "https://w3id.org/chemrof/inchi_sublayer_in_main_layer",
+        "https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer",
+        "https://w3id.org/chemrof/inchi_version_string",
+        "https://w3id.org/chemrof/isomeric_smiles_string",
+        "https://w3id.org/chemrof/iupac_condensed_representation",
+        "https://w3id.org/chemrof/kegg_chemical_function_representation",
+        "https://w3id.org/chemrof/lychi_string",
+        "https://w3id.org/chemrof/molecular_electronic_absorption_spectroscopy",
+        "https://w3id.org/chemrof/molecular_electronic_spectroscopy",
+        "https://w3id.org/chemrof/molecular_formula",
+        "https://w3id.org/chemrof/molecular_property",
+        "https://w3id.org/chemrof/molecular_spectroscopy_by_energy_state",
+        "https://w3id.org/chemrof/molecular_structure",
+        "https://w3id.org/chemrof/name",
+        "https://w3id.org/chemrof/number_of_hydrogen_bond_acceptors",
+        "https://w3id.org/chemrof/reaction_type",
+        "https://w3id.org/chemrof/smarts_string",
+        "https://w3id.org/chemrof/smiles_string",
+        "https://w3id.org/chemrof/symbol",
+        "https://w3id.org/chemrof/topological_polar_surface_area",
+        "https://w3id.org/chemrof/wurcs_representation"
+      ],
+      "unresolved": []
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": null,
+      "constraint_id": "C1",
+      "detail": "The requirement mandates a mandatory string-based identifier property, but the provided ontology context does not include any datatype property that can serve as this identifier. Without a suitable property IRI, the constraint cannot be fully expressed using the allowed terms.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED",
+      "strategy": null,
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 1,
+        "input_sha256": "628c61c421e58ca728c4bbfaae698ea60764b00c2969163eebe815b99eb18918",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    }
+  ],
+  "recovery": {
+    "attempts": [],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [],
+  "route_history": [],
+  "sparql_artifacts": []
+}

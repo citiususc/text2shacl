@@ -1,0 +1,77 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C8
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ReceiptAdviceLineShape a sh:NodeShape ;
+    rdfs:label "Receipt Advice Line"@en ;
+    rdfs:comment "Details concerning the Fulfilment of a Despatch Line."@en ;
+    sh:property shape:HasMeasurePropertyShape,
+        shape:HasReceivedQuantityPropertyShape,
+        shape:HasRejectedQuantityHasURLPropertyShape,
+        shape:HasURLPropertyShape,
+        shape:HasURLPropertyShape2,
+        shape:IsSubmittedForDespatchLinePropertyShape ;
+    sh:targetClass epo:ReceiptAdviceLine .
+
+shape:HasMeasureHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasURL .
+
+shape:HasMeasureNodeShape a sh:NodeShape ;
+    sh:property shape:HasMeasureHasURLPropertyShape .
+
+shape:HasMeasurePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the unit used for stating the size."@en ;
+    sh:name "has Measure"@en ;
+    sh:node shape:HasMeasureNodeShape ;
+    sh:path epo:hasMeasure .
+
+shape:HasReceivedQuantityPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the delivered Quantity."@en ;
+    sh:name "has Received Quantity"@en ;
+    sh:path epo:hasReceivedQuantity .
+
+shape:HasRejectedQuantityHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:hasRejectedQuantity epo:hasURL ) .
+
+shape:HasURLPropertyShape a sh:PropertyShape ;
+    sh:name "has URL"@en ;
+    sh:node shape:HasURLQuantityNodeShape ;
+    sh:path epo:hasURL .
+
+shape:HasURLPropertyShape2 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+shape:HasURLQuantityNodeShape a sh:NodeShape ;
+    sh:class epo:Quantity .
+
+shape:IsSubmittedForDespatchLinePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating that the instance of the concept is sent for a specific Despatch Line."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "is Submitted For Despatch Line"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:isSubmittedForDespatchLine .
+
+
+shape:ReceiptAdviceLineShape2 a sh:NodeShape ;
+    rdfs:label "Receipt Advice Line"@en ;
+    rdfs:comment "Details concerning the Fulfilment of a Despatch Line."@en ;
+    sh:property shape:HasOversupplyQuantityHasURLPropertyShape ;
+    sh:targetClass epo:ReceiptAdviceLine .
+
+shape:HasOversupplyQuantityHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:hasOversupplyQuantity epo:hasURL ) .
+

@@ -1,0 +1,58 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MoleculeGroupingClassDefinedByComponentsClosedShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClassDefinedByComponents" ;
+    rdfs:comment "A grouping class defined as an exhaustive list of components" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:MoleculeGroupingClassDefinedByComponents .
+
+
+shape:MoleculeGroupingClassDefinedByComponentsShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClassDefinedByComponents" ;
+    rdfs:comment "A grouping class defined as an exhaustive list of components" ;
+    sh:property shape:MoleculeGroupingClassDefinedByComponentsHasPartPropertyShape,
+        shape:MoleculeGroupingClassDefinedByComponentsIdPropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClassDefinedByComponents .
+
+shape:MoleculeGroupingClassDefinedByComponentsHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:or ( shape:MoleculeGroupingClassDefinedByComponentsHasPartPropertyShapeOr1 shape:MoleculeGroupingClassDefinedByComponentsHasPartPropertyShapeOr2 ) ;
+    sh:path chemrof:has_part .
+
+shape:MoleculeGroupingClassDefinedByComponentsHasPartPropertyShapeOr1 sh:class chemrof:ChemicalEntity .
+
+shape:MoleculeGroupingClassDefinedByComponentsHasPartPropertyShapeOr2 sh:class chemrof:GroupingClass .
+
+shape:MoleculeGroupingClassDefinedByComponentsIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionNamePropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

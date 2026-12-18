@@ -1,0 +1,423 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"standard system types\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M13",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"InChI sublayers\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M10",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Monomer, the data model is strictly closed, meaning no outside properties are permitted other than standard system types. Every monomer must specify exactly one unique identifier as a string. To describe the entity, it may include at most one standard name, such as \"nickel\" or \"carbon-16\", as well as a single IUPAC name. The chemical composition can be represented by at most one empirical formula, which denotes the relative proportion of atoms, such as CH2O for glucose. For detailed structural representation, the monomer may include a single InChI string, along with specific InChI sublayers: an InChI chemical sublayer representing the main chemical formula, which must consist exclusively of uppercase letters, numbers, and periods, and an InChI atom connections sublayer that numbers non-hydrogen atoms and describes their bonds, which must always begin with a lowercase 'c'. The record can also feature SMILES strings, which provide a string encoding of the molecular graph without chiral or isotopic information, keeping in mind that multiple valid SMILES can represent the same structure. Additionally, a single boolean value can indicate whether the monomer is a radical. The monomer may specify at most one general type and a single chemical role, the latter of which must be structured as an internal nested record categorized under the Chemical Role class. Finally, the monomer can be hierarchically categorized under at most one grouping or metaclass using an internal unnamed structure to define its subclass relationship."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "chemrof-48",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:247af3c4eb9846611814ef9e"
+      ],
+      "comment": "The shape does not enforce \"InChI sublayers\", linked to chemrof:inchi_sublayer, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:247af3c4eb9846611814ef9e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:247af3c4eb9846611814ef9e",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MonomerShape",
+          "text": "shape:MonomerShape a sh:NodeShape ;\n    sh:and ( shape:MonomerClosedShape ) ;\n    sh:property shape:MonomerEmpiricalFormulaPropertyShape,\n        shape:MonomerHasChemicalRolePropertyShape,\n        shape:MonomerIUPACNamePropertyShape,\n        shape:MonomerIdPropertyShape,\n        shape:MonomerInchiAtomConnectionsSublayerPropertyShape,\n        shape:MonomerInchiChemicalSublayerPropertyShape,\n        shape:MonomerInchiStringPropertyShape,\n        shape:MonomerIsRadicalPropertyShape,\n        shape:MonomerNamePropertyShape,\n        shape:MonomerOwlSubclassOfPropertyShape,\n        shape:MonomerSmilesStringPropertyShape,\n        shape:MonomerTypePropertyShape ;\n    sh:targetClass chemrof:Monomer .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:247af3c4eb9846611814ef9e"
+      ],
+      "comment": "The shape does not enforce \"standard system types\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:247af3c4eb9846611814ef9e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:247af3c4eb9846611814ef9e",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MonomerShape",
+          "text": "shape:MonomerShape a sh:NodeShape ;\n    sh:and ( shape:MonomerClosedShape ) ;\n    sh:property shape:MonomerEmpiricalFormulaPropertyShape,\n        shape:MonomerHasChemicalRolePropertyShape,\n        shape:MonomerIUPACNamePropertyShape,\n        shape:MonomerIdPropertyShape,\n        shape:MonomerInchiAtomConnectionsSublayerPropertyShape,\n        shape:MonomerInchiChemicalSublayerPropertyShape,\n        shape:MonomerInchiStringPropertyShape,\n        shape:MonomerIsRadicalPropertyShape,\n        shape:MonomerNamePropertyShape,\n        shape:MonomerOwlSubclassOfPropertyShape,\n        shape:MonomerSmilesStringPropertyShape,\n        shape:MonomerTypePropertyShape ;\n    sh:targetClass chemrof:Monomer .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:247af3c4eb9846611814ef9e"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:247af3c4eb9846611814ef9e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:247af3c4eb9846611814ef9e",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MonomerShape",
+          "text": "shape:MonomerShape a sh:NodeShape ;\n    sh:and ( shape:MonomerClosedShape ) ;\n    sh:property shape:MonomerEmpiricalFormulaPropertyShape,\n        shape:MonomerHasChemicalRolePropertyShape,\n        shape:MonomerIUPACNamePropertyShape,\n        shape:MonomerIdPropertyShape,\n        shape:MonomerInchiAtomConnectionsSublayerPropertyShape,\n        shape:MonomerInchiChemicalSublayerPropertyShape,\n        shape:MonomerInchiStringPropertyShape,\n        shape:MonomerIsRadicalPropertyShape,\n        shape:MonomerNamePropertyShape,\n        shape:MonomerOwlSubclassOfPropertyShape,\n        shape:MonomerSmilesStringPropertyShape,\n        shape:MonomerTypePropertyShape ;\n    sh:targetClass chemrof:Monomer .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:247af3c4eb9846611814ef9e",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1423,
+              "omitted_lines": 24,
+              "original_chars": 2771,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-062dc6e99408-C1 a sh:NodeShape ;\n    sh:and shape:req-062dc6e99408-C1-and-0 ;\n    sh:targetClass chemrof:Monomer .\nshape:req-062dc6e99408-C1-and-0 rdf:first shape:req-062dc6e99408-C1-o0 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-1 .\nshape:req-062dc6e99408-C1-and-1 rdf:first shape:req-062dc6e99408-C1-o1 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-2 .\nshape:req-062dc6e99408-C1-and-10 rdf:first shape:req-062dc6e99408-C1-o10 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-11 .\nshape:req-062dc6e99408-C1-and-11 rdf:first shape:req-062dc6e99408-C1-o11 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-12 .\nshape:req-062dc6e99408-C1-and-12 rdf:first shape:req-062dc6e99408-C1-o12 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-13 .\nshape:req-062dc6e99408-C1-and-13 rdf:first shape:req-062dc6e99408-C1-o13 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-14 .\nshape:req-062dc6e99408-C1-and-14 rdf:first shape:req-062dc6e99408-C1-o14 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-15 .\nshape:req-062dc6e99408-C1-and-15 rdf:first shape:req-062dc6e99408-C1-o15 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-16 .\nshape:req-062dc6e99408-C1-and-16 rdf:first shape:req-062dc6e99408-C1-o16 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-17 .\nshape:req-062dc6e99408-C1-and-17 rdf:first shape:req-062dc6e99408-C1-o17 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-18 .\n# [fragment truncated: 24 more line(s) of a 2771-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-062dc6e99408-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:3"
+      ],
+      "comment": "The shape does not enforce \"InChI sublayers\", linked to chemrof:inchi_sublayer, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "0b670514b3ade47c3682020061f4f00a463de5be0f71b27673969630bdc8baaa",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/inchi_sublayer",
+          "label": "inchi_sublayer"
+        },
+        "mention": {
+          "mention_id": "C1.M10",
+          "text": "InChI sublayers"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M10"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:247af3c4eb9846611814ef9e",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1423,
+              "omitted_lines": 24,
+              "original_chars": 2771,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-062dc6e99408-C1 a sh:NodeShape ;\n    sh:and shape:req-062dc6e99408-C1-and-0 ;\n    sh:targetClass chemrof:Monomer .\nshape:req-062dc6e99408-C1-and-0 rdf:first shape:req-062dc6e99408-C1-o0 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-1 .\nshape:req-062dc6e99408-C1-and-1 rdf:first shape:req-062dc6e99408-C1-o1 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-2 .\nshape:req-062dc6e99408-C1-and-10 rdf:first shape:req-062dc6e99408-C1-o10 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-11 .\nshape:req-062dc6e99408-C1-and-11 rdf:first shape:req-062dc6e99408-C1-o11 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-12 .\nshape:req-062dc6e99408-C1-and-12 rdf:first shape:req-062dc6e99408-C1-o12 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-13 .\nshape:req-062dc6e99408-C1-and-13 rdf:first shape:req-062dc6e99408-C1-o13 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-14 .\nshape:req-062dc6e99408-C1-and-14 rdf:first shape:req-062dc6e99408-C1-o14 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-15 .\nshape:req-062dc6e99408-C1-and-15 rdf:first shape:req-062dc6e99408-C1-o15 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-16 .\nshape:req-062dc6e99408-C1-and-16 rdf:first shape:req-062dc6e99408-C1-o16 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-17 .\nshape:req-062dc6e99408-C1-and-17 rdf:first shape:req-062dc6e99408-C1-o17 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-18 .\n# [fragment truncated: 24 more line(s) of a 2771-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-062dc6e99408-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"standard system types\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2b22c92a5e87708dc53a579f6947cfcbfc4612293617a536182ae2dd8d4ac93d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "standard system types"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:247af3c4eb9846611814ef9e",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1423,
+              "omitted_lines": 24,
+              "original_chars": 2771,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-062dc6e99408-C1 a sh:NodeShape ;\n    sh:and shape:req-062dc6e99408-C1-and-0 ;\n    sh:targetClass chemrof:Monomer .\nshape:req-062dc6e99408-C1-and-0 rdf:first shape:req-062dc6e99408-C1-o0 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-1 .\nshape:req-062dc6e99408-C1-and-1 rdf:first shape:req-062dc6e99408-C1-o1 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-2 .\nshape:req-062dc6e99408-C1-and-10 rdf:first shape:req-062dc6e99408-C1-o10 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-11 .\nshape:req-062dc6e99408-C1-and-11 rdf:first shape:req-062dc6e99408-C1-o11 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-12 .\nshape:req-062dc6e99408-C1-and-12 rdf:first shape:req-062dc6e99408-C1-o12 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-13 .\nshape:req-062dc6e99408-C1-and-13 rdf:first shape:req-062dc6e99408-C1-o13 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-14 .\nshape:req-062dc6e99408-C1-and-14 rdf:first shape:req-062dc6e99408-C1-o14 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-15 .\nshape:req-062dc6e99408-C1-and-15 rdf:first shape:req-062dc6e99408-C1-o15 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-16 .\nshape:req-062dc6e99408-C1-and-16 rdf:first shape:req-062dc6e99408-C1-o16 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-17 .\nshape:req-062dc6e99408-C1-and-17 rdf:first shape:req-062dc6e99408-C1-o17 ;\n    rdf:rest shape:req-062dc6e99408-C1-and-18 .\n# [fragment truncated: 24 more line(s) of a 2771-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-062dc6e99408-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "8ab239f99899fdfe6113ae33e84ccaa6529c356a2c58a5ac862b19e930414bad",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "330982a99ef49b189e4e5f5faea0432546d8e557d2915469801312a8468264c2",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M13",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M13"
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--chemrof-48",
+  "scope": "single",
+  "shape": {
+    "bytes": 5652,
+    "path": "shapes.ttl",
+    "sha256": "54dfe85dc21d7a2f2a3f7d21e727d6b87b8717b57cd0c4d935105e96d56dcefc"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

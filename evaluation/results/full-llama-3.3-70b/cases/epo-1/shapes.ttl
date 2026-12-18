@@ -1,0 +1,24 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2, Constraint_C3, Constraint_C4
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:ESPDRequestShape a sh:NodeShape ;
+    rdfs:label "ESPD Request"@en ;
+    rdfs:comment "A document issued by a Buyer defining how the Exclusion Grounds and the Selection Criteria should be addressed in an European Single Procurement Document for a specific procurement."@en ;
+    sh:property shape:refersToNoticePropertyShape ;
+    sh:targetClass epo:ESPDRequest .
+
+shape:refersToNoticeNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:refersToNoticePropertyShape a sh:PropertyShape ;
+    sh:description "Reference to a Notice."@en ;
+    sh:name "refers To Notice"@en ;
+    sh:node shape:refersToNoticeNodeShape ;
+    sh:path epo:refersToNotice .
+

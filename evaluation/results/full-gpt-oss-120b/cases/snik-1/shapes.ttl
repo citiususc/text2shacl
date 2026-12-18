@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EntityTypeShape a sh:NodeShape ;
+    rdfs:label "entity type"@en ;
+    rdfs:comment "An entity type is any kind of information that is consumed, produced or modified by a task. These can be documents, data structures, objects, roles, specified by data types or even paper based artifacts."@en ;
+    sh:property shape:EntityTypePrefLabelPropertyShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/EntityType> .
+
+shape:EntityTypePrefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag."@en ;
+    sh:minCount 1 ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:EntityTypeShape2 a sh:NodeShape ;
+    rdfs:label "entity type"@en ;
+    rdfs:comment "An entity type is any kind of information that is consumed, produced or modified by a task. These can be documents, data structures, objects, roles, specified by data types or even paper based artifacts."@en ;
+    sh:sparql shape:EntityTypeSparqlConstraint ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/EntityType> .
+
+shape:EntityTypeSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this ?p ?o .
+  FILTER(?p != <http://www.snik.eu/ontology/meta/feature>)
+}""" .
+

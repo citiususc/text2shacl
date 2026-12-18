@@ -1,0 +1,146 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5, Constraint_C6, Constraint_C10
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalGroupClosedShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroup" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ChemicalGroupClosedShapeEmpiricalFormulaProperty,
+        shape:ChemicalGroupClosedShapeHasChemicalRoleProperty,
+        shape:ChemicalGroupClosedShapeHasProportionalPartsProperty,
+        shape:ChemicalGroupClosedShapeIUPACNameProperty,
+        shape:ChemicalGroupClosedShapeIdProperty,
+        shape:ChemicalGroupClosedShapeInchiAtomConnectionsSublayerProperty,
+        shape:ChemicalGroupClosedShapeInchiChemicalSublayerProperty,
+        shape:ChemicalGroupClosedShapeInchiStringProperty,
+        shape:ChemicalGroupClosedShapeIsRadicalProperty,
+        shape:ChemicalGroupClosedShapeOwlSubclassOfProperty ;
+    sh:targetClass chemrof:ChemicalGroup .
+
+shape:ChemicalGroupClosedShapeEmpiricalFormulaProperty a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalGroupClosedShapeHasChemicalRoleProperty a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalGroupClosedShapeHasProportionalPartsProperty a sh:PropertyShape ;
+    sh:description "Relationship between a complex mixture and its parts" ;
+    sh:name "has_proportional_parts" ;
+    sh:path chemrof:has_proportional_parts .
+
+shape:ChemicalGroupClosedShapeIUPACNameProperty a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalGroupClosedShapeIdProperty a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ChemicalGroupClosedShapeInchiAtomConnectionsSublayerProperty a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:ChemicalGroupClosedShapeInchiChemicalSublayerProperty a sh:PropertyShape ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:ChemicalGroupClosedShapeInchiStringProperty a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalGroupClosedShapeIsRadicalProperty a sh:PropertyShape ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:ChemicalGroupClosedShapeOwlSubclassOfProperty a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalGroupReviewShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroup" ;
+    sh:property shape:ChemicalGroupReviewShapeEmpiricalFormulaProperty,
+        shape:ChemicalGroupReviewShapeIdProperty ;
+    sh:targetClass chemrof:ChemicalGroup .
+
+shape:ChemicalGroupReviewShapeEmpiricalFormulaProperty a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ChemicalGroupReviewShapeIdProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+shape:ChemicalGroupShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroup" ;
+    sh:property shape:ChemicalGroupShapeHasChemicalRoleProperty,
+        shape:ChemicalGroupShapeIUPACNameProperty,
+        shape:ChemicalGroupShapeInchiChemicalSublayerProperty,
+        shape:ChemicalGroupShapeInchiStringProperty,
+        shape:ChemicalGroupShapeIsRadicalProperty ;
+    sh:targetClass chemrof:ChemicalGroup .
+
+shape:ChemicalGroupShapeHasChemicalRoleProperty a sh:PropertyShape ;
+    sh:class chemrof:DomainEntity ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ChemicalGroupShapeIUPACNameProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ChemicalGroupShapeInchiChemicalSublayerProperty a sh:PropertyShape ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:ChemicalGroupShapeInchiStringProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalGroupShapeIsRadicalProperty a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityShapeNameProperty ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShapeNameProperty a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

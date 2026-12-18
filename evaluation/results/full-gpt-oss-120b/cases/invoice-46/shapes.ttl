@@ -1,0 +1,52 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:property shape:FormalOrganizationFormalNamePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationFormalNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Name of a party involved in the invoice" ;
+    sh:maxLength 35 ;
+    sh:minCount 1 ;
+    sh:name "formalName"@en ;
+    sh:path <https://purl.org/p2p-o/organization#formalName> .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationShape2Sparql,
+        shape:FormalOrganizationShape2Sparql_2 ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  {
+    SELECT (COUNT(DISTINCT ?fn) AS ?cnt) WHERE {
+      $this <https://purl.org/p2p-o/organization#formalName> ?fn .
+    }
+  }
+  FILTER(?cnt != 1)
+}""" .
+
+shape:FormalOrganizationShape2Sparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  FILTER NOT EXISTS {
+    $this ?p ?o .
+    FILTER ( isLiteral(?o) && datatype(?o) = <http://www.w3.org/2001/XMLSchema#string> )
+  }
+}""" .
+

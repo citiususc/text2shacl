@@ -1,0 +1,21 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BuyerRoleShape a sh:NodeShape ;
+    rdfs:label "BuyerRole"@en ;
+    rdfs:comment "The role of the party to which articles are sold" ;
+    sh:property shape:orderNumberPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#BuyerRole> .
+
+shape:orderNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Reference number of an order." ;
+    sh:maxLength 35 ;
+    sh:name "orderNumber"@en ;
+    sh:path <https://purl.org/edifact/ontology#orderNumber> .
+

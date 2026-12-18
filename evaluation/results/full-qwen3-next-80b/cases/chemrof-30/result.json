@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unsupported_semantics_not_realizable",
+          "detail": "The constraint requires transitive closure over has_bonds to ensure every pair of atoms is connected, but SPARQL and SHACL lack recursive/path-closure operators to express transitive connectivity over arbitrary depths. No valid SHACL-SPARQL query can enforce transitive reachability between all pair…",
+          "stage": "SYNTHESIS"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When classifying a chemical entity as fully covalently bonded, the core structural requirement is that every pair of atoms within the entity must be transitively connected to one another through covalent bonds."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "unsupported_semantics_not_realizable",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-30",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:a22b710d8ca9b3980e9fc1ee"
+      ],
+      "comment": "The SPARQL constraint is a best-effort draft; it checks for unconnected bond pairs but may not fully capture transitive covalent connectivity—confirm this matches the requirement that all atoms must be transitively connected.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a22b710d8ca9b3980e9fc1ee"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:a22b710d8ca9b3980e9fc1ee",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalEntitySparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_bonds> ?bond1 . ?this <https://w3id.org/chemrof/has_bonds> ?bond2 . FILTER(?bond1 != ?bond2) . FILTER NOT EXISTS { ?bond1 <https://w3id.org/chemrof/has_bonds> ?bond2 . } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "abdcb448caa829f46c8341eff3397e0e27d49b07c4a4e1079abde6a75c452f46",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "abdcb448caa829f46c8341eff3397e0e27d49b07c4a4e1079abde6a75c452f46"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a22b710d8ca9b3980e9fc1ee",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/has_bonds> ?bond1 . ?this <https://w3id.org/chemrof/has_bonds> ?bond2 . FILTER(?bond1 != ?bond2) . FILTER NOT EXISTS { ?bond1 <https://w3id.org/chemrof/has_bonds> ?bond2 . } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-087790eab638-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL constraint is a best-effort draft; it checks for unconnected bond pairs but may not fully capture transitive covalent connectivity—confirm this matches the requirement that all atoms must be transitively connected.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "abdcb448caa829f46c8341eff3397e0e27d49b07c4a4e1079abde6a75c452f46",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "DIRECT_SYNTHESIS_REQUIRED"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-30",
+  "scope": "single",
+  "shape": {
+    "bytes": 1104,
+    "path": "shapes.ttl",
+    "sha256": "a11351c9c79dfd2f8008e81501c25750727e4bbd76ebf22967a50807f02655ef"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,94 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialClosedShape a sh:NodeShape ;
+    rdfs:label "Material" ;
+    rdfs:comment "A substance composed of repeated chemical units that has a specific arrangement of atoms or molecules." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MaterialClosedShapeHasRepeatUnitPropertyShape,
+        shape:MaterialClosedShapeNamePropertyShape,
+        shape:MaterialClosedShapeTypePropertyShape ;
+    sh:targetClass chemrof:Material .
+
+shape:MaterialClosedShapeHasRepeatUnitPropertyShape a sh:PropertyShape ;
+    sh:name "has_repeat_unit" ;
+    sh:path chemrof:has_repeat_unit .
+
+shape:MaterialClosedShapeNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialClosedShapeTypePropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialShape a sh:NodeShape ;
+    rdfs:label "Material" ;
+    rdfs:comment "A substance composed of repeated chemical units that has a specific arrangement of atoms or molecules." ;
+    sh:property shape:MaterialShapeNamePropertyShape,
+        shape:MaterialShapeTypePropertyShape ;
+    sh:targetClass chemrof:Material .
+
+shape:MaterialShapeNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MaterialShapeTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:MaterialShape2 a sh:NodeShape ;
+    rdfs:label "Material" ;
+    rdfs:comment "A substance composed of repeated chemical units that has a specific arrangement of atoms or molecules." ;
+    sh:property shape:MaterialShape2HasRepeatUnitPropertyShape ;
+    sh:targetClass chemrof:Material .
+
+shape:MaterialShape2HasRepeatUnitPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_repeat_unit" ;
+    sh:path chemrof:has_repeat_unit .
+
+
+shape:PolymerRepeatUnitShape a sh:NodeShape ;
+    rdfs:label "PolymerRepeatUnit" ;
+    rdfs:comment "An abstract part of a polymer that is all instances of a repeated monomer of a single type" ;
+    sh:property shape:PolymerRepeatUnitShapeAtomicallyConnectedToPropertyShape ;
+    sh:targetClass chemrof:PolymerRepeatUnit .
+
+shape:PolymerRepeatUnitShapeAtomicallyConnectedToList rdf:first shape:PolymerRepeatUnitShapeAtomicallyConnectedToOperand0 ;
+    rdf:rest shape:PolymerRepeatUnitShapeAtomicallyConnectedToListCell .
+
+shape:PolymerRepeatUnitShapeAtomicallyConnectedToListCell rdf:first shape:PolymerRepeatUnitShapeAtomicallyConnectedToOperand1 ;
+    rdf:rest () .
+
+shape:PolymerRepeatUnitShapeAtomicallyConnectedToNodeShape a sh:NodeShape ;
+    sh:and shape:PolymerRepeatUnitShapeAtomicallyConnectedToList .
+
+shape:PolymerRepeatUnitShapeAtomicallyConnectedToOperand0 a sh:NodeShape ;
+    sh:class chemrof:ChemicalEntity .
+
+shape:PolymerRepeatUnitShapeAtomicallyConnectedToOperand1 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:PolymerRepeatUnitShapeAtomicallyConnectedToPropertyShape a sh:PropertyShape ;
+    sh:name "atomically_connected_to" ;
+    sh:node shape:PolymerRepeatUnitShapeAtomicallyConnectedToNodeShape ;
+    sh:path chemrof:atomically_connected_to .
+

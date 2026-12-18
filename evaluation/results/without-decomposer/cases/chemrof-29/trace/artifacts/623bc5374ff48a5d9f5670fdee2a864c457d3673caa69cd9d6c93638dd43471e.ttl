@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  { $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl . FILTER (!STRSTARTS(STR(?dbl), "b")) }
+  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl1 . $this <https://w3id.org/chemrof/inchi_stereochemical_double_bond_sublayer> ?dbl2 . FILTER (?dbl1 != ?dbl2) }
+  UNION { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet . FILTER (! (STRSTARTS(STR(?tet), "t") || STRSTARTS(STR(?tet), "m"))) }
+  UNION { $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet1 . $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?tet2 . FILTER (?tet1 != ?tet2) }
+  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type . FILTER (!STRSTARTS(STR(?type), "s")) }
+  UNION { $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type1 . $this <https://w3id.org/chemrof/inchi_stereochemical_type_sublayer> ?type2 . FILTER (?type1 != ?type2) }
+}

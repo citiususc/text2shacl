@@ -1,0 +1,13 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/composed_of> ?obj .
+  ?obj <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ChemicalGroupingClass> .
+  {
+    SELECT $this (COUNT(DISTINCT ?obj) AS ?cnt)
+    WHERE {
+      $this <https://w3id.org/chemrof/composed_of> ?obj .
+      ?obj <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/ChemicalGroupingClass> .
+    }
+    GROUP BY $this
+  }
+  FILTER(?cnt > 1)
+}

@@ -1,0 +1,7 @@
+SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+  $this a <http://www.w3.org/ns/org#FormalOrganization> .
+  { $this <http://data.europa.eu/a4g/ontology#hasGrossMonetaryValue> ?val } UNION
+  { $this <http://data.europa.eu/a4g/ontology#providesOrganisationEmployeeQuantity> ?val }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?val) > 1)

@@ -1,0 +1,342 @@
+{
+ "bundles_version": "ontology_bundles/2",
+ "paths_relative_to": "repository root; external/ontology_sources/<path> is a file of the sources directory (evaluation/nl2shacl/ontologies/sources.json); external/nl2shacl/dataset/ is the NL2SHACL-Dataset checkout pinned in evaluation/nl2shacl/dependencies.json",
+ "output": "external/ontologies/<dataset>/ontology.ttl (not distributed: built locally)",
+ "modes": {
+  "copy": "the definitive file is one authentic source document, kept byte for byte (verified by sha256)",
+  "union": "the definitive file is the RDF union of the listed documents and of the imports they declare that the import_map resolves; parsed with text2shacl.ontology.loader (each document's blank nodes kept distinct), serialized as Text2SHACL's canonical Turtle (text2shacl.ontology.store canonical document: sorted statements, canonical blank-node labels)",
+  "convert": "the definitive file is one source document parsed in its format and serialized as Turtle with rdflib's Turtle serializer and default namespace bindings (no triple added, removed or rewritten; verified with rdflib 7.6.0)"
+ },
+ "datasets": {
+  "chemrof": {
+   "mode": "copy",
+   "version": "Chemical Reasoning Ontology (ChemROF), as served by its w3id URL",
+   "source": "external/ontology_sources/chemrof/chemrof.owl.ttl",
+   "sha256": "8e470989ea44fbc80d5c953feda77914b2cc00887535ef92357c6ecc2af284da",
+   "provenance": "served by https://w3id.org/chemrof/chemrof.owl.ttl on 2026-12-04; the same bytes at a pinned commit of the ChemROF repository (sources.json: chemrof); not the ChemSchema file of the benchmark distribution (a different ontology)",
+   "official_url": "https://w3id.org/chemrof/chemrof.owl.ttl"
+  },
+  "dbpedia": {
+   "mode": "convert",
+   "version": "DBpedia ontology 4.2-SNAPSHOT (owl:versionInfo)",
+   "source": "external/ontology_sources/dbpedia/ontology.owl",
+   "format": "xml",
+   "provenance": "ontology.owl (RDF/XML) of the DBpedia Extraction Framework repository at a pinned commit (sources.json: dbpedia), serialized as Turtle; isomorphic to the source (34 544 triples)"
+  },
+  "dcat": {
+   "mode": "union",
+   "documents": [
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/dcat3.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/dublin_core_terms.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/foaf.rdf",
+     "format": "xml",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/legacy_adms.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/ns.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/schemaorg-current-https.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/skos.rdf",
+     "format": "xml",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/spdx-ontology.owl.xml",
+     "format": "xml",
+     "role": "ontology"
+    },
+    {
+     "path": "external/ontology_sources/semic/ADMS_SKOS_v1.00.rdf",
+     "format": "xml",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/continent.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/corporate-body.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/country.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/data-theme.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/dataset-status.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/distribution-status.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/file-type.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/frequency.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/language.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/licence.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    },
+    {
+     "path": "external/ontology_sources/op/authority/place.nt",
+     "format": "nt",
+     "role": "complementary_vocabulary"
+    }
+   ],
+   "imports": "local",
+   "import_map": {
+    "http://www.w3.org/ns/prov-o#": "external/ontology_sources/w3c/prov-o.ttl",
+    "http://purl.org/dc/terms/": "external/nl2shacl/dataset/dcat-dataset/ontology/dublin_core_terms.ttl"
+   },
+   "excluded": [
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/dct.ttl",
+     "reason": "empty file (0 bytes)"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat.ttl",
+     "reason": "dataset-level reference material (gold barrier); not an ontology"
+    },
+    {
+     "source": "GeoNames",
+     "reason": "a whole geographic knowledge base; not incorporated"
+    }
+   ],
+   "version": "DCAT 3 with its benchmark companion vocabularies, PROV-O, ADMS SKOS vocabularies and EU authority tables"
+  },
+  "epo": {
+   "mode": "union",
+   "documents": [
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/ePO_core.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/ePO_core_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eAccess.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eAccess_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eAwarding.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eAwarding_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eCatalogue.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eCatalogue_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eContract.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eContract_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eEvaluation.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eEvaluation_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eFulfilment.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eFulfilment_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eInvoicing.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eInvoicing_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eNotice.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eNotice_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eOrdering.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eOrdering_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/ePayment.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/ePayment_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eQualification.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eQualification_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eRequest.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eRequest_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eSubmission.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/epo-dataset/ontology/eSubmission_restrictions.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    }
+   ],
+   "imports": "local",
+   "import_map": {
+    "http://purl.org/dc/terms/": "external/nl2shacl/dataset/dcat-dataset/ontology/dublin_core_terms.ttl",
+    "http://www.w3.org/2004/02/skos/core#": "external/nl2shacl/dataset/dcat-dataset/ontology/skos.rdf",
+    "http://www.w3.org/2004/02/skos/core": "external/nl2shacl/dataset/dcat-dataset/ontology/skos.rdf",
+    "http://www.w3.org/ns/adms": "external/nl2shacl/dataset/dcat-dataset/ontology/legacy_adms.ttl",
+    "http://data.europa.eu/eli/ontology#": "external/ontology_sources/op/eli.owl",
+    "http://www.w3.org/2006/time": "external/ontology_sources/w3c/time.ttl",
+    "http://www.w3.org/ns/locn": "external/ontology_sources/semic/locn.ttl",
+    "http://www.w3.org/ns/org#": "external/ontology_sources/w3c/org.ttl",
+    "http://www.w3.org/ns/person": "external/ontology_sources/semic/person.ttl",
+    "http://data.europa.eu/m8g/": "external/ontology_sources/semic/m8g.ttl"
+   },
+   "notes": [
+    "m8g (http://data.europa.eu/m8g/) is imported by ePO; its SEMIC namespace document declares no owl:Ontology header, so the import is resolved through the import map to the archived official file (status resolved_by_map)"
+   ],
+   "version": "eProcurement Ontology 5.2.0 (14 modules + 14 restriction modules) with its declared imports"
+  },
+  "invoice": {
+   "mode": "copy",
+   "source": "external/nl2shacl/dataset/invoice-dataset/ontology/edifact-o.ttl",
+   "version": "EDIFACT-O (benchmark distribution)",
+   "provenance": "benchmark distribution, invoice-dataset/ontology/edifact-o.ttl, copied unchanged",
+   "sha256": "8df499c3e2d47435b7723f536641df9f0bb8a31ce7d25b383a00bfcb021a39af"
+  },
+  "snik": {
+   "mode": "union",
+   "documents": [
+    {
+     "path": "external/nl2shacl/dataset/snik-dataset/ontology/ontology.ttl",
+     "format": "turtle",
+     "role": "ontology"
+    },
+    {
+     "path": "external/nl2shacl/dataset/dcat-dataset/ontology/skos.rdf",
+     "format": "xml",
+     "role": "complementary_vocabulary"
+    }
+   ],
+   "imports": "local",
+   "import_map": {},
+   "notes": [
+    "SKOS is an explicit extension of the available resources, NOT the resolution of an import declared by SNIK (SNIK declares none). The whole official SKOS Core vocabulary is incorporated, not selected properties."
+   ],
+   "version": "SNIK meta ontology (benchmark distribution) + SKOS Core (W3C)"
+  }
+ }
+}

@@ -1,0 +1,1606 @@
+{
+  "artifact_versions": [],
+  "constraint_corrections": [],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [],
+      "case_results": [],
+      "cases": [],
+      "category": null,
+      "constraint_id": "C1",
+      "detail": null,
+      "reason_code": "no_artifact",
+      "retrieval_request": null,
+      "status": "NOT_APPLICABLE",
+      "target": null,
+      "trace": null
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C1",
+      "contribution_status": "FAILED",
+      "corrected": false,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": null,
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "not_expressible_in_shacl",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_validations": [
+    {
+      "artifact_digest": null,
+      "artifact_query_sha256": null,
+      "assurance": null,
+      "checks": [],
+      "constraint_id": "C1",
+      "correction_version": null,
+      "generation_mode": null,
+      "implementation": null,
+      "issues": [],
+      "reason": "ir_free_generation_failed",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "no_artifact",
+        "stage": "GROUNDING"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [],
+      "ontology_iris": [
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO11",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO12",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO13",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO20",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10A",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11A",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO12",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO13",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO14",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO9",
+        "http://publications.europa.eu/resource/authority/corporate-body/COR_TEMP_BUDG",
+        "http://publications.europa.eu/resource/authority/corporate-body/DEV_1958_0",
+        "http://publications.europa.eu/resource/authority/corporate-body/DG01",
+        "http://publications.europa.eu/resource/authority/corporate-body/DG01A",
+        "http://publications.europa.eu/resource/authority/corporate-body/EP_GROUP_ARC_1984_0",
+        "http://publications.europa.eu/resource/authority/corporate-body/EP_PANA",
+        "http://publications.europa.eu/resource/authority/corporate-body/ETC",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS25",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS27",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS27_1",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS28",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS28_2013_0",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO17",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO18",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO19",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO20",
+        "http://publications.europa.eu/resource/authority/corporate-body/PRESS_COMMUN",
+        "http://publications.europa.eu/resource/authority/country/AUS",
+        "http://publications.europa.eu/resource/authority/country/AUT",
+        "http://publications.europa.eu/resource/authority/country/BTN",
+        "http://publications.europa.eu/resource/authority/country/CAN",
+        "http://publications.europa.eu/resource/authority/country/CHE",
+        "http://publications.europa.eu/resource/authority/country/CHN",
+        "http://publications.europa.eu/resource/authority/country/DNK",
+        "http://publications.europa.eu/resource/authority/country/EGY",
+        "http://publications.europa.eu/resource/authority/country/ERI",
+        "http://publications.europa.eu/resource/authority/country/FRA",
+        "http://publications.europa.eu/resource/authority/country/GRC",
+        "http://publications.europa.eu/resource/authority/country/IND",
+        "http://publications.europa.eu/resource/authority/country/IRL",
+        "http://publications.europa.eu/resource/authority/country/ISR",
+        "http://publications.europa.eu/resource/authority/country/KIR",
+        "http://publications.europa.eu/resource/authority/country/NLD",
+        "http://publications.europa.eu/resource/authority/country/ROU",
+        "http://publications.europa.eu/resource/authority/country/RUS",
+        "http://publications.europa.eu/resource/authority/country/RWA",
+        "http://publications.europa.eu/resource/authority/country/UKR",
+        "http://publications.europa.eu/resource/authority/country/USA",
+        "http://publications.europa.eu/resource/authority/dataset-status/DEPRECATED",
+        "http://publications.europa.eu/resource/authority/file-type/RDF",
+        "http://publications.europa.eu/resource/authority/licence/EUPL_1_0",
+        "http://publications.europa.eu/resource/authority/licence/EUROGEO_2022",
+        "http://publications.europa.eu/resource/authority/licence/EUROGEO_2024",
+        "http://publications.europa.eu/resource/authority/place/LUX_SCH",
+        "http://purl.org/adms/assettype/Mapping",
+        "http://purl.org/adms/assettype/Ontology",
+        "http://purl.org/adms/representationtechnique/OWL",
+        "http://purl.org/adms/representationtechnique/RDFSchema",
+        "http://purl.org/dc/terms/rights",
+        "http://purl.org/dc/terms/subject",
+        "http://spdx.org/rdf/terms#relationshipType_variantOf",
+        "http://unece.org/vocab#ProcessingCountry",
+        "http://unece.org/vocab#finalAssemblyCountry",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+        "http://www.w3.org/2004/02/skos/core#hasTopConcept",
+        "http://www.w3.org/2004/02/skos/core#inScheme",
+        "http://www.w3.org/2004/02/skos/core#relatedMatch",
+        "http://www.w3.org/2004/02/skos/core#semanticRelation",
+        "http://www.w3.org/2004/02/skos/core#topConceptOf",
+        "http://www.w3.org/2006/vcard/ns#hasCountryName",
+        "http://www.w3.org/ns/adms#interoperabilityLevel",
+        "http://www.w3.org/ns/adms#schemeAgency",
+        "http://www.w3.org/ns/dcat#Relationship",
+        "http://www.w3.org/ns/dcat#Resource",
+        "http://www.w3.org/ns/dcat#qualifiedRelation",
+        "http://www.w3.org/ns/dcat#theme",
+        "http://www.w3.org/ns/prov#atLocation",
+        "http://www.w3.org/ns/prov#category",
+        "http://www.w3.org/ns/prov#constraints",
+        "http://www.w3.org/ns/prov#definition",
+        "http://xmlns.com/foaf/0.1/focus",
+        "https://schema.org/Country",
+        "https://schema.org/DefinedTermSet",
+        "https://schema.org/FundingScheme",
+        "https://schema.org/LegislationObject",
+        "https://schema.org/applicableCountry",
+        "https://schema.org/constraintProperty",
+        "https://schema.org/countriesNotSupported",
+        "https://schema.org/countriesSupported",
+        "https://schema.org/countryOfAssembly",
+        "https://schema.org/jurisdiction",
+        "https://schema.org/legislationIdentifier",
+        "https://schema.org/returnPolicyCountry",
+        "https://schema.org/schemaVersion",
+        "https://schema.org/sdLicense",
+        "https://schema.org/travelBans",
+        "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasCountrySubdivision",
+        "https://www.omg.org/spec/Commons/GeopoliticalEntities/GeopoliticalEntity"
+      ],
+      "retrieval": {
+        "fused": true,
+        "kept": [
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 1,
+            "uri": "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 2,
+            "uri": "http://www.w3.org/2004/02/skos/core#inScheme"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 3,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EP_GROUP_ARC_1984_0"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 4,
+            "uri": "http://publications.europa.eu/resource/authority/country/IND"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 5,
+            "uri": "https://schema.org/FundingScheme"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 6,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS28"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 7,
+            "uri": "http://purl.org/adms/representationtechnique/RDFSchema"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 8,
+            "uri": "http://www.w3.org/2004/02/skos/core#topConceptOf"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 9,
+            "uri": "http://www.w3.org/2004/02/skos/core#hasTopConcept"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 10,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS28_2013_0"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 11,
+            "uri": "http://publications.europa.eu/resource/authority/country/USA"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 12,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO11"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 13,
+            "uri": "http://publications.europa.eu/resource/authority/country/RUS"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 14,
+            "uri": "https://schema.org/schemaVersion"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 15,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS27"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 16,
+            "uri": "http://publications.europa.eu/resource/authority/country/AUT"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 17,
+            "uri": "https://schema.org/returnPolicyCountry"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 18,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS27_1"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 19,
+            "uri": "http://publications.europa.eu/resource/authority/country/CHN"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 20,
+            "uri": "https://schema.org/sdLicense"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 21,
+            "uri": "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasCountrySubdivision"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 22,
+            "uri": "https://schema.org/countriesSupported"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 23,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS25"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 24,
+            "uri": "http://xmlns.com/foaf/0.1/focus"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 25,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO12"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 26,
+            "uri": "http://publications.europa.eu/resource/authority/country/CAN"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 27,
+            "uri": "http://publications.europa.eu/resource/authority/place/LUX_SCH"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 28,
+            "uri": "http://www.w3.org/ns/adms#schemeAgency"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 29,
+            "uri": "http://publications.europa.eu/resource/authority/licence/EUROGEO_2022"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 30,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EP_PANA"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 31,
+            "uri": "http://publications.europa.eu/resource/authority/country/NLD"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 32,
+            "uri": "http://www.w3.org/ns/dcat#qualifiedRelation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 33,
+            "uri": "https://schema.org/applicableCountry"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 34,
+            "uri": "http://purl.org/adms/assettype/Ontology"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 35,
+            "uri": "http://publications.europa.eu/resource/authority/licence/EUROGEO_2024"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 36,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO12"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 37,
+            "uri": "http://publications.europa.eu/resource/authority/country/UKR"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 38,
+            "uri": "http://www.w3.org/ns/dcat#theme"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 39,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO13"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 40,
+            "uri": "http://publications.europa.eu/resource/authority/country/ROU"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 41,
+            "uri": "http://www.w3.org/ns/prov#definition"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 42,
+            "uri": "https://schema.org/countryOfAssembly"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 43,
+            "uri": "https://schema.org/countriesNotSupported"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 44,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO20"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 45,
+            "uri": "http://publications.europa.eu/resource/authority/country/GRC"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 46,
+            "uri": "http://purl.org/dc/terms/rights"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 47,
+            "uri": "http://www.w3.org/ns/dcat#Resource"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 48,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO13"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 49,
+            "uri": "http://publications.europa.eu/resource/authority/country/FRA"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 50,
+            "uri": "http://unece.org/vocab#finalAssemblyCountry"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 51,
+            "uri": "https://schema.org/jurisdiction"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 52,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO19"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 53,
+            "uri": "http://publications.europa.eu/resource/authority/dataset-status/DEPRECATED"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 54,
+            "uri": "http://www.w3.org/2006/vcard/ns#hasCountryName"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 55,
+            "uri": "http://www.w3.org/ns/prov#atLocation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 56,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 57,
+            "uri": "http://www.w3.org/2004/02/skos/core#semanticRelation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 58,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO14"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 59,
+            "uri": "http://publications.europa.eu/resource/authority/country/IRL"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 60,
+            "uri": "http://www.w3.org/2004/02/skos/core#relatedMatch"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 61,
+            "uri": "https://schema.org/travelBans"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 62,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11A"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 63,
+            "uri": "http://publications.europa.eu/resource/authority/country/EGY"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 64,
+            "uri": "http://www.w3.org/ns/prov#constraints"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 65,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO18"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 66,
+            "uri": "http://publications.europa.eu/resource/authority/country/KIR"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 67,
+            "uri": "http://publications.europa.eu/resource/authority/file-type/RDF"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 68,
+            "uri": "http://www.w3.org/ns/prov#category"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 69,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/DG01A"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 70,
+            "uri": "http://publications.europa.eu/resource/authority/country/ERI"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 71,
+            "uri": "http://purl.org/dc/terms/subject"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 72,
+            "uri": "http://unece.org/vocab#ProcessingCountry"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 73,
+            "uri": "https://schema.org/LegislationObject"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 74,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10A"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 75,
+            "uri": "http://publications.europa.eu/resource/authority/country/ISR"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 76,
+            "uri": "https://schema.org/legislationIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 77,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/COR_TEMP_BUDG"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 78,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/DEV_1958_0"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 79,
+            "uri": "http://publications.europa.eu/resource/authority/country/CHE"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 80,
+            "uri": "https://schema.org/constraintProperty"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 81,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO17"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 82,
+            "uri": "http://publications.europa.eu/resource/authority/country/DNK"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 83,
+            "uri": "http://publications.europa.eu/resource/authority/licence/EUPL_1_0"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 84,
+            "uri": "http://purl.org/adms/assettype/Mapping"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 85,
+            "uri": "https://schema.org/DefinedTermSet"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 86,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO20"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 87,
+            "uri": "http://publications.europa.eu/resource/authority/country/RWA"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 88,
+            "uri": "http://purl.org/adms/representationtechnique/OWL"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 89,
+            "uri": "https://schema.org/Country"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 90,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 91,
+            "uri": "http://spdx.org/rdf/terms#relationshipType_variantOf"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 92,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO9"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 93,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/ETC"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 94,
+            "uri": "http://publications.europa.eu/resource/authority/country/AUS"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 95,
+            "uri": "http://www.w3.org/ns/adms#interoperabilityLevel"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 96,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/DG01"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 97,
+            "uri": "http://publications.europa.eu/resource/authority/country/BTN"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 98,
+            "uri": "http://www.w3.org/ns/dcat#Relationship"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 99,
+            "uri": "https://www.omg.org/spec/Commons/GeopoliticalEntities/GeopoliticalEntity"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 100,
+            "uri": "http://publications.europa.eu/resource/authority/corporate-body/PRESS_COMMUN"
+          }
+        ],
+        "limits": {
+          "channels": {
+            "hybrid_candidate_limit": 100,
+            "hybrid_depth": 100,
+            "lexical_limit": null,
+            "mode": "hybrid",
+            "semantic_limit": null
+          },
+          "max_entities": 100,
+          "max_facts": 200,
+          "max_hops": 2,
+          "max_terms": 100
+        },
+        "methods_run": [
+          "exact",
+          "lexical",
+          "semantic"
+        ],
+        "omitted_terms": 0,
+        "query": "When defining a Country restriction, which functions as a general resource, it must be explicitly categorized within a standardized vocabulary. To achieve this, the restriction must include at least one direct link indicating the concept scheme in which it is included. This relationship must point to a valid Concept Scheme, defined as a controlled set of concepts, and must specifically resolve to the exact identifier URL http://publications.europa.eu/resource/authority/country.",
+        "retrieved": 100,
+        "version": "requirement-retrieval/3"
+      },
+      "source": "requirement_retrieval",
+      "target": null,
+      "target_candidates": [
+        "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+        "http://www.w3.org/ns/dcat#Relationship",
+        "http://www.w3.org/ns/dcat#Resource",
+        "https://schema.org/Country",
+        "https://schema.org/DefinedTermSet",
+        "https://schema.org/FundingScheme",
+        "https://schema.org/LegislationObject",
+        "https://www.omg.org/spec/Commons/GeopoliticalEntities/GeopoliticalEntity"
+      ],
+      "term_details": [
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO11",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO11>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO12",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO12>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO13",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO13>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO20",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO20>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10A",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10A>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11A",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11A>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO12",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO12>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO13",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO13>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO14",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO14>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO9",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO9>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/COR_TEMP_BUDG",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/COR_TEMP_BUDG>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/DEV_1958_0",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/DEV_1958_0>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/DG01",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/DG01>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/DG01A",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/DG01A>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EP_GROUP_ARC_1984_0",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EP_GROUP_ARC_1984_0>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EP_PANA",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EP_PANA>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/ETC",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/ETC>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS25",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS25>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS27",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS27>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS27_1",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS27_1>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS28",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS28>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS28_2013_0",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS28_2013_0>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO17",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO17>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO18",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO18>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO19",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO19>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO20",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO20>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/corporate-body/PRESS_COMMUN",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/corporate-body/PRESS_COMMUN>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/AUS",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/AUS>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/AUT",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/AUT>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/BTN",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/BTN>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/CAN",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/CAN>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/CHE",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/CHE>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/CHN",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/CHN>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/DNK",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/DNK>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/EGY",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/EGY>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/ERI",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/ERI>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/FRA",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/FRA>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/GRC",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/GRC>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/IND",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/IND>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/IRL",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/IRL>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/ISR",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/ISR>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/KIR",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/KIR>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/NLD",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/NLD>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/ROU",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/ROU>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/RUS",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/RUS>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/RWA",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/RWA>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/UKR",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/UKR>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/country/USA",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/country/USA>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/dataset-status/DEPRECATED",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/dataset-status/DEPRECATED>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/file-type/RDF",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/file-type/RDF>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/licence/EUPL_1_0",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/licence/EUPL_1_0>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/licence/EUROGEO_2022",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/licence/EUROGEO_2022>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/licence/EUROGEO_2024",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/licence/EUROGEO_2024>"
+        },
+        {
+          "iri": "http://publications.europa.eu/resource/authority/place/LUX_SCH",
+          "kind": "Unknown",
+          "qname": "<http://publications.europa.eu/resource/authority/place/LUX_SCH>"
+        },
+        {
+          "iri": "http://purl.org/adms/assettype/Mapping",
+          "kind": "Unknown",
+          "qname": "<http://purl.org/adms/assettype/Mapping>"
+        },
+        {
+          "iri": "http://purl.org/adms/assettype/Ontology",
+          "kind": "Unknown",
+          "qname": "<http://purl.org/adms/assettype/Ontology>"
+        },
+        {
+          "iri": "http://purl.org/adms/representationtechnique/OWL",
+          "kind": "Unknown",
+          "qname": "<http://purl.org/adms/representationtechnique/OWL>"
+        },
+        {
+          "iri": "http://purl.org/adms/representationtechnique/RDFSchema",
+          "kind": "Unknown",
+          "qname": "<http://purl.org/adms/representationtechnique/RDFSchema>"
+        },
+        {
+          "iri": "http://purl.org/dc/terms/rights",
+          "kind": "Property",
+          "qname": "dcterms:rights"
+        },
+        {
+          "iri": "http://purl.org/dc/terms/subject",
+          "kind": "Property",
+          "qname": "dcterms:subject"
+        },
+        {
+          "iri": "http://spdx.org/rdf/terms#relationshipType_variantOf",
+          "kind": "Unknown",
+          "qname": ":relationshipType_variantOf"
+        },
+        {
+          "iri": "http://unece.org/vocab#ProcessingCountry",
+          "kind": "Property",
+          "qname": "unece:ProcessingCountry"
+        },
+        {
+          "iri": "http://unece.org/vocab#finalAssemblyCountry",
+          "kind": "Property",
+          "qname": "unece:finalAssemblyCountry"
+        },
+        {
+          "iri": "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+          "kind": "Class",
+          "qname": "skos:ConceptScheme"
+        },
+        {
+          "iri": "http://www.w3.org/2004/02/skos/core#hasTopConcept",
+          "kind": "ObjectProperty",
+          "qname": "skos:hasTopConcept"
+        },
+        {
+          "iri": "http://www.w3.org/2004/02/skos/core#inScheme",
+          "kind": "ObjectProperty",
+          "qname": "skos:inScheme"
+        },
+        {
+          "iri": "http://www.w3.org/2004/02/skos/core#relatedMatch",
+          "kind": "ObjectProperty",
+          "qname": "skos:relatedMatch"
+        },
+        {
+          "iri": "http://www.w3.org/2004/02/skos/core#semanticRelation",
+          "kind": "ObjectProperty",
+          "qname": "skos:semanticRelation"
+        },
+        {
+          "iri": "http://www.w3.org/2004/02/skos/core#topConceptOf",
+          "kind": "ObjectProperty",
+          "qname": "skos:topConceptOf"
+        },
+        {
+          "iri": "http://www.w3.org/2006/vcard/ns#hasCountryName",
+          "kind": "ObjectProperty",
+          "qname": "vcard:hasCountryName"
+        },
+        {
+          "iri": "http://www.w3.org/ns/adms#interoperabilityLevel",
+          "kind": "ObjectProperty",
+          "qname": "adms:interoperabilityLevel"
+        },
+        {
+          "iri": "http://www.w3.org/ns/adms#schemeAgency",
+          "kind": "DatatypeProperty",
+          "qname": "adms:schemeAgency"
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#Relationship",
+          "kind": "Class",
+          "qname": "dcat:Relationship"
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#Resource",
+          "kind": "Class",
+          "qname": "dcat:Resource"
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#qualifiedRelation",
+          "kind": "ObjectProperty",
+          "qname": "dcat:qualifiedRelation"
+        },
+        {
+          "iri": "http://www.w3.org/ns/dcat#theme",
+          "kind": "ObjectProperty",
+          "qname": "dcat:theme"
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#atLocation",
+          "kind": "ObjectProperty",
+          "qname": "prov:atLocation"
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#category",
+          "kind": "AnnotationProperty",
+          "qname": "prov:category"
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#constraints",
+          "kind": "AnnotationProperty",
+          "qname": "prov:constraints"
+        },
+        {
+          "iri": "http://www.w3.org/ns/prov#definition",
+          "kind": "AnnotationProperty",
+          "qname": "prov:definition"
+        },
+        {
+          "iri": "http://xmlns.com/foaf/0.1/focus",
+          "kind": "ObjectProperty",
+          "qname": "foaf:focus"
+        },
+        {
+          "iri": "https://schema.org/Country",
+          "kind": "Class",
+          "qname": "schema:Country"
+        },
+        {
+          "iri": "https://schema.org/DefinedTermSet",
+          "kind": "Class",
+          "qname": "schema:DefinedTermSet"
+        },
+        {
+          "iri": "https://schema.org/FundingScheme",
+          "kind": "Class",
+          "qname": "schema:FundingScheme"
+        },
+        {
+          "iri": "https://schema.org/LegislationObject",
+          "kind": "Class",
+          "qname": "schema:LegislationObject"
+        },
+        {
+          "iri": "https://schema.org/applicableCountry",
+          "kind": "Property",
+          "qname": "schema:applicableCountry"
+        },
+        {
+          "iri": "https://schema.org/constraintProperty",
+          "kind": "Property",
+          "qname": "schema:constraintProperty"
+        },
+        {
+          "iri": "https://schema.org/countriesNotSupported",
+          "kind": "Property",
+          "qname": "schema:countriesNotSupported"
+        },
+        {
+          "iri": "https://schema.org/countriesSupported",
+          "kind": "Property",
+          "qname": "schema:countriesSupported"
+        },
+        {
+          "iri": "https://schema.org/countryOfAssembly",
+          "kind": "Property",
+          "qname": "schema:countryOfAssembly"
+        },
+        {
+          "iri": "https://schema.org/jurisdiction",
+          "kind": "Property",
+          "qname": "schema:jurisdiction"
+        },
+        {
+          "iri": "https://schema.org/legislationIdentifier",
+          "kind": "Property",
+          "qname": "schema:legislationIdentifier"
+        },
+        {
+          "iri": "https://schema.org/returnPolicyCountry",
+          "kind": "Property",
+          "qname": "schema:returnPolicyCountry"
+        },
+        {
+          "iri": "https://schema.org/schemaVersion",
+          "kind": "Property",
+          "qname": "schema:schemaVersion"
+        },
+        {
+          "iri": "https://schema.org/sdLicense",
+          "kind": "Property",
+          "qname": "schema:sdLicense"
+        },
+        {
+          "iri": "https://schema.org/travelBans",
+          "kind": "Property",
+          "qname": "schema:travelBans"
+        },
+        {
+          "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasCountrySubdivision",
+          "kind": "Property",
+          "qname": "fibo-fnd-plc-adr:hasCountrySubdivision"
+        },
+        {
+          "iri": "https://www.omg.org/spec/Commons/GeopoliticalEntities/GeopoliticalEntity",
+          "kind": "Class",
+          "qname": "cmns-ge:GeopoliticalEntity"
+        }
+      ],
+      "terms": [
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO11",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO12",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO13",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_EURO20",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO10A",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO11A",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO12",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO13",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO14",
+        "http://publications.europa.eu/resource/authority/corporate-body/BANK_NONEURO9",
+        "http://publications.europa.eu/resource/authority/corporate-body/COR_TEMP_BUDG",
+        "http://publications.europa.eu/resource/authority/corporate-body/DEV_1958_0",
+        "http://publications.europa.eu/resource/authority/corporate-body/DG01",
+        "http://publications.europa.eu/resource/authority/corporate-body/DG01A",
+        "http://publications.europa.eu/resource/authority/corporate-body/EP_GROUP_ARC_1984_0",
+        "http://publications.europa.eu/resource/authority/corporate-body/EP_PANA",
+        "http://publications.europa.eu/resource/authority/corporate-body/ETC",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS25",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS27",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS27_1",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS28",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS28_2013_0",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO17",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO18",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO19",
+        "http://publications.europa.eu/resource/authority/corporate-body/EUMS_EURO20",
+        "http://publications.europa.eu/resource/authority/corporate-body/PRESS_COMMUN",
+        "http://publications.europa.eu/resource/authority/country/AUS",
+        "http://publications.europa.eu/resource/authority/country/AUT",
+        "http://publications.europa.eu/resource/authority/country/BTN",
+        "http://publications.europa.eu/resource/authority/country/CAN",
+        "http://publications.europa.eu/resource/authority/country/CHE",
+        "http://publications.europa.eu/resource/authority/country/CHN",
+        "http://publications.europa.eu/resource/authority/country/DNK",
+        "http://publications.europa.eu/resource/authority/country/EGY",
+        "http://publications.europa.eu/resource/authority/country/ERI",
+        "http://publications.europa.eu/resource/authority/country/FRA",
+        "http://publications.europa.eu/resource/authority/country/GRC",
+        "http://publications.europa.eu/resource/authority/country/IND",
+        "http://publications.europa.eu/resource/authority/country/IRL",
+        "http://publications.europa.eu/resource/authority/country/ISR",
+        "http://publications.europa.eu/resource/authority/country/KIR",
+        "http://publications.europa.eu/resource/authority/country/NLD",
+        "http://publications.europa.eu/resource/authority/country/ROU",
+        "http://publications.europa.eu/resource/authority/country/RUS",
+        "http://publications.europa.eu/resource/authority/country/RWA",
+        "http://publications.europa.eu/resource/authority/country/UKR",
+        "http://publications.europa.eu/resource/authority/country/USA",
+        "http://publications.europa.eu/resource/authority/dataset-status/DEPRECATED",
+        "http://publications.europa.eu/resource/authority/file-type/RDF",
+        "http://publications.europa.eu/resource/authority/licence/EUPL_1_0",
+        "http://publications.europa.eu/resource/authority/licence/EUROGEO_2022",
+        "http://publications.europa.eu/resource/authority/licence/EUROGEO_2024",
+        "http://publications.europa.eu/resource/authority/place/LUX_SCH",
+        "http://purl.org/adms/assettype/Mapping",
+        "http://purl.org/adms/assettype/Ontology",
+        "http://purl.org/adms/representationtechnique/OWL",
+        "http://purl.org/adms/representationtechnique/RDFSchema",
+        "http://purl.org/dc/terms/rights",
+        "http://purl.org/dc/terms/subject",
+        "http://spdx.org/rdf/terms#relationshipType_variantOf",
+        "http://unece.org/vocab#ProcessingCountry",
+        "http://unece.org/vocab#finalAssemblyCountry",
+        "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+        "http://www.w3.org/2004/02/skos/core#hasTopConcept",
+        "http://www.w3.org/2004/02/skos/core#inScheme",
+        "http://www.w3.org/2004/02/skos/core#relatedMatch",
+        "http://www.w3.org/2004/02/skos/core#semanticRelation",
+        "http://www.w3.org/2004/02/skos/core#topConceptOf",
+        "http://www.w3.org/2006/vcard/ns#hasCountryName",
+        "http://www.w3.org/ns/adms#interoperabilityLevel",
+        "http://www.w3.org/ns/adms#schemeAgency",
+        "http://www.w3.org/ns/dcat#Relationship",
+        "http://www.w3.org/ns/dcat#Resource",
+        "http://www.w3.org/ns/dcat#qualifiedRelation",
+        "http://www.w3.org/ns/dcat#theme",
+        "http://www.w3.org/ns/prov#atLocation",
+        "http://www.w3.org/ns/prov#category",
+        "http://www.w3.org/ns/prov#constraints",
+        "http://www.w3.org/ns/prov#definition",
+        "http://xmlns.com/foaf/0.1/focus",
+        "https://schema.org/Country",
+        "https://schema.org/DefinedTermSet",
+        "https://schema.org/FundingScheme",
+        "https://schema.org/LegislationObject",
+        "https://schema.org/applicableCountry",
+        "https://schema.org/constraintProperty",
+        "https://schema.org/countriesNotSupported",
+        "https://schema.org/countriesSupported",
+        "https://schema.org/countryOfAssembly",
+        "https://schema.org/jurisdiction",
+        "https://schema.org/legislationIdentifier",
+        "https://schema.org/returnPolicyCountry",
+        "https://schema.org/schemaVersion",
+        "https://schema.org/sdLicense",
+        "https://schema.org/travelBans",
+        "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasCountrySubdivision",
+        "https://www.omg.org/spec/Commons/GeopoliticalEntities/GeopoliticalEntity"
+      ],
+      "unresolved": []
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": null,
+      "constraint_id": "C1",
+      "detail": "The requirement demands that the skos:inScheme link point to the exact IRI http://publications.europa.eu/resource/authority/country, which is not included in the allowed_iris list, so the constraint cannot be expressed using only permitted terms.",
+      "implementation": null,
+      "interpretation": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED",
+      "strategy": null,
+      "supporting_fact_ids": [],
+      "target": null,
+      "target_origin": null,
+      "trace": {
+        "attempt_count": 2,
+        "input_sha256": "bc76eec76f34f342caf25b51102255cc799cecca6ce920c2e2f72a61e2436492",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [
+          "unauthorized_iri"
+        ],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": []
+    }
+  ],
+  "recovery": {
+    "attempts": [],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [],
+  "route_history": [],
+  "sparql_artifacts": []
+}

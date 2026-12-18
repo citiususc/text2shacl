@@ -1,0 +1,14 @@
+SELECT $this WHERE {
+  {
+    SELECT $this (COUNT(?code) AS ?cnt) (COUNT(?codeString) AS ?cntStr) (MAX(strlen(?codeString)) AS ?maxlen) WHERE {
+      $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+      $this a <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> .
+      OPTIONAL { $this <http://purl.org/cerif/frapo/hasCountryCode> ?code . }
+      OPTIONAL {
+        $this <http://purl.org/cerif/frapo/hasCountryCode> ?codeString .
+        FILTER (datatype(?codeString) = <http://www.w3.org/2001/XMLSchema#string>)
+      }
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 || ?cntStr != 1 || COALESCE(?maxlen, 0) > 3 )
+  }
+}

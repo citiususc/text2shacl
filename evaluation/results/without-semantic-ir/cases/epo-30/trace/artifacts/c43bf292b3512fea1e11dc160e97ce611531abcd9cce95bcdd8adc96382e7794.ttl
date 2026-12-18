@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:req-ddce1a7e2796-C3 a sh:NodeShape ;
+    sh:sparql shape:req-ddce1a7e2796-C3-sparql ;
+    sh:targetClass skos:Concept .
+
+shape:req-ddce1a7e2796-C3-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <http://www.w3.org/2004/02/skos/core#Concept> .
+  FILTER NOT EXISTS {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?urlLiteral .
+    BIND( IRI(?urlLiteral) AS ?url ) .
+    ?url a <http://www.w3.org/2004/02/skos/core#Concept> .
+  }
+}""" .
+

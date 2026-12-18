@@ -1,0 +1,26 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C4, Constraint_C5
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:TypeShape a sh:NodeShape ;
+    rdfs:label "Type"@en ;
+    rdfs:comment "Used for type codes. The URI of the type code must be used as the value for Type."@en ;
+    sh:property shape:TypeSameAsPropertyShape ;
+    sh:targetClass vcard:Type .
+
+shape:TypeSameAsPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website." ;
+    sh:minCount 1 ;
+    sh:name "sameAs" ;
+    sh:nodeKind sh:IRI ;
+    sh:path schema:sameAs .
+

@@ -1,0 +1,27 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationShapeSparql,
+        shape:FormalOrganizationShapeSparql_2 ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .
+  OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city . }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?city) != 1)""" .
+
+shape:FormalOrganizationShapeSparql_2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role . ?role a <https://purl.org/edifact/ontology#BuyerRole> . OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city . FILTER ( datatype(?city) = <http://www.w3.org/2001/XMLSchema#string> ) } } GROUP BY $this HAVING ( (COUNT(DISTINCT ?city) != 1) || (MAX(STRLEN(STR(?city))) > 35) )" .
+

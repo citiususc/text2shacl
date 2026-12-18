@@ -1,0 +1,167 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:IsomeraseReactionShape a sh:NodeShape ;
+    rdfs:label "IsomeraseReaction" ;
+    rdfs:comment "A reaction that converts a molecule from one isomer to another." ;
+    sh:property shape:IsomeraseReactionHasReactionSmilesRepresentationPropertyShape,
+        shape:IsomeraseReactionHasRinchiRepresentationPropertyShape,
+        shape:IsomeraseReactionIdPropertyShape,
+        shape:IsomeraseReactionNamePropertyShape,
+        shape:IsomeraseReactionReactionRateCoefficientPropertyShape ;
+    sh:targetClass chemrof:IsomeraseReaction .
+
+shape:IsomeraseReactionHasReactionSmilesRepresentationPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "has_reaction_smiles_representation" ;
+    sh:path chemrof:has_reaction_smiles_representation .
+
+shape:IsomeraseReactionHasRinchiRepresentationPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:name "has_rinchi_representation" ;
+    sh:path chemrof:has_rinchi_representation .
+
+shape:IsomeraseReactionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:IsomeraseReactionNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:IsomeraseReactionReactionRateCoefficientPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:maxCount 1 ;
+    sh:name "reaction_rate_coefficient" ;
+    sh:path chemrof:reaction_rate_coefficient .
+
+
+shape:IsomeraseReactionShape2 a sh:NodeShape ;
+    rdfs:label "IsomeraseReaction" ;
+    rdfs:comment "A reaction that converts a molecule from one isomer to another." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:IsomeraseReactionClosedHasReactionSmilesRepresentationPropertyShape,
+        shape:IsomeraseReactionClosedHasRinchiRepresentationPropertyShape,
+        shape:IsomeraseReactionClosedIdPropertyShape,
+        shape:IsomeraseReactionClosedNamePropertyShape,
+        shape:IsomeraseReactionClosedReactionRateCoefficientPropertyShape,
+        shape:IsomeraseReactionClosedReactionRatePropertyShape ;
+    sh:targetClass chemrof:IsomeraseReaction .
+
+shape:IsomeraseReactionClosedHasReactionSmilesRepresentationPropertyShape a sh:PropertyShape ;
+    sh:name "has_reaction_smiles_representation" ;
+    sh:path chemrof:has_reaction_smiles_representation .
+
+shape:IsomeraseReactionClosedHasRinchiRepresentationPropertyShape a sh:PropertyShape ;
+    sh:name "has_rinchi_representation" ;
+    sh:path chemrof:has_rinchi_representation .
+
+shape:IsomeraseReactionClosedIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:IsomeraseReactionClosedNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:IsomeraseReactionClosedReactionRateCoefficientPropertyShape a sh:PropertyShape ;
+    sh:name "reaction_rate_coefficient" ;
+    sh:path chemrof:reaction_rate_coefficient .
+
+shape:IsomeraseReactionClosedReactionRatePropertyShape a sh:PropertyShape ;
+    sh:name "reaction_rate" ;
+    sh:path chemrof:reaction_rate .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:IsomeraseReactionShape3 a sh:NodeShape ;
+    rdfs:label "IsomeraseReaction" ;
+    rdfs:comment "A reaction that converts a molecule from one isomer to another." ;
+    sh:property shape:IsomeraseReactionReviewHasReactionSmilesRepresentationPropertyShape,
+        shape:IsomeraseReactionReviewReactionRatePropertyShape ;
+    sh:targetClass chemrof:IsomeraseReaction .
+
+shape:IsomeraseReactionReviewHasReactionSmilesRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_reaction_smiles_representation" ;
+    sh:path chemrof:has_reaction_smiles_representation .
+
+shape:IsomeraseReactionReviewReactionRatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:maxCount 1 ;
+    sh:name "reaction_rate" ;
+    sh:path chemrof:reaction_rate .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:minCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionShape a sh:NodeShape ;
+    rdfs:label "Reaction" ;
+    rdfs:comment "Reaction" ;
+    sh:property shape:ReactionReactionTypePropertyShape ;
+    sh:targetClass chemrof:Reaction .
+
+shape:ReactionReactionTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "reaction_type" ;
+    sh:path chemrof:reaction_type .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:InchiObjectShape a sh:NodeShape ;
+    rdfs:label "InchiObject" ;
+    rdfs:comment "A representation of an InChI string as an object, composed of distinct sublayers" ;
+    sh:property shape:InchiObjectHasReactionRepresentationPropertyShape ;
+    sh:targetClass chemrof:InchiObject .
+
+shape:InchiObjectHasReactionRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_reaction_representation" ;
+    sh:path chemrof:has_reaction_representation .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ClassificationLevelEnumShape a sh:NodeShape ;
+    rdfs:label "ClassificationLevelEnum" ;
+    sh:sparql shape:ClassificationLevelEnumSparqlConstraint ;
+    sh:targetClass chemrof:ClassificationLevelEnum .
+
+shape:ClassificationLevelEnumSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?type) AS ?cnt) WHERE {
+      $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type .
+      ?type <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/chemrof/ClassificationLevelEnum> .
+    } GROUP BY $this
+    HAVING(?cnt > 1)
+  }
+}""" .
+

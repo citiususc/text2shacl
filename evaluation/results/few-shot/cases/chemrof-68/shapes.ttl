@@ -1,0 +1,81 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionGroupingClassClosedShape a sh:NodeShape ;
+    rdfs:label "ReactionGroupingClass" ;
+    rdfs:comment "A grouping class for reactions, for example, dehalogenase; breaking of covalent bond" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ReactionGroupingClassNamePropertyShapeClosed,
+        shape:ReactionGroupingClassOwlSubclassOfPropertyShapeClosed ;
+    sh:targetClass chemrof:ReactionGroupingClass .
+
+shape:ReactionGroupingClassNamePropertyShapeClosed a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ReactionGroupingClassOwlSubclassOfPropertyShapeClosed a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionIdPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CollectionShape2 a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionSubtypeOfNodeShape a sh:NodeShape ;
+    sh:class chemrof:ReactionGroupingClass .
+
+shape:CollectionSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:CollectionSubtypeOfNodeShape ;
+    sh:path chemrof:subtype_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionGroupingClassShape a sh:NodeShape ;
+    rdfs:label "ReactionGroupingClass" ;
+    rdfs:comment "A grouping class for reactions, for example, dehalogenase; breaking of covalent bond" ;
+    sh:property shape:ReactionGroupingClassNamePropertyShape,
+        shape:ReactionGroupingClassOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:ReactionGroupingClass .
+
+shape:ReactionGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ReactionGroupingClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+

@@ -1,0 +1,54 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C4, Constraint_C5, Constraint_C7, Constraint_C8, Constraint_C10
+# Constraint C11: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:NameShape a sh:NodeShape ;
+    sh:property shape:NamePropertyShape ;
+    sh:targetSubjectsOf chemrof:name .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:ValueShape a sh:NodeShape ;
+    sh:property shape:ValuePropertyShape ;
+    sh:targetSubjectsOf chemrof:value .
+
+shape:ValuePropertyShape a sh:PropertyShape ;
+    sh:description "The numeric value of the concentration." ;
+    sh:maxCount 1 ;
+    sh:name "value" ;
+    sh:path chemrof:value .
+
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:EmpiricalFormulaShape a sh:NodeShape ;
+    sh:property shape:EmpiricalFormulaPropertyShape ;
+    sh:targetSubjectsOf chemrof:empirical_formula .
+
+shape:EmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+shape:TypeShape a sh:NodeShape ;
+    sh:property shape:TypePropertyShape ;
+    sh:targetSubjectsOf chemrof:type .
+
+shape:TypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

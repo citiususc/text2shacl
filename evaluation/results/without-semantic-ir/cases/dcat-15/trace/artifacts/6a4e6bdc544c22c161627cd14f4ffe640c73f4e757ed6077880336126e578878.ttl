@@ -1,0 +1,11 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-88decd5056ef-C9 a sh:NodeShape ;
+    sh:sparql shape:req-88decd5056ef-C9-sparql ;
+    sh:targetClass dcat:Catalog .
+
+shape:req-88decd5056ef-C9-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT $this (COUNT(?rs) AS ?count) WHERE { $this a <http://www.w3.org/ns/dcat#Catalog> . $this ?p ?rs . ?rs a <http://purl.org/dc/terms/RightsStatement> . } GROUP BY $this HAVING (COUNT(?rs) > 1)" .
+

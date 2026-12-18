@@ -1,0 +1,41 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChecksumShape a sh:NodeShape ;
+    rdfs:comment "A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented."@en ;
+    sh:or ( shape:ChecksumShapeOr1 shape:ChecksumShapeOr2 ) ;
+    sh:property shape:ChecksumValueShape ;
+    sh:targetClass <http://spdx.org/rdf/terms#Checksum> .
+
+shape:ChecksumShapeOr1 a sh:NodeShape ;
+    sh:not shape:ChecksumShapeOr1Not .
+
+shape:ChecksumShapeOr1Not a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#algorithm> .
+
+shape:ChecksumShapeOr2 a sh:NodeShape ;
+    sh:property shape:ChecksumShapeOr2Algorithm,
+        shape:ChecksumShapeOr2Algorithm_2 .
+
+shape:ChecksumShapeOr2Algorithm a sh:PropertyShape ;
+    sh:nodeKind sh:IRI ;
+    sh:path <http://spdx.org/rdf/terms#algorithm> .
+
+shape:ChecksumShapeOr2Algorithm_2 a sh:PropertyShape ;
+    sh:class schema:URL ;
+    sh:path <http://spdx.org/rdf/terms#algorithm> .
+
+shape:ChecksumValueShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm."@en ;
+    sh:path <http://spdx.org/rdf/terms#checksumValue> .
+

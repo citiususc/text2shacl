@@ -1,0 +1,83 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MoleculeGroupingClassClosedShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MoleculeGroupingClassClosedShapeIdPropertyShape,
+        shape:MoleculeGroupingClassClosedShapeNamePropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassClosedShapeIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MoleculeGroupingClassClosedShapeNamePropertyShape a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClass" ;
+    rdfs:comment "A grouping class that classifies molecules. Example: carbohydrate, monosaccharide, amino acid, polyacrylamide" ;
+    sh:property shape:MoleculeGroupingClassShapeIdPropertyShape,
+        shape:MoleculeGroupingClassShapeNamePropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClass .
+
+shape:MoleculeGroupingClassShapeIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MoleculeGroupingClassShapeNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ClassificationLevelEnumClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    sh:sparql shape:ClassificationLevelEnumClassShapeSparql ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+shape:ClassificationLevelEnumClassShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/owl_subclass_of> ?parent . } GROUP BY $this HAVING (COUNT(DISTINCT ?parent) > 1)" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MaterialGroupingClassShape a sh:NodeShape ;
+    rdfs:label "MaterialGroupingClass" ;
+    rdfs:comment "A grouping class that classifies materials" ;
+    sh:property shape:MaterialGroupingClassShapeSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:MaterialGroupingClass .
+
+shape:MaterialGroupingClassShapeSubtypeOfClassNodeShape a sh:NodeShape ;
+    sh:class chemrof:MoleculeGroupingClass .
+
+shape:MaterialGroupingClassShapeSubtypeOfIRIKindNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:MaterialGroupingClassShapeSubtypeOfNodeShape a sh:NodeShape ;
+    sh:and ( shape:MaterialGroupingClassShapeSubtypeOfClassNodeShape shape:MaterialGroupingClassShapeSubtypeOfIRIKindNodeShape ) .
+
+shape:MaterialGroupingClassShapeSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:MaterialGroupingClassShapeSubtypeOfNodeShape ;
+    sh:path chemrof:subtype_of .
+

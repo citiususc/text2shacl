@@ -1,0 +1,13 @@
+SELECT DISTINCT $this WHERE {
+  {
+    $this <https://w3id.org/chemrof/is_radical> ?val .
+    FILTER (datatype(?val) != <http://www.w3.org/2001/XMLSchema#boolean>)
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?c) WHERE {
+      $this <https://w3id.org/chemrof/is_radical> ?val .
+      FILTER (datatype(?val) = <http://www.w3.org/2001/XMLSchema#boolean>)
+    } GROUP BY $this HAVING (?c > 1)
+  }
+}

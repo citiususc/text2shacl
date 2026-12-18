@@ -1,0 +1,664 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/2006/vcard/ns#Type",
+          "mention_id": "C4.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "[direct_phrase_not_local] DIRECT: the phrase 'must contain at least one direct link indicating it belongs to the exact ADMS license type vocabulary located at http://purl.org/adms/licencetype/1.0' is not written in this constraint's own text (another clause of the requirement is another constraint)",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When cataloging a License Document, you may specify at most one type to define the nature or genre of the license."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If this type is provided, it must be expressed as a specific identifier URL that links to a standardized concept."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"must contain at least one direct link indicating it belongs to the exact ADMS license type vocabulary located at http://purl.org/adms/licencetype/1.0\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The type must be explicitly categorized within a formal concept scheme."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The type must contain at least one direct link indicating it belongs to the exact ADMS license type vocabulary located at http://purl.org/adms/licencetype/1.0."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "dcat-5",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:94d5f097f0b80a5f3b3c71d0"
+      ],
+      "comment": "The SPARQL draft tries to enforce the “at most one type” rule by selecting instances with two different dct:type values; because this shape was generated as a best‑effort draft, you should verify that it correctly captures the requirement before using it.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:94d5f097f0b80a5f3b3c71d0"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:94d5f097f0b80a5f3b3c71d0",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:LicenseDocumentShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <http://purl.org/dc/terms/type> ?type1 .\n  $this <http://purl.org/dc/terms/type> ?type2 .\n  FILTER(?type1 != ?type2)\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "3665bd7101cb239b2ab8b26fb213d7fa0956ee681021ae30b73d27ec118d66e7",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "3665bd7101cb239b2ab8b26fb213d7fa0956ee681021ae30b73d27ec118d66e7"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:cbd1e320b473a47e1fe4fc0d"
+      ],
+      "comment": "This draft shape assumes the requirement means the resource must have a particular rdf:type; because no approved artifact was found, Text2SHACL generated this best‑effort check. Please confirm that the SPARQL filter correctly captures the intended categorisation.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:cbd1e320b473a47e1fe4fc0d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:cbd1e320b473a47e1fe4fc0d",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:TypeShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "aebe7b9d1f2403bd7c5ff06edc17c30f9b34b7dd846a3176448d885e4a8d5bd3",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "aebe7b9d1f2403bd7c5ff06edc17c30f9b34b7dd846a3176448d885e4a8d5bd3"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:3c6e0700cdab2870d3534de5"
+      ],
+      "comment": "No ontology term with evidence of meaning was found for \"ADMS license type vocabulary\". Suggestions, none selected: <http://publications.europa.eu/resource/authority/licence/APL_1_0> (\"Adaptive Public License 1.0\"), <http://publications.europa.eu/resource/authority/licence/CC_BY> (\"Creative Commons Attribution 4.0 International\"), <http://publications.europa.eu/resource/authority/licence/DLDE_BY_2_0> (\"Data licence Germany – attribution – Version 2.0\"), <http://publications.europa.eu/resource/authority/licence/FAIR> (\"Fair License (Fair)\"), <http://publications.europa.eu/resource/authority/licence/ISA_OML> (\"ISA Open Metadata Licence 1.1\"), <http://publications.europa.eu/resource/authority/licence/ISA_OML_1_1> (\"ISA Open Metadata Licence 1.1\"), <http://spdx.org/rdf/terms#fileType_binary> (\"fileType_binary\"), <http://publications.europa.eu/resource/authority/language/LIC> (\"LIC\"), <http://publications.europa.eu/resource/authority/licence/UNLICENCE> (\"The Unlicense\"), <http://spdx.org/rdf/terms#none> (\"none\"), <http://publications.europa.eu/resource/authority/licence/0BSD> (\"Zero-Clause BSD / Free Public License 1.0.0 (0BSD)\"), <http://publications.europa.eu/resource/authority/licence/ARTISTIC_1_0> (\"Artistic License 1.0 (Artistic-1.0)\"), <http://publications.europa.eu/resource/authority/licence/BSL_1_0> (\"Boost Software License 1.0\"), <http://publications.europa.eu/resource/authority/licence/CDDL_1_0> (\"Common Development and Distribution License 1.0\"), <http://publications.europa.eu/resource/authority/licence/CECILL_B_1_0> (\"CeCILL-B Free Software License Agreement\"), <http://publications.europa.eu/resource/authority/licence/CECILL_C_1_0> (\"CeCILL-C Free Software License Agreement\"), <http://publications.europa.eu/resource/authority/licence/CPAL_1_0> (\"Common Public Attribution License Version 1.0 (CPAL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/CPL_1_0> (\"Common Public License, version 1.0 (CPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/DFSL_1_0> (\"German Free Software License\"), <http://publications.europa.eu/resource/authority/licence/ECL_1_0> (\"Educational Community License version 1.0 (ECL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/EFL_1_0> (\"The Eiffel Forum License, version 1 (EFL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/ENTESSA> (\"Entessa Public License Version 1.0 (Entessa)\"), <http://publications.europa.eu/resource/authority/licence/EPL_1_0> (\"Eclipse Public License 1.0 (EPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/FRAMEWORX_1_0> (\"Frameworx License 1.0 (Frameworx-1.0)\"), <http://publications.europa.eu/resource/authority/licence/IODL_1_0> (\"Italian Open Data License v1.0\"), <http://publications.europa.eu/resource/authority/licence/IPL_1_0> (\"IBM Public License Version 1.0 (IPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/LPL_1_0> (\"Lucent Public License, Plan 9, version 1.0 (LPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/MOTOSOTO> (\"Motosoto Open Source License – Version 0.9.1 (Motosoto)\"), <http://publications.europa.eu/resource/authority/licence/MPL_1_0> (\"The Mozilla Public License (MPL), version 1.0 (MPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/ODC_PDDL> (\"Open Data Commons Public Domain Dedication and License 1.0\"), <http://publications.europa.eu/resource/authority/licence/OSL_1_0> (\"Open Software License, version 1.0 (OSL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/QPL_1_0> (\"The Q Public License Version (QPL-1.0)\"). Showing 32 of 564 suggestions.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3c6e0700cdab2870d3534de5"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3c6e0700cdab2870d3534de5",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:LicenseDocumentShape",
+          "text": "shape:LicenseDocumentShape a sh:NodeShape ;\n    sh:sparql shape:LicenseDocumentShapeSparql_2 ;\n    sh:targetClass dcterms:LicenseDocument .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "fe8c4eaa2677009f06f108208c082f71c1f66f98041156b0f0a33b83b2f67021",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "fe8c4eaa2677009f06f108208c082f71c1f66f98041156b0f0a33b83b2f67021"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:21d111f5d6e98b1490acfa6d"
+      ],
+      "comment": "The fragment was generated as a best‑effort draft because no standard shape was available; you should verify it actually enforces the requirement that the type links to an ADMS license type URI.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:21d111f5d6e98b1490acfa6d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:21d111f5d6e98b1490acfa6d",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:LicenseDocumentShapeSparql_2",
+          "text": "SELECT DISTINCT $this WHERE {\n  FILTER NOT EXISTS { $this <https://schema.org/relatedLink> ?any . }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "fe8c4eaa2677009f06f108208c082f71c1f66f98041156b0f0a33b83b2f67021",
+        "constraint_id": "C4",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "fe8c4eaa2677009f06f108208c082f71c1f66f98041156b0f0a33b83b2f67021"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:94d5f097f0b80a5f3b3c71d0",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <http://purl.org/dc/terms/type> ?type1 .\n  $this <http://purl.org/dc/terms/type> ?type2 .\n  FILTER(?type1 != ?type2)\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-eab8cb1df205-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL draft tries to enforce the “at most one type” rule by selecting instances with two different dct:type values; because this shape was generated as a best‑effort draft, you should verify that it correctly captures the requirement before using it.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "3665bd7101cb239b2ab8b26fb213d7fa0956ee681021ae30b73d27ec118d66e7",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:cbd1e320b473a47e1fe4fc0d",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-eab8cb1df205-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This draft shape assumes the requirement means the resource must have a particular rdf:type; because no approved artifact was found, Text2SHACL generated this best‑effort check. Please confirm that the SPARQL filter correctly captures the intended categorisation.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "aebe7b9d1f2403bd7c5ff06edc17c30f9b34b7dd846a3176448d885e4a8d5bd3",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3c6e0700cdab2870d3534de5",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-eab8cb1df205-C4 a sh:NodeShape ;\n    sh:sparql shape:req-eab8cb1df205-C4-sparql ;\n    sh:targetClass dcterms:LicenseDocument ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-eab8cb1df205-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"ADMS license type vocabulary\". Suggestions, none selected: <http://publications.europa.eu/resource/authority/licence/APL_1_0> (\"Adaptive Public License 1.0\"), <http://publications.europa.eu/resource/authority/licence/CC_BY> (\"Creative Commons Attribution 4.0 International\"), <http://publications.europa.eu/resource/authority/licence/DLDE_BY_2_0> (\"Data licence Germany – attribution – Version 2.0\"), <http://publications.europa.eu/resource/authority/licence/FAIR> (\"Fair License (Fair)\"), <http://publications.europa.eu/resource/authority/licence/ISA_OML> (\"ISA Open Metadata Licence 1.1\"), <http://publications.europa.eu/resource/authority/licence/ISA_OML_1_1> (\"ISA Open Metadata Licence 1.1\"), <http://spdx.org/rdf/terms#fileType_binary> (\"fileType_binary\"), <http://publications.europa.eu/resource/authority/language/LIC> (\"LIC\"), <http://publications.europa.eu/resource/authority/licence/UNLICENCE> (\"The Unlicense\"), <http://spdx.org/rdf/terms#none> (\"none\"), <http://publications.europa.eu/resource/authority/licence/0BSD> (\"Zero-Clause BSD / Free Public License 1.0.0 (0BSD)\"), <http://publications.europa.eu/resource/authority/licence/ARTISTIC_1_0> (\"Artistic License 1.0 (Artistic-1.0)\"), <http://publications.europa.eu/resource/authority/licence/BSL_1_0> (\"Boost Software License 1.0\"), <http://publications.europa.eu/resource/authority/licence/CDDL_1_0> (\"Common Development and Distribution License 1.0\"), <http://publications.europa.eu/resource/authority/licence/CECILL_B_1_0> (\"CeCILL-B Free Software License Agreement\"), <http://publications.europa.eu/resource/authority/licence/CECILL_C_1_0> (\"CeCILL-C Free Software License Agreement\"), <http://publications.europa.eu/resource/authority/licence/CPAL_1_0> (\"Common Public Attribution License Version 1.0 (CPAL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/CPL_1_0> (\"Common Public License, version 1.0 (CPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/DFSL_1_0> (\"German Free Software License\"), <http://publications.europa.eu/resource/authority/licence/ECL_1_0> (\"Educational Community License version 1.0 (ECL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/EFL_1_0> (\"The Eiffel Forum License, version 1 (EFL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/ENTESSA> (\"Entessa Public License Version 1.0 (Entessa)\"), <http://publications.europa.eu/resource/authority/licence/EPL_1_0> (\"Eclipse Public License 1.0 (EPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/FRAMEWORX_1_0> (\"Frameworx License 1.0 (Frameworx-1.0)\"), <http://publications.europa.eu/resource/authority/licence/IODL_1_0> (\"Italian Open Data License v1.0\"), <http://publications.europa.eu/resource/authority/licence/IPL_1_0> (\"IBM Public License Version 1.0 (IPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/LPL_1_0> (\"Lucent Public License, Plan 9, version 1.0 (LPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/MOTOSOTO> (\"Motosoto Open Source License – Version 0.9.1 (Motosoto)\"), <http://publications.europa.eu/resource/authority/licence/MPL_1_0> (\"The Mozilla Public License (MPL), version 1.0 (MPL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/ODC_PDDL> (\"Open Data Commons Public Domain Dedication and License 1.0\"), <http://publications.europa.eu/resource/authority/licence/OSL_1_0> (\"Open Software License, version 1.0 (OSL-1.0)\"), <http://publications.europa.eu/resource/authority/licence/QPL_1_0> (\"The Q Public License Version (QPL-1.0)\"). Showing 32 of 564 suggestions.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "1408f903fccab81c85b2bb6e6526ef9a08b0d2b367c4e5e9aeb7a1116943d0e1",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "fe8c4eaa2677009f06f108208c082f71c1f66f98041156b0f0a33b83b2f67021",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/APL_1_0",
+            "label": "Adaptive Public License 1.0"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/CC_BY",
+            "label": "Creative Commons Attribution 4.0 International"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/DLDE_BY_2_0",
+            "label": "Data licence Germany – attribution – Version 2.0"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/FAIR",
+            "label": "Fair License (Fair)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/ISA_OML",
+            "label": "ISA Open Metadata Licence 1.1"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/ISA_OML_1_1",
+            "label": "ISA Open Metadata Licence 1.1"
+          },
+          {
+            "iri": "http://spdx.org/rdf/terms#fileType_binary",
+            "label": "fileType_binary"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/language/LIC",
+            "label": "LIC"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/UNLICENCE",
+            "label": "The Unlicense"
+          },
+          {
+            "iri": "http://spdx.org/rdf/terms#none",
+            "label": "none"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/0BSD",
+            "label": "Zero-Clause BSD / Free Public License 1.0.0 (0BSD)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/ARTISTIC_1_0",
+            "label": "Artistic License 1.0 (Artistic-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/BSL_1_0",
+            "label": "Boost Software License 1.0"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/CDDL_1_0",
+            "label": "Common Development and Distribution License 1.0"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/CECILL_B_1_0",
+            "label": "CeCILL-B Free Software License Agreement"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/CECILL_C_1_0",
+            "label": "CeCILL-C Free Software License Agreement"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/CPAL_1_0",
+            "label": "Common Public Attribution License Version 1.0 (CPAL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/CPL_1_0",
+            "label": "Common Public License, version 1.0 (CPL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/DFSL_1_0",
+            "label": "German Free Software License"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/ECL_1_0",
+            "label": "Educational Community License version 1.0 (ECL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/EFL_1_0",
+            "label": "The Eiffel Forum License, version 1 (EFL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/ENTESSA",
+            "label": "Entessa Public License Version 1.0 (Entessa)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/EPL_1_0",
+            "label": "Eclipse Public License 1.0 (EPL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/FRAMEWORX_1_0",
+            "label": "Frameworx License 1.0 (Frameworx-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/IODL_1_0",
+            "label": "Italian Open Data License v1.0"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/IPL_1_0",
+            "label": "IBM Public License Version 1.0 (IPL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/LPL_1_0",
+            "label": "Lucent Public License, Plan 9, version 1.0 (LPL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/MOTOSOTO",
+            "label": "Motosoto Open Source License – Version 0.9.1 (Motosoto)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/MPL_1_0",
+            "label": "The Mozilla Public License (MPL), version 1.0 (MPL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/ODC_PDDL",
+            "label": "Open Data Commons Public Domain Dedication and License 1.0"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/OSL_1_0",
+            "label": "Open Software License, version 1.0 (OSL-1.0)"
+          },
+          {
+            "iri": "http://publications.europa.eu/resource/authority/licence/QPL_1_0",
+            "label": "The Q Public License Version (QPL-1.0)"
+          }
+        ],
+        "candidates_total": 564,
+        "mention": {
+          "mention_id": "C4.M3",
+          "text": "ADMS license type vocabulary"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:C4.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C4.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:21d111f5d6e98b1490acfa6d",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  FILTER NOT EXISTS { $this <https://schema.org/relatedLink> ?any . }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-eab8cb1df205-C4-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The fragment was generated as a best‑effort draft because no standard shape was available; you should verify it actually enforces the requirement that the type links to an ADMS license type URI.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6869d162395c9e7642acf0369f4dce01702bd4c294a0094bca41a694eaf82d6d",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "fe8c4eaa2677009f06f108208c082f71c1f66f98041156b0f0a33b83b2f67021",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C4:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C4",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--dcat-5",
+  "scope": "single",
+  "shape": {
+    "bytes": 2832,
+    "path": "shapes.ttl",
+    "sha256": "95a3aaa6d1b6321c1a9eaecd544cb5b48dce1bde161da1269a98beb9f0ec0a3c"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dcat",
+  "valid": false,
+  "warnings": []
+}

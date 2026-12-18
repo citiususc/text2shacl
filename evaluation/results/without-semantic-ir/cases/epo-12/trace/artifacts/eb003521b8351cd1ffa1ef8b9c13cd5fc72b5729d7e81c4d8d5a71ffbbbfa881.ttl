@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-736e3b25348f-C4 a sh:NodeShape ;
+    sh:sparql shape:req-736e3b25348f-C4-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#Contractor> .
+
+shape:req-736e3b25348f-C4-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#providesInformationOn> ?sub .
+  ?sub a <http://data.europa.eu/a4g/ontology#Subcontractor> .
+} GROUP BY $this HAVING (COUNT(DISTINCT ?sub) > 1)""" .
+

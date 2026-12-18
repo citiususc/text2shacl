@@ -1,0 +1,38 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_unauthorized_term, HITL_DRAFT_FALLBACK/hitl_draft
+shape:PhysicochemicalEntityGroupingClassDraftShape a sh:NodeShape ;
+    rdfs:label "PhysicochemicalEntityGroupingClass" ;
+    sh:sparql shape:PhysicochemicalEntityGroupingClassSparqlShape ;
+    sh:targetClass chemrof:PhysicochemicalEntityGroupingClass .
+
+shape:PhysicochemicalEntityGroupingClassSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?o . FILTER NOT EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?o . ?o <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/PhysicochemicalEntityGroupingClass> } }" .
+
+
+shape:PhysicochemicalEntityGroupingClassShape a sh:NodeShape ;
+    rdfs:label "PhysicochemicalEntityGroupingClass" ;
+    sh:property shape:owlSubclassOfPropertyShape1,
+        shape:owlSubclassOfPropertyShape2 ;
+    sh:targetClass chemrof:PhysicochemicalEntityGroupingClass .
+
+shape:owlSubclassOfPropertyShape1 a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:owlSubclassOfPropertyShape2 a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+

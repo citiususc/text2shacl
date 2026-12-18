@@ -1,0 +1,130 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#SupplierRole",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:the-critical-order-reference-specifically-identified-as-the-rff-on-order-number--efe1210a4446",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "For an item record, the data curation guidelines mandate the inclusion of exactly one buyer order number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "For an item record, the buyer order number must be provided as a text string."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "critic_output_invalid",
+          "detail": "invalid_context_request",
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The critical order reference, specifically identified as the RFF+ON order number for the supplier, must be present within the item part."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement \"exactly one buyer order number must be included\" must treat duplicate identical values as a violation. SHACL Core can only count distinct value nodes, not duplicate triples with the same literal, so it cannot detect this case. Since the implementation type is fixed to CORE and no S…",
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "For an item record, exactly one buyer order number must be included."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "no_suitable_target",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The buyer order number must be provided as a text string."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": "CRITIC_OUTPUT_INVALID",
+      "reason_code": "critic_output_invalid",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": null,
+      "reason_code": "no_suitable_target",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-55",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "without-semantic-ir--invoice-55",
+  "scope": "single",
+  "shape": {
+    "bytes": 994,
+    "path": "shapes.ttl",
+    "sha256": "66113ac0e2e9e90a0a6dda67094e3b2d6259f91918c9bd0b94eea28824f7cd73"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

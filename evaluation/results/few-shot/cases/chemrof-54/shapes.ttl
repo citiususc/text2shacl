@@ -1,0 +1,173 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C9
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PolymerPartClosedShape a sh:NodeShape ;
+    rdfs:label "PolymerPart" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:PolymerPartAtomicallyConnectedToClosedPropertyShape,
+        shape:PolymerPartClassifiedByClosedPropertyShape,
+        shape:PolymerPartComposedOfClosedPropertyShape,
+        shape:PolymerPartEmpiricalFormulaClosedPropertyShape,
+        shape:PolymerPartHasChemicalRoleClosedPropertyShape,
+        shape:PolymerPartIUPACNameClosedPropertyShape,
+        shape:PolymerPartIdClosedPropertyShape,
+        shape:PolymerPartInchiAtomConnectionsSublayerClosedPropertyShape,
+        shape:PolymerPartInchiStringClosedPropertyShape,
+        shape:PolymerPartTypeClosedPropertyShape ;
+    sh:targetClass chemrof:PolymerPart .
+
+shape:PolymerPartAtomicallyConnectedToClosedPropertyShape a sh:PropertyShape ;
+    sh:name "atomically_connected_to" ;
+    sh:path chemrof:atomically_connected_to .
+
+shape:PolymerPartClassifiedByClosedPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:PolymerPartComposedOfClosedPropertyShape a sh:PropertyShape ;
+    sh:name "composed_of" ;
+    sh:path chemrof:composed_of .
+
+shape:PolymerPartEmpiricalFormulaClosedPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:PolymerPartHasChemicalRoleClosedPropertyShape a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:PolymerPartIUPACNameClosedPropertyShape a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:PolymerPartIdClosedPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:PolymerPartInchiAtomConnectionsSublayerClosedPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:PolymerPartInchiStringClosedPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:PolymerPartTypeClosedPropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:PolymerPartShape a sh:NodeShape ;
+    rdfs:label "PolymerPart" ;
+    sh:property shape:PolymerPartClassifiedByPropertyShape,
+        shape:PolymerPartHasChemicalRolePropertyShape,
+        shape:PolymerPartIUPACNamePropertyShape,
+        shape:PolymerPartIdPropertyShape,
+        shape:PolymerPartInchiStringPropertyShape,
+        shape:PolymerPartTypePropertyShape ;
+    sh:targetClass chemrof:PolymerPart .
+
+shape:PolymerPartClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:GeneralizedMolecularStructureClass ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:PolymerPartHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:IngredientRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:PolymerPartIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:PolymerPartIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:PolymerPartInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:PolymerPartTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:InchiObjectDraftShape a sh:NodeShape ;
+    rdfs:label "InchiObject" ;
+    sh:sparql shape:InchiObjectSparqlConstraint ;
+    sh:targetClass chemrof:InchiObject .
+
+shape:InchiObjectSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    $this <https://w3id.org/chemrof/inchi_chemical_sublayer> ?val .
+    FILTER (!regex(str(?val), "^[A-Z0-9.]+$"))
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?v) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/inchi_chemical_sublayer> ?v .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PolymerPartReviewShape a sh:NodeShape ;
+    rdfs:label "PolymerPart" ;
+    sh:property shape:PolymerPartEmpiricalFormulaPropertyShape,
+        shape:PolymerPartInchiAtomConnectionsSublayerPropertyShape ;
+    sh:targetClass chemrof:PolymerPart .
+
+shape:PolymerPartEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:PolymerPartInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+

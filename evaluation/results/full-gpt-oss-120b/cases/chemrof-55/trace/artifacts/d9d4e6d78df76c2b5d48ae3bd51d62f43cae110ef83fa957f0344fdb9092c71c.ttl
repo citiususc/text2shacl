@@ -1,0 +1,7 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/classified_by> ?cat .
+  ?cat <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?catType .
+  FILTER ( ?catType = <https://w3id.org/chemrof/GroupingClass> || ?catType = <https://w3id.org/chemrof/OwlClass> )
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?cat) > 1)

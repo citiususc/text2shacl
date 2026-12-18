@@ -1,0 +1,109 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C5, Constraint_C6, Constraint_C7, Constraint_C9, Constraint_C10, Constraint_C11, Constraint_C12, Constraint_C15
+# Constraint C13: NO_CONSTRAINT (nothing to enforce)
+# Constraint C14: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, LINKING/linker_degraded_no_term
+shape:IdShape a sh:NodeShape ;
+    sh:property shape:IdPropertyShape ;
+    sh:targetSubjectsOf chemrof:id .
+
+shape:IdPropertyShape a sh:PropertyShape ;
+    rdfs:label "id" ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:NameShapeReview a sh:NodeShape ;
+    sh:property shape:NamePropertyShapeReview ;
+    sh:targetSubjectsOf chemrof:name .
+
+shape:NamePropertyShapeReview a sh:PropertyShape ;
+    rdfs:label "name" ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:path chemrof:name .
+
+
+shape:NameShape a sh:NodeShape ;
+    sh:property shape:NamePropertyShape ;
+    sh:targetSubjectsOf chemrof:name .
+
+shape:NamePropertyShape a sh:PropertyShape ;
+    rdfs:label "name" ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:path chemrof:name .
+
+
+shape:TypeShape a sh:NodeShape ;
+    sh:property shape:TypePropertyShape ;
+    sh:targetSubjectsOf chemrof:type .
+
+shape:TypePropertyShape a sh:PropertyShape ;
+    rdfs:label "type" ;
+    sh:maxCount 1 ;
+    sh:path chemrof:type .
+
+
+shape:AtomShape a sh:NodeShape ;
+    rdfs:label "Atom" ;
+    rdfs:comment "A chemical entity consisting of exactly one atomic nucleus and the electron(s) orbiting it." ;
+    sh:or ( shape:AtomShapeOr1 shape:AtomShapeOr2 ) ;
+    sh:targetClass chemrof:Atom .
+
+shape:AtomShapeOr1 a sh:NodeShape ;
+    sh:not shape:AtomShapeOr1Not .
+
+shape:AtomShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:AtomShapeOr2 a sh:NodeShape ;
+    sh:property shape:AtomShapeOr2InchiAtomConnectionsSublayer,
+        shape:AtomShapeOr2InchiAtomConnectionsSublayer_2 .
+
+shape:AtomShapeOr2InchiAtomConnectionsSublayer a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:AtomShapeOr2InchiAtomConnectionsSublayer_2 a sh:PropertyShape ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+
+shape:InchiStringShape a sh:NodeShape ;
+    sh:or ( shape:InchiStringShapeOr1 shape:InchiStringShapeOr2 ) ;
+    sh:targetSubjectsOf chemrof:inchi_string .
+
+shape:InchiStringShapeOr1 a sh:NodeShape ;
+    sh:not shape:InchiStringShapeOr1Not .
+
+shape:InchiStringShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:InchiStringShapeOr2 a sh:NodeShape ;
+    sh:property shape:InchiStringShapeOr2InchiAtomConnectionsSublayer,
+        shape:InchiStringShapeOr2InchiAtomConnectionsSublayer_2 .
+
+shape:InchiStringShapeOr2InchiAtomConnectionsSublayer a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:InchiStringShapeOr2InchiAtomConnectionsSublayer_2 a sh:PropertyShape ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+

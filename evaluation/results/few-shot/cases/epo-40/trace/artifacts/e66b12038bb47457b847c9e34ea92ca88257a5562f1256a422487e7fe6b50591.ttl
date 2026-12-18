@@ -1,0 +1,7 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?id .
+  FILTER NOT EXISTS {
+    ?id <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> && ?url = STR(?id) )
+  }
+}

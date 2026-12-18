@@ -1,0 +1,101 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5, Constraint_C7, Constraint_C9, Constraint_C10, Constraint_C11
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:MoietyShape a sh:NodeShape ;
+    rdfs:label "Moiety" ;
+    rdfs:comment "a named part of a molecule. In some instances moieties may be composed of yet smaller moieties and functional groups" ;
+    sh:property shape:MoietyHasChemicalRolePropertyShape,
+        shape:MoietyIdPropertyShape,
+        shape:MoietyInchiAtomConnectionsSublayerPropertyShape,
+        shape:MoietyNamePropertyShape,
+        shape:MoietyTypePropertyShape ;
+    sh:targetClass chemrof:Moiety .
+
+shape:MoietyHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:MoietyIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MoietyInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:MoietyNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MoietyTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:MoietyReviewShape a sh:NodeShape ;
+    rdfs:label "Moiety" ;
+    rdfs:comment "a named part of a molecule. In some instances moieties may be composed of yet smaller moieties and functional groups" ;
+    sh:property shape:MoietyEmpiricalFormulaPropertyShape ;
+    sh:targetClass chemrof:Moiety .
+
+shape:MoietyEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:MoietyClosedShape a sh:NodeShape ;
+    rdfs:label "Moiety" ;
+    rdfs:comment "a named part of a molecule. In some instances moieties may be composed of yet smaller moieties and functional groups" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:MoietyEmpiricalFormulaReviewPropertyShape,
+        shape:MoietyHasChemicalRoleReviewPropertyShape,
+        shape:MoietyIdReviewPropertyShape,
+        shape:MoietyInchiAtomConnectionsSublayerReviewPropertyShape,
+        shape:MoietyNameReviewPropertyShape,
+        shape:MoietyTypeReviewPropertyShape ;
+    sh:targetClass chemrof:Moiety .
+
+shape:MoietyEmpiricalFormulaReviewPropertyShape a sh:PropertyShape ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:MoietyHasChemicalRoleReviewPropertyShape a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:MoietyIdReviewPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:MoietyInchiAtomConnectionsSublayerReviewPropertyShape a sh:PropertyShape ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:MoietyNameReviewPropertyShape a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:MoietyTypeReviewPropertyShape a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+

@@ -1,0 +1,30 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ShipmentAgreementShape a sh:NodeShape ;
+    rdfs:label "Shipment Agreement"@en ;
+    rdfs:comment "The commercial agreement between the Buyer and the Seller. Additional Information: The Shipment Agreement describes the items being shipped."@en ;
+    sh:property shape:ShipmentAgreementAgreedByBuyerPropertyShape,
+        shape:ShipmentAgreementAgreedBySellerPropertyShape ;
+    sh:targetClass epo:ShipmentAgreement .
+
+shape:ShipmentAgreementAgreedByBuyerPropertyShape a sh:PropertyShape ;
+    sh:description "Accepted by Buyer."@en ;
+    sh:minCount 1 ;
+    sh:name "agreed By Buyer"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:agreedByBuyer .
+
+shape:ShipmentAgreementAgreedBySellerPropertyShape a sh:PropertyShape ;
+    sh:description "Accepted by Seller."@en ;
+    sh:minCount 1 ;
+    sh:name "agreed By Seller"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:agreedBySeller .
+

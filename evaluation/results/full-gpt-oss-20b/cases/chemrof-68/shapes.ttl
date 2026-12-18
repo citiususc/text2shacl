@@ -1,0 +1,56 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Draft
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ReactionGroupingClassDraftShape a sh:NodeShape ;
+    rdfs:label "ReactionGroupingClass" ;
+    rdfs:comment "A grouping class for reactions, for example, dehalogenase; breaking of covalent bond" ;
+    sh:sparql shape:ReactionGroupingClassDraftSparqlConstraint1,
+        shape:ReactionGroupingClassDraftSparqlConstraint2 ;
+    sh:targetClass chemrof:ReactionGroupingClass .
+
+shape:ReactionGroupingClassDraftSparqlConstraint1 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this ?p ?o . FILTER(?p != <https://w3id.org/chemrof/type> && ?p != <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>) }" .
+
+shape:ReactionGroupingClassDraftSparqlConstraint2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { $this <https://w3id.org/chemrof/name> ?name1 . $this <https://w3id.org/chemrof/name> ?name2 . FILTER(?name1 != ?name2) } UNION { $this <https://w3id.org/chemrof/name> ?name . FILTER NOT EXISTS { FILTER(isLiteral(?name) && datatype(?name) = <http://www.w3.org/2001/XMLSchema#string>) } } }" .
+
+
+# Review
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionGroupingClassReviewShape a sh:NodeShape ;
+    rdfs:label "ReactionGroupingClass" ;
+    rdfs:comment "A grouping class for reactions, for example, dehalogenase; breaking of covalent bond" ;
+    sh:property shape:ReactionIdPropertyShape ;
+    sh:targetClass chemrof:ReactionGroupingClass .
+
+shape:ReactionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OwlClassReviewShape a sh:NodeShape ;
+    rdfs:label "OwlClass" ;
+    rdfs:comment "instances of this class mixin are OWL Classes" ;
+    sh:property shape:OwlClassSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:OwlClass .
+
+shape:OwlClassSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ReactionGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:subtype_of .
+

@@ -1,0 +1,132 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AtomOccurrenceClosedShape a sh:NodeShape ;
+    rdfs:label "AtomOccurrence" ;
+    rdfs:comment "An occurrence of an atom in the context of a particular molecule. For example, one of two occurrences of oxygen in nitrate" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AtomOccurrenceCoordinationNumberClosedPropertyShape,
+        shape:AtomOccurrenceFormalChargeClosedPropertyShape,
+        shape:AtomOccurrenceHasAtomsClosedPropertyShape,
+        shape:AtomOccurrenceHasPartClosedPropertyShape,
+        shape:AtomOccurrenceNameClosedPropertyShape,
+        shape:AtomOccurrenceOxidationNumberClosedPropertyShape,
+        shape:AtomOccurrenceValenceClosedPropertyShape ;
+    sh:targetClass chemrof:AtomOccurrence .
+
+shape:AtomOccurrenceCoordinationNumberClosedPropertyShape a sh:PropertyShape ;
+    sh:description "The number of atoms bonded to the atom of interest. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:name "coordination_number" ;
+    sh:path chemrof:coordination_number .
+
+shape:AtomOccurrenceFormalChargeClosedPropertyShape a sh:PropertyShape ;
+    sh:description "The charge remaining on an atom when all ligands are removed homolytically. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:name "formal_charge" ;
+    sh:path chemrof:formal_charge .
+
+shape:AtomOccurrenceHasAtomsClosedPropertyShape a sh:PropertyShape ;
+    sh:description "Relation between a molecule and the atoms it contains. Note that this is a shortcut relation: for granular representations go via atom occurrences" ;
+    sh:name "has_atoms" ;
+    sh:path chemrof:has_atoms .
+
+shape:AtomOccurrenceHasPartClosedPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:AtomOccurrenceNameClosedPropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:AtomOccurrenceOxidationNumberClosedPropertyShape a sh:PropertyShape ;
+    sh:description "The charge remaining on an atom when all ligands are removed heterolytically in their closed form, with the electrons being transferred to the more electronegative partner; homonuclear bonds do not contribute to the oxidation number. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:name "oxidation_number" ;
+    sh:path chemrof:oxidation_number .
+
+shape:AtomOccurrenceValenceClosedPropertyShape a sh:PropertyShape ;
+    sh:description "the number of electrons that an atom uses in bonding [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:name "valence" ;
+    sh:path chemrof:valence .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AtomOccurrenceReviewShape a sh:NodeShape ;
+    rdfs:label "AtomOccurrence" ;
+    rdfs:comment "An occurrence of an atom in the context of a particular molecule. For example, one of two occurrences of oxygen in nitrate" ;
+    sh:property shape:AtomOccurrenceHasPartReviewPropertyShape,
+        shape:AtomOccurrenceNameReviewPropertyShape ;
+    sh:targetClass chemrof:AtomOccurrence .
+
+shape:AtomOccurrenceHasPartReviewPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:AtomGroupingClass ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_part .
+
+shape:AtomOccurrenceNameReviewPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:AtomOccurrenceShape a sh:NodeShape ;
+    rdfs:label "AtomOccurrence" ;
+    rdfs:comment "An occurrence of an atom in the context of a particular molecule. For example, one of two occurrences of oxygen in nitrate" ;
+    sh:property shape:AtomOccurrenceCoordinationNumberPropertyShape,
+        shape:AtomOccurrenceFormalChargePropertyShape,
+        shape:AtomOccurrenceHasAtomsPropertyShape,
+        shape:AtomOccurrenceOxidationNumberPropertyShape,
+        shape:AtomOccurrenceValencePropertyShape ;
+    sh:targetClass chemrof:AtomOccurrence .
+
+shape:AtomOccurrenceCoordinationNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The number of atoms bonded to the atom of interest. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:maxCount 1 ;
+    sh:name "coordination_number" ;
+    sh:path chemrof:coordination_number .
+
+shape:AtomOccurrenceFormalChargePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The charge remaining on an atom when all ligands are removed homolytically. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:maxCount 1 ;
+    sh:name "formal_charge" ;
+    sh:path chemrof:formal_charge .
+
+shape:AtomOccurrenceHasAtomsPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:Atom ;
+    sh:description "Relation between a molecule and the atoms it contains. Note that this is a shortcut relation: for granular representations go via atom occurrences" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has_atoms" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:has_atoms .
+
+shape:AtomOccurrenceOxidationNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "The charge remaining on an atom when all ligands are removed heterolytically in their closed form, with the electrons being transferred to the more electronegative partner; homonuclear bonds do not contribute to the oxidation number. [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:maxCount 1 ;
+    sh:name "oxidation_number" ;
+    sh:path chemrof:oxidation_number .
+
+shape:AtomOccurrenceValencePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:description "the number of electrons that an atom uses in bonding [https://doi.org/10.1021%2Fed083p791]" ;
+    sh:maxCount 1 ;
+    sh:name "valence" ;
+    sh:path chemrof:valence .
+

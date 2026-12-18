@@ -1,0 +1,94 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If the organization is classified as an invoice recipient, it is strictly required to provide exactly one Global Location Number to satisfy the requirements for data element 3039 within the NAD+IV segment."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "semantic_mismatch",
+          "detail": "mismatching_axes",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "correction_exhausted",
+          "detail": null,
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This location identifier must be formatted as a single integer that is exactly thirteen digits in length."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "semantic_mismatch",
+          "detail": "mismatching_axes",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement needs to test the existence of a role relationship between a FormalOrganization and a RecipientOfInvoiceRegulationRole via object properties (isPerformedBy, performsAgentRole). These object property IRIs are not among the allowed_iris, and SHACL Core cannot express such a conditiona…",
+          "stage": "CORRECTOR"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization does not serve in the invoice recipient role, this specific Global Location Number constraint does not apply."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": "SEMANTIC_MISMATCH",
+      "reason_code": "correction_exhausted",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": "SEMANTIC_MISMATCH",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    }
+  ],
+  "id": "invoice-35",
+  "review_reasons": [
+    {
+      "code": "NOT_SHACL_EXPRESSIBLE",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "without-semantic-ir--invoice-35",
+  "scope": "single",
+  "shape": {
+    "bytes": 1058,
+    "path": "shapes.ttl",
+    "sha256": "c02602901183fa78ab9b7c7d128097018aeee73878bf15208dec71537b026c06"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,86 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C9
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReceiptAdviceLineShape a sh:NodeShape ;
+    rdfs:label "Receipt Advice Line"@en ;
+    rdfs:comment "Details concerning the Fulfilment of a Despatch Line."@en ;
+    sh:property shape:ReceiptAdviceLineHasReceivedQuantityPropertyShape,
+        shape:ReceiptAdviceLineHasRejectedQuantityHasURLPropertyShape,
+        shape:ReceiptAdviceLineHasRejectedQuantityPropertyShape,
+        shape:ReceiptAdviceLineHasShortQuantityHasURLPropertyShape,
+        shape:ReceiptAdviceLineHasShortQuantityPropertyShape,
+        shape:ReceiptAdviceLineLinkedToPropertyShape ;
+    sh:targetClass epo:ReceiptAdviceLine .
+
+shape:ReceiptAdviceLineHasReceivedQuantityPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the delivered Quantity."@en ;
+    sh:name "has Received Quantity"@en ;
+    sh:path epo:hasReceivedQuantity .
+
+shape:ReceiptAdviceLineHasRejectedQuantityHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:hasRejectedQuantity epo:hasURL ) .
+
+shape:ReceiptAdviceLineHasRejectedQuantityPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the non-accepted Quantity."@en ;
+    sh:name "has Rejected Quantity"@en ;
+    sh:path epo:hasRejectedQuantity .
+
+shape:ReceiptAdviceLineHasShortQuantityHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:hasShortQuantity epo:hasURL ) .
+
+shape:ReceiptAdviceLineHasShortQuantityPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the Quantity deficit."@en ;
+    sh:name "has Short Quantity"@en ;
+    sh:path epo:hasShortQuantity .
+
+shape:ReceiptAdviceLineLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:DespatchLine ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+shape:ReceiptAdviceLineShape2 a sh:NodeShape ;
+    rdfs:label "Receipt Advice Line"@en ;
+    rdfs:comment "Details concerning the Fulfilment of a Despatch Line."@en ;
+    sh:property shape:ReceiptAdviceLineHasOversupplyQuantityClassPropertyShape,
+        shape:ReceiptAdviceLineHasOversupplyQuantityHasURLPropertyShape,
+        shape:ReceiptAdviceLineHasOversupplyQuantityNodePropertyShape ;
+    sh:targetClass epo:ReceiptAdviceLine .
+
+shape:ReceiptAdviceLineHasOversupplyQuantityClassPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the Quantity surplus."@en ;
+    sh:name "has Oversupply Quantity"@en ;
+    sh:path epo:hasOversupplyQuantity .
+
+shape:ReceiptAdviceLineHasOversupplyQuantityHasURLPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:hasOversupplyQuantity epo:hasURL ) .
+
+shape:ReceiptAdviceLineHasOversupplyQuantityNodePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Quantity surplus."@en ;
+    sh:name "has Oversupply Quantity"@en ;
+    sh:node shape:ReceiptAdviceLineHasOversupplyQuantityNodeShape ;
+    sh:path epo:hasOversupplyQuantity .
+
+shape:ReceiptAdviceLineHasOversupplyQuantityNodeShape a sh:NodeShape ;
+    sh:class epo:Quantity .
+

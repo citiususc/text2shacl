@@ -1,0 +1,265 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    sh:property shape:ChemicalEntityShape_name ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityShape_name a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionShape_empirical_formula ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionShape_empirical_formula a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    rdfs:comment "A discrete, specific named entity in the domain of chemistry." ;
+    sh:property shape:DomainEntityShape_id_counts,
+        shape:DomainEntityShape_id_datatype ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntityShape_id_counts a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:DomainEntityShape_id_datatype a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DNASequenceIntervalClosedShape a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:DNASequenceIntervalClosedShape_IUPAC_name,
+        shape:DNASequenceIntervalClosedShape_classifies,
+        shape:DNASequenceIntervalClosedShape_has_chemical_role,
+        shape:DNASequenceIntervalClosedShape_has_proportional_parts,
+        shape:DNASequenceIntervalClosedShape_inchi_atom_connections_sublayer,
+        shape:DNASequenceIntervalClosedShape_inchi_chemical_sublayer,
+        shape:DNASequenceIntervalClosedShape_inchi_string,
+        shape:DNASequenceIntervalClosedShape_is_radical,
+        shape:DNASequenceIntervalClosedShape_owl_subclass_of,
+        shape:DNASequenceIntervalClosedShape_type ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:DNASequenceIntervalClosedShape_IUPAC_name a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:DNASequenceIntervalClosedShape_classifies a sh:PropertyShape ;
+    sh:name "classifies" ;
+    sh:path chemrof:classifies .
+
+shape:DNASequenceIntervalClosedShape_has_chemical_role a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:DNASequenceIntervalClosedShape_has_proportional_parts a sh:PropertyShape ;
+    sh:name "has_proportional_parts" ;
+    sh:path chemrof:has_proportional_parts .
+
+shape:DNASequenceIntervalClosedShape_inchi_atom_connections_sublayer a sh:PropertyShape ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:DNASequenceIntervalClosedShape_inchi_chemical_sublayer a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:DNASequenceIntervalClosedShape_inchi_string a sh:PropertyShape ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:DNASequenceIntervalClosedShape_is_radical a sh:PropertyShape ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:DNASequenceIntervalClosedShape_owl_subclass_of a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:DNASequenceIntervalClosedShape_type a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DNASequenceIntervalDraftShape a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:sparql shape:DNASequenceIntervalSparqlConstraint ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:DNASequenceIntervalSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?part) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/has_proportional_parts> ?part .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DNASequenceIntervalReviewShape a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:property shape:DNASequenceIntervalReviewShape_is_radical_datatype,
+        shape:DNASequenceIntervalReviewShape_is_radical_maxCount,
+        shape:DNASequenceIntervalReviewShape_owl_subclass_of_maxCount,
+        shape:DNASequenceIntervalReviewShape_owl_subclass_of_node ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:DNASequenceIntervalOwlSubclassOfBlankNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:DNASequenceIntervalOwlSubclassOfClassShape a sh:NodeShape ;
+    sh:class chemrof:ChemicalRelationship .
+
+shape:DNASequenceIntervalOwlSubclassOfNodeShape a sh:NodeShape ;
+    sh:and ( shape:DNASequenceIntervalOwlSubclassOfClassShape shape:DNASequenceIntervalOwlSubclassOfBlankNodeShape ) .
+
+shape:DNASequenceIntervalReviewShape_is_radical_datatype a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:DNASequenceIntervalReviewShape_is_radical_maxCount a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:DNASequenceIntervalReviewShape_owl_subclass_of_maxCount a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:DNASequenceIntervalReviewShape_owl_subclass_of_node a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:DNASequenceIntervalOwlSubclassOfNodeShape ;
+    sh:path chemrof:owl_subclass_of .
+
+
+shape:DNASequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "DNASequenceInterval" ;
+    sh:property shape:DNASequenceIntervalShape_IUPAC_name,
+        shape:DNASequenceIntervalShape_has_chemical_role_maxCount,
+        shape:DNASequenceIntervalShape_has_chemical_role_node,
+        shape:DNASequenceIntervalShape_inchi_atom_connections_sublayer_datatype,
+        shape:DNASequenceIntervalShape_inchi_atom_connections_sublayer_maxCount,
+        shape:DNASequenceIntervalShape_inchi_atom_connections_sublayer_pattern,
+        shape:DNASequenceIntervalShape_inchi_chemical_sublayer_maxCount,
+        shape:DNASequenceIntervalShape_inchi_chemical_sublayer_pattern,
+        shape:DNASequenceIntervalShape_inchi_string,
+        shape:DNASequenceIntervalShape_type ;
+    sh:targetClass chemrof:DNASequenceInterval .
+
+shape:DNASequenceIntervalHasChemicalRoleBlankNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:DNASequenceIntervalHasChemicalRoleClassShape a sh:NodeShape ;
+    sh:class chemrof:ChemicalRole .
+
+shape:DNASequenceIntervalHasChemicalRoleNodeShape a sh:NodeShape ;
+    sh:and ( shape:DNASequenceIntervalHasChemicalRoleClassShape shape:DNASequenceIntervalHasChemicalRoleBlankNodeShape ) .
+
+shape:DNASequenceIntervalShape_IUPAC_name a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:DNASequenceIntervalShape_has_chemical_role_maxCount a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:DNASequenceIntervalShape_has_chemical_role_node a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:node shape:DNASequenceIntervalHasChemicalRoleNodeShape ;
+    sh:path chemrof:has_chemical_role .
+
+shape:DNASequenceIntervalShape_inchi_atom_connections_sublayer_datatype a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:DNASequenceIntervalShape_inchi_atom_connections_sublayer_maxCount a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:DNASequenceIntervalShape_inchi_atom_connections_sublayer_pattern a sh:PropertyShape ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:DNASequenceIntervalShape_inchi_chemical_sublayer_maxCount a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:DNASequenceIntervalShape_inchi_chemical_sublayer_pattern a sh:PropertyShape ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:DNASequenceIntervalShape_inchi_string a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:DNASequenceIntervalShape_type a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:sparql shape:SequenceIntervalSparqlConstraint ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?part) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/has_part> ?part .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/has_part> ?part .
+    FILTER NOT EXISTS { ?part a <https://w3id.org/chemrof/DNASequenceInterval> }
+  }
+}""" .
+

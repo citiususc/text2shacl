@@ -1,0 +1,565 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#containsCandidate",
+          "mention_id": "C1.M4",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M4",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"represented by\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The list may include candidates, each represented by a direct link to a Candidate entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the node kind IRI: this constraint's own text ('The list may specify at most one start date to indicate the beginning date of the record.') does not state it; a node kind comes from the constraint itself",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The list may specify at most one start date to indicate the beginning date of the record."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "min_count 1: this constraint's own text ('If a start date is provided, it must be a specific identifier URL pointing to a time interval, representing a temporal entity with a defined extent or duration.') does not state it; add a CARDINALITY min_count only when the constraint requires a value; a ty…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If a start date is provided, it must be a specific identifier URL pointing to a time interval, representing a temporal entity with a defined extent or duration."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-5",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:4c098b2af83d68865f29e952"
+      ],
+      "comment": "The shape does not enforce \"represented by\", linked to epo:actsOnBehalfOf, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4c098b2af83d68865f29e952"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:4c098b2af83d68865f29e952",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:SelectedCandidateListShape",
+          "text": "shape:SelectedCandidateListShape a sh:NodeShape ;\n    sh:property shape:SelectedCandidateListContainsCandidatePropertyShape ;\n    sh:targetClass epo:SelectedCandidateList .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "ca9fe3359045d8db2d529456ce77c44042e035d252dfee786e48448139519567",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "ca9fe3359045d8db2d529456ce77c44042e035d252dfee786e48448139519567"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:1acd8071f89915846ffaf7f4"
+      ],
+      "comment": "epo:containsCandidate was selected for \"direct link\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:1acd8071f89915846ffaf7f4"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:1acd8071f89915846ffaf7f4",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:SelectedCandidateListContainsCandidatePropertyShape",
+          "text": "shape:SelectedCandidateListShape sh:property shape:SelectedCandidateListContainsCandidatePropertyShape .\nshape:SelectedCandidateListContainsCandidatePropertyShape a sh:PropertyShape ;\n    sh:node shape:SelectedCandidateListContainsCandidatePropertyShapeNode ;\n    sh:path epo:containsCandidate .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "ca9fe3359045d8db2d529456ce77c44042e035d252dfee786e48448139519567",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "ca9fe3359045d8db2d529456ce77c44042e035d252dfee786e48448139519567"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:494e2ff5757a769aa277c249"
+      ],
+      "comment": "The SPARQL fragment checks for records that have more than one start date; because this shape is a best‑effort draft you should confirm it correctly enforces the “at most one start date” requirement.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:494e2ff5757a769aa277c249"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:494e2ff5757a769aa277c249",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:SelectedCandidateListShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date . } GROUP BY $this HAVING (COUNT(DISTINCT ?date) > 1)",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "ff9dc9862b8600f6d9e3a79cbfff73ece2b9b68b3f12843aede398616fe295a4",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "ff9dc9862b8600f6d9e3a79cbfff73ece2b9b68b3f12843aede398616fe295a4"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:515ba83767df16d1cc2214c0"
+      ],
+      "comment": "The SPARQL fragment is a best‑effort draft generated because no approved shape was available; please confirm it correctly enforces that a provided start date is an IRI identifying a time interval with either an extent or a duration, and adjust the query if the requirement differs.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:515ba83767df16d1cc2214c0"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:515ba83767df16d1cc2214c0",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:SelectedCandidateListShape2Sparql_2",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date .\n  FILTER ( !isIRI(?date) || (\n    NOT EXISTS { ?date <http://purl.org/dc/terms/extent> ?ext } &&\n    NOT EXISTS { ?date <http://www.w3.org/2006/time#hasDuration> ?dur }\n  ) )\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "5742f6bcfbe1c177d4e7cf5f3b738684489d363d7a6f2a5d8b084bad4b8b6b38",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "5742f6bcfbe1c177d4e7cf5f3b738684489d363d7a6f2a5d8b084bad4b8b6b38"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4c098b2af83d68865f29e952",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-45a2d62fc73a-C1 a sh:NodeShape ;\n    sh:property shape:req-45a2d62fc73a-C1-prop ;\n    sh:targetClass epo:SelectedCandidateList ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The shape does not enforce \"represented by\", linked to epo:actsOnBehalfOf, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "338158b965762f20546bde9c756fd669d85e23efda3a5a5e592c9900742ffe03",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "ca9fe3359045d8db2d529456ce77c44042e035d252dfee786e48448139519567",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#actsOnBehalfOf",
+          "label": null
+        },
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "represented by"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:1acd8071f89915846ffaf7f4",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-45a2d62fc73a-C1-prop a sh:PropertyShape ;\n    sh:node shape:req-45a2d62fc73a-C1-prop-c0 ;\n    sh:path epo:containsCandidate ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C1-prop",
+            "path": "<http://data.europa.eu/a4g/ontology#containsCandidate>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/a4g/ontology#containsCandidate"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "epo:containsCandidate was selected for \"direct link\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "6a7360ed4890bc8b3041948c07067405714bb33c64f967806480df542e7e11f1",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "ca9fe3359045d8db2d529456ce77c44042e035d252dfee786e48448139519567",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M4",
+          "text": "direct link"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#containsCandidate",
+          "label": null
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:0",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://data.europa.eu/a4g/ontology#containsCandidate",
+        "property",
+        "C1.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:494e2ff5757a769aa277c249",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date . } GROUP BY $this HAVING (COUNT(DISTINCT ?date) > 1)"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment checks for records that have more than one start date; because this shape is a best‑effort draft you should confirm it correctly enforces the “at most one start date” requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "ff9dc9862b8600f6d9e3a79cbfff73ece2b9b68b3f12843aede398616fe295a4",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:515ba83767df16d1cc2214c0",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date .\n  FILTER ( !isIRI(?date) || (\n    NOT EXISTS { ?date <http://purl.org/dc/terms/extent> ?ext } &&\n    NOT EXISTS { ?date <http://www.w3.org/2006/time#hasDuration> ?dur }\n  ) )\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-45a2d62fc73a-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment is a best‑effort draft generated because no approved shape was available; please confirm it correctly enforces that a provided start date is an IRI identifying a time interval with either an extent or a duration, and adjust the query if the requirement differs.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "5742f6bcfbe1c177d4e7cf5f3b738684489d363d7a6f2a5d8b084bad4b8b6b38",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "few-shot--epo-5",
+  "scope": "single",
+  "shape": {
+    "bytes": 2567,
+    "path": "shapes.ttl",
+    "sha256": "7c80f3356ffec3a2f4acb52797bee5f945ef31fdbc29067b97f825b35dcf868b"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

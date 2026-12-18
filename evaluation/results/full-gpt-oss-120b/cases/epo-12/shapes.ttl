@@ -1,0 +1,59 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ContractorShape a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:property shape:ContractorLinkedToPropertyShape ;
+    sh:targetClass epo:Contractor .
+
+shape:ContractorLinkedToNodeShape a sh:NodeShape ;
+    sh:and ( shape:ContractorLinkedToNodeShapeAnd1 shape:ContractorLinkedToNodeShapeAnd2 ) .
+
+shape:ContractorLinkedToNodeShapeAnd1 a sh:NodeShape ;
+    sh:class epo:Winner .
+
+shape:ContractorLinkedToNodeShapeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:ContractorLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:Subcontractor ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:node shape:ContractorLinkedToNodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ContractorShape2 a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:property shape:ContractorHasURLPropertyShape ;
+    sh:targetClass epo:Contractor .
+
+shape:ContractorHasURLPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ContractorShape3 a sh:NodeShape ;
+    rdfs:label "Contractor"@en ;
+    rdfs:comment "The Role of an Agent that has signed a Contract with a Buyer."@en ;
+    sh:sparql shape:ContractorShape3Sparql ;
+    sh:targetClass epo:Contractor .
+
+shape:ContractorShape3Sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?sub) AS ?cnt) WHERE { $this <http://data.europa.eu/a4g/ontology#providesInformationOn> ?sub . ?sub <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Subcontractor> . ?sub <http://data.europa.eu/a4g/ontology#hasURL> ?url . } GROUP BY $this HAVING (COUNT(DISTINCT ?sub) > 1) } }" .
+

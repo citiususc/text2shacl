@@ -1,0 +1,40 @@
+# Synthetic smoke-test ontology (a small library domain). Written for Text2SHACL's
+# real-model smoke tests only: not a benchmark ontology, no expected output.
+@prefix ex: <http://example.org/smoke/library#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/smoke/library> a owl:Ontology ; rdfs:label "Smoke-test library ontology" .
+
+ex:Work a owl:Class ; rdfs:label "Work" .
+ex:Book a owl:Class ; rdfs:subClassOf ex:Work ; rdfs:label "Book" .
+ex:Person a owl:Class ; rdfs:label "Person" .
+ex:Copy a owl:Class ; rdfs:label "Copy" ; rdfs:comment "A physical copy of a book held by the library." .
+ex:Loan a owl:Class ; rdfs:label "Loan" .
+ex:Genre a owl:Class ; rdfs:label "Genre" .
+
+ex:fiction a ex:Genre , owl:NamedIndividual ; rdfs:label "fiction" .
+ex:poetry a ex:Genre , owl:NamedIndividual ; rdfs:label "poetry" .
+ex:b1 a ex:Book , owl:NamedIndividual ; rdfs:label "b1" .
+
+ex:author a owl:ObjectProperty ; rdfs:label "author" ; rdfs:domain ex:Book ; rdfs:range ex:Person .
+ex:wrote a owl:ObjectProperty ; rdfs:label "wrote" ; owl:inverseOf ex:author .
+ex:genre a owl:ObjectProperty ; rdfs:label "genre" ; rdfs:domain ex:Book ; rdfs:range ex:Genre .
+ex:copyOf a owl:ObjectProperty ; rdfs:label "copy of" ; rdfs:domain ex:Copy ; rdfs:range ex:Book .
+ex:copy a owl:ObjectProperty ; rdfs:label "copy" ; rdfs:domain ex:Loan ; rdfs:range ex:Copy .
+
+ex:age a owl:DatatypeProperty ; rdfs:label "age" ; rdfs:domain ex:Person ; rdfs:range xsd:integer .
+ex:isbn a owl:DatatypeProperty ; rdfs:label "ISBN" ; rdfs:domain ex:Book ; rdfs:range xsd:string .
+ex:title a owl:DatatypeProperty ; rdfs:label "title" ; rdfs:domain ex:Book ; rdfs:range xsd:string .
+ex:catalogueTitle a owl:DatatypeProperty ; rdfs:label "catalogue title" ; rdfs:domain ex:Book ;
+    rdfs:range xsd:string .
+ex:pages a owl:DatatypeProperty ; rdfs:label "number of pages" ; rdfs:domain ex:Book ; rdfs:range xsd:integer .
+ex:publicationDate a owl:DatatypeProperty ; rdfs:label "publication date" ; rdfs:domain ex:Book ;
+    rdfs:range xsd:date .
+ex:firstPrintingDate a owl:DatatypeProperty ; rdfs:label "first printing date" ; rdfs:domain ex:Book ;
+    rdfs:range xsd:date .
+ex:status a owl:DatatypeProperty ; rdfs:label "status" ; rdfs:domain ex:Book .
+ex:startDate a owl:DatatypeProperty ; rdfs:label "start date" ; rdfs:domain ex:Loan ; rdfs:range xsd:date .
+ex:withdrawalDate a owl:DatatypeProperty ; rdfs:label "withdrawal date" ; rdfs:domain ex:Copy ;
+    rdfs:range xsd:date .

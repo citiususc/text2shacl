@@ -1,0 +1,27 @@
+SELECT DISTINCT $this
+WHERE {
+  FILTER(
+    EXISTS {
+      {
+        OPTIONAL { SELECT $this (COUNT(DISTINCT ?v_operands_0_operands_0) AS ?c_operands_0_operands_0) WHERE { $this <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> ?v_operands_0_operands_0 . } GROUP BY $this }
+        FILTER(COALESCE(?c_operands_0_operands_0, 0) < 1)
+      }
+      UNION
+      {
+        OPTIONAL { SELECT $this (COUNT(DISTINCT ?v_operands_0_operands_1) AS ?c_operands_0_operands_1) WHERE { $this <https://purl.org/edifact/ontology#internationalArticleNumber> ?v_operands_0_operands_1 . } GROUP BY $this }
+        FILTER(COALESCE(?c_operands_0_operands_1, 0) < 1)
+      }
+      UNION
+      {
+        $this <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> ?l_operands_0_operands_2 .
+        $this <https://purl.org/edifact/ontology#internationalArticleNumber> ?r_operands_0_operands_2 .
+        FILTER(!sameTerm(?l_operands_0_operands_2, ?r_operands_0_operands_2))
+      }
+    }
+    &&
+    EXISTS {
+      OPTIONAL { SELECT $this (COUNT(DISTINCT ?v_operands_1) AS ?c_operands_1) WHERE { $this <https://purl.org/edifact/ontology#specificationNumber> ?v_operands_1 . } GROUP BY $this }
+      FILTER(COALESCE(?c_operands_1, 0) < 1)
+    }
+  )
+}

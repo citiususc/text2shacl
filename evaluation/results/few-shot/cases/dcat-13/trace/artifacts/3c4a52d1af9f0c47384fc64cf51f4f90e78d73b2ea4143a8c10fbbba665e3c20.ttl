@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/ns/dcat#theme> ?theme .
+  FILTER NOT EXISTS {
+    ?theme a <http://www.w3.org/2004/02/skos/core#Concept> .
+    ?theme <http://www.w3.org/2004/02/skos/core#inScheme> ?scheme .
+    ?scheme a <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+  }
+}

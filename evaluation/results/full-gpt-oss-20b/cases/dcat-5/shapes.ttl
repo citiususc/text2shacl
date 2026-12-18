@@ -1,0 +1,37 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:LicenseDocumentShape a sh:NodeShape ;
+    rdfs:label "License Document"@en ;
+    rdfs:comment "A legal document giving official permission to do something with a resource."@en ;
+    sh:sparql shape:LicenseDocumentSparqlConstraint ;
+    sh:targetClass dcterms:LicenseDocument .
+
+shape:LicenseDocumentSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/terms/type> ?type . { SELECT $this (COUNT(DISTINCT ?type) AS ?cnt) WHERE { $this <http://purl.org/dc/terms/type> ?type } GROUP BY $this HAVING (?cnt > 1) } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ConceptShape a sh:NodeShape ;
+    rdfs:label "Concept",
+        "Concept"@en ;
+    sh:property shape:ConceptIsPartOfPropertyShape ;
+    sh:targetClass skos:Concept .
+
+shape:ConceptIsPartOfPropertyShape a sh:PropertyShape ;
+    sh:description "A related resource in which the described resource is physically or logically included."@en ;
+    sh:in ( "http://purl.org/adms/licencetype/1.0" ) ;
+    sh:minCount 1 ;
+    sh:name "Is Part Of"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:isPartOf .
+

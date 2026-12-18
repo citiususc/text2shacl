@@ -1,0 +1,37 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:req-67e560dad701-C1 a sh:NodeShape ;
+    sh:property shape:req-67e560dad701-C1-prop ;
+    sh:targetClass adms:Identifier .
+
+shape:req-67e560dad701-C2 a sh:NodeShape ;
+    sh:or shape:req-67e560dad701-C2-or-0 ;
+    sh:targetClass adms:Identifier .
+
+shape:req-67e560dad701-C1-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path skos:notation .
+
+shape:req-67e560dad701-C2-o0 a sh:NodeShape ;
+    sh:not shape:req-67e560dad701-C2-o0-o0 .
+
+shape:req-67e560dad701-C2-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path schema:hasCategoryCode .
+
+shape:req-67e560dad701-C2-o1 a sh:PropertyShape ;
+    sh:nodeKind sh:Literal ;
+    sh:path schema:hasCategoryCode .
+
+shape:req-67e560dad701-C2-or-0 rdf:first shape:req-67e560dad701-C2-o0 ;
+    rdf:rest shape:req-67e560dad701-C2-or-1 .
+
+shape:req-67e560dad701-C2-or-1 rdf:first shape:req-67e560dad701-C2-o1 ;
+    rdf:rest () .
+

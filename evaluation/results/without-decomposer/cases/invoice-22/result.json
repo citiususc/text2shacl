@@ -1,0 +1,514 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: Buyer Role"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M6",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/ns/org#FormalOrganization",
+          "mention_id": "C1.M2",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#BuyerRole",
+          "mention_id": "C1.M6",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M6",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Formal Organization, strict data rules govern the presence of tax information based on the entity's function. If the organization is classified specifically as a Buyer Role, it is mandatory to provide exactly one VAT identifier, and this value must not exceed fourteen characters in length. The validation logic dictates that the organization must either not be categorized as a buyer at all, or it must fulfill this exact VAT identifier requirement. Failure to provide this required data for a buyer will trigger a system alert stating that the buyer's VAT number is missing from the record. Alternatively, if the organization is not designated with a Buyer role, this strict VAT identifier requirement does not apply."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-22",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:7fc1d63fb946bae689f2d74a"
+      ],
+      "comment": "The review flags an unsettled missing term – the “Buyer Role” referenced in the requirement is not defined in the SHACL. Text2SHACL could not decide how to represent this role, so please confirm that the Buyer Role term exists and is correctly used in the shape.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7fc1d63fb946bae689f2d74a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:7fc1d63fb946bae689f2d74a",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape a sh:NodeShape ;\n    sh:sparql shape:FormalOrganizationSparqlConstraint ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:3756c5fdb437aba8eb2b2ab2"
+      ],
+      "comment": "The SPARQL shape is a best‑effort draft created when no approved artifact was available; please check that it correctly enforces the rule of exactly one VAT identifier of at most fourteen characters for Buyer roles (or its absence otherwise).",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3756c5fdb437aba8eb2b2ab2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:3756c5fdb437aba8eb2b2ab2",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .\n    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v . }\n  }\n  UNION\n  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .\n    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v1 .\n    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v2 .\n    FILTER(?v1 != ?v2)\n  }\n  UNION\n  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .\n    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v .\n    FILTER(STRLEN(STR(?v)) > 14)\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:d7998ea85aa26775448cda06",
+        "A:65e122a1c7af2abf623e2972",
+        "A:6defd79f769505b510eaaf0c"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#BuyerRole> (\"BuyerRole\") was selected for \"Buyer Role\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d7998ea85aa26775448cda06",
+        "A:65e122a1c7af2abf623e2972",
+        "A:6defd79f769505b510eaaf0c"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d7998ea85aa26775448cda06",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparqlConstraint",
+          "text": "{ $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:65e122a1c7af2abf623e2972",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparqlConstraint",
+          "text": "{ $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:6defd79f769505b510eaaf0c",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparqlConstraint",
+          "text": "{ $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7fc1d63fb946bae689f2d74a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-bcaab1cb5743-C1 a sh:NodeShape ;\n    sh:sparql shape:req-bcaab1cb5743-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-bcaab1cb5743-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The review flags an unsettled missing term – the “Buyer Role” referenced in the requirement is not defined in the SHACL. Text2SHACL could not decide how to represent this role, so please confirm that the Buyer Role term exists and is correctly used in the shape.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3756c5fdb437aba8eb2b2ab2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .\n    FILTER NOT EXISTS { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v . }\n  }\n  UNION\n  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .\n    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v1 .\n    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v2 .\n    FILTER(?v1 != ?v2)\n  }\n  UNION\n  { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .\n    $this <https://purl.org/p2p-o/organization#VATIdentifier> ?v .\n    FILTER(STRLEN(STR(?v)) > 14)\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bcaab1cb5743-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape is a best‑effort draft created when no approved artifact was available; please check that it correctly enforces the rule of exactly one VAT identifier of at most fourteen characters for Buyer roles (or its absence otherwise).",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d7998ea85aa26775448cda06",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "{ $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bcaab1cb5743-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#BuyerRole"
+          },
+          "token": {
+            "end": 135,
+            "line": 2,
+            "occurrence": 1,
+            "start": 90,
+            "text": "<https://purl.org/edifact/ontology#BuyerRole>"
+          }
+        },
+        {
+          "anchor_id": "A:65e122a1c7af2abf623e2972",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "{ $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bcaab1cb5743-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#BuyerRole"
+          },
+          "token": {
+            "end": 344,
+            "line": 6,
+            "occurrence": 2,
+            "start": 299,
+            "text": "<https://purl.org/edifact/ontology#BuyerRole>"
+          }
+        },
+        {
+          "anchor_id": "A:6defd79f769505b510eaaf0c",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "{ $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-bcaab1cb5743-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#BuyerRole"
+          },
+          "token": {
+            "end": 623,
+            "line": 12,
+            "occurrence": 3,
+            "start": 578,
+            "text": "<https://purl.org/edifact/ontology#BuyerRole>"
+          }
+        }
+      ],
+      "anchors_total": 3,
+      "assumption_ids": [
+        "SA:C1:3"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#BuyerRole> (\"BuyerRole\") was selected for \"Buyer Role\" (a fallback term of a best-effort draft). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "160674cb52c205517a83a30ce387cc1c040b5cd50c079a309abcf6f2b19f98d2",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "450388390d9be7cdd20efdd8538b936f275a00c4ad94a54300980ee7992c9ba8",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M6",
+          "text": "Buyer Role"
+        },
+        "role": "class",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#BuyerRole",
+          "label": "BuyerRole"
+        },
+        "selection_basis": "DRAFT_FALLBACK",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "DRAFT_FALLBACK",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#BuyerRole",
+        "class",
+        "C1.M6"
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--invoice-22",
+  "scope": "single",
+  "shape": {
+    "bytes": 1574,
+    "path": "shapes.ttl",
+    "sha256": "f592d4dd9708a497f49ff9149e981141f135a01c9465a1d27ff7eebc1cfd9e64"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

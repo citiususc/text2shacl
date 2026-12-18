@@ -1,0 +1,97 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C6
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SubcontractingEstimateShape a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:property shape:SubcontractingEstimateDescriptionPropertyShape,
+        shape:SubcontractingEstimateHasEstimatedPercentagePropertyShape,
+        shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShape,
+        shape:SubcontractingEstimateIsSubcontractingPercentageKnownPropertyShape,
+        shape:SubcontractingEstimateIsSubcontractingValueKnownPropertyShape ;
+    sh:targetClass epo:SubcontractingEstimate .
+
+shape:SubcontractingEstimateDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "An account of the resource (definition from Dubin Core), e.g a summary."@en ;
+    sh:name "description"@en ;
+    sh:node shape:SubcontractingEstimateDescriptionPropertyShapeNode ;
+    sh:path <http://data.europa.eu/eli/ontology#description> .
+
+shape:SubcontractingEstimateDescriptionPropertyShapeNode a sh:NodeShape ;
+    sh:or ( shape:SubcontractingEstimateDescriptionPropertyShapeNodeOr1 shape:SubcontractingEstimateDescriptionPropertyShapeNodeOr2 ) .
+
+shape:SubcontractingEstimateDescriptionPropertyShapeNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:SubcontractingEstimateDescriptionPropertyShapeNodeOr2 a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:SubcontractingEstimateHasEstimatedPercentagePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "The estimated proportion foreseen to be subcontracted. (epo:SubcontractingEstimate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Percentage"@en ;
+    sh:path epo:hasEstimatedPercentage .
+
+shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShape a sh:PropertyShape ;
+    sh:description "The estimated value of a single subcontract."@en ;
+    sh:minCount 1 ;
+    sh:name "has Subcontracting Estimated Value"@en ;
+    sh:node shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNode ;
+    sh:path epo:hasSubcontractingEstimatedValue .
+
+shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNodeAnd1 shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNodeAnd2 ) ;
+    sh:property shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNodeCurrency,
+        shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNodeHasAmountValue .
+
+shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class epo:MonetaryValue .
+
+shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNodeCurrency a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <http://data.europa.eu/m8g/currency> .
+
+shape:SubcontractingEstimateHasSubcontractingEstimatedValuePropertyShapeNodeHasAmountValue a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasAmountValue .
+
+shape:SubcontractingEstimateIsSubcontractingPercentageKnownPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicates whether the ratio of the Subcontracting Estimate is defined. (epo:SubcontractingEstimate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Subcontracting Percentage Known"@en ;
+    sh:path epo:isSubcontractingPercentageKnown .
+
+shape:SubcontractingEstimateIsSubcontractingValueKnownPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Indicates whether the amount of the Subcontracting Estimate is defined. (epo:SubcontractingEstimate)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Subcontracting Value Known"@en ;
+    sh:path epo:isSubcontractingValueKnown .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubcontractingEstimateReviewShape a sh:NodeShape ;
+    rdfs:label "Subcontracting Estimate"@en ;
+    rdfs:comment "Approximation concerning the foreseen Subcontracting."@en ;
+    sh:property shape:SubcontractingEstimateReviewHasSubcontractingEstimatedValuePropertyShape ;
+    sh:targetClass epo:SubcontractingEstimate .
+
+shape:SubcontractingEstimateReviewHasSubcontractingEstimatedValuePropertyShape a sh:PropertyShape ;
+    sh:class epo:MonetaryValue ;
+    sh:description "The estimated value of a single subcontract."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Subcontracting Estimated Value"@en ;
+    sh:path epo:hasSubcontractingEstimatedValue .
+

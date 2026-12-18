@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the constraint's logical operator is IF_THEN, so its root is IF_THEN",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating an item record, the buyer's order number must be recorded as a text string that strictly does not exceed 35 characters in length."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-56",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:d87640b777a7b1802c0f57ad"
+      ],
+      "comment": "The query checks that the buyer’s order number is a string and flags values longer than 35 characters, non‑string values, or missing values. Please confirm this matches the requirement exactly.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d87640b777a7b1802c0f57ad"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d87640b777a7b1802c0f57ad",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?val .\n    FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?val) > 35 )\n  }\n  UNION\n  {\n    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?any . }\n  }\n  UNION\n  {\n    $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?val2 .\n    FILTER ( datatype(?val2) != <http://www.w3.org/2001/XMLSchema#string> )\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "3d86f678aed060dc2be5dfcfb75deabb003e54413b2d5b750ab865e8f683b536",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "3d86f678aed060dc2be5dfcfb75deabb003e54413b2d5b750ab865e8f683b536"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d87640b777a7b1802c0f57ad",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?val .\n    FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?val) > 35 )\n  }\n  UNION\n  {\n    FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?any . }\n  }\n  UNION\n  {\n    $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?val2 .\n    FILTER ( datatype(?val2) != <http://www.w3.org/2001/XMLSchema#string> )\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-af63c94276cd-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The query checks that the buyer’s order number is a string and flags values longer than 35 characters, non‑string values, or missing values. Please confirm this matches the requirement exactly.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "3d86f678aed060dc2be5dfcfb75deabb003e54413b2d5b750ab865e8f683b536",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-56",
+  "scope": "single",
+  "shape": {
+    "bytes": 1208,
+    "path": "shapes.ttl",
+    "sha256": "630247aa6ffaabca7ec0ef499368aa840ffb62017b11f2cf179fb94d0b0a9e23"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

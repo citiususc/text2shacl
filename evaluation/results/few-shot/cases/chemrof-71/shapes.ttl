@@ -1,0 +1,63 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SubatomicParticleOccurrenceClosedShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticleOccurrence" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:SubatomicParticleOccurrenceClassifiedByClosedPropertyShape ;
+    sh:targetClass chemrof:SubatomicParticleOccurrence .
+
+shape:SubatomicParticleOccurrenceClassifiedByClosedPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    rdfs:comment "A discrete, specific named entity in the domain of chemistry." ;
+    sh:property shape:DomainEntitySubatomicParticleTypePropertyShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntitySubatomicParticleTypePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:SubatomicParticleEnum ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "subatomic_particle_type" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:subatomic_particle_type .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionCountPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionCountPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:name "Count" ;
+    sh:path chemrof:Count .
+
+
+shape:SubatomicParticleOccurrenceShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticleOccurrence" ;
+    sh:property shape:SubatomicParticleOccurrenceClassifiedByPropertyShape ;
+    sh:targetClass chemrof:SubatomicParticleOccurrence .
+
+shape:SubatomicParticleOccurrenceClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classified_by .
+

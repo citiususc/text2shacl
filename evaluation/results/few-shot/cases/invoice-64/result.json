@@ -1,0 +1,484 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "kind": "SUBJECTS_OF",
+          "strategy": "GLOBAL_TYPED_NODES_FALLBACK"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:payment-conditions-must-be-formatted-as-text-strings-e54bb526e588",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:any-specified-payment-condition-must-be-strictly-limited-to-one-of-the-following-aa885613a1dd",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C5:VACUOUS_TARGET:each-payment-condition-must-be-formatted-as-a-text-string-9af7f78281d5",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The data model allows the inclusion of up to five payment conditions for an Invoice record."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "query_inert: query needs a data pattern and a constraint IRI, with no constant filter",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Payment conditions must be formatted as text strings."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Any specified payment condition must be strictly limited to one of the following accepted terms: \"As usual\", \"Extended\", \"Wie ueblich\", or \"Verlaengert\"."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "For an Invoice record, at most five payment conditions may be included."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Each payment condition must be formatted as a text string."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-64",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"payment conditions\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CalculateDeliverToRole> (\"CalculateDeliverToRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#PayeeRole> (\"PayeeRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\").",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C1",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"Payment conditions\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CalculateDeliverToRole> (\"CalculateDeliverToRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#PayeeRole> (\"PayeeRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"payment conditions\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CalculateDeliverToRole> (\"CalculateDeliverToRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#PayeeRole> (\"PayeeRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\").",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C4",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"payment conditions\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CalculateDeliverToRole> (\"CalculateDeliverToRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#PayeeRole> (\"PayeeRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "4565a0e1b3384682d5cec3722f989112f5f1b7a0106b5d7d095d758fa1971286",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.w3.org/ns/org#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#CalculateDeliverToRole",
+            "label": "CalculateDeliverToRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice",
+            "label": "E-Invoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+            "label": "InvoiceDetails"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#PayeeRole",
+            "label": "PayeeRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+            "label": "RecipientOfInvoiceRegulationRole"
+          }
+        ],
+        "mention": {
+          "mention_id": "C1.M1",
+          "text": "payment conditions"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C1:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C1:MISSING_TERM:C1.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C1.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"Payment conditions\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CalculateDeliverToRole> (\"CalculateDeliverToRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#PayeeRole> (\"PayeeRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.w3.org/ns/org#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#CalculateDeliverToRole",
+            "label": "CalculateDeliverToRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice",
+            "label": "E-Invoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+            "label": "InvoiceDetails"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#PayeeRole",
+            "label": "PayeeRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+            "label": "RecipientOfInvoiceRegulationRole"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "Payment conditions"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"payment conditions\". Suggestions, none selected: <http://www.w3.org/ns/org#FormalOrganization> (\"FormalOrganization\"), <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#CalculateDeliverToRole> (\"CalculateDeliverToRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#PayeeRole> (\"PayeeRole\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "6ce2e9a75446a7e52201974a5fad82a0d5d45ed5efde1fbbdf645829705720d6",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "http://www.w3.org/ns/org#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#CalculateDeliverToRole",
+            "label": "CalculateDeliverToRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice",
+            "label": "E-Invoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+            "label": "InvoiceDetails"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#PayeeRole",
+            "label": "PayeeRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+            "label": "RecipientOfInvoiceRegulationRole"
+          }
+        ],
+        "mention": {
+          "mention_id": "C4.M2",
+          "text": "payment conditions"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C4:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C4:MISSING_TERM:C4.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C4.M2"
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-64",
+  "scope": "single",
+  "shape": {
+    "bytes": 1063,
+    "path": "shapes.ttl",
+    "sha256": "f76ec23655a16fc0051338ae6a680ee28ba446cadfdb3fbacb0227e587a4ace1"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

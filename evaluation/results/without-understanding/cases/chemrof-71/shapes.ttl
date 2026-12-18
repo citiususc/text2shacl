@@ -1,0 +1,45 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SubatomicParticleOccurrenceShape a sh:NodeShape ;
+    rdfs:label "SubatomicParticleOccurrence" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ClassifiedByPropertyShape,
+        shape:OccurrenceOfPropertyShape,
+        shape:SubatomicParticleCountPropertyShape,
+        shape:SubtypeOfPropertyShape ;
+    sh:targetClass chemrof:SubatomicParticleOccurrence .
+
+shape:ClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path chemrof:classified_by .
+
+shape:OccurrenceOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:SubatomicParticle ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "occurrence_of" ;
+    sh:path chemrof:occurrence_of .
+
+shape:SubatomicParticleCountPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:maxCount 1 ;
+    sh:name "subatomic_particle_count" ;
+    sh:path chemrof:subatomic_particle_count .
+
+shape:SubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "subtype_of" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:path chemrof:subtype_of .
+

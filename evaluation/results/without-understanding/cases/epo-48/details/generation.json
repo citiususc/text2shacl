@@ -1,0 +1,2664 @@
+{
+  "artifact_versions": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 18
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b469c629a605d"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b68976792f54c"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b6fa67bf7171d"
+          }
+        ]
+      },
+      "constraint_id": "C1",
+      "corrected": false,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "iri_safe": true,
+      "query_sha256": null,
+      "structurally_usable": true,
+      "validation_status": "VALID",
+      "version": 1
+    }
+  ],
+  "constraint_corrections": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 22
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b469c629a605d"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b68976792f54c"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b6fa67bf7171d"
+          }
+        ]
+      },
+      "assumptions": [],
+      "change_summary": "Added a sh:pattern constraint to the beneficialOwner property shape to require URL format; updated interpretation notes to reflect this addition.",
+      "constraint_id": "C1",
+      "detail": "The requirement demands that the business size be linked to a standardized concept class, but no such concept IRI is present in the allowed_iris list, and SHACL Core cannot express a generic 'standardized concept' constraint without a specific class IRI. Therefore the constraint cannot be correctly implemented with the given vocabulary.",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "IDENTITY_NOT_APPLICABLE"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "beneficialOwner"
+          },
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "businessSize"
+          },
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "listedCompany"
+          }
+        ],
+        "implementation_notes": [
+          "Added sh:pattern to enforce that each beneficial owner IRI is a valid HTTP/HTTPS URL, satisfying the requirement for a specific identifier URL.",
+          "Retained sh:class Person to ensure the IRI denotes a real person."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "beneficial owner of the business",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasBeneficialOwner"
+              }
+            ],
+            "role": "beneficialOwner"
+          },
+          {
+            "meaning": "size classification of the business",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasBusinessSize"
+              }
+            ],
+            "role": "businessSize"
+          },
+          {
+            "meaning": "whether the business is listed on a stock exchange",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#isListedCompany"
+              }
+            ],
+            "role": "listedCompany"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "FORALL",
+            "n": null,
+            "role": "beneficialOwner"
+          },
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "businessSize"
+          },
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "listedCompany"
+          }
+        ],
+        "semantic_summary": "A Business may have multiple beneficial owners identified by URL IRIs of real persons, may have at most one business size linking to a standardized concept, and may have at most one boolean listed‑company flag.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#Business",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "VACUOUSLY_SATISFIED"
+        }
+      },
+      "reason_code": "not_expressible_in_shacl",
+      "route": "WITHOUT_IR",
+      "status": "FAILED",
+      "supporting_fact_ids": [
+        "C1.F12",
+        "C1.F13"
+      ],
+      "trace": {
+        "attempt_count": 1,
+        "correction_round": 5,
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "input_sha256": "5f89f56dcb85fbf69dbb9fdf0ce09a820bd04c2d13786ca4d79c552891ece20a",
+        "lineage": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "model": "_DatabricksChatRunnable",
+        "motivated_by": {
+          "critique_category": "SEMANTIC_MISMATCH",
+          "validation_failures": [],
+          "validation_status": "VALID"
+        },
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-corrector-prompt/3",
+        "semantic_authority": "CONSTRAINT_TEXT"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#Business",
+        "http://data.europa.eu/a4g/ontology#hasBeneficialOwner",
+        "http://data.europa.eu/a4g/ontology#hasBusinessSize",
+        "http://data.europa.eu/a4g/ontology#isListedCompany",
+        "http://www.w3.org/ns/person#Person"
+      ]
+    }
+  ],
+  "constraint_critiques": [
+    {
+      "axis_reviews": [
+        {
+          "axis": "TARGET",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "PATHS",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VALUES",
+          "detail": "The implementation enforces that each beneficial owner is a URL and a Person, which matches the requirement. However, for the business size it does not constrain the target to a standardized concept class, and for the listed‑company flag it does not enforce the value to be a boolean. The requirement explicitly demands a link to a standardized concept for business size and a true/false value for the listed‑company indicator.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        },
+        {
+          "axis": "DIRECTION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "QUANTIFICATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EXISTENCE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "VACUITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "EQUALITY",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "NEGATION",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "LOGICAL_SCOPE",
+          "detail": null,
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "ADDED_CONDITIONS",
+          "detail": "The added sh:pattern to ensure a URL format for beneficial owners is consistent with the requirement that each owner be identified by a specific identifier URL; it does not introduce any condition beyond what the text states.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MATCH"
+        },
+        {
+          "axis": "CONDITION_COVERAGE",
+          "detail": "The implementation covers the beneficial‑owner condition fully, but for business size it omits the required constraint that the linked entity be a standardized concept, and for the listed‑company flag it omits the required boolean datatype. Consequently, not every part of the requirement text is enforced.",
+          "evidence": [
+            "DECIDED_MEANING"
+          ],
+          "fact_ids": [],
+          "requirement_quotes": [],
+          "verdict": "MISMATCH"
+        }
+      ],
+      "case_results": [
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "data_triples": [
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-1:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Business> ."
+          ],
+          "description": "no optional attributes at all",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "ABSENCE"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-2",
+          "data_triples": [
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-2:focus> <http://data.europa.eu/a4g/ontology#hasBeneficialOwner> <urn:text2shacl:critic:92ee99cf1fdd1674:case-2:a1> .",
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-2:focus> <http://data.europa.eu/a4g/ontology#hasBusinessSize> <urn:text2shacl:critic:92ee99cf1fdd1674:case-2:bs1> .",
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-2:focus> <http://data.europa.eu/a4g/ontology#isListedCompany> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-2:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Business> ."
+          ],
+          "description": "one beneficial owner (valid URL), one business size, listed company true",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": false,
+          "problem": null,
+          "roles": [
+            "SATISFYING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-3",
+          "data_triples": [
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-3:focus> <http://data.europa.eu/a4g/ontology#hasBusinessSize> <urn:text2shacl:critic:92ee99cf1fdd1674:case-3:bs1> .",
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-3:focus> <http://data.europa.eu/a4g/ontology#hasBusinessSize> <urn:text2shacl:critic:92ee99cf1fdd1674:case-3:bs2> .",
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-3:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Business> ."
+          ],
+          "description": "two business size links (exceeds at‑most‑one)",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "VIOLATING"
+          ]
+        },
+        {
+          "actual": "VIOLATES",
+          "axes": [
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-4",
+          "data_triples": [
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-4:focus> <http://data.europa.eu/a4g/ontology#hasBeneficialOwner> <urn:text2shacl:critic:92ee99cf1fdd1674:case-4:a1> .",
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-4:focus> <http://data.europa.eu/a4g/ontology#hasBeneficialOwner> <urn:text2shacl:critic:92ee99cf1fdd1674:case-4:a2> .",
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-4:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Business> ."
+          ],
+          "description": "mixed beneficial owners: one valid Person URL, one non‑Person URL",
+          "expected": "SHOULD_VIOLATE",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "DISCRIMINATING",
+            "MIXED"
+          ]
+        },
+        {
+          "actual": "CONFORMS",
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-5",
+          "data_triples": [
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-5:focus> <http://data.europa.eu/a4g/ontology#isListedCompany> \"false\"^^<http://www.w3.org/2001/XMLSchema#boolean> .",
+            "<urn:text2shacl:critic:92ee99cf1fdd1674:case-5:focus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Business> ."
+          ],
+          "description": "exactly one listed‑company flag (false) – boundary of max cardinality 1",
+          "expected": "SHOULD_CONFORM",
+          "materialized": true,
+          "passed": true,
+          "problem": null,
+          "roles": [
+            "BOUNDARY"
+          ]
+        }
+      ],
+      "cases": [
+        {
+          "axes": [
+            "EXISTENCE"
+          ],
+          "case_id": "case-1",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "no optional attributes at all",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "ABSENCE"
+          ],
+          "triples": []
+        },
+        {
+          "axes": [
+            "TARGET",
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-2",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "one beneficial owner (valid URL), one business size, listed company true",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "SATISFYING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "node": "a1"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasBeneficialOwner",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "node": "bs1"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasBusinessSize",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+                  "language": null,
+                  "lexical_form": "true"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#isListedCompany",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-3",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "two business size links (exceeds at‑most‑one)",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "VIOLATING"
+          ],
+          "triples": [
+            {
+              "object": {
+                "node": "bs1"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasBusinessSize",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "node": "bs2"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasBusinessSize",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "PATHS",
+            "VALUES"
+          ],
+          "case_id": "case-4",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "mixed beneficial owners: one valid Person URL, one non‑Person URL",
+          "expected": "SHOULD_VIOLATE",
+          "roles": [
+            "DISCRIMINATING",
+            "MIXED"
+          ],
+          "triples": [
+            {
+              "object": {
+                "node": "a1"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasBeneficialOwner",
+              "subject": "focus"
+            },
+            {
+              "object": {
+                "node": "a2"
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#hasBeneficialOwner",
+              "subject": "focus"
+            }
+          ]
+        },
+        {
+          "axes": [
+            "QUANTIFICATION",
+            "VALUES"
+          ],
+          "case_id": "case-5",
+          "citations": {
+            "fact_ids": [],
+            "requirement_quotes": []
+          },
+          "description": "exactly one listed‑company flag (false) – boundary of max cardinality 1",
+          "expected": "SHOULD_CONFORM",
+          "roles": [
+            "BOUNDARY"
+          ],
+          "triples": [
+            {
+              "object": {
+                "literal": {
+                  "datatype_iri": "http://www.w3.org/2001/XMLSchema#boolean",
+                  "language": null,
+                  "lexical_form": "false"
+                }
+              },
+              "predicate_iri": "http://data.europa.eu/a4g/ontology#isListedCompany",
+              "subject": "focus"
+            }
+          ]
+        }
+      ],
+      "category": "SEMANTIC_MISMATCH",
+      "constraint_id": "C1",
+      "detail": "axes in MISMATCH: VALUES, CONDITION_COVERAGE",
+      "reason_code": "mismatching_axes",
+      "retrieval_request": null,
+      "status": "REJECTED",
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#Business",
+        "kind": "CLASS",
+        "origin": "RETRIEVED_CANDIDATE"
+      },
+      "trace": {
+        "axis_verdicts": {
+          "ADDED_CONDITIONS": "MATCH",
+          "CONDITION_COVERAGE": "MISMATCH",
+          "DIRECTION": "MATCH",
+          "EQUALITY": "MATCH",
+          "EXISTENCE": "MATCH",
+          "LOGICAL_SCOPE": "MATCH",
+          "NEGATION": "MATCH",
+          "PATHS": "MATCH",
+          "QUANTIFICATION": "MATCH",
+          "TARGET": "MATCH",
+          "VACUITY": "MATCH",
+          "VALUES": "MISMATCH"
+        },
+        "case_ids": [
+          "case-1",
+          "case-2",
+          "case-3",
+          "case-4",
+          "case-5"
+        ],
+        "case_phase": {
+          "attempt_count": 2,
+          "input_sha256": "92ee99cf1fdd16745c2c4eb336b73045ddaf04f9ca31673116a3d1e89c4b9e80",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [
+            "unauthorized_iri"
+          ],
+          "prompt_sha256": "33ac654883a605120317ee856bac8602de357c4face04cf3568e8a7823fe20a2"
+        },
+        "coverage_roles": [
+          "ABSENCE",
+          "SATISFYING",
+          "VIOLATING",
+          "DISCRIMINATING",
+          "BOUNDARY",
+          "MIXED"
+        ],
+        "execution_summary": {
+          "executed": 5,
+          "failed": 1,
+          "passed": 4,
+          "unmaterializable": 0
+        },
+        "reevaluated_correction_version": "164eb13558195cde2cb00ee5e9d7ee0cf4ff040e7174b80ff0af114fa4d53197",
+        "reevaluated_query_sha256": null,
+        "review_phase": {
+          "attempt_count": 1,
+          "input_sha256": "12bf95cabece89b297acdea5526c235a29085cf66c33b3bcb08877add3aea6e7",
+          "model": "_DatabricksChatRunnable",
+          "preflight_codes": [],
+          "prompt_sha256": "84ffb87d8f534539cba59014c7d4ef655de1e73fbacc80eb26ed1444acd0713c"
+        },
+        "review_scope": {
+          "direct_feature": null,
+          "generation_mode": "GENERATED_WITHOUT_IR",
+          "prompt_versions": {
+            "cases": "constraint-critic-cases-prompt/2",
+            "review": "constraint-critic-review-prompt/2"
+          },
+          "reviewed_query_sha256": null,
+          "semantic_authority": "CONSTRAINT_TEXT",
+          "validation_assurance": "STRUCTURALLY_VERIFIED",
+          "validation_status": "VALID",
+          "why": "a validated GENERATED_WITHOUT_IR artifact (ablation workflow) without a deterministic semantic oracle"
+        }
+      }
+    }
+  ],
+  "constraint_execution_failures": [],
+  "constraint_outcomes": [
+    {
+      "admitted_direct_feature": null,
+      "approved": false,
+      "artifact_digest": null,
+      "constraint_id": "C1",
+      "contribution_status": "FAILED",
+      "corrected": true,
+      "draft": {
+        "decision": "NOT_GENERATED",
+        "draft_path": null,
+        "draft_status": null,
+        "reason": "DRAFT_FALLBACK_DISABLED"
+      },
+      "emitted": false,
+      "execution_failure": null,
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "grounding_status": null,
+      "inconsistency": null,
+      "no_contribution_reason": "semantic_mismatch",
+      "route": null,
+      "run_error_constraint": false,
+      "selection_reason": null,
+      "selection_source": null
+    }
+  ],
+  "constraint_plans": [],
+  "constraint_validations": [
+    {
+      "artifact_digest": "6f7101539b63ed5f1c3b736951ebcccb970e3376a716a124d846c3538c9fd847",
+      "artifact_query_sha256": null,
+      "assurance": "STRUCTURALLY_VERIFIED",
+      "checks": [
+        {
+          "code": "non_empty_graph",
+          "detail": "22 triples",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_in_graph",
+          "detail": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "root_is_node_shape",
+          "detail": "the root is a sh:NodeShape",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "single_target",
+          "detail": "one sh:targetClass, on the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "blank_nodes_in_paths",
+          "detail": "0 blank nodes, all building property paths",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "subjects_reachable",
+          "detail": "every subject is reachable from the root",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "turtle_roundtrip",
+          "detail": "serialised as Turtle and parsed back unchanged",
+          "layer": "RDF_STRUCTURE",
+          "status": "PASS"
+        },
+        {
+          "code": "meta_shacl",
+          "detail": "the shapes graph conforms to SHACL-SHACL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "no_sparql_constraint",
+          "detail": "a Core artifact without SHACL-SPARQL",
+          "layer": "SHACL_META",
+          "status": "PASS"
+        },
+        {
+          "code": "origin_consistent",
+          "detail": "an IR-free generation: a GENERATED result, its authority and no ConstraintPlan",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "generation_mode_consistent",
+          "detail": "GENERATED_WITHOUT_IR produces CORE, as its result says",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "implementation_matches_strategy",
+          "detail": "no strategy was planned",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "target_matches_origin",
+          "detail": "sh:targetClass http://data.europa.eu/a4g/ontology#Business, an authorized target",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "artifact_result_linkage",
+          "detail": "the artifact is its IR-free generation result's",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "PASS"
+        },
+        {
+          "code": "plan_comparison",
+          "detail": "no ConstraintPlan by design",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "exact_regeneration",
+          "detail": "GENERATED_WITHOUT_IR: nothing to regenerate",
+          "layer": "PLAN_CONSISTENCY",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "code": "root_in_shape_namespace",
+          "detail": "the root is in urn:text2shacl:generated-shapes:req-fcb166f52a3e-*",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "unauthorized_iri",
+          "detail": "25 IRIs: the constraint's, the artifact's own shapes, RDF/RDFS/SHACL/XSD",
+          "layer": "IRI_SAFETY",
+          "status": "PASS"
+        },
+        {
+          "code": "constraint_id_consistent",
+          "detail": "one constraint id C1",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "used_iris_consistent",
+          "detail": "used_iris are exactly the artifact's 5 domain IRIs",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "supporting_facts_exist",
+          "detail": "every supporting fact is in the context",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "interpretation_iris_allowed",
+          "detail": "the interpretation names only the target and authorized terms",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_nodes_resolve",
+          "detail": "4 shape nodes, each an IR node and a shape here",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shape_iri_paths_consistent",
+          "detail": "each shape implements one IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        },
+        {
+          "code": "shapes_mapped",
+          "detail": "every shape is mapped to an IR node",
+          "layer": "PROVENANCE",
+          "status": "PASS"
+        }
+      ],
+      "constraint_id": "C1",
+      "correction_version": "164eb13558195cde2cb00ee5e9d7ee0cf4ff040e7174b80ff0af114fa4d53197",
+      "generation_mode": "GENERATED_WITHOUT_IR",
+      "implementation": "CORE",
+      "issues": [],
+      "reason": null,
+      "status": "VALID"
+    }
+  ],
+  "core_artifacts": [],
+  "direct_sparql_synthesis_results": [],
+  "draft_decisions": [
+    {
+      "constraint_id": "C1",
+      "decision": "NOT_GENERATED",
+      "normal_path_outcome": {
+        "detail": null,
+        "reason_code": "correction_exhausted",
+        "stage": "CORRECTOR"
+      },
+      "reason": "DRAFT_FALLBACK_DISABLED",
+      "stage": "hitl_draft_fallback"
+    }
+  ],
+  "generation_guidance": {
+    "distribution": {
+      "composition": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+      "generation": null,
+      "planning": null
+    },
+    "distribution_sha256": {
+      "composition": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+      "generation": null,
+      "planning": null
+    },
+    "effective_guidance": "Text2SHACL Default SHACL Generation Guidance\n\nThese instructions describe how Text2SHACL organizes the SHACL shapes it generates. They govern the structure, naming and\npresentation of the final SHACL document. They never change what a constraint means: every restriction stated by the\nrequirement must keep exactly its validation behavior.\n\n1. Consolidated NodeShapes\n- Generate one consolidated NodeShape for each target entity or compatible validation scope.\n- When several atomic constraints refer to the same target (the same sh:targetClass, sh:targetNode,\n  sh:targetSubjectsOf or sh:targetObjectsOf), group their restrictions under that one NodeShape instead of\n  generating an independent NodeShape for every constraint.\n- Constraints whose targets differ stay in different NodeShapes.\n- Keep a NodeShape separate when merging it would change validation behavior, for example a closed shape\n  (sh:closed), a shape-wide severity, deactivation or message, or a SPARQL constraint that depends on the\n  current shape.\n\n2. Independently declared PropertyShapes\n- Represent each property constraint as an independently declared PropertyShape with an explicit\n  rdf:type sh:PropertyShape declaration and a descriptive, named IRI (not a blank node).\n- Reference every PropertyShape from its NodeShape through sh:property.\n- Compatible restrictions on the same property path within one NodeShape may be organized together in one\n  PropertyShape (for example sh:minCount, sh:maxCount and sh:datatype on the same path), provided that this does\n  not change validation behavior.\n- Prefer direct sh:property declarations to an sh:and list whose members are only property constraints.\n- Preserve the appropriate SHACL constructs for complex logical restrictions (sh:and, sh:or, sh:xone, sh:not),\n  conditional constraints, nested shapes (sh:node) and SPARQL-based constraints (sh:sparql); do not force them into\n  simple PropertyShapes.\n\n3. Descriptive identifiers\n- Use readable, consistent and deterministic Shape identifiers derived from the target and the property path,\n  for example ReactionShape, ReactionIdPropertyShape, ReactionNamePropertyShape, CatalogShape and\n  CatalogPublisherPropertyShape.\n- Never expose internal identifiers (requirement numbers, constraint ids such as C1) in public Shape IRIs.\n- Identifiers describe what a shape validates, never its review state: do not put Review, Draft, READY or any\n  other status word in a Shape identifier. When shapes in different review states share a target, they keep the\n  same descriptive name, and the collision is resolved by the numeric suffix.\n- Resolve name collisions deterministically, for example with a numeric suffix (ReactionShape2).\n\n4. Documentation\n- Document shapes only with what is known to be true: a NodeShape with the label (rdfs:label) and definition\n  (rdfs:comment) of its target class, a PropertyShape with the label (sh:name) and definition (sh:description) of\n  its property, as the ontology states them.\n- Add no documentation the ontology does not support, and no comment that only restates the shape's structure.\n\n5. Consistent document organization\n- Avoid redundant NodeShapes and unnecessary duplicate PropertyShapes.\n- Use the same naming conventions throughout the document.\n- Present a coherent, readable Turtle structure without redundant banners, empty sections or internal comments.\n- Stay independent of any benchmark-specific or dataset-specific naming pattern.",
+    "effective_sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6",
+    "instruction_assignments": [],
+    "resolution": null,
+    "sources": {
+      "default": {
+        "config": "text2shacl.shacl.generation_guidance.DEFAULT_GUIDANCE_FILE",
+        "path": "text2shacl/resources/guidance/default_shacl_generation_guidance.txt",
+        "sha256": "a02ca89a061afaa138201700756621879c39df31006ed57af68875e8478d94e6"
+      },
+      "user": null
+    },
+    "status": "DEFAULT",
+    "unassigned_instructions": [],
+    "user_guidance": null,
+    "user_guidance_provided": false,
+    "user_overrides": []
+  },
+  "hitl_drafts": [],
+  "implementation_fallbacks": [],
+  "ir_free_authorities": [
+    {
+      "constraint_id": "C1",
+      "mentions": [],
+      "ontology_iris": [
+        "http://data.europa.eu/a4g/ontology#Business",
+        "http://data.europa.eu/a4g/ontology#Document",
+        "http://data.europa.eu/a4g/ontology#EconomicStandingSummary",
+        "http://data.europa.eu/a4g/ontology#EmploymentInformationProvider",
+        "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider",
+        "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation",
+        "http://data.europa.eu/a4g/ontology#LegalRepresentative",
+        "http://data.europa.eu/a4g/ontology#LocalLegalBasisInformation",
+        "http://data.europa.eu/a4g/ontology#OrganisationInformationSummary",
+        "http://data.europa.eu/a4g/ontology#canProvideEvidence",
+        "http://data.europa.eu/a4g/ontology#concernsInternationalProcurementInstrumentMeasure",
+        "http://data.europa.eu/a4g/ontology#concernsOrganisation",
+        "http://data.europa.eu/a4g/ontology#coversAllSelectionCriteria",
+        "http://data.europa.eu/a4g/ontology#definesProcurementProcedureInformationProvider",
+        "http://data.europa.eu/a4g/ontology#definesReviewProcedureInformationProvider",
+        "http://data.europa.eu/a4g/ontology#hasAwardCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasBeneficialOwner",
+        "http://data.europa.eu/a4g/ontology#hasBusinessClassificationDescription",
+        "http://data.europa.eu/a4g/ontology#hasBusinessSize",
+        "http://data.europa.eu/a4g/ontology#hasBuyerLegalType",
+        "http://data.europa.eu/a4g/ontology#hasBuyerLegalTypeDescription",
+        "http://data.europa.eu/a4g/ontology#hasBuyerProfile",
+        "http://data.europa.eu/a4g/ontology#hasEstimatedContractNoticePublicationDate",
+        "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate",
+        "http://data.europa.eu/a4g/ontology#hasInternalIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasInternationalProcurementInstrumentExceptionInformation",
+        "http://data.europa.eu/a4g/ontology#hasLegalBasis",
+        "http://data.europa.eu/a4g/ontology#hasLegalBasisDescription",
+        "http://data.europa.eu/a4g/ontology#hasLegalFormRequirement",
+        "http://data.europa.eu/a4g/ontology#hasLegalFormType",
+        "http://data.europa.eu/a4g/ontology#hasLegalIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasLegalName",
+        "http://data.europa.eu/a4g/ontology#hasMandate",
+        "http://data.europa.eu/a4g/ontology#hasMinimumSubcontractorsProposedObligation",
+        "http://data.europa.eu/a4g/ontology#hasPlaceOfPerformanceAdditionalInformation",
+        "http://data.europa.eu/a4g/ontology#hasPowerOfAttorney",
+        "http://data.europa.eu/a4g/ontology#hasPreferredLanguageForProcurementDocument",
+        "http://data.europa.eu/a4g/ontology#hasPublicServiceObligationsDescription",
+        "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInESPDRequest",
+        "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasReceiptPreliminaryMarketConsultationDeadline",
+        "http://data.europa.eu/a4g/ontology#hasRegistrationCountry",
+        "http://data.europa.eu/a4g/ontology#hasSMEReceivedTendersExcludingSubcontractors",
+        "http://data.europa.eu/a4g/ontology#hasSelectionCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasServiceReservedToParticularProfession",
+        "http://data.europa.eu/a4g/ontology#hasTaxIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasTaxInformation",
+        "http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement",
+        "http://data.europa.eu/a4g/ontology#isBeneficialOwnerOf",
+        "http://data.europa.eu/a4g/ontology#isContractingEntity",
+        "http://data.europa.eu/a4g/ontology#isListedCompany",
+        "http://data.europa.eu/a4g/ontology#isOwnedByAgent",
+        "http://data.europa.eu/a4g/ontology#isQualified",
+        "http://data.europa.eu/a4g/ontology#isSMESuitable",
+        "http://data.europa.eu/a4g/ontology#issuedByCertifier",
+        "http://data.europa.eu/a4g/ontology#leadBy",
+        "http://data.europa.eu/a4g/ontology#ownsSystem",
+        "http://data.europa.eu/a4g/ontology#providesOrganisationCompletedTaskDescription",
+        "http://data.europa.eu/a4g/ontology#providesOrganisationEmployeeQuantity",
+        "http://data.europa.eu/a4g/ontology#providesOrganisationFinancialCapability",
+        "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInOfficialLanguage",
+        "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInUnofficialLanguage",
+        "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveContractType",
+        "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveVehicleCategory",
+        "http://data.europa.eu/a4g/ontology#specifiesEconomicOperator",
+        "http://data.europa.eu/a4g/ontology#specifiesForeignSubsidiesMeasureConclusion",
+        "http://data.europa.eu/a4g/ontology#specifiesOriginatorInformation",
+        "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative",
+        "http://data.europa.eu/a4g/ontology#specifiesTenderer",
+        "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse",
+        "http://data.europa.eu/eli/ontology#Organization",
+        "http://data.europa.eu/eli/ontology#ResourceTypeTable",
+        "http://data.europa.eu/eli/ontology#WorkType",
+        "http://data.europa.eu/eli/ontology#passed_by",
+        "http://data.europa.eu/eli/ontology#responsibility_of",
+        "http://data.europa.eu/eli/ontology#rightsholder",
+        "http://data.europa.eu/eli/ontology#rightsholder_agent",
+        "http://data.europa.eu/m8g/BusinessEvent",
+        "http://data.europa.eu/m8g/hasEconomicOperator",
+        "http://data.europa.eu/m8g/ownedBy",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+        "http://www.w3.org/2001/XMLSchema#anyURI",
+        "http://www.w3.org/2001/XMLSchema#boolean",
+        "http://www.w3.org/2001/XMLSchema#date",
+        "http://www.w3.org/2001/XMLSchema#dateTime",
+        "http://www.w3.org/2001/XMLSchema#decimal",
+        "http://www.w3.org/2001/XMLSchema#double",
+        "http://www.w3.org/2001/XMLSchema#float",
+        "http://www.w3.org/2001/XMLSchema#integer",
+        "http://www.w3.org/2001/XMLSchema#string",
+        "http://www.w3.org/ns/org#FormalOrganization",
+        "http://www.w3.org/ns/org#Membership",
+        "http://www.w3.org/ns/org#Organization",
+        "http://www.w3.org/ns/org#basedAt",
+        "http://www.w3.org/ns/org#classification",
+        "http://www.w3.org/ns/org#hasPrimarySite",
+        "http://www.w3.org/ns/org#hasRegisteredSite",
+        "http://www.w3.org/ns/org#hasSite",
+        "http://www.w3.org/ns/org#hasSubOrganization",
+        "http://www.w3.org/ns/org#identifier",
+        "http://www.w3.org/ns/org#linkedTo",
+        "http://www.w3.org/ns/org#memberOf",
+        "http://www.w3.org/ns/org#organization",
+        "http://www.w3.org/ns/org#originalOrganization",
+        "http://www.w3.org/ns/org#purpose",
+        "http://www.w3.org/ns/org#resultedFrom",
+        "http://www.w3.org/ns/org#resultingOrganization",
+        "http://www.w3.org/ns/org#subOrganizationOf",
+        "http://www.w3.org/ns/org#transitiveSubOrganizationOf",
+        "http://www.w3.org/ns/person#Person"
+      ],
+      "retrieval": {
+        "fused": true,
+        "kept": [
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 1,
+            "uri": "http://data.europa.eu/a4g/ontology#isListedCompany"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 2,
+            "uri": "http://data.europa.eu/a4g/ontology#hasBeneficialOwner"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 3,
+            "uri": "http://data.europa.eu/a4g/ontology#Business"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 4,
+            "uri": "http://data.europa.eu/a4g/ontology#isBeneficialOwnerOf"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 5,
+            "uri": "http://data.europa.eu/eli/ontology#WorkType"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 6,
+            "uri": "http://data.europa.eu/a4g/ontology#hasBusinessClassificationDescription"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 7,
+            "uri": "http://data.europa.eu/a4g/ontology#hasBusinessSize"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 8,
+            "uri": "http://www.w3.org/ns/org#FormalOrganization"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 9,
+            "uri": "http://data.europa.eu/a4g/ontology#hasInternationalProcurementInstrumentExceptionInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 10,
+            "uri": "http://data.europa.eu/a4g/ontology#hasLegalName"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 11,
+            "uri": "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 12,
+            "uri": "http://data.europa.eu/a4g/ontology#hasLegalFormType"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 13,
+            "uri": "http://www.w3.org/ns/org#hasRegisteredSite"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 14,
+            "uri": "http://data.europa.eu/a4g/ontology#Document"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 15,
+            "uri": "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInProcurementDocuments"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 16,
+            "uri": "http://data.europa.eu/a4g/ontology#hasSelectionCriteriaStatedInProcurementDocuments"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 17,
+            "uri": "http://data.europa.eu/a4g/ontology#hasBuyerLegalTypeDescription"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 18,
+            "uri": "http://data.europa.eu/a4g/ontology#hasLegalIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 19,
+            "uri": "http://data.europa.eu/a4g/ontology#OrganisationInformationSummary"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 20,
+            "uri": "http://www.w3.org/ns/org#Organization"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 21,
+            "uri": "http://data.europa.eu/a4g/ontology#concernsInternationalProcurementInstrumentMeasure"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 22,
+            "uri": "http://www.w3.org/ns/org#memberOf"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 23,
+            "uri": "http://data.europa.eu/a4g/ontology#hasReceiptPreliminaryMarketConsultationDeadline"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 24,
+            "uri": "http://data.europa.eu/m8g/ownedBy"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 25,
+            "uri": "http://data.europa.eu/m8g/BusinessEvent"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 26,
+            "uri": "http://www.w3.org/ns/org#hasSubOrganization"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 27,
+            "uri": "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInUnofficialLanguage"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 28,
+            "uri": "http://data.europa.eu/m8g/hasEconomicOperator"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 29,
+            "uri": "http://data.europa.eu/a4g/ontology#hasRegistrationCountry"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 30,
+            "uri": "http://data.europa.eu/a4g/ontology#providesOrganisationFinancialCapability"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 31,
+            "uri": "http://data.europa.eu/a4g/ontology#definesProcurementProcedureInformationProvider"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 32,
+            "uri": "http://data.europa.eu/a4g/ontology#hasBuyerLegalType"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 33,
+            "uri": "http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 34,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTaxIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 35,
+            "uri": "http://data.europa.eu/a4g/ontology#hasLegalFormRequirement"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 36,
+            "uri": "http://www.w3.org/ns/org#identifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 37,
+            "uri": "http://data.europa.eu/eli/ontology#rightsholder_agent"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 38,
+            "uri": "http://www.w3.org/ns/org#organization"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 39,
+            "uri": "http://www.w3.org/ns/org#classification"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 40,
+            "uri": "http://data.europa.eu/a4g/ontology#concernsOrganisation"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 41,
+            "uri": "http://data.europa.eu/a4g/ontology#hasAwardCriteriaStatedInProcurementDocuments"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 42,
+            "uri": "http://data.europa.eu/a4g/ontology#hasInternalIdentifier"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 43,
+            "uri": "http://data.europa.eu/a4g/ontology#hasLegalBasisDescription"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 44,
+            "uri": "http://data.europa.eu/a4g/ontology#providesOrganisationEmployeeQuantity"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 45,
+            "uri": "http://www.w3.org/ns/org#transitiveSubOrganizationOf"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 46,
+            "uri": "http://data.europa.eu/a4g/ontology#isContractingEntity"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 47,
+            "uri": "http://www.w3.org/ns/org#hasSite"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 48,
+            "uri": "http://data.europa.eu/a4g/ontology#providesOrganisationCompletedTaskDescription"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 49,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesEconomicOperator"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 50,
+            "uri": "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInOfficialLanguage"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 51,
+            "uri": "http://www.w3.org/ns/org#resultedFrom"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 52,
+            "uri": "http://www.w3.org/ns/org#linkedTo"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 53,
+            "uri": "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 54,
+            "uri": "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 55,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPlaceOfPerformanceAdditionalInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 56,
+            "uri": "http://data.europa.eu/a4g/ontology#EmploymentInformationProvider"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 57,
+            "uri": "http://data.europa.eu/a4g/ontology#hasSMEReceivedTendersExcludingSubcontractors"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 58,
+            "uri": "http://data.europa.eu/eli/ontology#responsibility_of"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 59,
+            "uri": "http://www.w3.org/ns/org#subOrganizationOf"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 60,
+            "uri": "http://www.w3.org/ns/org#originalOrganization"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 61,
+            "uri": "http://data.europa.eu/a4g/ontology#hasMandate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 62,
+            "uri": "http://data.europa.eu/eli/ontology#rightsholder"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 63,
+            "uri": "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInESPDRequest"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 64,
+            "uri": "http://www.w3.org/ns/org#resultingOrganization"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 65,
+            "uri": "http://data.europa.eu/a4g/ontology#LocalLegalBasisInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 66,
+            "uri": "http://data.europa.eu/a4g/ontology#leadBy"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 67,
+            "uri": "http://data.europa.eu/a4g/ontology#coversAllSelectionCriteria"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 68,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 69,
+            "uri": "http://www.w3.org/ns/person#Person"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 70,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveVehicleCategory"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 71,
+            "uri": "http://data.europa.eu/eli/ontology#Organization"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 72,
+            "uri": "http://www.w3.org/ns/org#Membership"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 73,
+            "uri": "http://data.europa.eu/a4g/ontology#canProvideEvidence"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 74,
+            "uri": "http://data.europa.eu/a4g/ontology#hasBuyerProfile"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 75,
+            "uri": "http://data.europa.eu/a4g/ontology#isQualified"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 76,
+            "uri": "http://www.w3.org/ns/org#hasPrimarySite"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 77,
+            "uri": "http://data.europa.eu/a4g/ontology#issuedByCertifier"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 78,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPreferredLanguageForProcurementDocument"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 79,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesOriginatorInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 80,
+            "uri": "http://data.europa.eu/a4g/ontology#isOwnedByAgent"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 81,
+            "uri": "http://data.europa.eu/a4g/ontology#isSMESuitable"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 82,
+            "uri": "http://data.europa.eu/a4g/ontology#hasEstimatedContractNoticePublicationDate"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 83,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPowerOfAttorney"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 84,
+            "uri": "http://data.europa.eu/eli/ontology#passed_by"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 85,
+            "uri": "http://data.europa.eu/a4g/ontology#LegalRepresentative"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 86,
+            "uri": "http://data.europa.eu/a4g/ontology#hasMinimumSubcontractorsProposedObligation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 87,
+            "uri": "http://www.w3.org/ns/org#purpose"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 88,
+            "uri": "http://data.europa.eu/a4g/ontology#hasTaxInformation"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 89,
+            "uri": "http://data.europa.eu/a4g/ontology#hasLegalBasis"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 90,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveContractType"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 91,
+            "uri": "http://data.europa.eu/eli/ontology#ResourceTypeTable"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 92,
+            "uri": "http://data.europa.eu/a4g/ontology#hasPublicServiceObligationsDescription"
+          },
+          {
+            "methods": [
+              "lexical",
+              "semantic"
+            ],
+            "rank": 93,
+            "uri": "http://data.europa.eu/a4g/ontology#hasServiceReservedToParticularProfession"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 94,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesForeignSubsidiesMeasureConclusion"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 95,
+            "uri": "http://data.europa.eu/a4g/ontology#specifiesTenderer"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 96,
+            "uri": "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 97,
+            "uri": "http://data.europa.eu/a4g/ontology#ownsSystem"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 98,
+            "uri": "http://www.w3.org/ns/org#basedAt"
+          },
+          {
+            "methods": [
+              "lexical"
+            ],
+            "rank": 99,
+            "uri": "http://data.europa.eu/a4g/ontology#definesReviewProcedureInformationProvider"
+          },
+          {
+            "methods": [
+              "semantic"
+            ],
+            "rank": 100,
+            "uri": "http://data.europa.eu/a4g/ontology#EconomicStandingSummary"
+          }
+        ],
+        "limits": {
+          "channels": {
+            "hybrid_candidate_limit": 100,
+            "hybrid_depth": 100,
+            "lexical_limit": null,
+            "mode": "hybrid",
+            "semantic_limit": null
+          },
+          "max_entities": 100,
+          "max_facts": 200,
+          "max_hops": 2,
+          "max_terms": 100
+        },
+        "methods_run": [
+          "exact",
+          "lexical",
+          "semantic"
+        ],
+        "omitted_terms": 0,
+        "query": "When defining a Business, which represents a private law company registered in a national registry, several specific attributes may be recorded. You may identify the company's beneficial owners, referring to the natural persons who ultimately own or control the organization or on whose behalf a transaction is conducted. Each beneficial owner must be provided as a specific identifier URL linking to a record of a real, non-imaginary person. Additionally, you may specify at most one business size to categorize the enterprise based on its number of employees and turnover; this must be expressed as a direct link to a standardized concept. Finally, the business record may include a single true or false value to indicate whether it is a listed company. This indicator denotes if the entity is a public company listed on a stock exchange and subject to strict disclosure requirements, a detail often used in eForms when the nationality of the beneficial owner is not provided due to the market's existing transparency standards.",
+        "retrieved": 100,
+        "version": "requirement-retrieval/3"
+      },
+      "source": "requirement_retrieval",
+      "target": null,
+      "target_candidates": [
+        "http://data.europa.eu/a4g/ontology#Business",
+        "http://data.europa.eu/a4g/ontology#Document",
+        "http://data.europa.eu/a4g/ontology#EconomicStandingSummary",
+        "http://data.europa.eu/a4g/ontology#EmploymentInformationProvider",
+        "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider",
+        "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation",
+        "http://data.europa.eu/a4g/ontology#LegalRepresentative",
+        "http://data.europa.eu/a4g/ontology#LocalLegalBasisInformation",
+        "http://data.europa.eu/a4g/ontology#OrganisationInformationSummary",
+        "http://data.europa.eu/eli/ontology#Organization",
+        "http://data.europa.eu/eli/ontology#WorkType",
+        "http://data.europa.eu/m8g/BusinessEvent",
+        "http://www.w3.org/ns/org#FormalOrganization",
+        "http://www.w3.org/ns/org#Membership",
+        "http://www.w3.org/ns/org#Organization",
+        "http://www.w3.org/ns/person#Person"
+      ],
+      "term_details": [
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Business",
+          "kind": "Class",
+          "qname": "epo:Business"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#Document",
+          "kind": "Class",
+          "qname": "epo:Document"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#EconomicStandingSummary",
+          "kind": "Class",
+          "qname": "epo:EconomicStandingSummary"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#EmploymentInformationProvider",
+          "kind": "Class",
+          "qname": "epo:EmploymentInformationProvider"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider",
+          "kind": "Class",
+          "qname": "epo:EnvironmentalProtectionInformationProvider"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation",
+          "kind": "Class",
+          "qname": "epo:InternationalProcurementInstrumentMeasuresInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#LegalRepresentative",
+          "kind": "Class",
+          "qname": "epo:LegalRepresentative"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#LocalLegalBasisInformation",
+          "kind": "Class",
+          "qname": "epo:LocalLegalBasisInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#OrganisationInformationSummary",
+          "kind": "Class",
+          "qname": "epo:OrganisationInformationSummary"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#canProvideEvidence",
+          "kind": "ObjectProperty",
+          "qname": "epo:canProvideEvidence"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#concernsInternationalProcurementInstrumentMeasure",
+          "kind": "ObjectProperty",
+          "qname": "epo:concernsInternationalProcurementInstrumentMeasure"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#concernsOrganisation",
+          "kind": "ObjectProperty",
+          "qname": "epo:concernsOrganisation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#coversAllSelectionCriteria",
+          "kind": "DatatypeProperty",
+          "qname": "epo:coversAllSelectionCriteria"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#definesProcurementProcedureInformationProvider",
+          "kind": "ObjectProperty",
+          "qname": "epo:definesProcurementProcedureInformationProvider"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#definesReviewProcedureInformationProvider",
+          "kind": "ObjectProperty",
+          "qname": "epo:definesReviewProcedureInformationProvider"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasAwardCriteriaStatedInProcurementDocuments",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasAwardCriteriaStatedInProcurementDocuments"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasBeneficialOwner",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasBeneficialOwner"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasBusinessClassificationDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasBusinessClassificationDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasBusinessSize",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasBusinessSize"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasBuyerLegalType",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasBuyerLegalType"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasBuyerLegalTypeDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasBuyerLegalTypeDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasBuyerProfile",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasBuyerProfile"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasEstimatedContractNoticePublicationDate",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasEstimatedContractNoticePublicationDate"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasEstimatedInvitationToExpressInterestDate"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasInternalIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasInternalIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasInternationalProcurementInstrumentExceptionInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasInternationalProcurementInstrumentExceptionInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasLegalBasis",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasLegalBasis"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasLegalBasisDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasLegalBasisDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasLegalFormRequirement",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasLegalFormRequirement"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasLegalFormType",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasLegalFormType"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasLegalIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasLegalIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasLegalName",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasLegalName"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasMandate",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasMandate"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasMinimumSubcontractorsProposedObligation",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasMinimumSubcontractorsProposedObligation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPlaceOfPerformanceAdditionalInformation",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPlaceOfPerformanceAdditionalInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPowerOfAttorney",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPowerOfAttorney"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPreferredLanguageForProcurementDocument",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasPreferredLanguageForProcurementDocument"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasPublicServiceObligationsDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasPublicServiceObligationsDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInESPDRequest",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasQualificationCriteriaStatedInESPDRequest"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInProcurementDocuments",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasQualificationCriteriaStatedInProcurementDocuments"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasReceiptPreliminaryMarketConsultationDeadline",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasReceiptPreliminaryMarketConsultationDeadline"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasRegistrationCountry",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasRegistrationCountry"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasSMEReceivedTendersExcludingSubcontractors",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasSMEReceivedTendersExcludingSubcontractors"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasSelectionCriteriaStatedInProcurementDocuments",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasSelectionCriteriaStatedInProcurementDocuments"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasServiceReservedToParticularProfession",
+          "kind": "DatatypeProperty",
+          "qname": "epo:hasServiceReservedToParticularProfession"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTaxIdentifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTaxIdentifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#hasTaxInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:hasTaxInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement",
+          "kind": "DatatypeProperty",
+          "qname": "epo:indicatesPerformingStaffInformationRequirement"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#isBeneficialOwnerOf",
+          "kind": "ObjectProperty",
+          "qname": "epo:isBeneficialOwnerOf"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#isContractingEntity",
+          "kind": "DatatypeProperty",
+          "qname": "epo:isContractingEntity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#isListedCompany",
+          "kind": "DatatypeProperty",
+          "qname": "epo:isListedCompany"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#isOwnedByAgent",
+          "kind": "ObjectProperty",
+          "qname": "epo:isOwnedByAgent"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#isQualified",
+          "kind": "DatatypeProperty",
+          "qname": "epo:isQualified"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#isSMESuitable",
+          "kind": "DatatypeProperty",
+          "qname": "epo:isSMESuitable"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#issuedByCertifier",
+          "kind": "ObjectProperty",
+          "qname": "epo:issuedByCertifier"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#leadBy",
+          "kind": "ObjectProperty",
+          "qname": "epo:leadBy"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#ownsSystem",
+          "kind": "ObjectProperty",
+          "qname": "epo:ownsSystem"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#providesOrganisationCompletedTaskDescription",
+          "kind": "DatatypeProperty",
+          "qname": "epo:providesOrganisationCompletedTaskDescription"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#providesOrganisationEmployeeQuantity",
+          "kind": "ObjectProperty",
+          "qname": "epo:providesOrganisationEmployeeQuantity"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#providesOrganisationFinancialCapability",
+          "kind": "ObjectProperty",
+          "qname": "epo:providesOrganisationFinancialCapability"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInOfficialLanguage",
+          "kind": "ObjectProperty",
+          "qname": "epo:providesProcurementDocumentsInOfficialLanguage"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInUnofficialLanguage",
+          "kind": "ObjectProperty",
+          "qname": "epo:providesProcurementDocumentsInUnofficialLanguage"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveContractType",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesCleanVehicleDirectiveContractType"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveVehicleCategory",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesCleanVehicleDirectiveVehicleCategory"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesEconomicOperator",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesEconomicOperator"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesForeignSubsidiesMeasureConclusion",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesForeignSubsidiesMeasureConclusion"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesOriginatorInformation",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesOriginatorInformation"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesSellerTaxRepresentative"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#specifiesTenderer",
+          "kind": "ObjectProperty",
+          "qname": "epo:specifiesTenderer"
+        },
+        {
+          "iri": "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse",
+          "kind": "ObjectProperty",
+          "qname": "epo:summarisesInformationForQualificationResponse"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#Organization",
+          "kind": "Class",
+          "qname": ":Organization"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#ResourceTypeTable",
+          "kind": "Unknown",
+          "qname": ":ResourceTypeTable"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#WorkType",
+          "kind": "Class",
+          "qname": ":WorkType"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#passed_by",
+          "kind": "ObjectProperty",
+          "qname": ":passed_by"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#responsibility_of",
+          "kind": "DatatypeProperty",
+          "qname": ":responsibility_of"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#rightsholder",
+          "kind": "DatatypeProperty",
+          "qname": ":rightsholder"
+        },
+        {
+          "iri": "http://data.europa.eu/eli/ontology#rightsholder_agent",
+          "kind": "ObjectProperty",
+          "qname": ":rightsholder_agent"
+        },
+        {
+          "iri": "http://data.europa.eu/m8g/BusinessEvent",
+          "kind": "Class",
+          "qname": "<http://data.europa.eu/m8g/BusinessEvent>"
+        },
+        {
+          "iri": "http://data.europa.eu/m8g/hasEconomicOperator",
+          "kind": "ObjectProperty",
+          "qname": "<http://data.europa.eu/m8g/hasEconomicOperator>"
+        },
+        {
+          "iri": "http://data.europa.eu/m8g/ownedBy",
+          "kind": "ObjectProperty",
+          "qname": "<http://data.europa.eu/m8g/ownedBy>"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#FormalOrganization",
+          "kind": "Class",
+          "qname": "org:FormalOrganization"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#Membership",
+          "kind": "Class",
+          "qname": "org:Membership"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#Organization",
+          "kind": "Class",
+          "qname": "org:Organization"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#basedAt",
+          "kind": "ObjectProperty",
+          "qname": "org:basedAt"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#classification",
+          "kind": "ObjectProperty",
+          "qname": "org:classification"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#hasPrimarySite",
+          "kind": "ObjectProperty",
+          "qname": "org:hasPrimarySite"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#hasRegisteredSite",
+          "kind": "ObjectProperty",
+          "qname": "org:hasRegisteredSite"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#hasSite",
+          "kind": "ObjectProperty",
+          "qname": "org:hasSite"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#hasSubOrganization",
+          "kind": "ObjectProperty",
+          "qname": "org:hasSubOrganization"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#identifier",
+          "kind": "DatatypeProperty",
+          "qname": "org:identifier"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#linkedTo",
+          "kind": "ObjectProperty",
+          "qname": "org:linkedTo"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#memberOf",
+          "kind": "ObjectProperty",
+          "qname": "org:memberOf"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#organization",
+          "kind": "ObjectProperty",
+          "qname": "org:organization"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#originalOrganization",
+          "kind": "ObjectProperty",
+          "qname": "org:originalOrganization"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#purpose",
+          "kind": "Property",
+          "qname": "org:purpose"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#resultedFrom",
+          "kind": "ObjectProperty",
+          "qname": "org:resultedFrom"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#resultingOrganization",
+          "kind": "ObjectProperty",
+          "qname": "org:resultingOrganization"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#subOrganizationOf",
+          "kind": "ObjectProperty",
+          "qname": "org:subOrganizationOf"
+        },
+        {
+          "iri": "http://www.w3.org/ns/org#transitiveSubOrganizationOf",
+          "kind": "ObjectProperty",
+          "qname": "org:transitiveSubOrganizationOf"
+        },
+        {
+          "iri": "http://www.w3.org/ns/person#Person",
+          "kind": "Class",
+          "qname": "<http://www.w3.org/ns/person#Person>"
+        }
+      ],
+      "terms": [
+        "http://data.europa.eu/a4g/ontology#Business",
+        "http://data.europa.eu/a4g/ontology#Document",
+        "http://data.europa.eu/a4g/ontology#EconomicStandingSummary",
+        "http://data.europa.eu/a4g/ontology#EmploymentInformationProvider",
+        "http://data.europa.eu/a4g/ontology#EnvironmentalProtectionInformationProvider",
+        "http://data.europa.eu/a4g/ontology#InternationalProcurementInstrumentMeasuresInformation",
+        "http://data.europa.eu/a4g/ontology#LegalRepresentative",
+        "http://data.europa.eu/a4g/ontology#LocalLegalBasisInformation",
+        "http://data.europa.eu/a4g/ontology#OrganisationInformationSummary",
+        "http://data.europa.eu/a4g/ontology#canProvideEvidence",
+        "http://data.europa.eu/a4g/ontology#concernsInternationalProcurementInstrumentMeasure",
+        "http://data.europa.eu/a4g/ontology#concernsOrganisation",
+        "http://data.europa.eu/a4g/ontology#coversAllSelectionCriteria",
+        "http://data.europa.eu/a4g/ontology#definesProcurementProcedureInformationProvider",
+        "http://data.europa.eu/a4g/ontology#definesReviewProcedureInformationProvider",
+        "http://data.europa.eu/a4g/ontology#hasAwardCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasBeneficialOwner",
+        "http://data.europa.eu/a4g/ontology#hasBusinessClassificationDescription",
+        "http://data.europa.eu/a4g/ontology#hasBusinessSize",
+        "http://data.europa.eu/a4g/ontology#hasBuyerLegalType",
+        "http://data.europa.eu/a4g/ontology#hasBuyerLegalTypeDescription",
+        "http://data.europa.eu/a4g/ontology#hasBuyerProfile",
+        "http://data.europa.eu/a4g/ontology#hasEstimatedContractNoticePublicationDate",
+        "http://data.europa.eu/a4g/ontology#hasEstimatedInvitationToExpressInterestDate",
+        "http://data.europa.eu/a4g/ontology#hasInternalIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasInternationalProcurementInstrumentExceptionInformation",
+        "http://data.europa.eu/a4g/ontology#hasLegalBasis",
+        "http://data.europa.eu/a4g/ontology#hasLegalBasisDescription",
+        "http://data.europa.eu/a4g/ontology#hasLegalFormRequirement",
+        "http://data.europa.eu/a4g/ontology#hasLegalFormType",
+        "http://data.europa.eu/a4g/ontology#hasLegalIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasLegalName",
+        "http://data.europa.eu/a4g/ontology#hasMandate",
+        "http://data.europa.eu/a4g/ontology#hasMinimumSubcontractorsProposedObligation",
+        "http://data.europa.eu/a4g/ontology#hasPlaceOfPerformanceAdditionalInformation",
+        "http://data.europa.eu/a4g/ontology#hasPowerOfAttorney",
+        "http://data.europa.eu/a4g/ontology#hasPreferredLanguageForProcurementDocument",
+        "http://data.europa.eu/a4g/ontology#hasPublicServiceObligationsDescription",
+        "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInESPDRequest",
+        "http://data.europa.eu/a4g/ontology#hasQualificationCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasReceiptPreliminaryMarketConsultationDeadline",
+        "http://data.europa.eu/a4g/ontology#hasRegistrationCountry",
+        "http://data.europa.eu/a4g/ontology#hasSMEReceivedTendersExcludingSubcontractors",
+        "http://data.europa.eu/a4g/ontology#hasSelectionCriteriaStatedInProcurementDocuments",
+        "http://data.europa.eu/a4g/ontology#hasServiceReservedToParticularProfession",
+        "http://data.europa.eu/a4g/ontology#hasTaxIdentifier",
+        "http://data.europa.eu/a4g/ontology#hasTaxInformation",
+        "http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement",
+        "http://data.europa.eu/a4g/ontology#isBeneficialOwnerOf",
+        "http://data.europa.eu/a4g/ontology#isContractingEntity",
+        "http://data.europa.eu/a4g/ontology#isListedCompany",
+        "http://data.europa.eu/a4g/ontology#isOwnedByAgent",
+        "http://data.europa.eu/a4g/ontology#isQualified",
+        "http://data.europa.eu/a4g/ontology#isSMESuitable",
+        "http://data.europa.eu/a4g/ontology#issuedByCertifier",
+        "http://data.europa.eu/a4g/ontology#leadBy",
+        "http://data.europa.eu/a4g/ontology#ownsSystem",
+        "http://data.europa.eu/a4g/ontology#providesOrganisationCompletedTaskDescription",
+        "http://data.europa.eu/a4g/ontology#providesOrganisationEmployeeQuantity",
+        "http://data.europa.eu/a4g/ontology#providesOrganisationFinancialCapability",
+        "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInOfficialLanguage",
+        "http://data.europa.eu/a4g/ontology#providesProcurementDocumentsInUnofficialLanguage",
+        "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveContractType",
+        "http://data.europa.eu/a4g/ontology#specifiesCleanVehicleDirectiveVehicleCategory",
+        "http://data.europa.eu/a4g/ontology#specifiesEconomicOperator",
+        "http://data.europa.eu/a4g/ontology#specifiesForeignSubsidiesMeasureConclusion",
+        "http://data.europa.eu/a4g/ontology#specifiesOriginatorInformation",
+        "http://data.europa.eu/a4g/ontology#specifiesSellerTaxRepresentative",
+        "http://data.europa.eu/a4g/ontology#specifiesTenderer",
+        "http://data.europa.eu/a4g/ontology#summarisesInformationForQualificationResponse",
+        "http://data.europa.eu/eli/ontology#Organization",
+        "http://data.europa.eu/eli/ontology#ResourceTypeTable",
+        "http://data.europa.eu/eli/ontology#WorkType",
+        "http://data.europa.eu/eli/ontology#passed_by",
+        "http://data.europa.eu/eli/ontology#responsibility_of",
+        "http://data.europa.eu/eli/ontology#rightsholder",
+        "http://data.europa.eu/eli/ontology#rightsholder_agent",
+        "http://data.europa.eu/m8g/BusinessEvent",
+        "http://data.europa.eu/m8g/hasEconomicOperator",
+        "http://data.europa.eu/m8g/ownedBy",
+        "http://www.w3.org/ns/org#FormalOrganization",
+        "http://www.w3.org/ns/org#Membership",
+        "http://www.w3.org/ns/org#Organization",
+        "http://www.w3.org/ns/org#basedAt",
+        "http://www.w3.org/ns/org#classification",
+        "http://www.w3.org/ns/org#hasPrimarySite",
+        "http://www.w3.org/ns/org#hasRegisteredSite",
+        "http://www.w3.org/ns/org#hasSite",
+        "http://www.w3.org/ns/org#hasSubOrganization",
+        "http://www.w3.org/ns/org#identifier",
+        "http://www.w3.org/ns/org#linkedTo",
+        "http://www.w3.org/ns/org#memberOf",
+        "http://www.w3.org/ns/org#organization",
+        "http://www.w3.org/ns/org#originalOrganization",
+        "http://www.w3.org/ns/org#purpose",
+        "http://www.w3.org/ns/org#resultedFrom",
+        "http://www.w3.org/ns/org#resultingOrganization",
+        "http://www.w3.org/ns/org#subOrganizationOf",
+        "http://www.w3.org/ns/org#transitiveSubOrganizationOf",
+        "http://www.w3.org/ns/person#Person"
+      ],
+      "unresolved": []
+    }
+  ],
+  "ir_free_generation_results": [
+    {
+      "artifact": {
+        "constraint_id": "C1",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph": {
+          "$rdf": "graph",
+          "triple_count": 18
+        },
+        "implementation": "CORE",
+        "planning_reasons": [],
+        "root_shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1",
+        "shape_nodes": [
+          {
+            "expression_path": "$",
+            "role": "ROOT",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b469c629a605d"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b68976792f54c"
+          },
+          {
+            "expression_path": "$",
+            "role": "PROPERTY",
+            "shape_iri": "urn:text2shacl:generated-shapes:req-fcb166f52a3e-C1-b6fa67bf7171d"
+          }
+        ]
+      },
+      "constraint_id": "C1",
+      "detail": null,
+      "implementation": "CORE",
+      "interpretation": {
+        "equality_semantics": {
+          "detail": null,
+          "kind": "IDENTITY_NOT_APPLICABLE"
+        },
+        "existence_conditions": [
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "beneficialOwner"
+          },
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "businessSize"
+          },
+          {
+            "detail": null,
+            "requirement": "MAY_BE_ABSENT",
+            "role": "listedCompany"
+          }
+        ],
+        "implementation_notes": [
+          "Implemented using SHACL Core property constraints."
+        ],
+        "path_bindings": [
+          {
+            "meaning": "beneficial owner of the business",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasBeneficialOwner"
+              }
+            ],
+            "role": "beneficialOwner"
+          },
+          {
+            "meaning": "size classification of the business",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#hasBusinessSize"
+              }
+            ],
+            "role": "businessSize"
+          },
+          {
+            "meaning": "whether the business is listed on a stock exchange",
+            "path": [
+              {
+                "inverse": false,
+                "property_iri": "http://data.europa.eu/a4g/ontology#isListedCompany"
+              }
+            ],
+            "role": "listedCompany"
+          }
+        ],
+        "quantification": [
+          {
+            "detail": null,
+            "kind": "FORALL",
+            "n": null,
+            "role": "beneficialOwner"
+          },
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "businessSize"
+          },
+          {
+            "detail": null,
+            "kind": "AT_MOST_N",
+            "n": 1,
+            "role": "listedCompany"
+          }
+        ],
+        "semantic_summary": "A Business may have multiple beneficial owners, each must be a Person identified by an IRI. It may have at most one business size (IRI) and at most one boolean listed‑company flag.",
+        "target_iri": "http://data.europa.eu/a4g/ontology#Business",
+        "vacuity_semantics": {
+          "detail": null,
+          "kind": "VACUOUSLY_SATISFIED"
+        }
+      },
+      "reason_code": null,
+      "status": "GENERATED",
+      "strategy": null,
+      "supporting_fact_ids": [
+        "C1.F12",
+        "C1.F13",
+        "C1.F2"
+      ],
+      "target": {
+        "iri": "http://data.europa.eu/a4g/ontology#Business",
+        "kind": "CLASS"
+      },
+      "target_origin": "RETRIEVED_CANDIDATE",
+      "trace": {
+        "artifact_query_sha256": null,
+        "attempt_count": 1,
+        "input_sha256": "91598d0c4dd10d02c6c9f35aae1f2a09df82b7ba3593eba92d1de4a96cccbf1e",
+        "model": "_DatabricksChatRunnable",
+        "preflight_codes": [],
+        "prompt_sha256": "8586b08b508537cc3266ecf278350f100966f45853f520a4eed219a8581961e1",
+        "prompt_version": "ir-free-generator-prompt/4"
+      },
+      "used_iris": [
+        "http://data.europa.eu/a4g/ontology#Business",
+        "http://data.europa.eu/a4g/ontology#hasBeneficialOwner",
+        "http://data.europa.eu/a4g/ontology#hasBusinessSize",
+        "http://data.europa.eu/a4g/ontology#isListedCompany",
+        "http://www.w3.org/ns/person#Person"
+      ]
+    }
+  ],
+  "recovery": {
+    "attempts": [
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 1,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "implementation_defect"
+      },
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 2,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 3,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 4,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "CORRECTED",
+        "reason_code": "semantic_mismatch"
+      },
+      {
+        "constraint_id": "C1",
+        "from_generation_mode": "GENERATED_WITHOUT_IR",
+        "from_query_sha256": null,
+        "index": 5,
+        "mechanism": "CORRECT_WITHOUT_IR",
+        "originating_check": "CRITIC",
+        "outcome": "FAILED",
+        "reason_code": "semantic_mismatch"
+      }
+    ],
+    "document_rounds": 0,
+    "max_retries": 5
+  },
+  "recovery_attempts": [
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 1,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "implementation_defect"
+    },
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 2,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 3,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 4,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "CORRECTED",
+      "reason_code": "semantic_mismatch"
+    },
+    {
+      "constraint_id": "C1",
+      "from_generation_mode": "GENERATED_WITHOUT_IR",
+      "from_query_sha256": null,
+      "index": 5,
+      "mechanism": "CORRECT_WITHOUT_IR",
+      "originating_check": "CRITIC",
+      "outcome": "FAILED",
+      "reason_code": "semantic_mismatch"
+    }
+  ],
+  "route_history": [],
+  "sparql_artifacts": []
+}

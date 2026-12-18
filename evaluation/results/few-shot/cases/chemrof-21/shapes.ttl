@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:GeneralizedMolecularStructureClassShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:property shape:GeneralizedMolecularStructureClassOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:GeneralizedMolecularStructureClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalRelationshipShape a sh:NodeShape ;
+    rdfs:label "ChemicalRelationship" ;
+    rdfs:comment "A reified relationship" ;
+    sh:property shape:ChemicalRelationshipOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:ChemicalRelationship .
+
+shape:ChemicalRelationshipOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:ChemicalRelationshipOwlSubclassOfPropertyShapeNode ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:ChemicalRelationshipOwlSubclassOfPropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:ChemicalRelationshipOwlSubclassOfPropertyShapeNodeAnd1 shape:ChemicalRelationshipOwlSubclassOfPropertyShapeNodeAnd2 ) .
+
+shape:ChemicalRelationshipOwlSubclassOfPropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:ChemicalRelationshipOwlSubclassOfPropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:class chemrof:OwlClass .
+

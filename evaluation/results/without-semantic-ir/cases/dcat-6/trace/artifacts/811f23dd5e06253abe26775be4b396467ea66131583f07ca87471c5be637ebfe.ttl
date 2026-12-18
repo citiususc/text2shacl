@@ -1,0 +1,17 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-6509ee4759c8-C1 a sh:NodeShape ;
+    sh:sparql shape:req-6509ee4759c8-C1-sparql ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:req-6509ee4759c8-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <http://www.w3.org/ns/dcat#CatalogRecord> .
+  FILTER NOT EXISTS {
+    $this ?p ?obj .
+    ?obj a <http://purl.org/dc/terms/Agent> .
+  }
+}""" .
+

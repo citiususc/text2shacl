@@ -1,0 +1,84 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:GroupingClassShape a sh:NodeShape ;
+    rdfs:label "GroupingClass" ;
+    rdfs:comment "Instances of this class represent generic  concepts that can be used to group more specific concepts, or to classify entities" ;
+    sh:property shape:GroupingClassIdPropertyShape,
+        shape:GroupingClassOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:GroupingClass .
+
+shape:GroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:GroupingClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "GroupingClass" ;
+    rdfs:comment "Instances of this class represent generic  concepts that can be used to group more specific concepts, or to classify entities" ;
+    sh:property shape:GroupingClassNamePropertyShape,
+        shape:GroupingClassOwlSubclassOfPropertyShape2 ;
+    sh:targetClass chemrof:GroupingClass .
+
+shape:GroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:GroupingClassOwlSubclassOfNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:BlankNode .
+
+shape:GroupingClassOwlSubclassOfPropertyShape2 a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:node shape:GroupingClassOwlSubclassOfNodeShape ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChemicalRelationshipShape a sh:NodeShape ;
+    rdfs:label "ChemicalRelationship" ;
+    rdfs:comment "A reified relationship" ;
+    sh:sparql shape:ChemicalRelationshipSparqlConstraint ;
+    sh:targetClass chemrof:ChemicalRelationship .
+
+shape:ChemicalRelationshipSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .
+  $this <https://w3id.org/chemrof/subtype_of> $other .
+  $other <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GroupingClass> .
+  # Unable to check for a specific identifier because the identifier property is not among allowed IRIs.
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OwlClassShape a sh:NodeShape ;
+    rdfs:label "OwlClass" ;
+    rdfs:comment "instances of this class mixin are OWL Classes" ;
+    sh:property shape:OwlClassOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:OwlClass .
+
+shape:OwlClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+

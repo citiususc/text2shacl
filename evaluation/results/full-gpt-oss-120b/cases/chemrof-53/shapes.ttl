@@ -1,0 +1,408 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# WARNING: No usable SHACL proposal could be produced for:
+# - Constraint_C2
+# - Constraint_C10
+# - Constraint_C11
+# See result.json for diagnostics.
+# One or more constraints require human review.
+# Document review: COMPLETION / semantic_assumption
+# Document review: COMPLETION / unrepresented_mention
+# Document review: COMPLETION / closed_inventory_incomplete
+# ============================================================
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-a6446395feb6-C1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties shape:req-a6446395feb6-C1-c0-ignored-0 ;
+    sh:property shape:req-a6446395feb6-C1-c0-declared-0,
+        shape:req-a6446395feb6-C1-c0-declared-1,
+        shape:req-a6446395feb6-C1-c0-declared-2,
+        shape:req-a6446395feb6-C1-c0-declared-3,
+        shape:req-a6446395feb6-C1-c0-declared-4,
+        shape:req-a6446395feb6-C1-c0-declared-5,
+        shape:req-a6446395feb6-C1-c0-declared-6,
+        shape:req-a6446395feb6-C1-c0-declared-7 ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C1-c0-declared-0 a sh:PropertyShape ;
+    sh:path chemrof:name .
+
+shape:req-a6446395feb6-C1-c0-declared-1 a sh:PropertyShape ;
+    sh:path chemrof:type .
+
+shape:req-a6446395feb6-C1-c0-declared-2 a sh:PropertyShape ;
+    sh:path chemrof:has_part .
+
+shape:req-a6446395feb6-C1-c0-declared-3 a sh:PropertyShape ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:req-a6446395feb6-C1-c0-declared-4 a sh:PropertyShape ;
+    sh:path chemrof:inchi_string .
+
+shape:req-a6446395feb6-C1-c0-declared-5 a sh:PropertyShape ;
+    sh:path chemrof:IUPAC_name .
+
+shape:req-a6446395feb6-C1-c0-declared-6 a sh:PropertyShape ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:req-a6446395feb6-C1-c0-declared-7 a sh:PropertyShape ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:req-a6446395feb6-C1-c0-ignored-0 rdf:first rdf:type ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C3
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C3 a sh:NodeShape ;
+    sh:and shape:req-a6446395feb6-C3-and-0 ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C3-and-0 rdf:first shape:req-a6446395feb6-C3-o0 ;
+    rdf:rest shape:req-a6446395feb6-C3-and-1 .
+
+shape:req-a6446395feb6-C3-and-1 rdf:first shape:req-a6446395feb6-C3-o1 ;
+    rdf:rest () .
+
+shape:req-a6446395feb6-C3-o0 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:name .
+
+shape:req-a6446395feb6-C3-o1 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:name .
+
+
+# ============================================================
+# Constraint C4
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C4 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C4-prop ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C4-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:type .
+
+
+# ============================================================
+# Constraint C5
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-a6446395feb6-C5 a sh:NodeShape ;
+    sh:sparql shape:req-a6446395feb6-C5-sparql ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:req-a6446395feb6-C5-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/chemrof/has_sequence_representation> ?seq } }" .
+
+
+# ============================================================
+# Constraint C6
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C6 a sh:NodeShape ;
+    sh:and shape:req-a6446395feb6-C6-and-0 ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:req-a6446395feb6-C6-and-0 rdf:first shape:req-a6446395feb6-C6-o0 ;
+    rdf:rest shape:req-a6446395feb6-C6-and-1 .
+
+shape:req-a6446395feb6-C6-and-1 rdf:first shape:req-a6446395feb6-C6-o1 ;
+    rdf:rest () .
+
+shape:req-a6446395feb6-C6-o0 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:inchi_string .
+
+shape:req-a6446395feb6-C6-o1 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:inchi_string .
+
+
+# ============================================================
+# Constraint C7
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C7 a sh:NodeShape ;
+    sh:and shape:req-a6446395feb6-C7-and-0 ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:req-a6446395feb6-C7-and-0 rdf:first shape:req-a6446395feb6-C7-o0 ;
+    rdf:rest shape:req-a6446395feb6-C7-and-1 .
+
+shape:req-a6446395feb6-C7-and-1 rdf:first shape:req-a6446395feb6-C7-o1 ;
+    rdf:rest () .
+
+shape:req-a6446395feb6-C7-o0 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:IUPAC_name .
+
+shape:req-a6446395feb6-C7-o1 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:IUPAC_name .
+
+
+# ============================================================
+# Constraint C8
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C8 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C8-prop ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:req-a6446395feb6-C8-prop a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:smiles_string .
+
+
+# ============================================================
+# Constraint C9
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-a6446395feb6-C9 a sh:NodeShape ;
+    sh:or shape:req-a6446395feb6-C9-or-0 ;
+    sh:targetClass chemrof:InchiObject .
+
+shape:req-a6446395feb6-C9-o0 a sh:NodeShape ;
+    sh:not shape:req-a6446395feb6-C9-o0-o0 .
+
+shape:req-a6446395feb6-C9-o0-o0 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_component .
+
+shape:req-a6446395feb6-C9-o1 a sh:NodeShape ;
+    sh:and shape:req-a6446395feb6-C9-o1-and-0 .
+
+shape:req-a6446395feb6-C9-o1-and-0 rdf:first shape:req-a6446395feb6-C9-o1-o0 ;
+    rdf:rest shape:req-a6446395feb6-C9-o1-and-1 .
+
+shape:req-a6446395feb6-C9-o1-and-1 rdf:first shape:req-a6446395feb6-C9-o1-o1 ;
+    rdf:rest () .
+
+shape:req-a6446395feb6-C9-o1-o0 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:req-a6446395feb6-C9-o1-o1 a sh:PropertyShape ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:req-a6446395feb6-C9-or-0 rdf:first shape:req-a6446395feb6-C9-o0 ;
+    rdf:rest shape:req-a6446395feb6-C9-or-1 .
+
+shape:req-a6446395feb6-C9-or-1 rdf:first shape:req-a6446395feb6-C9-o1 ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C12
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C12 a sh:NodeShape ;
+    sh:and shape:req-a6446395feb6-C12-and-0 ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:req-a6446395feb6-C12-and-0 rdf:first shape:req-a6446395feb6-C12-o0 ;
+    rdf:rest shape:req-a6446395feb6-C12-and-1 .
+
+shape:req-a6446395feb6-C12-and-1 rdf:first shape:req-a6446395feb6-C12-o1 ;
+    rdf:rest shape:req-a6446395feb6-C12-and-2 .
+
+shape:req-a6446395feb6-C12-and-2 rdf:first shape:req-a6446395feb6-C12-o2 ;
+    rdf:rest () .
+
+shape:req-a6446395feb6-C12-o0 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:has_chemical_role .
+
+shape:req-a6446395feb6-C12-o1 a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:path chemrof:has_chemical_role .
+
+shape:req-a6446395feb6-C12-o2 a sh:PropertyShape ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+
+# ============================================================
+# Constraint C13
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C13 a sh:NodeShape ;
+    sh:and shape:req-a6446395feb6-C13-and-0 ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:req-a6446395feb6-C13-and-0 rdf:first shape:req-a6446395feb6-C13-o0 ;
+    rdf:rest shape:req-a6446395feb6-C13-and-1 .
+
+shape:req-a6446395feb6-C13-and-1 rdf:first shape:req-a6446395feb6-C13-o1 ;
+    rdf:rest shape:req-a6446395feb6-C13-and-2 .
+
+shape:req-a6446395feb6-C13-and-2 rdf:first shape:req-a6446395feb6-C13-o2 ;
+    rdf:rest () .
+
+shape:req-a6446395feb6-C13-o0 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:subtype_of .
+
+shape:req-a6446395feb6-C13-o1 a sh:PropertyShape ;
+    sh:class <https://w3id.org/chemrof/ClassificationLevelEnum#Class> ;
+    sh:path chemrof:subtype_of .
+
+shape:req-a6446395feb6-C13-o2 a sh:PropertyShape ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:subtype_of .
+
+
+# ============================================================
+# Constraint C14
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-a6446395feb6-C14 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C14-prop ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C14-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:has_sequence_representation .
+
+
+# ============================================================
+# Constraint C15
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C15 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C15-prop ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C15-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:inchi_string .
+
+
+# ============================================================
+# Constraint C16
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C16 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C16-prop ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C16-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:IUPAC_name .
+
+
+# ============================================================
+# Constraint C17
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C17 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C17-prop ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C17-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+
+# ============================================================
+# Constraint C18
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C18 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C18-prop ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C18-prop a sh:PropertyShape ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "[A-Z0-9.]+" .
+
+
+# ============================================================
+# Constraint C19
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-a6446395feb6-C19 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C19-prop ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C19-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+
+# ============================================================
+# Constraint C20
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-a6446395feb6-C20 a sh:NodeShape ;
+    sh:sparql shape:req-a6446395feb6-C20-sparql ;
+    sh:targetClass chemrof:NucleotideSequenceInterval .
+
+shape:req-a6446395feb6-C20-sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?val . FILTER ( !isLiteral(?val) || datatype(?val) != <http://www.w3.org/2001/XMLSchema#string> ) }" .
+
+
+# ============================================================
+# Constraint C21
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: COMPLETION
+# Review code: unrepresented_mention
+# Human review recommended.
+# ============================================================
+shape:req-a6446395feb6-C21 a sh:NodeShape ;
+    sh:property shape:req-a6446395feb6-C21-prop ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:req-a6446395feb6-C21-prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path chemrof:empirical_formula .
+

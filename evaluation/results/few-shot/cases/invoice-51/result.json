@@ -1,0 +1,349 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:this-value-must-be-formatted-as-a-floating-point-number-9f432a05f13c",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "meaning_sha256": "eb0f560c4d3ace28aee3d43df39f60793bdb15631f9ce9294321696b821e66c8",
+        "origin": "AUTOMATIC_ALTERNATIVE"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "alternative_id": "I1",
+        "expression_sha256": "eb0f560c4d3ace28aee3d43df39f60793bdb15631f9ce9294321696b821e66c8"
+      },
+      "gap_id": "G:C2:AMBIGUOUS_INTERPRETATION:this-value-must-be-formatted-as-a-floating-point-number-bdd082177566",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#hasGrosspriceOfItem",
+          "mention_id": "C3.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:this-value-is-strictly-limited-to-a-maximum-length-of-thirteen-characters-e571c4048181",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "For any item record, the data model requires exactly one gross price to be specified."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This value must be formatted as a floating-point number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "This value is strictly limited to a maximum length of thirteen characters."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-51",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:7fda8362ea579cc9a3f3e6cf"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft (used because no approved artifact was found); verify it indeed enforces exactly one gross price per item record.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7fda8362ea579cc9a3f3e6cf"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:7fda8362ea579cc9a3f3e6cf",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShape2Sparql",
+          "text": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?price) AS ?cnt) WHERE { $this <https://purl.org/edifact/ontology#hasGrosspriceOfItem> ?price . } GROUP BY $this HAVING (?cnt != 1) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "6a1a0068028de5571503df856363387535fe9150977b315824323b07d6527615",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6a1a0068028de5571503df856363387535fe9150977b315824323b07d6527615"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:c33d321ce517a2d156d97754"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#hasGrosspriceOfItem> (\"hasGrosspriceOfItem\") was selected for \"This value is strictly limited to a maximum length of thirteen characters.\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:c33d321ce517a2d156d97754"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:c33d321ce517a2d156d97754",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemHasGrosspriceOfItemPropertyShape",
+          "text": "shape:ItemShape3 sh:property shape:ItemHasGrosspriceOfItemPropertyShape .\nshape:ItemHasGrosspriceOfItemPropertyShape a sh:PropertyShape ;\n    sh:maxLength 13 ;\n    sh:path <https://purl.org/edifact/ontology#hasGrosspriceOfItem> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "606d44d46416d2458b1e4681e5986efbca9170ca1ff6573916f9e992511b4529",
+        "constraint_id": "C3",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "606d44d46416d2458b1e4681e5986efbca9170ca1ff6573916f9e992511b4529"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7fda8362ea579cc9a3f3e6cf",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?price) AS ?cnt) WHERE { $this <https://purl.org/edifact/ontology#hasGrosspriceOfItem> ?price . } GROUP BY $this HAVING (?cnt != 1) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-9900454c5ae6-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft (used because no approved artifact was found); verify it indeed enforces exactly one gross price per item record.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6a1a0068028de5571503df856363387535fe9150977b315824323b07d6527615",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:c33d321ce517a2d156d97754",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-9900454c5ae6-C3-prop a sh:PropertyShape ;\n    sh:maxLength 13 ;\n    sh:path <https://purl.org/edifact/ontology#hasGrosspriceOfItem> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-9900454c5ae6-C3-prop",
+            "path": "<https://purl.org/edifact/ontology#hasGrosspriceOfItem>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#hasGrosspriceOfItem"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C3:1"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#hasGrosspriceOfItem> (\"hasGrosspriceOfItem\") was selected for \"This value is strictly limited to a maximum length of thirteen characters.\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "ec73abcc4fe2aa76d96b5bf80c8fe41cede31ca39823870d355261dae0b51eb4",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "606d44d46416d2458b1e4681e5986efbca9170ca1ff6573916f9e992511b4529",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C3.M1",
+          "text": "This value is strictly limited to a maximum length of thirteen characters."
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#hasGrosspriceOfItem",
+          "label": "hasGrosspriceOfItem"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C3:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C3:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#hasGrosspriceOfItem",
+        "property",
+        "C3.M1"
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-51",
+  "scope": "single",
+  "shape": {
+    "bytes": 2050,
+    "path": "shapes.ttl",
+    "sha256": "6de86e1d1bdc2a76b4dec5bc06f48ce06afd4ad63a1be7a2a3e38f8c2c47f750"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

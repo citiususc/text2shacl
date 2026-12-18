@@ -1,0 +1,48 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:sparql shape:DocumentationShapeSparql,
+        shape:DocumentationShapeSparql_2 ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  OPTIONAL {
+    $this <http://data.europa.eu/a4g/ontology#providesEvidence> ?evidence .
+    ?evidence <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/m8g/Evidence> .
+  }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?evidence) != 1)""" .
+
+shape:DocumentationShapeSparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?e) AS ?cnt) WHERE {
+      $this ?p ?e .
+      ?e a <http://data.europa.eu/m8g/Evidence> .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:OfferShape a sh:NodeShape ;
+    rdfs:label "Offer"@en ;
+    rdfs:comment "Document providing the Monetary Value and the details to fulfill the Requirements set out in the Procurement Documents or Request for Offer. Additional information: A quotation is considered to be an Offer in the eProcurement Ontology."@en ;
+    sh:sparql shape:OfferShapeSparql ;
+    sh:targetClass epo:Offer .
+
+shape:OfferShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url } } UNION { SELECT $this (COUNT(DISTINCT ?url) AS ?cnt) WHERE { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url } GROUP BY $this HAVING(?cnt > 1) } UNION { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . FILTER NOT EXISTS { ?url <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/m8g/Evidence> } } }" .
+

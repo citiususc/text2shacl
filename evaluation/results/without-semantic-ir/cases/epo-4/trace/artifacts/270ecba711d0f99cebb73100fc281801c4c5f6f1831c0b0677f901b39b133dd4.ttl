@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-b2e6019a1c32-C1 a sh:NodeShape ;
+    sh:sparql shape:req-b2e6019a1c32-C1-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#Documentation> .
+
+shape:req-b2e6019a1c32-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Documentation> .
+  FILTER NOT EXISTS {
+    $this <http://data.europa.eu/eli/ontology#format> ?url .
+    FILTER(isIRI(?url)) .
+    ?url a <http://www.w3.org/ns/adms#Identifier> .
+    ?url <http://www.w3.org/ns/org#linkedTo> $this .
+  }
+}""" .
+

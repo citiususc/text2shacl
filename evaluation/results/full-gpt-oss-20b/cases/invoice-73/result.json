@@ -1,0 +1,205 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting ',' delimiter: line 1 column 1114 (char 1113)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining an Item record, you must correctly specify the surcharge or discount amount to prevent validation errors related to the MOA+23 or MOA+204 segments."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.OR[1].AND[1] step 1: R3 is usable only in a CLOSED shape's declared_properties",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://purl.org/edifact/ontology#hasInvoiceprice, https://purl.org/edifact/ontology#hasNetPriceOfItem",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "To meet this requirement, the item must satisfy at least one of two specific monetary adjustment conditions."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 2 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "It must either feature an allowance amount restricted to a maximum of two occurrences where each entry does not exceed eighteen characters in length, or alternatively, it must feature a discount amount that is similarly limited to no more than two occurrences of up to eighteen characters each."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-73",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:64a14767988dd4d7b778a831"
+      ],
+      "comment": "The SPARQL shape only checks that any surcharge or discount amount, if present, is a float, but it does not enforce that one of them must be present. Please confirm whether the requirement means the amount must be present or just correctly typed, and adjust the shape accordingly.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:64a14767988dd4d7b778a831"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:64a14767988dd4d7b778a831",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ItemShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasChargeAmount> ?amount . FILTER(isLiteral(?amount) && datatype(?amount) = <http://www.w3.org/2001/XMLSchema#float>) } FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasDiscountAmount> ?amount . FILTER(isLiteral(?amount) && datatype(?amount) = <http://www.w3.org/2001/XMLSchema#float>) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "dc7487269f80aa7603d4b1d8118e32bb58ae8f2846d28dce9338401e0e686915",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "dc7487269f80aa7603d4b1d8118e32bb58ae8f2846d28dce9338401e0e686915"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:64a14767988dd4d7b778a831",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasChargeAmount> ?amount . FILTER(isLiteral(?amount) && datatype(?amount) = <http://www.w3.org/2001/XMLSchema#float>) } FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasDiscountAmount> ?amount . FILTER(isLiteral(?amount) && datatype(?amount) = <http://www.w3.org/2001/XMLSchema#float>) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-41e9b654daa3-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape only checks that any surcharge or discount amount, if present, is a float, but it does not enforce that one of them must be present. Please confirm whether the requirement means the amount must be present or just correctly typed, and adjust the shape accordingly.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "dc7487269f80aa7603d4b1d8118e32bb58ae8f2846d28dce9338401e0e686915",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-73",
+  "scope": "single",
+  "shape": {
+    "bytes": 1185,
+    "path": "shapes.ttl",
+    "sha256": "3f7317f4b7cea4f79f9e354965ef10e76a8e34afb5db01773836240cbc73aa63"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

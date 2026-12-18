@@ -1,0 +1,93 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:the-document-header-must-contain-the-order-number-commonly-identified-as-rff-on-9b1b17755b8f",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining details of an Invoice record, you must specify exactly one buyer order number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "When defining details of an Invoice record, the buyer order number must be formatted as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The document header must contain the order number commonly identified as RFF+ON."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_behavioral_coverage",
+          "detail": "insufficient_coverage",
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the buyer order number is not provided, a validation error indicating that the supplier's order number is missing or extra from the header must be triggered."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C4",
+      "failure_category": "INSUFFICIENT_BEHAVIORAL_COVERAGE",
+      "reason_code": "insufficient_behavioral_coverage",
+      "status": "NOT_APPROVED"
+    }
+  ],
+  "id": "invoice-12",
+  "review_reasons": [
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "without-semantic-ir--invoice-12",
+  "scope": "single",
+  "shape": {
+    "bytes": 1744,
+    "path": "shapes.ttl",
+    "sha256": "b30d6cfa056e51f95391062b0b96a967e2fe5f7b63ebdc57ac6d5b5079458a39"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

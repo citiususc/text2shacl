@@ -1,0 +1,19 @@
+# Text2SHACL real-model smoke scenario — COMPLEX_CONDITION / direct synthesis
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (complex-condition-direct).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/complex-condition-direct.yaml
+
+input:
+  constraint: "At least one author of every book must be older than 18; younger authors are also allowed."
+  ontology_file: inputs/library.ttl
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-complex-condition-direct

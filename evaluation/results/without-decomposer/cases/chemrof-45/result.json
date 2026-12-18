@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: the condition is stated in at most 2000 characters",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a molecule grouping class defined by addition of a group, which represents a chemical entity defined in terms of a derivative of a molecule and the addition of a specific group, the data model is strict and no outside properties are allowed except for the explicitly ignored system type. Each record must specify exactly one string identifier. You may optionally provide a single name for the chemical entity, such as nickel or carbon-16. To establish hierarchical categorizations, the record may include at most one broader classification, formatted as an internal nested record, which reflects how metaclasses represent groupings or specific countable elements. Finally, to arrange these grouping classes into arbitrarily deep hierarchies, you may provide direct links to parent molecule grouping classes to specify what this entity is a subtype of."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-45",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:015556c387cbfbb586cebf02"
+      ],
+      "comment": "The constraint for the broader classification (subtype_of) is uncertain – Text2SHACL could not decide whether at most one broader record is required, so it generated a draft check. Please verify if only a single broader classification is allowed.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:015556c387cbfbb586cebf02"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:015556c387cbfbb586cebf02",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:MoleculeGroupingClassSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  # Violation: missing or multiple identifiers (must be exactly one)\n  {\n    SELECT $this (COUNT(DISTINCT ?idVal) AS ?idCount) WHERE {\n      $this <https://w3id.org/chemrof/id> ?idVal .\n    } GROUP BY $this HAVING(?idCount != 1)\n  }\n  UNION\n  # Violation: more than one name (optional, but at most one)\n  {\n    SELECT $this (COUNT(DISTINCT ?nameVal) AS ?nameCount) WHERE {\n      $this <https://w3id.org/chemrof/name> ?nameVal .\n    } GROUP BY $this HAVING(?nameCount > 1)\n  }\n  UNION\n  # Violation: more than one broader classification (subtype_of) – interpretation uncertain, see uncertainties\n  {\n    SELECT $this (COUNT(DISTINCT ?broader) AS ?broaderCount) WHERE {\n      $this <https://w3id.org/chemrof/subtype_of> ?broader .\n    } GROUP BY $this HAVING(?broaderCount > 1)\n  }\n  UNION\n  # Violation: presence of any property other than the allowed core ones (id, name, subtype_of, rdf:type)\n  {\n    $this ?p ?o .\n    FILTER(?p NOT IN (\n      <https://w3id.org/chemrof/id>,\n      <https://w3id.org/chemrof/name>,\n      <https://w3id.org/chemrof/subtype_of>,\n      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>\n    ))\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "a13e50f82701e097474a8fff08f6fc5b801a07f5dd67642544f8c3a84323373b",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "a13e50f82701e097474a8fff08f6fc5b801a07f5dd67642544f8c3a84323373b"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:015556c387cbfbb586cebf02",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  # Violation: missing or multiple identifiers (must be exactly one)\n  {\n    SELECT $this (COUNT(DISTINCT ?idVal) AS ?idCount) WHERE {\n      $this <https://w3id.org/chemrof/id> ?idVal .\n    } GROUP BY $this HAVING(?idCount != 1)\n  }\n  UNION\n  # Violation: more than one name (optional, but at most one)\n  {\n    SELECT $this (COUNT(DISTINCT ?nameVal) AS ?nameCount) WHERE {\n      $this <https://w3id.org/chemrof/name> ?nameVal .\n    } GROUP BY $this HAVING(?nameCount > 1)\n  }\n  UNION\n  # Violation: more than one broader classification (subtype_of) – interpretation uncertain, see uncertainties\n  {\n    SELECT $this (COUNT(DISTINCT ?broader) AS ?broaderCount) WHERE {\n      $this <https://w3id.org/chemrof/subtype_of> ?broader .\n    } GROUP BY $this HAVING(?broaderCount > 1)\n  }\n  UNION\n  # Violation: presence of any property other than the allowed core ones (id, name, subtype_of, rdf:type)\n  {\n    $this ?p ?o .\n    FILTER(?p NOT IN (\n      <https://w3id.org/chemrof/id>,\n      <https://w3id.org/chemrof/name>,\n      <https://w3id.org/chemrof/subtype_of>,\n      <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>\n    ))\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-c47cf6f4a6ac-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The constraint for the broader classification (subtype_of) is uncertain – Text2SHACL could not decide whether at most one broader record is required, so it generated a draft check. Please verify if only a single broader classification is allowed.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "a13e50f82701e097474a8fff08f6fc5b801a07f5dd67642544f8c3a84323373b",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--chemrof-45",
+  "scope": "single",
+  "shape": {
+    "bytes": 2072,
+    "path": "shapes.ttl",
+    "sha256": "6b23e7186d56d4385f14c1e093ee6ae69e261d008722f67cfe30e4a84d685523"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

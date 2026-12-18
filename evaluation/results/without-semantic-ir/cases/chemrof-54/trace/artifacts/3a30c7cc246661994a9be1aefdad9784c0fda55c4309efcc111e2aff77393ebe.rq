@@ -1,0 +1,6 @@
+SELECT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?parent .
+  FILTER(?parent != <https://w3id.org/chemrof/PolymerPart>)
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?parent) > 1)

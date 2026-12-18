@@ -1,0 +1,11 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?group) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/owl_subclass_of> ?intermediate .
+      ?intermediate <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/GeneralizedMolecularStructureClass> .
+      ?intermediate <https://w3id.org/chemrof/owl_subclass_of> ?group .
+      FILTER ( ?group = <https://w3id.org/chemrof/GroupingClass> || ?group = <https://w3id.org/chemrof/OwlClass> )
+    } GROUP BY $this
+    HAVING (COUNT(DISTINCT ?group) > 1)
+  }
+}

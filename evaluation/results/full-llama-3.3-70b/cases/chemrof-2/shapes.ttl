@@ -1,0 +1,49 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C4
+# Constraint C7: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AtomShape a sh:NodeShape ;
+    rdfs:label "Atom" ;
+    rdfs:comment "A chemical entity consisting of exactly one atomic nucleus and the electron(s) orbiting it." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:Atom .
+
+
+shape:AtomGroupingByPeriodicTableBlockShapeReady a sh:NodeShape ;
+    rdfs:label "AtomGroupingByPeriodicTableBlock" ;
+    rdfs:comment "Example: group 13 atom" ;
+    sh:property shape:namePropertyShape,
+        shape:valuePropertyShape ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTableBlock .
+
+shape:namePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:valuePropertyShape a sh:PropertyShape ;
+    sh:description "The numeric value of the concentration." ;
+    sh:in ( <https://w3id.org/chemrof/PeriodicTableBlockEnum#g-block> "g-block" ) ;
+    sh:name "value" ;
+    sh:path chemrof:value .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AtomGroupingByPeriodicTableBlockShapeDraft a sh:NodeShape ;
+    rdfs:label "AtomGroupingByPeriodicTableBlock" ;
+    rdfs:comment "Example: group 13 atom" ;
+    sh:sparql shape:atomGroupingByPeriodicTableBlockSparql ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTableBlock .
+
+shape:atomGroupingByPeriodicTableBlockSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?subClass . FILTER (NOT EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/chemrof/AtomGroupingByPeriodicTableBlock> }) . FILTER (EXISTS { $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?subClass2 . FILTER (?subClass2 != <https://w3id.org/chemrof/AtomGroupingByPeriodicTableBlock>) }) }" .
+

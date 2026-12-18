@@ -1,0 +1,95 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C8, Constraint_C12, Constraint_C13
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalHasPartPropertyShape,
+        shape:SequenceIntervalIdPropertyShape,
+        shape:SequenceIntervalNamePropertyShape,
+        shape:SequenceIntervalOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalHasPartPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:SequenceIntervalIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:SequenceIntervalNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:SequenceIntervalOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SequenceIntervalShape2 a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalEmpiricalFormulaPropertyShape,
+        shape:SequenceIntervalHasChemicalRolePropertyShape,
+        shape:SequenceIntervalHasSequenceRepresentationPropertyShape,
+        shape:SequenceIntervalInchiAtomConnectionsSublayerPropertyShape,
+        shape:SequenceIntervalInchiStringPropertyShape,
+        shape:SequenceIntervalIsRadicalPropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:SequenceIntervalHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:SequenceIntervalHasSequenceRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:SequenceIntervalInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:minLength 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:SequenceIntervalInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:SequenceIntervalIsRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+

@@ -1,0 +1,169 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting ',' delimiter: line 1 column 662 (char 661)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the elemental charge is specified, it must be a single whole number."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If the elemental charge is specified, it must be negative one or lower."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-1",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:b8aa8b3b2f5412d9400da417"
+      ],
+      "comment": "The SPARQL shape checks that an instance has at most one elemental_charge and that it is an integer. Please verify that this matches the requirement that a specified elemental charge must be a single whole number.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b8aa8b3b2f5412d9400da417"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:b8aa8b3b2f5412d9400da417",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:req-2d8af6c9bd2b-C1-sparql",
+          "text": "SELECT DISTINCT $this WHERE { { $this <https://w3id.org/chemrof/elemental_charge> ?c1 . $this <https://w3id.org/chemrof/elemental_charge> ?c2 . FILTER(?c1 != ?c2) } UNION { $this <https://w3id.org/chemrof/elemental_charge> ?c . FILTER( datatype(?c) != <http://www.w3.org/2001/XMLSchema#integer> ) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "e1500002df6b115350fbc4b052d45e2b94a89d56146045f983db0ba24d8df6fb",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "e1500002df6b115350fbc4b052d45e2b94a89d56146045f983db0ba24d8df6fb"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b8aa8b3b2f5412d9400da417",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { $this <https://w3id.org/chemrof/elemental_charge> ?c1 . $this <https://w3id.org/chemrof/elemental_charge> ?c2 . FILTER(?c1 != ?c2) } UNION { $this <https://w3id.org/chemrof/elemental_charge> ?c . FILTER( datatype(?c) != <http://www.w3.org/2001/XMLSchema#integer> ) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-2d8af6c9bd2b-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL shape checks that an instance has at most one elemental_charge and that it is an integer. Please verify that this matches the requirement that a specified elemental charge must be a single whole number.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "e1500002df6b115350fbc4b052d45e2b94a89d56146045f983db0ba24d8df6fb",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--chemrof-1",
+  "scope": "single",
+  "shape": {
+    "bytes": 2870,
+    "path": "shapes.ttl",
+    "sha256": "562fc596fcb7bf84c14d72a74120dd45f59275fca7b84cad040e7ddc4e7024c6"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

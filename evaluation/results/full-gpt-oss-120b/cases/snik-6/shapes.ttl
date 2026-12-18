@@ -1,0 +1,60 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# Constraint C3: NO_CONSTRAINT (nothing to enforce)
+# Constraint C4: NO_CONSTRAINT (nothing to enforce)
+# Constraint C6: NO_CONSTRAINT (nothing to enforce)
+# Constraint C8: NO_CONSTRAINT (nothing to enforce)
+# Constraint C9: NO_CONSTRAINT (nothing to enforce)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:RoleShape a sh:NodeShape ;
+    rdfs:label "Rolle"@de,
+        "role"@en ;
+    rdfs:comment "Rollen beschreiben Personen und Personengruppen, die im Rahmen des Informationsmanagements im Krankenhaus und der Patientenbehandlung anzutreffen sind."@de ;
+    sh:property shape:RoleApprovesEntityTypePropertyShape,
+        shape:RoleIsResponsibleForEntityTypePropertyShape,
+        shape:RolePrefLabelPropertyShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Role> .
+
+shape:RoleApprovesEntityTypePropertyShape a sh:PropertyShape ;
+    sh:class <http://www.snik.eu/ontology/meta/EntityType> ;
+    sh:description "Die Rolle stimmt dem Objekttyp zu oder kann potenziell diese Zustimmung geben."@de,
+        "The role approves the entity type or can potentially approve it."@en ;
+    sh:name "approves"@en ;
+    sh:path <http://www.snik.eu/ontology/meta/approvesEntityType> .
+
+shape:RoleIsResponsibleForEntityTypePropertyShape a sh:PropertyShape ;
+    sh:class <http://www.snik.eu/ontology/meta/EntityType> ;
+    sh:description "ist verantwortlich für einen Objekttyp"@de,
+        "is responsible for an entity type"@en ;
+    sh:name "ist verantwortlich für"@de,
+        "is responsible for "@en ;
+    sh:path <http://www.snik.eu/ontology/meta/isResponsibleForEntityType> .
+
+shape:RolePrefLabelPropertyShape a sh:PropertyShape ;
+    sh:description "The preferred lexical label for a resource, in a given language."@en ;
+    sh:minCount 1 ;
+    sh:name "preferred label"@en ;
+    sh:path skos:prefLabel .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:RoleShape2 a sh:NodeShape ;
+    rdfs:label "Rolle"@de,
+        "role"@en ;
+    rdfs:comment "Rollen beschreiben Personen und Personengruppen, die im Rahmen des Informationsmanagements im Krankenhaus und der Patientenbehandlung anzutreffen sind."@de ;
+    sh:sparql shape:RoleShape2Sparql ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Role> .
+
+shape:RoleShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this ?p ?o .
+  FILTER(?p != <http://www.snik.eu/ontology/meta/approvesEntityType>) .
+  FILTER(?p != <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>)
+}""" .
+

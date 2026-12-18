@@ -1,0 +1,106 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:DynamicPurchaseSystemTechniqueShape a sh:NodeShape ;
+    rdfs:label "Dynamic Purchase System Technique"@en ;
+    rdfs:comment "A Technique that allows the selection of Candidates throughout the Procedure via the Qualification Criteria, followed by individual Mini-Competitions for the Award of Purchase Contracts."@en ;
+    sh:property shape:DynamicPurchaseSystemTechniqueHasDPSScopePropertyShape,
+        shape:DynamicPurchaseSystemTechniqueHasEstimatedDurationPropertyShape ;
+    sh:targetClass epo:DynamicPurchaseSystemTechnique .
+
+shape:DynamicPurchaseSystemTechniqueHasDPSScopePropertyShape a sh:PropertyShape ;
+    sh:description "Explanation as to whether a dps is used and by whom. The codelist to be used is at-voc:dps-usage which is available at http://publications.europa.eu/resource/dataset/dps-usage"@en ;
+    sh:maxCount 1 ;
+    sh:name "has DPS Scope"@en ;
+    sh:path epo:hasDPSScope .
+
+shape:DynamicPurchaseSystemTechniqueHasEstimatedDurationPropertyShape a sh:PropertyShape ;
+    sh:class time:Duration ;
+    sh:description "Relation indicating a Dynamic Purchase System has an estimated Duration."@en ;
+    sh:name "has Estimated Duration"@en ;
+    sh:path epo:hasEstimatedDuration .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DynamicPurchaseSystemTechniqueShapeDraft a sh:NodeShape ;
+    rdfs:label "Dynamic Purchase System Technique"@en ;
+    rdfs:comment "A Technique that allows the selection of Candidates throughout the Procedure via the Qualification Criteria, followed by individual Mini-Competitions for the Award of Purchase Contracts."@en ;
+    sh:sparql shape:DynamicPurchaseSystemTechniqueShapeDraftSparql ;
+    sh:targetClass epo:DynamicPurchaseSystemTechnique .
+
+shape:DynamicPurchaseSystemTechniqueShapeDraftSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  FILTER NOT EXISTS {
+    $this ?p ?id .
+    ?id a <http://www.w3.org/ns/adms#Identifier> .
+    FILTER(isIRI(?id)) .
+    ?id ?p2 ?concept .
+    ?concept a <http://www.w3.org/2004/02/skos/core#Concept> .
+  }
+}""" .
+
+
+shape:SystemShape a sh:NodeShape ;
+    rdfs:label "System"@en ;
+    rdfs:comment "Software application used for performing Procurement activities."@en ;
+    sh:or ( shape:SystemShapeOr1 shape:SystemShapeOr2 ) ;
+    sh:property shape:SystemHasEstimatedDurationPropertyShape ;
+    sh:targetClass epo:System .
+
+shape:SystemHasEstimatedDurationPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating a Dynamic Purchase System has an estimated Duration."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Duration"@en ;
+    sh:path epo:hasEstimatedDuration .
+
+shape:SystemShapeOr1 a sh:NodeShape ;
+    sh:not shape:SystemShapeOr1Not .
+
+shape:SystemShapeOr1Not a sh:PropertyShape ;
+    sh:maxCount 0 ;
+    sh:path dcterms:temporal .
+
+shape:SystemShapeOr2 a sh:NodeShape ;
+    sh:property shape:SystemShapeOr2HasUnknownDuration,
+        shape:SystemShapeOr2HasUnknownDuration_2 .
+
+shape:SystemShapeOr2HasUnknownDuration a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path epo:hasUnknownDuration .
+
+shape:SystemShapeOr2HasUnknownDuration_2 a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:path epo:hasUnknownDuration .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SystemShapeDraft a sh:NodeShape ;
+    rdfs:label "System"@en ;
+    rdfs:comment "Software application used for performing Procurement activities."@en ;
+    sh:sparql shape:SystemShapeDraftSparql ;
+    sh:targetClass epo:System .
+
+shape:SystemShapeDraftSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasUnlimitedDuration> ?val .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasUnlimitedDuration> ?val2 .
+    FILTER (datatype(?val2) != <http://www.w3.org/2001/XMLSchema#boolean>)
+  }
+}""" .
+

@@ -1,0 +1,36 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3, Constraint_C4, Constraint_C5, Constraint_C6, Constraint_C7, Constraint_C9, Constraint_C10, Constraint_C11, Constraint_C12, Constraint_C14
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:PolymerPartShape a sh:NodeShape ;
+    rdfs:label "PolymerPart" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:PolymerPart .
+
+
+shape:PolymerPartShape2 a sh:NodeShape ;
+    rdfs:label "PolymerPart" ;
+    sh:property shape:PolymerPartInchiAtomConnectionsSublayerPropertyShape ;
+    sh:sparql shape:PolymerPartSparqlConstraint ;
+    sh:targetClass chemrof:PolymerPart .
+
+shape:PolymerPartInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:PolymerPartSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?parent .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?parent) > 1)""" .
+

@@ -1,0 +1,6 @@
+SELECT $this (COUNT(DISTINCT ?url) AS ?cnt) WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Contractor> .
+  $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?url) > 1)

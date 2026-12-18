@@ -1,0 +1,37 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:req-242dab1158dc-C1 a sh:NodeShape ;
+    sh:or shape:req-242dab1158dc-C1-b6fa67bf7171d ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-242dab1158dc-C1-b0ee1a58b1877 a sh:NodeShape ;
+    sh:property shape:req-242dab1158dc-C1-b43b4b581c875 .
+
+shape:req-242dab1158dc-C1-b3ced19fc72c5 rdf:first shape:req-242dab1158dc-C1-buyer ;
+    rdf:rest () .
+
+shape:req-242dab1158dc-C1-b43b4b581c875 sh:hasValue <https://purl.org/edifact/ontology#BuyerRole> ;
+    sh:path rdf:type .
+
+shape:req-242dab1158dc-C1-b6fa67bf7171d rdf:first shape:req-242dab1158dc-C1-nonBuyer ;
+    rdf:rest shape:req-242dab1158dc-C1-b3ced19fc72c5 .
+
+shape:req-242dab1158dc-C1-bd32a736c9b9a sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:maxLength 9 ;
+    sh:minCount 1 ;
+    sh:path <http://www.w3.org/2006/vcard/ns#postalCode> .
+
+shape:req-242dab1158dc-C1-bd35f1e68df2d sh:hasValue <https://purl.org/edifact/ontology#BuyerRole> ;
+    sh:path rdf:type .
+
+shape:req-242dab1158dc-C1-buyer a sh:NodeShape ;
+    sh:property shape:req-242dab1158dc-C1-bd32a736c9b9a,
+        shape:req-242dab1158dc-C1-bd35f1e68df2d .
+
+shape:req-242dab1158dc-C1-nonBuyer a sh:NodeShape ;
+    sh:not shape:req-242dab1158dc-C1-b0ee1a58b1877 .
+

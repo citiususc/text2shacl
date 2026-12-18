@@ -1,0 +1,405 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:the-global-location-number-must-be-a-single-integer-that-is-exactly-thirteen-dig-8c8081f91b4c",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy",
+          "mention_id": "C1.M5",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:if-the-organization-is-designated-with-a-delivery-party-role-68f007ed22c3",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "http://purl.org/dc/elements/1.1/identifier",
+          "mention_id": "C4.M5",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M5",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#DeliveryPartyRole",
+          "mention_id": "C2.M4",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M4",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If the organization is designated with a Delivery Party role, it must provide exactly one Global Location Number."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "NO_CONSTRAINT PERMISSION_ONLY: the constraint states no permission",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 3 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is designated with a Delivery Party role and does not provide exactly one Global Location Number, a missing data element error will result for the NAD+DP segment."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The Global Location Number must be a single integer that is exactly thirteen digits in length."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply stops before its JSON is complete (Expecting ',' delimiter: line 1 column 408 (char 407)): it was most likely cut off at the output length limit. Reply again with a shorter JSON object: only the required fields, no optional ones, compact values; one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "If the organization is not acting in the capacity of a delivery party, the strict location number constraint is waived and the system will not require the thirteen-digit identifier."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-44",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:d562865fa5193890bb3fcc2f"
+      ],
+      "comment": "Verify that the shape targets the Delivery Party role and counts Global Location Numbers, so it flags when the count differs from one.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d562865fa5193890bb3fcc2f"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d562865fa5193890bb3fcc2f",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {\n  ?role <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> $this .\n  {\n    SELECT $this (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {\n      OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln . }\n    } GROUP BY $this\n  }\n  FILTER(?cnt != 1)\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "35f890180b7fe19cef657080326dab94ddc1170407f86eab3c7912b60fcefcfd",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "35f890180b7fe19cef657080326dab94ddc1170407f86eab3c7912b60fcefcfd"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:75f2ad65bdf73ff74b39361b"
+      ],
+      "comment": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> (\"isPerformedBy\") was selected for \"If the organization is designated with a Delivery Party role\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:75f2ad65bdf73ff74b39361b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:75f2ad65bdf73ff74b39361b",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationSparqlConstraint",
+          "text": "?role <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> $this .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "35f890180b7fe19cef657080326dab94ddc1170407f86eab3c7912b60fcefcfd",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "35f890180b7fe19cef657080326dab94ddc1170407f86eab3c7912b60fcefcfd"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d562865fa5193890bb3fcc2f",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  ?role <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> $this .\n  {\n    SELECT $this (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {\n      OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln . }\n    } GROUP BY $this\n  }\n  FILTER(?cnt != 1)\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-d617f1001466-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "Verify that the shape targets the Delivery Party role and counts Global Location Numbers, so it flags when the count differs from one.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "35f890180b7fe19cef657080326dab94ddc1170407f86eab3c7912b60fcefcfd",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:75f2ad65bdf73ff74b39361b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "?role <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> $this ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-d617f1001466-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy"
+          },
+          "token": {
+            "end": 136,
+            "line": 2,
+            "occurrence": 1,
+            "start": 38,
+            "text": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy> (\"isPerformedBy\") was selected for \"If the organization is designated with a Delivery Party role\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "eda138f8bd9725b88c7d5f81d9926ce09cc9111032a4e388c9b2e3362283b2b8",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "35f890180b7fe19cef657080326dab94ddc1170407f86eab3c7912b60fcefcfd",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M5",
+          "text": "If the organization is designated with a Delivery Party role"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy",
+          "label": "isPerformedBy"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#isPerformedBy",
+        "property",
+        "C1.M5"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-44",
+  "scope": "single",
+  "shape": {
+    "bytes": 2393,
+    "path": "shapes.ttl",
+    "sha256": "0ec05f2aa4f19abbe0de3d4dc19602bf90f8e19181ba18d8b70bf6f2e4874fc6"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

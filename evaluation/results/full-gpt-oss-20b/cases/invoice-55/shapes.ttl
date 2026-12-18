@@ -1,0 +1,53 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:sparql shape:FormalOrganizationOrderNumberBuyerSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationOrderNumberBuyerSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?o .
+  {
+    SELECT $this (COUNT(DISTINCT ?o) AS ?cnt) WHERE {
+      $this <https://purl.org/edifact/ontology#orderNumberBuyer> ?o .
+    } GROUP BY $this
+  }
+  FILTER(?cnt != 1)
+}""" .
+
+
+shape:FormalOrganizationShape2 a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:property shape:FormalOrganizationOrderNumberBuyerPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationOrderNumberBuyerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Reference number assigned by the buyer to an order." ;
+    sh:minCount 1 ;
+    sh:name "orderNumberBuyer" ;
+    sh:path <https://purl.org/edifact/ontology#orderNumberBuyer> .
+
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item" ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemOrderNumberPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemOrderNumberPropertyShape a sh:PropertyShape ;
+    sh:description "Reference number of an order." ;
+    sh:minCount 1 ;
+    sh:name "orderNumber" ;
+    sh:path <https://purl.org/edifact/ontology#orderNumber> .
+

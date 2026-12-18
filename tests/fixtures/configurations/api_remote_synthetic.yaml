@@ -1,0 +1,53 @@
+# Synthetic remote service settings for the API suites (moved from examples/service/remote.example.yaml when that
+# template became an illustrative deployment template, C19). Values are test values, not recommendations.
+# Credentials are read from the process environment (serve loads no .env file).
+deployment_mode: remote
+workflow: full
+data_root: /tmp/text2shacl-remote-example
+providers:
+  - provider: databricks
+    chat: [synthetic-chat-model]
+    embedding: [synthetic-embedding-model]
+embedding_specs:
+  synthetic-embedding-model:
+    provider: databricks
+    endpoint: synthetic-embedding-model
+    dimensions: 64
+    revision: synthetic-test-revision
+preinstalled:
+  # The canonical ontology manifest; its pinned file paths are relative to base_dir.
+  manifest: /opt/text2shacl/evaluation/nl2shacl/ontologies/manifest.json
+  base_dir: /opt/text2shacl
+  store_roots: [/tmp/text2shacl-preinstalled-example]
+quotas:
+  max_active_jobs: 2
+  max_active_jobs_per_workspace: 1
+  max_queued_jobs: 4
+  max_upload_bytes: 4096
+  max_triples: 100
+  max_terms: 100
+  max_workspace_bytes: 16384
+rate_limit:
+  enabled: true
+  window_seconds: 60.0
+  requests_per_ip: 100
+  requests_per_workspace: 100
+  max_streams_per_workspace: 2
+budget:
+  enabled: true
+  chat_input_tokens: 10000
+  chat_output_tokens: 10000
+  embedding_tokens: 10000
+  physical_attempts: 100
+  reset_time: '00:00'
+  timezone: UTC
+  reservation_ttl_seconds: 60.0
+workspace_ttl_seconds: 300.0
+expired_tombstone_days: 30
+trusted_proxies: []
+cors_origins: [https://synthetic-client.invalid]
+expose_docs: false
+workers: 1
+persistence_level: standard
+local:
+  allow_loopback_without_capability: false

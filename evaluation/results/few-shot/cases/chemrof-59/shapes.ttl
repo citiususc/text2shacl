@@ -1,0 +1,164 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C7, Constraint_C8
+# Constraint C12: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PreciseChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "PreciseChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, and of known stoichiometry" ;
+    sh:property shape:PreciseChemicalMixtureIdPropertyShape,
+        shape:PreciseChemicalMixtureNamePropertyShape,
+        shape:PreciseChemicalMixtureTypePropertyShape ;
+    sh:targetClass chemrof:PreciseChemicalMixture .
+
+shape:PreciseChemicalMixtureIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:PreciseChemicalMixtureNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:PreciseChemicalMixtureTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:PreciseChemicalMixtureShape2 a sh:NodeShape ;
+    rdfs:label "PreciseChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, and of known stoichiometry" ;
+    sh:or ( shape:PreciseChemicalMixtureShape2Or2_1 shape:PreciseChemicalMixtureShape2Or2_2 ),
+        ( shape:PreciseChemicalMixtureShape2Or1_1 shape:PreciseChemicalMixtureShape2Or1_2 ) ;
+    sh:property shape:PreciseChemicalMixtureChemicalRolePropertyShape,
+        shape:PreciseChemicalMixtureIUPACNamePropertyShape ;
+    sh:targetClass chemrof:PreciseChemicalMixture .
+
+shape:PreciseChemicalMixtureChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:PreciseChemicalMixtureIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:PreciseChemicalMixtureShape2Or1_1 a sh:NodeShape ;
+    sh:not shape:PreciseChemicalMixtureShape2Or1_1Not .
+
+shape:PreciseChemicalMixtureShape2Or1_1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:PreciseChemicalMixtureShape2Or1_2 a sh:NodeShape ;
+    sh:property shape:PreciseChemicalMixtureShape2Or1_2InchiChemicalSublayer,
+        shape:PreciseChemicalMixtureShape2Or1_2InchiChemicalSublayer_2 .
+
+shape:PreciseChemicalMixtureShape2Or1_2InchiChemicalSublayer a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:PreciseChemicalMixtureShape2Or1_2InchiChemicalSublayer_2 a sh:PropertyShape ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:PreciseChemicalMixtureShape2Or2_1 a sh:NodeShape ;
+    sh:not shape:PreciseChemicalMixtureShape2Or2_1Not .
+
+shape:PreciseChemicalMixtureShape2Or2_1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:PreciseChemicalMixtureShape2Or2_2 a sh:NodeShape ;
+    sh:property shape:PreciseChemicalMixtureShape2Or2_2InchiAtomConnectionsSublayer,
+        shape:PreciseChemicalMixtureShape2Or2_2InchiAtomConnectionsSublayer_2 .
+
+shape:PreciseChemicalMixtureShape2Or2_2InchiAtomConnectionsSublayer a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:PreciseChemicalMixtureShape2Or2_2InchiAtomConnectionsSublayer_2 a sh:PropertyShape ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft, GENERATION/no_artifact
+shape:ChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "ChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, may be of known or unknown stoichiometry" ;
+    sh:sparql shape:ChemicalMixtureShapeSparql,
+        shape:ChemicalMixtureShapeSparql_2 ;
+    sh:targetClass chemrof:ChemicalMixture .
+
+shape:ChemicalMixtureShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?parent) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/owl_subclass_of> ?parent . } GROUP BY $this HAVING ( ?cnt > 1 ) } }" .
+
+shape:ChemicalMixtureShapeSparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?parent) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/owl_subclass_of> ?parent .
+      ?parent a <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+    } GROUP BY $this
+    HAVING ( ?cnt > 1 )
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ChemicalMixtureShape2 a sh:NodeShape ;
+    rdfs:label "ChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, may be of known or unknown stoichiometry" ;
+    sh:property shape:ChemicalMixtureChemicalRolePropertyShape ;
+    sh:targetClass chemrof:ChemicalMixture .
+
+shape:ChemicalMixtureChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionEmpiricalFormulaPropertyShape ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:DomainEntityShape a sh:NodeShape ;
+    rdfs:label "DomainEntity" ;
+    rdfs:comment "A discrete, specific named entity in the domain of chemistry." ;
+    sh:property shape:DomainEntityIsRadicalPropertyShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:DomainEntityIsRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+

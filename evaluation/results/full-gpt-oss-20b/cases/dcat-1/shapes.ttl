@@ -1,0 +1,38 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:property shape:LinkRelationshipPropertyShape ;
+    sh:targetClass skos:ConceptScheme .
+
+shape:LinkRelationshipPropertyShape a sh:PropertyShape ;
+    sh:description "Indicates the relationship type of a Web link." ;
+    sh:minCount 1 ;
+    sh:name "linkRelationship" ;
+    sh:path schema:linkRelationship .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:IdentifierSubjectShape a sh:NodeShape ;
+    sh:property shape:IdentifierPropertyShape ;
+    sh:targetSubjectsOf dcterms:identifier .
+
+shape:IdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "An unambiguous reference to the resource within a given context."@en ;
+    sh:hasValue "http://sws.geonames.org." ;
+    sh:name "Identifier"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:identifier .
+

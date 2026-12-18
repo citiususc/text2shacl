@@ -1,0 +1,48 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:OrganizationShape a sh:NodeShape ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "Represents a collection of people organized together into a community or other social, commercial or political structure. The group has some common purpose or reason for existence which goes beyond the set of people belonging to it and can act as an Agent. Organizations are often decomposable into hierarchical structures.  It is recommended that SKOS lexical labels should be used to label the Organization. In particular `skos:prefLabel` for the primary (possibly legally recognized name), `skos:altLabel` for alternative names (trading names, colloquial names) and `skos:notation` to denote a code from a code list. Alternative names: _Collective_ _Body_ _Org_ _Group_"@en ;
+    sh:sparql shape:OrganizationShapeSparql ;
+    sh:targetClass org:Organization .
+
+shape:OrganizationShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this ?rel ?ri .
+  ?ri a <http://data.europa.eu/a4g/ontology#ReviewInformation> .
+  {
+    ?ri <http://www.w3.org/ns/org#linkedTo> ?rd1 .
+    ?rd1 a <http://data.europa.eu/a4g/ontology#ReviewDecision> .
+    FILTER EXISTS {
+      ?ri <http://www.w3.org/ns/org#linkedTo> ?rd2 .
+      ?rd2 a <http://data.europa.eu/a4g/ontology#ReviewDecision> .
+      FILTER(?rd2 != ?rd1)
+    }
+  }
+  UNION
+  {
+    ?ri <http://www.w3.org/ns/org#linkedTo> ?rr1 .
+    ?rr1 a <http://data.europa.eu/a4g/ontology#ReviewRequest> .
+    FILTER EXISTS {
+      ?ri <http://www.w3.org/ns/org#linkedTo> ?rr2 .
+      ?rr2 a <http://data.europa.eu/a4g/ontology#ReviewRequest> .
+      FILTER(?rr2 != ?rr1)
+    }
+  }
+  UNION
+  {
+    ?ri <http://www.w3.org/ns/adms#identifier> ?id1 .
+    FILTER EXISTS {
+      ?ri <http://www.w3.org/ns/adms#identifier> ?id2 .
+      FILTER(?id2 != ?id1)
+    }
+  }
+}""" .
+

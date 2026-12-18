@@ -1,0 +1,300 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"record\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Invoice Details are limited to a maximum of one tax amount entry per record."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Individual Items are limited to a maximum of one tax amount entry per record."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Any provided tax amount value must not exceed thirteen characters in length."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-75",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:85194ba0bcde293e841b4ea1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:85194ba0bcde293e841b4ea1"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:85194ba0bcde293e841b4ea1",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShape2",
+          "text": "shape:InvoiceDetailsShape2 a sh:NodeShape ;\n    sh:property shape:InvoiceDetailsTaxAmountPropertyShape2 ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "8aa4461c6bff14ad3dc7e5b1a6075de7b5e9fbf8ed5cc1df06578619973343a7",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "8aa4461c6bff14ad3dc7e5b1a6075de7b5e9fbf8ed5cc1df06578619973343a7"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"tax amount entry\". Suggestions, none selected: <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#SalesAgentRole> (\"SalesAgentRole\"), <https://purl.org/edifact/ontology#WarehouseNumberRole> (\"WarehouseNumberRole\"), <https://purl.org/p2p-o/document#E-Invoice> (\"E-Invoice\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:85194ba0bcde293e841b4ea1",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-edc449a1b6b4-C1 a sh:NodeShape ;\n    sh:property shape:req-edc449a1b6b4-C1-prop ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-edc449a1b6b4-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "338158b965762f20546bde9c756fd669d85e23efda3a5a5e592c9900742ffe03",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "8aa4461c6bff14ad3dc7e5b1a6075de7b5e9fbf8ed5cc1df06578619973343a7",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M3"
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"tax amount entry\". Suggestions, none selected: <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole> (\"AgentRole\"), <https://purl.org/edifact/ontology#E-Invoice> (\"E-Invoice\"), <https://purl.org/edifact/ontology#EDIFACT-Structure> (\"EDIFACT-Structure EDIFACT-Structure\"), <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\"), <https://purl.org/edifact/ontology#InvoiceContent> (\"Invoice Content InvoiceContent\"), <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\"), <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> (\"RecipientOfInvoiceRegulationRole\"), <https://purl.org/edifact/ontology#SalesAgentRole> (\"SalesAgentRole\"), <https://purl.org/edifact/ontology#WarehouseNumberRole> (\"WarehouseNumberRole\"), <https://purl.org/p2p-o/document#E-Invoice> (\"E-Invoice\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f3dced60cb23df0fce0f1ed81b7529bb5db83dadcfde972bef175db87e79197d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#AgentRole",
+            "label": "AgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#E-Invoice",
+            "label": "E-Invoice"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#EDIFACT-Structure",
+            "label": "EDIFACT-Structure EDIFACT-Structure"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+            "label": "FormalOrganization"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceContent",
+            "label": "Invoice Content InvoiceContent"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+            "label": "InvoiceDetails"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole",
+            "label": "RecipientOfInvoiceRegulationRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#SalesAgentRole",
+            "label": "SalesAgentRole"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#WarehouseNumberRole",
+            "label": "WarehouseNumberRole"
+          },
+          {
+            "iri": "https://purl.org/p2p-o/document#E-Invoice",
+            "label": "E-Invoice"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "tax amount entry"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M2",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M2"
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-75",
+  "scope": "single",
+  "shape": {
+    "bytes": 1679,
+    "path": "shapes.ttl",
+    "sha256": "275df0abd11eadfafbb8147ae28c622dc0cdd7d9ea0253904ec73d16000cb8e0"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

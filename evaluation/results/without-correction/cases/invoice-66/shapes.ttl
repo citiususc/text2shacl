@@ -1,0 +1,34 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FormalOrganizationShape a sh:NodeShape ;
+    rdfs:label "FormalOrganization" ;
+    rdfs:comment "The class containing information about the perfomed role of the involved organizations" ;
+    sh:or ( shape:FormalOrganizationShapeOr1 shape:FormalOrganizationShapeOr2 ) ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:FormalOrganizationShapeOr1 a sh:NodeShape ;
+    sh:not shape:FormalOrganizationShapeOr1Not .
+
+shape:FormalOrganizationShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <http://purl.org/dc/elements/1.1/identifier> .
+
+shape:FormalOrganizationShapeOr2 a sh:NodeShape ;
+    sh:property shape:FormalOrganizationShapeOr2Identifier,
+        shape:FormalOrganizationShapeOr2Identifier_2 .
+
+shape:FormalOrganizationShapeOr2Identifier a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <http://purl.org/dc/elements/1.1/identifier> .
+
+shape:FormalOrganizationShapeOr2Identifier_2 a sh:PropertyShape ;
+    sh:maxLength 35 ;
+    sh:path <http://purl.org/dc/elements/1.1/identifier> .
+

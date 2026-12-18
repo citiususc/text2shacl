@@ -1,0 +1,307 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-defining-details-for-an-invoice-record-you-must-specify-exactly-one-invoice-8c19049887bf",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: the condition is stated in at most 2000 characters",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining details for an Invoice record, you must specify exactly one invoice amount."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression step 1: R1 is usable only in a CLOSED shape's declared_properties",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://purl.org/edifact/ontology#hasDocumentNumber",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This required value is strictly limited to a maximum length of 14 characters."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-59",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:483f67f9ad2dadc4fab74261"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:483f67f9ad2dadc4fab74261"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:483f67f9ad2dadc4fab74261",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShape",
+          "text": "shape:InvoiceDetailsShape sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "e9a738f9f7c2426bcda315957a3581eb3f31b6356709a5d1dbebef051857f989",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "e9a738f9f7c2426bcda315957a3581eb3f31b6356709a5d1dbebef051857f989"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:d3de283c6ad4f9f339e6751b"
+      ],
+      "comment": "The SPARQL fragment checks that an Invoice record has exactly one invoice amount, but because this is a best‑effort draft, the exact interpretation of 'exactly one' may differ. Please confirm that this query matches the intended requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:d3de283c6ad4f9f339e6751b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:d3de283c6ad4f9f339e6751b",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#hasInvoiceAmount> ?amount . } GROUP BY $this HAVING (COUNT(DISTINCT ?amount) != 1)",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "e9a738f9f7c2426bcda315957a3581eb3f31b6356709a5d1dbebef051857f989",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "e9a738f9f7c2426bcda315957a3581eb3f31b6356709a5d1dbebef051857f989"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:483f67f9ad2dadc4fab74261",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-3350eea16b90-C1 a sh:NodeShape ;\n    sh:sparql shape:req-3350eea16b90-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-3350eea16b90-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\") (the single declared domain of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "a0502676b9b23a45fbb4b7543739ba1b652d2fbfe136a94feec66011e90a76bf",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "e9a738f9f7c2426bcda315957a3581eb3f31b6356709a5d1dbebef051857f989",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "ONTOLOGY_SUPPORTED",
+        "strategy": "T2",
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "kind": "CLASS",
+          "label": "InvoiceDetails"
+        }
+      },
+      "reason_code": "T2",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://purl.org/edifact/ontology#InvoiceDetails"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:d3de283c6ad4f9f339e6751b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#hasInvoiceAmount> ?amount . } GROUP BY $this HAVING (COUNT(DISTINCT ?amount) != 1)"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3350eea16b90-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL fragment checks that an Invoice record has exactly one invoice amount, but because this is a best‑effort draft, the exact interpretation of 'exactly one' may differ. Please confirm that this query matches the intended requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "e9a738f9f7c2426bcda315957a3581eb3f31b6356709a5d1dbebef051857f989",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-59",
+  "scope": "single",
+  "shape": {
+    "bytes": 987,
+    "path": "shapes.ttl",
+    "sha256": "1e6f66789d79a6b238669c32a0b7a7b25994956f568d67d3f2afd89e1d3a3f2f"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

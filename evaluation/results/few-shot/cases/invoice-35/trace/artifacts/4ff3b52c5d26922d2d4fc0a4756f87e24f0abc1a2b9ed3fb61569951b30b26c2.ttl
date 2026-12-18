@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#InvoiceeRole> .
+  {
+    SELECT $this (COUNT(DISTINCT ?gln) AS ?cnt) WHERE {
+      OPTIONAL { $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gln . }
+    } GROUP BY $this
+    HAVING(?cnt != 1)
+  }
+}

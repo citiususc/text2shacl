@@ -1,0 +1,53 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:TechniqueShape a sh:NodeShape ;
+    rdfs:label "Technique"@en ;
+    rdfs:comment "Method used for conducting Procurement Procedures. Several Techniques can be combined in one single Procurement Procedure (e.g. eAuction can be carried out in a Framework Agreement or DPS)."@en ;
+    sh:property shape:TechniqueHasEstimatedValidityPeriodPropertyShape,
+        shape:TechniqueHasValidityPeriodPropertyShape ;
+    sh:targetClass epo:Technique .
+
+shape:TechniqueHasEstimatedValidityPeriodPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the time range in which the instance of the concept is valid."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Estimated Validity Period"@en ;
+    sh:path epo:hasEstimatedValidityPeriod .
+
+shape:TechniqueHasValidityPeriodPropertyShape a sh:PropertyShape ;
+    sh:class time:Interval ;
+    sh:description "The relation indicating until when a given instance of a concept is applicable."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Validity Period"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasValidityPeriod .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:TechniqueShape2 a sh:NodeShape ;
+    rdfs:label "Technique"@en ;
+    rdfs:comment "Method used for conducting Procurement Procedures. Several Techniques can be combined in one single Procurement Procedure (e.g. eAuction can be carried out in a Framework Agreement or DPS)."@en ;
+    sh:property shape:TechniqueHasEstimatedValidityPeriodPropertyShape2,
+        shape:TechniqueHasValidityPeriodPropertyShape2 ;
+    sh:targetClass epo:Technique .
+
+shape:TechniqueHasEstimatedValidityPeriodPropertyShape2 a sh:PropertyShape ;
+    sh:class time:Interval ;
+    sh:description "Relation indicating the time range in which the instance of the concept is valid."@en ;
+    sh:minCount 1 ;
+    sh:name "has Estimated Validity Period"@en ;
+    sh:path epo:hasEstimatedValidityPeriod .
+
+shape:TechniqueHasValidityPeriodPropertyShape2 a sh:PropertyShape ;
+    sh:description "The relation indicating until when a given instance of a concept is applicable."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Validity Period"@en ;
+    sh:path epo:hasValidityPeriod .
+

@@ -1,0 +1,791 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:this-required-street-address-must-be-formatted-as-a-text-string-0f7fd3c57f6e",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole",
+          "mention_id": "C1.M6",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:organization-is-not-categorized-as-a-delivery-party-role-df6a33862572",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/2006/vcard/ns#hasStreetAddress",
+          "mention_id": "C3.M1",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C3:MISSING_TERM:C3.M1",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://www.w3.org/2006/vcard/ns#hasStreetAddress",
+          "mention_id": "C1.M5",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M5",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the condition text names X2, which it does not list: every term the condition needs is an authorized term listed in mentioned_properties or mentioned_entities, and a term that is not authorized cannot be used",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Either the organization is not categorized as a Delivery Party Role, or, if it does serve as a delivery party, it must specify exactly one street address."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"Delivery Party Role\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "This required street address must be formatted as a text string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "This required street address cannot exceed 35 characters in length."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-42",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:5f5c1d3c670bd53ed6f7c806"
+      ],
+      "comment": "The draft shape tests whether the organization has no street address or has two different street addresses, which is an uncertain way to express “exactly one” street address; please verify that this logic reflects the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5f5c1d3c670bd53ed6f7c806"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:5f5c1d3c670bd53ed6f7c806",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  FILTER ( NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?any } ||\n           EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?a .\n                    $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?b .\n                    FILTER(?a != ?b) } )\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:f1149b8211fac5917c461d74",
+        "A:34b235138bae86d244333df5",
+        "A:fd6a04e485e17b69078bb87e"
+      ],
+      "comment": "<http://www.w3.org/2006/vcard/ns#hasStreetAddress> (\"hasStreetAddress\") was selected for \"street address\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f1149b8211fac5917c461d74",
+        "A:34b235138bae86d244333df5",
+        "A:fd6a04e485e17b69078bb87e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:f1149b8211fac5917c461d74",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "FILTER ( NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?any } ||",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:34b235138bae86d244333df5",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?a .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:fd6a04e485e17b69078bb87e",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "$this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?b .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:af1d54939ea8cf825a619cf5"
+      ],
+      "comment": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> (\"performsAgentRole\") was selected for \"organization is not categorized as a Delivery Party Role\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:af1d54939ea8cf825a619cf5"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:af1d54939ea8cf825a619cf5",
+          "kind": "SPARQL_TOKEN",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql",
+          "text": "$this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:2d0b6035d3a698862cd2999a"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:2d0b6035d3a698862cd2999a"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:2d0b6035d3a698862cd2999a",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShape",
+          "text": "shape:FormalOrganizationShape sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "6f766792e8911b83beafab5f6115b594718efbd1b30d8b8e59fcfef5f4c3558f",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6f766792e8911b83beafab5f6115b594718efbd1b30d8b8e59fcfef5f4c3558f"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:a1ce67ab6417f8f7b34115eb"
+      ],
+      "comment": "The generated SPARQL constraint is a best‑effort draft because no approved shape was available; please verify it indeed requires the street address to be a literal string.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:a1ce67ab6417f8f7b34115eb"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:a1ce67ab6417f8f7b34115eb",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FormalOrganizationShapeSparql_2",
+          "text": "SELECT DISTINCT $this WHERE { { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr . FILTER ( !isLiteral(?addr) || datatype(?addr) != <http://www.w3.org/2001/XMLSchema#string> ) } UNION { FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?any } } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "6f766792e8911b83beafab5f6115b594718efbd1b30d8b8e59fcfef5f4c3558f",
+        "constraint_id": "C2",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "6f766792e8911b83beafab5f6115b594718efbd1b30d8b8e59fcfef5f4c3558f"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5f5c1d3c670bd53ed6f7c806",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .\n  ?role <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#DeliveryPartyRole> .\n  FILTER ( NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?any } ||\n           EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?a .\n                    $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?b .\n                    FILTER(?a != ?b) } )\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3c83294e7546-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The draft shape tests whether the organization has no street address or has two different street addresses, which is an uncertain way to express “exactly one” street address; please verify that this logic reflects the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f1149b8211fac5917c461d74",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "FILTER ( NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?any } ||"
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3c83294e7546-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://www.w3.org/2006/vcard/ns#hasStreetAddress"
+          },
+          "token": {
+            "end": 343,
+            "line": 4,
+            "occurrence": 1,
+            "start": 293,
+            "text": "<http://www.w3.org/2006/vcard/ns#hasStreetAddress>"
+          }
+        },
+        {
+          "anchor_id": "A:34b235138bae86d244333df5",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?a ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3c83294e7546-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://www.w3.org/2006/vcard/ns#hasStreetAddress"
+          },
+          "token": {
+            "end": 430,
+            "line": 5,
+            "occurrence": 2,
+            "start": 380,
+            "text": "<http://www.w3.org/2006/vcard/ns#hasStreetAddress>"
+          }
+        },
+        {
+          "anchor_id": "A:fd6a04e485e17b69078bb87e",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "$this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?b ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3c83294e7546-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "http://www.w3.org/2006/vcard/ns#hasStreetAddress"
+          },
+          "token": {
+            "end": 512,
+            "line": 6,
+            "occurrence": 3,
+            "start": 462,
+            "text": "<http://www.w3.org/2006/vcard/ns#hasStreetAddress>"
+          }
+        }
+      ],
+      "anchors_total": 3,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "<http://www.w3.org/2006/vcard/ns#hasStreetAddress> (\"hasStreetAddress\") was selected for \"street address\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "8d010aa92987155761ba27a6eea59d50aaeb3dd9d089edfd3a220b76d24e82db",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M5",
+          "text": "street address"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://www.w3.org/2006/vcard/ns#hasStreetAddress",
+          "label": "hasStreetAddress"
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "http://www.w3.org/2006/vcard/ns#hasStreetAddress",
+        "property",
+        "C1.M5"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:af1d54939ea8cf825a619cf5",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "query_line": "$this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role ."
+          },
+          "kind": "SPARQL_TOKEN",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3c83294e7546-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole"
+          },
+          "token": {
+            "end": 140,
+            "line": 2,
+            "occurrence": 1,
+            "start": 38,
+            "text": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole>"
+          }
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> (\"performsAgentRole\") was selected for \"organization is not categorized as a Delivery Party Role\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "812f57cc480cbeec3c438c58a15ea118892c0c8ea6fcb26467fe2203ded86635",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "6922f5504ed9dc20ab17a36e8acd180b2346e718602bacb241167d90bf8c04bd",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M6",
+          "text": "organization is not categorized as a Delivery Party Role"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole",
+          "label": "performsAgentRole"
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:0",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole",
+        "property",
+        "C1.M6"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:2d0b6035d3a698862cd2999a",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-3c83294e7546-C2 a sh:NodeShape ;\n    sh:sparql shape:req-3c83294e7546-C2-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-3c83294e7546-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#FormalOrganization"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape applies to instances of <https://purl.org/edifact/ontology#FormalOrganization> (\"FormalOrganization\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "436a64fd0d3e648b0761e880ceb1197c1402e9cac8212bc30c7caf05082ab59b",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "6f766792e8911b83beafab5f6115b594718efbd1b30d8b8e59fcfef5f4c3558f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T1",
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#FormalOrganization",
+          "kind": "CLASS",
+          "label": "FormalOrganization"
+        }
+      },
+      "reason_code": "T1",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "https://purl.org/edifact/ontology#FormalOrganization"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:a1ce67ab6417f8f7b34115eb",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?addr . FILTER ( !isLiteral(?addr) || datatype(?addr) != <http://www.w3.org/2001/XMLSchema#string> ) } UNION { FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasStreetAddress> ?any } } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-3c83294e7546-C2-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL constraint is a best‑effort draft because no approved shape was available; please verify it indeed requires the street address to be a literal string.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "574cb7c287a384e3c85f2b0356ac2c1bc175b4f47843a2eba81bf9a3f1e7378b",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "6f766792e8911b83beafab5f6115b594718efbd1b30d8b8e59fcfef5f4c3558f",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C2:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C2",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-120b--invoice-42",
+  "scope": "single",
+  "shape": {
+    "bytes": 2520,
+    "path": "shapes.ttl",
+    "sha256": "c7461ba0895ee442653cb7a28d111dbfad57da75f1e6dd3b62c644974ce5353e"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

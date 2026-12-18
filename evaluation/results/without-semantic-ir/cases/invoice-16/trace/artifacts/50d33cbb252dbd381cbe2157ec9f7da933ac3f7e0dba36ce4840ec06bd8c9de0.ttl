@@ -1,0 +1,33 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:generated-shapes:req-1464de5b0f00-C3> a sh:NodeShape ;
+    sh:or <urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-list1> ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+<urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-b6fa67bf7171d> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-p1> .
+
+<urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-deliveryPresent> a sh:NodeShape ;
+    sh:property <urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-p1> .
+
+<urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-list1> rdf:first <urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-deliveryPresent> ;
+    rdf:rest <urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-list2> .
+
+<urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-list2> rdf:first <urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-supplierRequiredWhenMissingDelivery> ;
+    rdf:rest () .
+
+<urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-p2> a sh:PropertyShape ;
+    sh:message "Supplier's order number (EDIFACT RFF+DQ) is missing while delivery note number is omitted." ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#orderNumberSupplier> .
+
+<urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-supplierRequiredWhenMissingDelivery> a sh:NodeShape ;
+    sh:not <urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-b6fa67bf7171d> ;
+    sh:property <urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-p2> .
+
+<urn:text2shacl:generated-shapes:req-1464de5b0f00-C3-p1> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#deliveryNoteNumber> .
+

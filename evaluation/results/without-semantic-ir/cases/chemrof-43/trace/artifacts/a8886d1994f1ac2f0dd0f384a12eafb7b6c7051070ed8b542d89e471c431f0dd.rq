@@ -1,0 +1,7 @@
+SELECT $this (COUNT(?val) AS ?count) WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/chemrof/MolecularComponent> .
+  $this ?p ?val .
+  FILTER(datatype(?val) = <http://www.w3.org/2001/XMLSchema#boolean>)
+}
+GROUP BY $this
+HAVING (COUNT(?val) > 1)

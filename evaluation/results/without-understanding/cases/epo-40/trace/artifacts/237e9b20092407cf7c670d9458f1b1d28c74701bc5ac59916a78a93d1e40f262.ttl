@@ -1,0 +1,19 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-62880d6f5b2f-C1 a sh:NodeShape ;
+    sh:sparql shape:req-62880d6f5b2f-C1-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#Batch> .
+
+shape:req-62880d6f5b2f-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?itemLink) AS ?itemCount) (COUNT(?batchID) AS ?batchIDCount) (COUNT(?manufactureDate) AS ?manufCount) (COUNT(?bestBefore) AS ?bestBeforeCount) (COUNT(?expiry) AS ?expiryCount) WHERE {
+  $this a <http://data.europa.eu/a4g/ontology#Batch> .
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#isProductionOf> ?itemLink . ?itemLink a <http://data.europa.eu/a4g/ontology#AbstractItem> . }
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?batchID . FILTER(isIRI(?batchID) && EXISTS { ?batchID a <http://www.w3.org/ns/adms#Identifier> }) }
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasManufactureDate> ?manufactureDate . FILTER(datatype(?manufactureDate) = <http://www.w3.org/2001/XMLSchema#dateTime>) }
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasBestBeforeDate> ?bestBefore . FILTER(datatype(?bestBefore) = <http://www.w3.org/2001/XMLSchema#date>) }
+  OPTIONAL { $this <http://data.europa.eu/a4g/ontology#hasExpiryDate> ?expiry . FILTER(datatype(?expiry) = <http://www.w3.org/2001/XMLSchema#date>) }
+}
+GROUP BY $this
+HAVING ( ?itemCount = 1 && ?batchIDCount <= 1 && ?manufCount <= 1 && ?bestBeforeCount <= 1 && ?expiryCount <= 1 )""" .
+

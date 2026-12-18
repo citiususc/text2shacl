@@ -1,0 +1,16 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-c5ab2a272006-C1 a sh:NodeShape ;
+    sh:sparql shape:req-c5ab2a272006-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-c5ab2a272006-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#DeliveryPartyRole> .
+  OPTIONAL { $this <https://purl.org/edifact/ontology#hasVATIdentifierDeliveryParty> ?vat . }
+}
+GROUP BY $this
+HAVING ( (COUNT(?vat) != 1) || (MAX(STRLEN(STR(?vat))) > 14) )""" .
+

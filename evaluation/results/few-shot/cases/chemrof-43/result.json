@@ -1,0 +1,1039 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C13:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C13",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/MolecularComponent",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C13:VACUOUS_TARGET:an-inchi-atom-connections-sublayer-if-present-must-begin-with-a-lowercase-c-0d75ecc8a2bb",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"glucose\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"relative proportion of atoms\"."
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C9:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C9",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"internal nested record\"."
+      },
+      "gap_id": "G:C9:MISSING_TERM:C9.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C15:1",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C15",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"internal nested record\"."
+      },
+      "gap_id": "G:C15:MISSING_TERM:C15.M4",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C11:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C11",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"include\"."
+      },
+      "gap_id": "G:C11:MISSING_TERM:C11.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "forbidden_query_form: forbidden forms: MINUS",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a molecular component, the data model is strictly closed, meaning no outside properties are permitted other than standard system types."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: the condition is stated in at most 2000 characters",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: QUANTITY: a number R4 cannot represent",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Every record must specify exactly one unique identifier as a string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may provide at most one standard name for the chemical entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The component can include up to one empirical formula denoting the relative proportion of atoms, like CH2O for glucose."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The component can include a single overall InChI string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If breaking down the InChI, you may provide at most one InChI chemical sublayer for the main chemical formula, which must consist exclusively of uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the constraint's logical operator is IF_THEN, so its root is IF_THEN",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "You can also include a single InChI atom connections sublayer detailing how non-hydrogen atoms are bonded, provided this string begins with a lowercase 'c'."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C8",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You can specify a single boolean value indicating whether the component is a radical."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If assigning a chemical role, it must be provided as a single internal nested record."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C10",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You must provide a single IUPAC name."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C11",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The component may include up to one empirical formula."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C12",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The component must have a single overall InChI string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C13",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "An InChI atom connections sublayer, if present, must begin with a lowercase 'c'."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C14",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may provide at most one general type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C15",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "The component may be categorized under at most one parent class using an internal nested record."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-43",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"outside properties\". Suggestions, none selected: chemrof:chemical_property, chemrof:energy_level, chemrof:has_part, chemrof:inchi_component, chemrof:information_property, chemrof:molecular_property, chemrof:molecular_size, chemrof:occurrence_of, chemrof:property_of_atom, chemrof:thermophysical_property.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C1",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:37ac824ff9f82db9ace9fda9"
+      ],
+      "comment": "The shape does not enforce \"relative proportion of atoms\", linked to chemrof:has_proportional_parts, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:37ac824ff9f82db9ace9fda9"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:37ac824ff9f82db9ace9fda9",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MolecularComponentReviewShape",
+          "text": "shape:MolecularComponentReviewShape a sh:NodeShape ;\n    sh:property shape:MolecularComponentEmpiricalFormulaPropertyShape ;\n    sh:targetClass chemrof:MolecularComponent .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:1",
+      "source": {
+        "artifact_digest": "4722ae218687838ef43469906ff51e44db5c209626f8b4acb5b870f5e8ef2374",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "4722ae218687838ef43469906ff51e44db5c209626f8b4acb5b870f5e8ef2374"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:37ac824ff9f82db9ace9fda9"
+      ],
+      "comment": "The shape does not enforce \"glucose\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C4",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:37ac824ff9f82db9ace9fda9"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:37ac824ff9f82db9ace9fda9",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MolecularComponentReviewShape",
+          "text": "shape:MolecularComponentReviewShape a sh:NodeShape ;\n    sh:property shape:MolecularComponentEmpiricalFormulaPropertyShape ;\n    sh:targetClass chemrof:MolecularComponent .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C4:2",
+      "source": {
+        "artifact_digest": "4722ae218687838ef43469906ff51e44db5c209626f8b4acb5b870f5e8ef2374",
+        "constraint_id": "C4",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "4722ae218687838ef43469906ff51e44db5c209626f8b4acb5b870f5e8ef2374"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:5e146cf1e6bef65560772d64"
+      ],
+      "comment": "The draft SPARQL query is a best‑effort draft; it may not fully enforce that the InChI atom connections sublayer string begins with a lowercase “c”. Please verify that the query matches this requirement.",
+      "constraint_id": "C7",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5e146cf1e6bef65560772d64"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:5e146cf1e6bef65560772d64",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:MolecularComponentDraftShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {\n      $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?val .\n    } GROUP BY $this\n    HAVING(?cnt > 1)\n  }\n  UNION\n  {\n    $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?val .\n    FILTER ( isLiteral(?val) && datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> && !STRSTARTS(str(?val), \"c\") )\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C7:1",
+      "source": {
+        "artifact_digest": "15cd03819c997965800383ce77d767fb807226ed68d08a474a22a47980de8686",
+        "constraint_id": "C7",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "15cd03819c997965800383ce77d767fb807226ed68d08a474a22a47980de8686"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:136981f46c02033de05d2417"
+      ],
+      "comment": "The shape does not enforce \"internal nested record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C9",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:136981f46c02033de05d2417"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:136981f46c02033de05d2417",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChemicalRoleShape",
+          "text": "shape:ChemicalRoleShape a sh:NodeShape ;\n    sh:or ( shape:ChemicalRoleShapeOr1 shape:ChemicalRoleShapeOr2 ) ;\n    sh:targetClass chemrof:ChemicalRole .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C9:1",
+      "source": {
+        "artifact_digest": "688260d86143aadc8617d7fac52f8aba2db71bd8426b7cd943de02ffa046ab71",
+        "constraint_id": "C9",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "688260d86143aadc8617d7fac52f8aba2db71bd8426b7cd943de02ffa046ab71"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:bea6df9793003f9501d06b30"
+      ],
+      "comment": "The shape does not enforce \"include\", linked to chemrof:has_part, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C11",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:bea6df9793003f9501d06b30"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:bea6df9793003f9501d06b30",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MolecularComponentReviewShape",
+          "text": "shape:MolecularComponentReviewShape a sh:NodeShape ;\n    sh:property shape:MolecularComponentEmpiricalFormulaPropertyShape ;\n    sh:targetClass chemrof:MolecularComponent .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C11:1",
+      "source": {
+        "artifact_digest": "a52887782a008f7ccae1f279721f137e015ad9f56c4436a097853e83665e06b8",
+        "constraint_id": "C11",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "a52887782a008f7ccae1f279721f137e015ad9f56c4436a097853e83665e06b8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:4e3dc459bf38078d676324e7"
+      ],
+      "comment": "The shape does not enforce \"internal nested record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C15",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:4e3dc459bf38078d676324e7"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:4e3dc459bf38078d676324e7",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:MolecularComponentReviewShape",
+          "text": "shape:MolecularComponentReviewShape a sh:NodeShape ;\n    sh:property shape:MolecularComponentOwlSubclassOfPropertyShape ;\n    sh:targetClass chemrof:MolecularComponent .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C15:1",
+      "source": {
+        "artifact_digest": "460c3ac267bcc1e1b4f016ba89dad7ca30cdfc606b6aa0be3252ce2f2aa2535a",
+        "constraint_id": "C15",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "460c3ac267bcc1e1b4f016ba89dad7ca30cdfc606b6aa0be3252ce2f2aa2535a"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"outside properties\". Suggestions, none selected: chemrof:chemical_property, chemrof:energy_level, chemrof:has_part, chemrof:inchi_component, chemrof:information_property, chemrof:molecular_property, chemrof:molecular_size, chemrof:occurrence_of, chemrof:property_of_atom, chemrof:thermophysical_property.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "338158b965762f20546bde9c756fd669d85e23efda3a5a5e592c9900742ffe03",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://w3id.org/chemrof/chemical_property",
+            "label": "chemical_property"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/energy_level",
+            "label": "energy_level"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/has_part",
+            "label": "has_part"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/inchi_component",
+            "label": "inchi_component"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/information_property",
+            "label": "information_property"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/molecular_property",
+            "label": "molecular_property"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/molecular_size",
+            "label": "molecular_size"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/occurrence_of",
+            "label": "occurrence_of"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/property_of_atom",
+            "label": "property_of_atom"
+          },
+          {
+            "iri": "https://w3id.org/chemrof/thermophysical_property",
+            "label": "thermophysical_property"
+          }
+        ],
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "outside properties"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C1:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C1:MISSING_TERM:C1.M3",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C1.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:37ac824ff9f82db9ace9fda9",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-72fc0b07dcd3-C4 a sh:NodeShape ;\n    sh:property shape:req-72fc0b07dcd3-C4-prop ;\n    sh:targetClass chemrof:MolecularComponent ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-72fc0b07dcd3-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:2"
+      ],
+      "comment": "The shape does not enforce \"relative proportion of atoms\", linked to chemrof:has_proportional_parts, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "1408f903fccab81c85b2bb6e6526ef9a08b0d2b367c4e5e9aeb7a1116943d0e1",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "4722ae218687838ef43469906ff51e44db5c209626f8b4acb5b870f5e8ef2374",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/has_proportional_parts",
+          "label": "has_proportional_parts"
+        },
+        "mention": {
+          "mention_id": "C4.M3",
+          "text": "relative proportion of atoms"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C4:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:37ac824ff9f82db9ace9fda9",
+          "blank_shape": null,
+          "constraint_id": "C4",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-72fc0b07dcd3-C4 a sh:NodeShape ;\n    sh:property shape:req-72fc0b07dcd3-C4-prop ;\n    sh:targetClass chemrof:MolecularComponent ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-72fc0b07dcd3-C4",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C4:1"
+      ],
+      "comment": "The shape does not enforce \"glucose\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C4",
+      "fallback_reason": null,
+      "issue_key": "74cb016c0e7d9a6fb59bc8e410d709693e9095758405cbd758cddc064d61e915",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "4722ae218687838ef43469906ff51e44db5c209626f8b4acb5b870f5e8ef2374",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C4.M4",
+          "text": "glucose"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C4:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C4:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C4.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5e146cf1e6bef65560772d64",
+          "blank_shape": null,
+          "constraint_id": "C7",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  {\n    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {\n      $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?val .\n    } GROUP BY $this\n    HAVING(?cnt > 1)\n  }\n  UNION\n  {\n    $this <https://w3id.org/chemrof/inchi_atom_connections_sublayer> ?val .\n    FILTER ( isLiteral(?val) && datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> && !STRSTARTS(str(?val), \"c\") )\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-72fc0b07dcd3-C7-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The draft SPARQL query is a best‑effort draft; it may not fully enforce that the InChI atom connections sublayer string begins with a lowercase “c”. Please verify that the query matches this requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C7",
+      "fallback_reason": null,
+      "issue_key": "d479cdacb41da8b5e5c7ef2d005d09091634d85fc621590d03a6278ca9ff5a50",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "15cd03819c997965800383ce77d767fb807226ed68d08a474a22a47980de8686",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C7:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C7",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:136981f46c02033de05d2417",
+          "blank_shape": null,
+          "constraint_id": "C9",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-72fc0b07dcd3-C9 a sh:NodeShape ;\n    sh:or shape:req-72fc0b07dcd3-C9-or-0 ;\n    sh:targetClass chemrof:ChemicalRole .\nshape:req-72fc0b07dcd3-C9-or-0 rdf:first shape:req-72fc0b07dcd3-C9-o0 ;\n    rdf:rest shape:req-72fc0b07dcd3-C9-or-1 .\nshape:req-72fc0b07dcd3-C9-or-1 rdf:first shape:req-72fc0b07dcd3-C9-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-72fc0b07dcd3-C9",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C9:1"
+      ],
+      "comment": "The shape does not enforce \"internal nested record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C9",
+      "fallback_reason": null,
+      "issue_key": "94bf293e12d35d280db2edb64047f0295ce05c70544f0bf8f5ccc3893ca2cc6b",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "688260d86143aadc8617d7fac52f8aba2db71bd8426b7cd943de02ffa046ab71",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C9.M3",
+          "text": "internal nested record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C9:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C9:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C9.M3"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:bea6df9793003f9501d06b30",
+          "blank_shape": null,
+          "constraint_id": "C11",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-72fc0b07dcd3-C11 a sh:NodeShape ;\n    sh:property shape:req-72fc0b07dcd3-C11-prop ;\n    sh:targetClass chemrof:MolecularComponent ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-72fc0b07dcd3-C11",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C11:1"
+      ],
+      "comment": "The shape does not enforce \"include\", linked to chemrof:has_part, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C11",
+      "fallback_reason": null,
+      "issue_key": "074545f6cf40db2dae9d832b77e9afd2d974af818f09c60240659c9a3a78421d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "a52887782a008f7ccae1f279721f137e015ad9f56c4436a097853e83665e06b8",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/has_part",
+          "label": "has_part"
+        },
+        "mention": {
+          "mention_id": "C11.M2",
+          "text": "include"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C11:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C11:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C11.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:4e3dc459bf38078d676324e7",
+          "blank_shape": null,
+          "constraint_id": "C15",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-72fc0b07dcd3-C15 a sh:NodeShape ;\n    sh:and shape:req-72fc0b07dcd3-C15-and-0 ;\n    sh:targetClass chemrof:MolecularComponent .\nshape:req-72fc0b07dcd3-C15-and-0 rdf:first shape:req-72fc0b07dcd3-C15-o0 ;\n    rdf:rest shape:req-72fc0b07dcd3-C15-and-1 .\nshape:req-72fc0b07dcd3-C15-and-1 rdf:first shape:req-72fc0b07dcd3-C15-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-72fc0b07dcd3-C15",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C15:1"
+      ],
+      "comment": "The shape does not enforce \"internal nested record\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C15",
+      "fallback_reason": null,
+      "issue_key": "5313054c7c9df656c6450dcbebf74eda20715a6762f097c5f3950b7b0e96f370",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "460c3ac267bcc1e1b4f016ba89dad7ca30cdfc606b6aa0be3252ce2f2aa2535a",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C15.M4",
+          "text": "internal nested record"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C15:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C15:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C15.M4"
+      ]
+    }
+  ],
+  "run_id": "few-shot--chemrof-43",
+  "scope": "single",
+  "shape": {
+    "bytes": 6935,
+    "path": "shapes.ttl",
+    "sha256": "c6d8a7117d1e339915d2c3cdb56eed69e008758c4fece45fb202e9f8e1eadc98"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

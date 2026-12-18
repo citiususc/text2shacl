@@ -1,0 +1,6 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#SupplierRole> .
+  OPTIONAL { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?postal . }
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?postal) != 1)

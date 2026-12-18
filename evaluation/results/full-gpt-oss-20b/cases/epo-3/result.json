@@ -1,0 +1,374 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#isNonDisclosureAgreementRequired",
+          "mention_id": "C2.M4",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:non-disclosure-agreement-is-required-f58f5eee8854",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C2:2",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"value\"."
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "gap phrase \"is Non Disclosure Agreement Required\" is not written in constraint: the phrase must copy a fragment of the constraint's exact words",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: http://data.europa.eu/a4g/ontology#isNonDisclosureAgreementRequired",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a Non Disclosure Agreement Term, you may specify whether such an agreement is needed."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "If this requirement is provided, it must be recorded as a single true or false value indicating if the non-disclosure agreement is required."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "epo-3",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:583c8e66c7db331e19a59ba3"
+      ],
+      "comment": "The shape does not enforce \"value\", linked to <http://data.europa.eu/m8g/value> (\"value\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:583c8e66c7db331e19a59ba3"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:583c8e66c7db331e19a59ba3",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:RequirementShape",
+          "text": "shape:RequirementShape a sh:NodeShape ;\n    sh:property shape:RequirementIsNonDisclosureAgreementRequiredPropertyShape ;\n    sh:targetClass <http://data.europa.eu/m8g/Requirement> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "9d9c541a43470b0a45be0d69edf12740e4d594af3631b4f9b6395e171ab06767",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "9d9c541a43470b0a45be0d69edf12740e4d594af3631b4f9b6395e171ab06767"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:74dc6b93fcbb06f2040eb283",
+        "A:9ff5fae9cf0e778967489afa"
+      ],
+      "comment": "epo:isNonDisclosureAgreementRequired was selected for \"non-disclosure agreement is required\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:74dc6b93fcbb06f2040eb283",
+        "A:9ff5fae9cf0e778967489afa"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:74dc6b93fcbb06f2040eb283",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:RequirementIsNonDisclosureAgreementRequiredPropertyShape",
+          "text": "shape:RequirementShape sh:property shape:RequirementIsNonDisclosureAgreementRequiredPropertyShape .\nshape:RequirementIsNonDisclosureAgreementRequiredPropertyShape a sh:PropertyShape ;\n    sh:datatype xsd:boolean ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path epo:isNonDisclosureAgreementRequired .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:9ff5fae9cf0e778967489afa",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:RequirementIsNonDisclosureAgreementRequiredPropertyShape",
+          "text": "shape:RequirementShape sh:property shape:RequirementIsNonDisclosureAgreementRequiredPropertyShape .\nshape:RequirementIsNonDisclosureAgreementRequiredPropertyShape a sh:PropertyShape ;\n    sh:datatype xsd:boolean ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path epo:isNonDisclosureAgreementRequired .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:2",
+      "source": {
+        "artifact_digest": "9d9c541a43470b0a45be0d69edf12740e4d594af3631b4f9b6395e171ab06767",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "9d9c541a43470b0a45be0d69edf12740e4d594af3631b4f9b6395e171ab06767"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:583c8e66c7db331e19a59ba3",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-793ab3f380dd-C2 a sh:NodeShape ;\n    sh:and shape:req-793ab3f380dd-C2-and-0 ;\n    sh:targetClass <http://data.europa.eu/m8g/Requirement> .\nshape:req-793ab3f380dd-C2-and-0 rdf:first shape:req-793ab3f380dd-C2-o0 ;\n    rdf:rest shape:req-793ab3f380dd-C2-and-1 .\nshape:req-793ab3f380dd-C2-and-1 rdf:first shape:req-793ab3f380dd-C2-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-793ab3f380dd-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:2"
+      ],
+      "comment": "The shape does not enforce \"value\", linked to <http://data.europa.eu/m8g/value> (\"value\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "f3dced60cb23df0fce0f1ed81b7529bb5db83dadcfde972bef175db87e79197d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "9d9c541a43470b0a45be0d69edf12740e4d594af3631b4f9b6395e171ab06767",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://data.europa.eu/m8g/value",
+          "label": "value"
+        },
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "value"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C2.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:74dc6b93fcbb06f2040eb283",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-793ab3f380dd-C2-o0 a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path epo:isNonDisclosureAgreementRequired ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[0]",
+            "iri": "urn:text2shacl:generated-shapes:req-793ab3f380dd-C2-o0",
+            "path": "<http://data.europa.eu/a4g/ontology#isNonDisclosureAgreementRequired>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/a4g/ontology#isNonDisclosureAgreementRequired"
+          },
+          "token": null
+        },
+        {
+          "anchor_id": "A:9ff5fae9cf0e778967489afa",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-793ab3f380dd-C2-o1 a sh:PropertyShape ;\n    sh:datatype xsd:boolean ;\n    sh:path epo:isNonDisclosureAgreementRequired ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[1]",
+            "iri": "urn:text2shacl:generated-shapes:req-793ab3f380dd-C2-o1",
+            "path": "<http://data.europa.eu/a4g/ontology#isNonDisclosureAgreementRequired>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "http://data.europa.eu/a4g/ontology#isNonDisclosureAgreementRequired"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "epo:isNonDisclosureAgreementRequired was selected for \"non-disclosure agreement is required\" (a term only the semantic reading suggested). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "e9592e6afbd37c02b05d5a1ccfc47f1f22c8726c6ae12bee2aa07524498910e5",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "9d9c541a43470b0a45be0d69edf12740e4d594af3631b4f9b6395e171ab06767",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M4",
+          "text": "non-disclosure agreement is required"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#isNonDisclosureAgreementRequired",
+          "label": null
+        },
+        "selection_basis": "NOMINATION_REVISION",
+        "source": "CONTEXT_SUPPORTED"
+      },
+      "reason_code": "NOMINATION_REVISION",
+      "review_id": "RV:C2:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:0",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "http://data.europa.eu/a4g/ontology#isNonDisclosureAgreementRequired",
+        "property",
+        "C2.M4"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--epo-3",
+  "scope": "single",
+  "shape": {
+    "bytes": 1359,
+    "path": "shapes.ttl",
+    "sha256": "062584a2f18e29c18785a047e3647fbb3c8881817d4b93866f76c3afa8bf951b"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

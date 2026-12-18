@@ -1,0 +1,87 @@
+{
+  "artifact_valid": null,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/name",
+          "mention_id": "C1.M7",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M7",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/ChemicalRole",
+          "mention_id": "C1.M21",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M21",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[16]: needs min_count and/or max_count, min <= max",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 13 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a moiety, which represents a named part of a molecule that may itself be composed of smaller functional groups, the data model is strictly closed, meaning no outside properties are permitted other than standard system types. Each moiety must specify exactly one string identifier. Additionally, the record may include at most one string for its general chemical name, at most one formal IUPAC name, and a single type designation. To describe its chemical nature, the moiety can provide at most one boolean flag indicating whether it is a radical, as well as an optional internal nested record to define a single chemical role. The moiety may also be categorized under a broader grouping or hierarchical class using at most one internal nested record. For structural representation, the curation allows at most one empirical formula denoting the relative proportion of its atoms, alongside any number of SMILES strings used to encode the molecular graph without chiral or isotopic information. If specifying InChI details, the record permits at most one general InChI identifier. It can also include at most one InChI chemical sublayer string representing the main chemical formula, which must strictly consist of uppercase letters, numbers, and periods. Finally, the record may contain at most one InChI atom connections sublayer string to describe non-hydrogen bond connectivity, provided this specific string begins with a lowercase 'c'."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-42",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": false,
+  "run_id": "without-decomposer--chemrof-42",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

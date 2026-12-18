@@ -1,0 +1,25 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:RequirementShape a sh:NodeShape ;
+    rdfs:label "Requirement"@en ;
+    rdfs:comment "Condition or prerequisite that is to be proven by Evidence."@en ;
+    sh:property shape:RequirementIsNonDisclosureAgreementRequiredPropertyShape ;
+    sh:targetClass <http://data.europa.eu/m8g/Requirement> .
+
+shape:RequirementIsNonDisclosureAgreementRequiredPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "A non-disclosure agreement is needed. Additional information: A non-disclosure agreement is a Contract between different parties which ensures information is not shared with other parties. (epo:NonDisclosureAgreementTerm)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "is Non Disclosure Agreement Required"@en ;
+    sh:path epo:isNonDisclosureAgreementRequired .
+

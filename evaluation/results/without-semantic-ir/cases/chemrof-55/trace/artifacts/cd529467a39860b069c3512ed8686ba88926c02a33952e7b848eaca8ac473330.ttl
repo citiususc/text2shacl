@@ -1,0 +1,25 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-d56c56903951-C3 a sh:NodeShape ;
+    sh:sparql shape:req-d56c56903951-C3-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/PolyatomicEntity> .
+
+shape:req-d56c56903951-C3-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this ?p ?o .
+  FILTER ( isLiteral(?o) && (
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#string> ||
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#integer> ||
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#decimal> ||
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#float> ||
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#double> ||
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#date> ||
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#dateTime> ||
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#anyURI> ||
+            datatype(?o) = <http://www.w3.org/2001/XMLSchema#boolean> ||
+            datatype(?o) = <http://www.w3.org/1999/02/22-rdf-syntax-ns#langString> ||
+            lang(?o) != "" ))
+  FILTER NOT EXISTS { $this a <https://w3id.org/chemrof/Atom> }
+}""" .
+

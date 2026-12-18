@@ -1,0 +1,28 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-32d8f5555a48-C1 a sh:NodeShape ;
+    sh:sparql shape:req-32d8f5555a48-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-32d8f5555a48-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#RecipientRole> .
+  {
+    SELECT $this (COUNT(?pcAll) AS ?total) WHERE {
+      $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pcAll .
+    } GROUP BY $this
+    HAVING (?total != 1)
+  }
+  UNION
+  {
+    $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc .
+    FILTER ( !(datatype(?pc) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(str(?pc)) <= 9) )
+  }
+  UNION
+  {
+    FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#postalCode> ?any . }
+  }
+}""" .
+

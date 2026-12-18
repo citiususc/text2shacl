@@ -1,0 +1,410 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "mention_id": "C1.M4",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:when-structuring-details-for-an-invoice-record-8f84544ce413",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: When structuring details for an Invoice record"
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "no_artifact",
+          "detail": null,
+          "stage": "GENERATION"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When structuring details for an Invoice record, the data model strictly requires the inclusion of exactly one supplier order number formatted as a text string."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-7",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:b5918e533699b0bd8878045c"
+      ],
+      "comment": "The Invoice details shape does not contain a constraint for the required supplier order number, so the missing term is unresolved; please confirm that a property constraint for the supplier order number should be added.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b5918e533699b0bd8878045c"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:b5918e533699b0bd8878045c",
+          "kind": "SHAPE",
+          "localization": "EXACT",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShape",
+          "text": "shape:InvoiceDetailsShape a sh:NodeShape ;\n    sh:sparql shape:InvoiceDetailsShapeSparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:36b9d3a56c428d9a5d879e5e"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\") was selected for \"When structuring details for an Invoice record\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:36b9d3a56c428d9a5d879e5e"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:36b9d3a56c428d9a5d879e5e",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShape",
+          "text": "shape:InvoiceDetailsShape sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:49f54c653ff353f1d5178601"
+      ],
+      "comment": "The SPARQL query is a best‑effort draft that interprets the requirement that an invoice must include exactly one supplier order number as a text string. Please verify that this query enforces the single‑string order number constraint as intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:49f54c653ff353f1d5178601"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:49f54c653ff353f1d5178601",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#orderNumberSupplier> ?val . FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> ) } } UNION { SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE { $this <https://purl.org/edifact/ontology#orderNumberSupplier> ?val . FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> ) } GROUP BY $this HAVING ( ?cnt != 1 ) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b5918e533699b0bd8878045c",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5f559148cb4a-C1 a sh:NodeShape ;\n    sh:sparql shape:req-5f559148cb4a-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5f559148cb4a-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The Invoice details shape does not contain a constraint for the required supplier order number, so the missing term is unresolved; please confirm that a property constraint for the supplier order number should be added.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:36b9d3a56c428d9a5d879e5e",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5f559148cb4a-C1 a sh:NodeShape ;\n    sh:sparql shape:req-5f559148cb4a-C1-sparql ;\n    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5f559148cb4a-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#InvoiceDetails"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#InvoiceDetails> (\"InvoiceDetails\") was selected for \"When structuring details for an Invoice record\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "e087e785d87d480ef2dbbbe4bc157604916f091444ec6aadb08196132c67e654",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M4",
+          "text": "When structuring details for an Invoice record"
+        },
+        "role": "class",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "label": "InvoiceDetails"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "ONTOLOGY_SUPPORTED"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#InvoiceDetails",
+        "class",
+        "C1.M4"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:49f54c653ff353f1d5178601",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#orderNumberSupplier> ?val . FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> ) } } UNION { SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE { $this <https://purl.org/edifact/ontology#orderNumberSupplier> ?val . FILTER ( datatype(?val) = <http://www.w3.org/2001/XMLSchema#string> ) } GROUP BY $this HAVING ( ?cnt != 1 ) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-5f559148cb4a-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL query is a best‑effort draft that interprets the requirement that an invoice must include exactly one supplier order number as a text string. Please verify that this query enforces the single‑string order number constraint as intended.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "58576791fd6d7b4dc2bd06316bfd50e0283ce684a68bbe84518c9fc1b142c556",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:3",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-7",
+  "scope": "single",
+  "shape": {
+    "bytes": 1214,
+    "path": "shapes.ttl",
+    "sha256": "46e55cb292189b94a035e2700732df648fc35bb625b525c82e0736fd157813ea"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,282 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "http://www.snik.eu/ontology/meta/Function",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:functions-and-roles-must-not-be-classified-as-subcategories-of-an-entity-type-da5d9ea4f175",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Functions and roles must not be classified as subcategories of an entity type."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "snik-3",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:3401970e30a84b54c287aa52"
+      ],
+      "comment": "The shape applies to instances of <http://www.snik.eu/ontology/meta/Function> (\"Aufgabe\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3401970e30a84b54c287aa52"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3401970e30a84b54c287aa52",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetClass",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:FunctionShape",
+          "text": "shape:FunctionShape sh:targetClass <http://www.snik.eu/ontology/meta/Function> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "0c62593ccea1389f80deb9db5d21544722d1d30a30b29a442514726d42642c2c",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "0c62593ccea1389f80deb9db5d21544722d1d30a30b29a442514726d42642c2c"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:7ec1cd27ff0b02abf6f3e4ef"
+      ],
+      "comment": "The SHACL constraint is a best-effort draft that assumes Function and Role are the only classes forbidden from being subcategories of EntityType; confirm this matches your intent and whether other classes should be included.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7ec1cd27ff0b02abf6f3e4ef"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:7ec1cd27ff0b02abf6f3e4ef",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FunctionSparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE { ?this <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.snik.eu/ontology/meta/EntityType> . FILTER (?this = <http://www.snik.eu/ontology/meta/Function> || ?this = <http://www.snik.eu/ontology/meta/Role>) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "0c62593ccea1389f80deb9db5d21544722d1d30a30b29a442514726d42642c2c",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "0c62593ccea1389f80deb9db5d21544722d1d30a30b29a442514726d42642c2c"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3401970e30a84b54c287aa52",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-cb1c5e0cba4f-C1 a sh:NodeShape ;\n    sh:sparql shape:req-cb1c5e0cba4f-C1-sparql ;\n    sh:targetClass <http://www.snik.eu/ontology/meta/Function> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetClass",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-cb1c5e0cba4f-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "http://www.snik.eu/ontology/meta/Function"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape applies to instances of <http://www.snik.eu/ontology/meta/Function> (\"Aufgabe\") (a class the constraint mentions). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "d6d74b3c7c8c152ec768c7406b9e1ba1e1e0bef74c53c39dad4cc985da1efe2a",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "0c62593ccea1389f80deb9db5d21544722d1d30a30b29a442514726d42642c2c",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T1",
+        "target": {
+          "iri": "http://www.snik.eu/ontology/meta/Function",
+          "kind": "CLASS",
+          "label": "Aufgabe"
+        }
+      },
+      "reason_code": "T1",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "CLASS",
+        "http://www.snik.eu/ontology/meta/Function"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7ec1cd27ff0b02abf6f3e4ef",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { ?this <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.snik.eu/ontology/meta/EntityType> . FILTER (?this = <http://www.snik.eu/ontology/meta/Function> || ?this = <http://www.snik.eu/ontology/meta/Role>) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-cb1c5e0cba4f-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SHACL constraint is a best-effort draft that assumes Function and Role are the only classes forbidden from being subcategories of EntityType; confirm this matches your intent and whether other classes should be included.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "0c62593ccea1389f80deb9db5d21544722d1d30a30b29a442514726d42642c2c",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--snik-3",
+  "scope": "single",
+  "shape": {
+    "bytes": 1086,
+    "path": "shapes.ttl",
+    "sha256": "157d26765b1c757cf1843ec07b417b3b7e296d14f6864dde6625976abaa15ead"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "snik",
+  "valid": false,
+  "warnings": []
+}

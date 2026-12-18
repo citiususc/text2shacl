@@ -1,0 +1,46 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemDeliveredQuantityPropertyShape,
+        shape:ItemInvoicedQuantityPropertyShape,
+        shape:ItemLineItemAmountPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemDeliveredQuantityPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "Number of pieces actually received at the final destination." ;
+    sh:maxCount 1 ;
+    sh:maxLength 15 ;
+    sh:minCount 1 ;
+    sh:name "deliveredQuantity"@en ;
+    sh:path <https://purl.org/edifact/ontology#deliveredQuantity> ;
+    sh:pattern "^[0-9]+(\\.[0-9]+)?$" .
+
+shape:ItemInvoicedQuantityPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "The quantity as per invoice." ;
+    sh:maxCount 1 ;
+    sh:maxLength 15 ;
+    sh:minCount 1 ;
+    sh:name "invoicedQuantity"@en ;
+    sh:path <https://purl.org/p2p-o/documentline#invoicedQuantity> ;
+    sh:pattern "^[0-9]+(\\.[0-9]+)?$" .
+
+shape:ItemLineItemAmountPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "Goods item total minus allowances plus charges for line item." ;
+    sh:maxCount 1 ;
+    sh:maxLength 14 ;
+    sh:minCount 1 ;
+    sh:name "hasLineItemAmount" ;
+    sh:path <https://purl.org/edifact/ontology#hasLineItemAmount> ;
+    sh:pattern "^[0-9]+(\\.[0-9]+)?$" .
+

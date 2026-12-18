@@ -1,0 +1,40 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:FunctionShape a sh:NodeShape ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Functions describe what is to be done in IM departments. They update or use information which is represented by entity."@en ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:decreasesPropertyShape,
+        shape:increasesPropertyShape,
+        shape:updatesPropertyShape,
+        shape:usesPropertyShape ;
+    sh:targetClass <http://www.snik.eu/ontology/meta/Function> .
+
+shape:decreasesPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that decreases a measurable entity type."@en ;
+    sh:name "decreases" ;
+    sh:path <http://www.snik.eu/ontology/meta/decreases> .
+
+shape:increasesPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that increases a measurable entity type."@en ;
+    sh:name "increases" ;
+    sh:path <http://www.snik.eu/ontology/meta/increases> .
+
+shape:updatesPropertyShape a sh:PropertyShape ;
+    sh:description "The subject is a function that updates an entity type."@en ;
+    sh:name "updates" ;
+    sh:path <http://www.snik.eu/ontology/meta/updates> .
+
+shape:usesPropertyShape a sh:PropertyShape ;
+    sh:description "The function requires data about the entity type."@en ;
+    sh:name "uses" ;
+    sh:path <http://www.snik.eu/ontology/meta/uses> .
+

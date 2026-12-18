@@ -1,0 +1,34 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:req-fa9e466a1d02-C1 a sh:NodeShape ;
+    sh:property shape:req-fa9e466a1d02-C1-DeliveredQuantity,
+        shape:req-fa9e466a1d02-C1-InvoicedQuantity,
+        shape:req-fa9e466a1d02-C1-LineItemAmount ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-fa9e466a1d02-C1-DeliveredQuantity a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxLength 15 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#deliveredQuantity> ;
+    sh:pattern "^[0-9]+(\\.[0-9]+)?$" .
+
+shape:req-fa9e466a1d02-C1-InvoicedQuantity a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxLength 15 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/p2p-o/documentline#invoicedQuantity> ;
+    sh:pattern "^[0-9]+(\\.[0-9]+)?$" .
+
+shape:req-fa9e466a1d02-C1-LineItemAmount a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:maxCount 1 ;
+    sh:maxLength 14 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasLineItemAmount> ;
+    sh:pattern "^[0-9]+(\\.[0-9]+)?$" .
+

@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:sparql shape:ItemSparqlConstraintShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemSparqlConstraintShape a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this
+WHERE {
+  FILTER(
+    EXISTS {
+      {
+        OPTIONAL { SELECT $this (COUNT(DISTINCT ?v_operands_0_operands_0) AS ?c_operands_0_operands_0) WHERE { $this <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> ?v_operands_0_operands_0 . } GROUP BY $this }
+        FILTER(COALESCE(?c_operands_0_operands_0, 0) < 1)
+      }
+      UNION
+      {
+        OPTIONAL { SELECT $this (COUNT(DISTINCT ?v_operands_0_operands_1) AS ?c_operands_0_operands_1) WHERE { $this <https://purl.org/edifact/ontology#internationalArticleNumber> ?v_operands_0_operands_1 . } GROUP BY $this }
+        FILTER(COALESCE(?c_operands_0_operands_1, 0) < 1)
+      }
+      UNION
+      {
+        $this <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> ?l_operands_0_operands_2 .
+        $this <https://purl.org/edifact/ontology#internationalArticleNumber> ?r_operands_0_operands_2 .
+        FILTER(!sameTerm(?l_operands_0_operands_2, ?r_operands_0_operands_2))
+      }
+    }
+    &&
+    EXISTS {
+      OPTIONAL { SELECT $this (COUNT(DISTINCT ?v_operands_1) AS ?c_operands_1) WHERE { $this <https://purl.org/edifact/ontology#specificationNumber> ?v_operands_1 . } GROUP BY $this }
+      FILTER(COALESCE(?c_operands_1, 0) < 1)
+    }
+  )
+}
+""" .
+

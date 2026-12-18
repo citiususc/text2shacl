@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:EvaluatorShape a sh:NodeShape ;
+    rdfs:label "Evaluator"@en ;
+    rdfs:comment "A Role of an Agent that asses the Tender submitted for a Lot."@en ;
+    sh:property shape:EvaluatorPlayedByPropertyShape ;
+    sh:targetClass epo:Evaluator .
+
+shape:EvaluatorPlayedByPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the Agent that fulfills the function of the instance of the concept."@en ;
+    sh:maxCount 1 ;
+    sh:name "played By"@en ;
+    sh:path epo:playedBy .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AgentShape a sh:NodeShape ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "Individual people or groups of people, like an institution with a legal recognition, who have the potential to perform intentional actions for which they can be held responsible."@en ;
+    sh:and shape:AgentShapeAndList ;
+    sh:targetClass <http://data.europa.eu/eli/ontology#Agent> .
+
+shape:AgentShapeAndList rdf:first shape:AgentShapeAndOperand0 ;
+    rdf:rest shape:AgentShapeAndListCell .
+
+shape:AgentShapeAndListCell rdf:first shape:AgentShapeAndOperand1 ;
+    rdf:rest () .
+
+shape:AgentShapeAndOperand0 a sh:NodeShape ;
+    sh:class <http://data.europa.eu/eli/ontology#Person> .
+
+shape:AgentShapeAndOperand1 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+

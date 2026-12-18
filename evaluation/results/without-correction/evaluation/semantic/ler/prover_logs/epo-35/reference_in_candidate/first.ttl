@@ -1,0 +1,45 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epo-shape: <http://data.europa.eu/a4g/data-shape#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:reference:de3ab336ad67ca81> a sh:NodeShape ;
+    rdfs:label "Order Change Confirmation" ;
+    rdfs:comment "A Document providing information on the acknowledgment of the Order Change." ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:property <urn:text2shacl:ler:reference:5f36c487ab16e0f0>,
+        <urn:text2shacl:ler:reference:a4fce5329bc29e69>,
+        <urn:text2shacl:ler:reference:cc53bc58fb0ee72b> ;
+    sh:targetClass epo:OrderChangeConfirmation .
+
+<urn:text2shacl:ler:reference:5f36c487ab16e0f0> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:class epo:Buyer ;
+    sh:description "Relation indicating that the instance of the concept involves the Buyer." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Specifies buyer" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:specifiesBuyer .
+
+<urn:text2shacl:ler:reference:a4fce5329bc29e69> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:class epo:OrderChange ;
+    sh:description "Takes action in reaction to an Order Change." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Responds to order change" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:respondsToOrderChange .
+
+<urn:text2shacl:ler:reference:cc53bc58fb0ee72b> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:ord-shape ;
+    sh:class epo:Seller ;
+    sh:description "Relation indicating that the instance of the concept involves the Seller." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Specifies seller" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:specifiesSeller .
+

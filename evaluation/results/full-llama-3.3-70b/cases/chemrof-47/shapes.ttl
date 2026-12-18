@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C6
+# Constraint C5: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MoleculeShape a sh:NodeShape ;
+    rdfs:label "Molecule" ;
+    rdfs:comment "A chemical entity that consists of two or more atoms where all atoms are connected via covalent bonds." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass chemrof:Molecule .
+
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:MoleculeGroupingClassDefinedByComponentsReviewShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClassDefinedByComponents" ;
+    rdfs:comment "A grouping class defined as an exhaustive list of components" ;
+    sh:property shape:MoleculeGroupingClassDefinedByComponentsHasPartPropertyShape ;
+    sh:targetClass chemrof:MoleculeGroupingClassDefinedByComponents .
+
+shape:MoleculeGroupingClassDefinedByComponentsHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_part .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MoleculeGroupingClassDefinedByComponentsDraftShape a sh:NodeShape ;
+    rdfs:label "MoleculeGroupingClassDefinedByComponents" ;
+    rdfs:comment "A grouping class defined as an exhaustive list of components" ;
+    sh:sparql shape:MoleculeGroupingClassDefinedByComponentsSparqlShape ;
+    sh:targetClass chemrof:MoleculeGroupingClassDefinedByComponents .
+
+shape:MoleculeGroupingClassDefinedByComponentsSparqlShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/name> ?name . FILTER ( COUNT(DISTINCT ?name) > 1 ) }" .
+

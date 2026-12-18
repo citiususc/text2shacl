@@ -1,0 +1,52 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C4, Constraint_C5, Constraint_C7, Constraint_C8, Constraint_C10, Constraint_C11, Constraint_C12, Constraint_C13
+
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogIsPartOfPropertyShape,
+        shape:CatalogPublisherPropertyShape,
+        shape:CatalogTitlePropertyShape ;
+    sh:sparql shape:CatalogMultipleRightsStatementConstraint ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogIsPartOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:isPartOf .
+
+shape:CatalogMultipleRightsStatementConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT $this (COUNT(?rs) AS ?count) WHERE { $this a <http://www.w3.org/ns/dcat#Catalog> . $this ?p ?rs . ?rs a <http://purl.org/dc/terms/RightsStatement> . } GROUP BY $this HAVING (COUNT(?rs) > 1)" .
+
+shape:CatalogPublisherPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:description "An entity responsible for making the resource available."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "Publisher"@en ;
+    sh:nodeKind sh:Literal ;
+    sh:path dcterms:publisher .
+
+shape:CatalogTitleLangStringShape a sh:NodeShape ;
+    sh:datatype rdf:langString .
+
+shape:CatalogTitlePropertyShape a sh:PropertyShape ;
+    sh:path dc:title ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedValueShape shape:CatalogTitleValueShape .
+
+shape:CatalogTitleStringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:CatalogTitleValueShape a sh:NodeShape ;
+    sh:or ( shape:CatalogTitleStringShape shape:CatalogTitleLangStringShape ) .
+

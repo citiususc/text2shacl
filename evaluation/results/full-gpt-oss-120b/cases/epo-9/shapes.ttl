@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ExclusionGroundShape a sh:NodeShape ;
+    rdfs:label "Exclusion Ground"@en ;
+    rdfs:comment "Criterion that describes a legal Requirement to be met by the Economic Operator to be a Candidate in the Procurement."@en ;
+    sh:property shape:ExclusionGroundHasExclusionGroundTypePropertyShape,
+        shape:ExclusionGroundRelationPropertyShape ;
+    sh:targetClass epo:ExclusionGround .
+
+shape:ExclusionGroundHasExclusionGroundTypePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the exclusion ground classification."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Exclusion Ground Type"@en ;
+    sh:path epo:hasExclusionGroundType .
+
+shape:ExclusionGroundRelationPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "Recommended practice is to identify the related resource by means of a URI.  If this is not possible or feasible, a string conforming to a formal identification system may be provided."@en ;
+    sh:minCount 1 ;
+    sh:name "Relation"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:relation .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ExclusionGroundShape2 a sh:NodeShape ;
+    rdfs:label "Exclusion Ground"@en ;
+    rdfs:comment "Criterion that describes a legal Requirement to be met by the Economic Operator to be a Candidate in the Procurement."@en ;
+    sh:sparql shape:ExclusionGroundSparqlConstraint ;
+    sh:targetClass epo:ExclusionGround .
+
+shape:ExclusionGroundSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/type> ?type .
+} GROUP BY $this HAVING (COUNT(DISTINCT ?type) > 1)""" .
+

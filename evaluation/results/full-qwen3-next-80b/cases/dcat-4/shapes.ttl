@@ -1,0 +1,23 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:PlaceShape a sh:NodeShape ;
+    rdfs:label "Place" ;
+    rdfs:comment "Entities that have a somewhat fixed, physical extension." ;
+    sh:property shape:PlaceInSchemePropertyShape ;
+    sh:targetClass schema:Place .
+
+shape:PlaceInSchemePropertyShape a sh:PropertyShape ;
+    sh:description "Relates a resource (for example a concept) to a concept scheme in which it is included."@en ;
+    sh:minCount 1 ;
+    sh:name "is in scheme"@en ;
+    sh:path skos:inScheme .
+

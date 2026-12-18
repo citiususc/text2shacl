@@ -1,0 +1,172 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/AtomOccurrence",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:every-record-must-specify-exactly-one-subatomic-particle-that-it-is-an-occurrenc-427893648613",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": null,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a subatomic particle occurrence, no outside properties are permitted beyond the explicitly defined rules, except standard system types."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "critic_output_invalid",
+          "detail": "unauthorized_iri",
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Every record must specify exactly one subatomic particle that it is an occurrence of, provided as a direct link to a specific subatomic particle identifier."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement that duplicate chemrof:Count triples with the same integer value must be considered a violation cannot be captured using SHACL Core constructs (sh:maxCount counts distinct value nodes, not duplicate triples). No allowed vocabulary or SPARQL implementation is permitted, so the constr…",
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record may include at most one count, represented as an integer value."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The occurrence can optionally be categorized under at most one overarching class, formatted as an internal nested record."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "critic_output_invalid",
+          "detail": "unauthorized_iri",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "correction_exhausted",
+          "detail": null,
+          "stage": "CORRECTOR"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The class acts as a metaclass representing either broad groupings or specific countable species."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C6",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The categorization utilizes specific sub-properties to distinguish whether it connects two grouping classes together or classifies a specific element into a broader group."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": "CRITIC_OUTPUT_INVALID",
+      "reason_code": "critic_output_invalid",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": "CRITIC_OUTPUT_INVALID",
+      "reason_code": "correction_exhausted",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C6",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-71",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "without-semantic-ir--chemrof-71",
+  "scope": "single",
+  "shape": {
+    "bytes": 1189,
+    "path": "shapes.ttl",
+    "sha256": "1682250158f7036c10bbb7c048b6a9b9a0ad3aa8b9f5a338e3d8974160c826af"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

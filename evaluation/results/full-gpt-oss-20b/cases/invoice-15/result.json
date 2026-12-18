@@ -1,0 +1,282 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "the reply is not valid JSON (Expecting value: line 1 column 1 (char 0)); one JSON object, no markdown, no commentary",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating details for an Invoice record, it is mandatory to provide exactly one date for the buyer's order number."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_processed",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: https://purl.org/edifact/ontology#hasDocumentNumber",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "This required value must be formatted as a standard text string."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "not_processed",
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "id": "invoice-15",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:7999d24b54b65b9e5e15bcb8"
+      ],
+      "comment": "The SPARQL checks that the buyer’s order number has exactly one date, but the requirement mentions the buyer’s order number – confirm that the date property is the intended one. This shape is a best‑effort draft; verify it matches the requirement.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7999d24b54b65b9e5e15bcb8"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:7999d24b54b65b9e5e15bcb8",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:InvoiceDetailsShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . { SELECT $this (COUNT(DISTINCT ?date) AS ?cnt) WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . } GROUP BY $this } FILTER(?cnt != 1) }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "f01dee19aced755390a83c370ce66bacedff1c1e582b1bd8892a57018b5e85d8",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "f01dee19aced755390a83c370ce66bacedff1c1e582b1bd8892a57018b5e85d8"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"required value\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasVATfirstValue> (\"hasVATfirstValue\"), <https://purl.org/edifact/ontology#hasRequiredDeliveryDate> (\"hasRequiredDeliveryDate\"), <http://schema.org/hasMeasurement> (\"hasMeasurement\"), <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#hasDueDate> (\"hasDueDate\"), <https://purl.org/edifact/ontology#hasLengthMeasurements> (\"hasLengthMeasurements\"), <https://purl.org/edifact/ontology#hasStockRestriction> (\"hasStockRestriction\"), <https://purl.org/edifact/ontology#hasTermsNetDueDate> (\"hasTermsNetDueDate\"), <https://purl.org/edifact/ontology#quantity> (\"quantity\"), <https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit> (\"recivedAndAcceptedQuantityWithUnit\").",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [],
+      "fragments": [],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": null,
+        "constraint_id": "C2",
+        "contribution": "NOT_GENERATED",
+        "generation_mode": null,
+        "graph_digest": null
+      },
+      "status": "NO_ARTIFACT"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7999d24b54b65b9e5e15bcb8",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . { SELECT $this (COUNT(DISTINCT ?date) AS ?cnt) WHERE { $this <http://purl.org/dc/elements/1.1/date> ?date . } GROUP BY $this } FILTER(?cnt != 1) }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-c23268d4c7be-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL checks that the buyer’s order number has exactly one date, but the requirement mentions the buyer’s order number – confirm that the date property is the intended one. This shape is a best‑effort draft; verify it matches the requirement.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "f01dee19aced755390a83c370ce66bacedff1c1e582b1bd8892a57018b5e85d8",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [],
+      "anchors_total": 0,
+      "assumption_ids": [],
+      "comment": "No ontology term with evidence of meaning was found for \"required value\". Suggestions, none selected: <https://purl.org/edifact/ontology#hasVATfirstValue> (\"hasVATfirstValue\"), <https://purl.org/edifact/ontology#hasRequiredDeliveryDate> (\"hasRequiredDeliveryDate\"), <http://schema.org/hasMeasurement> (\"hasMeasurement\"), <https://purl.org/edifact/ontology#hasAdditionalProductIdentification> (\"hasAdditionalProductIdentification\"), <https://purl.org/edifact/ontology#hasDueDate> (\"hasDueDate\"), <https://purl.org/edifact/ontology#hasLengthMeasurements> (\"hasLengthMeasurements\"), <https://purl.org/edifact/ontology#hasStockRestriction> (\"hasStockRestriction\"), <https://purl.org/edifact/ontology#hasTermsNetDueDate> (\"hasTermsNetDueDate\"), <https://purl.org/edifact/ontology#quantity> (\"quantity\"), <https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit> (\"recivedAndAcceptedQuantityWithUnit\").",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "03e514284c11ba812f4c29acc85274a364711d92ca45c773b7224f496ab29395",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": null,
+        "contribution": "NOT_GENERATED",
+        "gap_kinds": [
+          "MISSING_TERM"
+        ],
+        "generation_mode": null,
+        "grounding_status": "SEMANTIC_GAP"
+      },
+      "params": {
+        "candidates": [
+          {
+            "iri": "https://purl.org/edifact/ontology#hasVATfirstValue",
+            "label": "hasVATfirstValue"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasRequiredDeliveryDate",
+            "label": "hasRequiredDeliveryDate"
+          },
+          {
+            "iri": "http://schema.org/hasMeasurement",
+            "label": "hasMeasurement"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasAdditionalProductIdentification",
+            "label": "hasAdditionalProductIdentification"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasDueDate",
+            "label": "hasDueDate"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasLengthMeasurements",
+            "label": "hasLengthMeasurements"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasStockRestriction",
+            "label": "hasStockRestriction"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#hasTermsNetDueDate",
+            "label": "hasTermsNetDueDate"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#quantity",
+            "label": "quantity"
+          },
+          {
+            "iri": "https://purl.org/edifact/ontology#recivedAndAcceptedQuantityWithUnit",
+            "label": "recivedAndAcceptedQuantityWithUnit"
+          }
+        ],
+        "mention": {
+          "mention_id": "C2.M1",
+          "text": "required value"
+        },
+        "reason": "UNAUTHORIZED_MENTION"
+      },
+      "reason_code": "UNAUTHORIZED_MENTION",
+      "review_id": "RV:C2:1",
+      "source_kind": "GAP",
+      "sources": [
+        {
+          "ref": "G:C2:MISSING_TERM:C2.M1",
+          "type": "grounding"
+        }
+      ],
+      "subject": [
+        "C2.M1"
+      ]
+    }
+  ],
+  "run_id": "full-gpt-oss-20b--invoice-15",
+  "scope": "single",
+  "shape": {
+    "bytes": 1066,
+    "path": "shapes.ttl",
+    "sha256": "b8b87392aa84ba3098060c9841541cc1ccdf263dcd5b57da67ec9af021c4ff1c"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

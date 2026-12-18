@@ -1,0 +1,33 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:req-41e9b654daa3-C1 a sh:NodeShape ;
+    sh:or shape:req-41e9b654daa3-C1-b6fa67bf7171d ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:req-41e9b654daa3-C1-allowanceCondition a sh:NodeShape ;
+    sh:property shape:req-41e9b654daa3-C1-bb25d0e1c813f .
+
+shape:req-41e9b654daa3-C1-b380bfeadee25 sh:datatype xsd:string ;
+    sh:maxCount 2 ;
+    sh:maxLength 18 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasDiscountAmount> .
+
+shape:req-41e9b654daa3-C1-b6fa67bf7171d rdf:first shape:req-41e9b654daa3-C1-allowanceCondition ;
+    rdf:rest shape:req-41e9b654daa3-C1-b8940f2cc6912 .
+
+shape:req-41e9b654daa3-C1-b8940f2cc6912 rdf:first shape:req-41e9b654daa3-C1-discountCondition ;
+    rdf:rest () .
+
+shape:req-41e9b654daa3-C1-bb25d0e1c813f sh:datatype xsd:string ;
+    sh:maxCount 2 ;
+    sh:maxLength 18 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasAllowanceAmount> .
+
+shape:req-41e9b654daa3-C1-discountCondition a sh:NodeShape ;
+    sh:property shape:req-41e9b654daa3-C1-b380bfeadee25 .
+

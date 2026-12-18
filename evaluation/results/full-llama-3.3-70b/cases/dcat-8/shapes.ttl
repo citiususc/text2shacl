@@ -1,0 +1,19 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dctype: <http://purl.org/dc/dcmitype/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft, GROUNDING/grounding_unauthorized_term
+shape:DatasetShape a sh:NodeShape ;
+    sh:sparql shape:DatasetSparqlConstraint1,
+        shape:DatasetSparqlConstraint2 ;
+    sh:targetClass dctype:Dataset .
+
+shape:DatasetSparqlConstraint1 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/dcat#Catalog> . FILTER NOT EXISTS { $this <https://schema.org/data> ?dataset . ?dataset <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/dcmitype/Dataset> } }" .
+
+shape:DatasetSparqlConstraint2 a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { ?s a <http://purl.org/dc/dcmitype/Dataset> } }" .
+

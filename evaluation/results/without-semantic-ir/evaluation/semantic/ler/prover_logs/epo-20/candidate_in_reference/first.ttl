@@ -1,0 +1,22 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:53e36992b6a1ff0a> a sh:NodeShape ;
+    rdfs:label "Direct Contract"@en ;
+    rdfs:comment "A Contract resulting from Lot Award Outcome. Additional information: A Framework Agreement is not a Direct Contract."@en ;
+    sh:property <urn:text2shacl:ler:candidate:32654bcd9acb4c61> ;
+    sh:targetClass epo:DirectContract .
+
+<urn:text2shacl:ler:candidate:32654bcd9acb4c61> a sh:PropertyShape ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo ;
+    sh:qualifiedMinCount 1 ;
+    sh:qualifiedValueShape <urn:text2shacl:ler:candidate:b272e58890260bdd> .
+
+<urn:text2shacl:ler:candidate:b272e58890260bdd> a sh:NodeShape ;
+    sh:class epo:LotAwardOutcome .
+

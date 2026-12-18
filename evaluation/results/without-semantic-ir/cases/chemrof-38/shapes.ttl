@@ -1,0 +1,91 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C3, Constraint_C4, Constraint_C6, Constraint_C7, Constraint_C12, Constraint_C13, Constraint_C15, Constraint_C16, Constraint_C17, Constraint_C18
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ImpreciseChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "ImpreciseChemicalMixture" ;
+    rdfs:comment "A macroscopic polyatomic entity that consists of multiple chemical entities where the stoichiometry is not specified and the spatial arrangement of the ingredients is not defined. Examples include coal, tea tree oil, toothpaste, organometallic compounds, heterogeneous metals" ;
+    sh:property shape:ImpreciseChemicalMixtureClassifiedByPropertyShape,
+        shape:ImpreciseChemicalMixtureEmpiricalFormulaPropertyShape,
+        shape:ImpreciseChemicalMixtureHasChemicalRolePropertyShape,
+        shape:ImpreciseChemicalMixtureHasMixfileLocationPropertyShape,
+        shape:ImpreciseChemicalMixtureIUPACNamePropertyShape,
+        shape:ImpreciseChemicalMixtureIdPropertyShape,
+        shape:ImpreciseChemicalMixtureNamePropertyShape,
+        shape:ImpreciseChemicalMixtureTypePropertyShape ;
+    sh:targetClass chemrof:ImpreciseChemicalMixture .
+
+shape:ImpreciseChemicalMixtureClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:ImpreciseChemicalMixtureEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "A chemical formula where numbers denote relative proportion of atoms. E.g. CH2O for glucose" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:ImpreciseChemicalMixtureHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:ImpreciseChemicalMixtureHasMixfileLocationPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:description "Location of a MixFile representing a chemical mixture" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "has_mixfile_location" ;
+    sh:path chemrof:has_mixfile_location .
+
+shape:ImpreciseChemicalMixtureIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:ImpreciseChemicalMixtureIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ImpreciseChemicalMixtureNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ImpreciseChemicalMixtureTypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:InchiObjectShape a sh:NodeShape ;
+    rdfs:label "InchiObject" ;
+    rdfs:comment "A representation of an InChI string as an object, composed of distinct sublayers" ;
+    sh:sparql shape:InchiObjectUniqueSparqlConstraint ;
+    sh:targetClass chemrof:InchiObject .
+
+shape:InchiObjectUniqueSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <https://w3id.org/chemrof/InchiObject> .
+  {
+    SELECT (COUNT(?i) AS ?c) WHERE {
+      ?i a <https://w3id.org/chemrof/InchiObject> .
+    }
+  }
+  FILTER(?c > 1)
+}""" .
+

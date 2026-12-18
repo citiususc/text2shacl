@@ -1,0 +1,43 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1, Constraint_C5
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:NanomaterialShape a sh:NodeShape ;
+    rdfs:label "Nanomaterial" ;
+    rdfs:comment "A material of which a single unit is sized (in at least one dimension) between 1 and 100 nm" ;
+    sh:property shape:NanomaterialIdPropertyShape,
+        shape:NanomaterialNamePropertyShape,
+        shape:NanomaterialSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:Nanomaterial .
+
+shape:NanomaterialIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:NanomaterialNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:NanomaterialSubtypeOfNodeShape a sh:NodeShape ;
+    sh:class chemrof:GroupingClass .
+
+shape:NanomaterialSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "subtype_of" ;
+    sh:node shape:NanomaterialSubtypeOfNodeShape ;
+    sh:path chemrof:subtype_of .
+

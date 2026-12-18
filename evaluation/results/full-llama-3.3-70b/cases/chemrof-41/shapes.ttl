@@ -1,0 +1,49 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C6
+# Constraint C5: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix gc: <http://purl.org/gc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ClassificationLevelEnumClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+
+shape:SingleShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:property shape:namePropertyShape ;
+    sh:targetClass gc:Single .
+
+shape:namePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, LINKING/linker_degraded_no_term
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:derivativeOfPropertyShape1,
+        shape:derivativeOfPropertyShape2 ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:derivativeOfPropertyShape1 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "derivative_of" ;
+    sh:path chemrof:derivative_of .
+
+shape:derivativeOfPropertyShape2 a sh:PropertyShape ;
+    sh:name "derivative_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:derivative_of .
+

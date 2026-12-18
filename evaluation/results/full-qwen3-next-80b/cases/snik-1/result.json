@@ -1,0 +1,142 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "alternatives": [
+          "http://www.snik.eu/ontology/meta/approves",
+          "http://www.snik.eu/ontology/meta/approvesEntityType",
+          "http://www.snik.eu/ontology/meta/chapter"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "http://www.snik.eu/ontology/meta/entityTypeComponent",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "FALLBACK_TERM"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "term": {
+          "iri": "http://www.snik.eu/ontology/meta/softwareProduct",
+          "mention_id": "C4.M3",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C4:MISSING_TERM:C4.M3",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Every entity type must have at least one human-readable label."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Every entity type is strictly limited to a specific set of allowed attributes."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "term_refs: 'X10' is no authorized term: the context answers questions about authorized terms (A refs) only; a term you do not have is SEMANTIC_GAP MISSING_TERM",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "draft_unusable",
+          "detail": "unauthorized_iri: IRIs outside allowed_iris: http://www.snik.eu/ontology/meta/entityTypeComponent, http://www.snik.eu/ontology/meta/isBasedOn",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "It may include entity type components and indicate what it is based on."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "a closure (CLOSED): this constraint's own text ('While no arbitrary information can be added, an entity type is also permitted to use standard top-level properties and specific connections to describe what it communicates with, the functions it supports, its associated software product, and its typ…",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "unsupported_fallback_semantics",
+          "detail": "R4 abstains: 4 linked properties: R4 reads one property, never one of several",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "FAILED",
+      "text": "While no arbitrary information can be added, an entity type is also permitted to use standard top-level properties and specific connections to describe what it communicates with, the functions it supports, its associated software product, and its typical features."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "snik-1",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "closed_inventory_incomplete",
+      "detail": "{\"closed_constraint_id\": \"C2\", \"constraint_id\": \"C4\", \"mention_id\": \"C4.M2\", \"reason\": \"UNRESOLVED_SIBLING_MENTION\", \"text\": \"standard top-level properties\"}",
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "full-qwen3-next-80b--snik-1",
+  "scope": "single",
+  "shape": {
+    "bytes": 3035,
+    "path": "shapes.ttl",
+    "sha256": "fbd914fcef9efb91c6223dff95bd6506599daa02219979d19b612403e5329533"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "snik",
+  "valid": false,
+  "warnings": []
+}

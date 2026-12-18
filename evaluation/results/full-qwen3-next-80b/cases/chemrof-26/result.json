@@ -1,0 +1,298 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/charge",
+          "kind": "SUBJECTS_OF",
+          "strategy": "T3"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-defining-an-entity-with-a-specified-charge-which-acts-as-a-mixin-for-chemic-74f3c64ca918",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": null,
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining an entity with a specified charge, which acts as a mixin for chemical records where the charge is explicitly detailed to correspond with the InChI charge layer, the data schema remains flexible and allows for additional descriptive properties."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Within this structure, you are permitted to include a maximum of one InChI charge sublayer."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If this sublayer information is provided, it must be recorded as a standard text string and is strictly required to begin with the letter q."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-26",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:b2a82b18ed18a864a8b3644b"
+      ],
+      "comment": "The shape applies to subjects of chemrof:charge (the subjects of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:b2a82b18ed18a864a8b3644b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:b2a82b18ed18a864a8b3644b",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetSubjectsOf",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargeTargetShape",
+          "text": "shape:ChargeTargetShape sh:targetSubjectsOf chemrof:charge .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "653b85a706600ed5a67cec649e6d20777dd2bc164f1e58661b38ba819191f986",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "653b85a706600ed5a67cec649e6d20777dd2bc164f1e58661b38ba819191f986"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:92cd4b0641c794bc7a14221d"
+      ],
+      "comment": "The SPARQL constraint is a best-effort draft because no approved path was found; it assumes entities with a charge but no InChI charge layer should be flagged, but you must confirm this matches the requirement for flexible schemas with additional properties.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:92cd4b0641c794bc7a14221d"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:92cd4b0641c794bc7a14221d",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChargeTargetShape-sparql",
+          "text": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/charge> ?chargeValue . FILTER NOT EXISTS { ?this <https://w3id.org/chemrof/inchi_charge_sublayer> ?inchiCharge } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "653b85a706600ed5a67cec649e6d20777dd2bc164f1e58661b38ba819191f986",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "653b85a706600ed5a67cec649e6d20777dd2bc164f1e58661b38ba819191f986"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:b2a82b18ed18a864a8b3644b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-8d2f5df90c94-C1 a sh:NodeShape ;\n    sh:sparql shape:req-8d2f5df90c94-C1-sparql ;\n    sh:targetSubjectsOf chemrof:charge ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetSubjectsOf",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-8d2f5df90c94-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/charge"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape applies to subjects of chemrof:charge (the subjects of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "960637d03176bc91c3d10efdcc8271d263761e11b608024cac7a23b4504dec5e",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "653b85a706600ed5a67cec649e6d20777dd2bc164f1e58661b38ba819191f986",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T3",
+        "target": {
+          "iri": "https://w3id.org/chemrof/charge",
+          "kind": "SUBJECTS_OF",
+          "label": "charge"
+        }
+      },
+      "reason_code": "T3",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        }
+      ],
+      "subject": [
+        "SUBJECTS_OF",
+        "https://w3id.org/chemrof/charge"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:92cd4b0641c794bc7a14221d",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/charge> ?chargeValue . FILTER NOT EXISTS { ?this <https://w3id.org/chemrof/inchi_charge_sublayer> ?inchiCharge } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-8d2f5df90c94-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL constraint is a best-effort draft because no approved path was found; it assumes entities with a charge but no InChI charge layer should be flagged, but you must confirm this matches the requirement for flexible schemas with additional properties.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "653b85a706600ed5a67cec649e6d20777dd2bc164f1e58661b38ba819191f986",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:2",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "full-qwen3-next-80b--chemrof-26",
+  "scope": "single",
+  "shape": {
+    "bytes": 1919,
+    "path": "shapes.ttl",
+    "sha256": "cbf55d45ff97120da9d65419ed3eac438d450d564aee978bb1e02ed32fd9df06"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

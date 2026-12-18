@@ -1,0 +1,51 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix gc: <http://purl.org/gc/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SingleShape a sh:NodeShape ;
+    rdfs:label "single" ;
+    sh:sparql shape:SingleSparqlConstraint ;
+    sh:targetClass gc:Single .
+
+shape:SingleSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?anyId }
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id1 .
+    $this <https://w3id.org/chemrof/id> ?id2 .
+    FILTER(?id1 != ?id2)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/name> ?n1 .
+    $this <https://w3id.org/chemrof/name> ?n2 .
+    FILTER(?n1 != ?n2)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/IUPAC_name> ?i1 .
+    $this <https://w3id.org/chemrof/IUPAC_name> ?i2 .
+    FILTER(?i1 != ?i2)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/empirical_formula> ?e1 .
+    $this <https://w3id.org/chemrof/empirical_formula> ?e2 .
+    FILTER(?e1 != ?e2)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/type> ?t1 .
+    $this <https://w3id.org/chemrof/type> ?t2 .
+    FILTER(?t1 != ?t2)
+  }
+}""" .
+

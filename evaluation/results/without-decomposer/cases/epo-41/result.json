@@ -1,0 +1,573 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#isSubcontractingPercentageKnown",
+          "mention_id": "C1.M15",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:single-true-or-false-value-indicating-whether-the-subcontracting-percentage-is-k-4e2a8cbd5c9e",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "UNSETTLED_GAP"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "A later reading no longer reports this open MISSING_TERM, and nobody settled it: single true or false value may be used to indicate whether the subcontracting value is known"
+      },
+      "gap_id": "G:C1:MISSING_TERM:single-true-or-false-value-may-be-used-to-indicate-whether-the-subcontracting-va-0c649f595423",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "detail": "The Linker chose a term only the Grounder's nomination offered.",
+        "origin": "NOMINATION_REVISION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "http://data.europa.eu/a4g/ontology#isSubcontractingValueKnown",
+          "mention_id": "C1.M16",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:a-single-true-or-false-value-may-be-used-to-indicate-whether-the-subcontracting--a5340584aae4",
+      "kind": "TERM",
+      "source": "CONTEXT_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:4",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"identifier URL\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M8",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:5",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"amount\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M10",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:6",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"currency\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M11",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Subcontracting Estimate, which provides an approximation concerning the foreseen subcontracting, several constraints apply to ensure accurate data capture. You may specify at most one estimated percentage, formatted as a decimal number, to represent the estimated proportion foreseen to be subcontracted. To clarify the status of this ratio, you can include a single true or false value indicating whether the subcontracting percentage is known. Similarly, you may provide at most one subcontracting estimated value to represent the estimated financial value of a single subcontract. This must be provided as a specific identifier URL linking to a Monetary Value record, which specifies the amount in a given currency. To confirm the status of this amount, a single true or false value may be used to indicate whether the subcontracting value is known. Finally, you can describe the subject matter to detail the share of the contract that is to be subcontracted, which may be an aggregate of several subcontracts. This description must be formatted as either a standard text string or a language-specific text string."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "epo-41",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:3b97be4b2b04c769c24cba2b"
+      ],
+      "comment": "The shape does not enforce \"amount\", linked to epo:hasAmount, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3b97be4b2b04c769c24cba2b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3b97be4b2b04c769c24cba2b",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:SubcontractingEstimateShape",
+          "text": "shape:SubcontractingEstimateShape a sh:NodeShape ;\n    sh:and ( shape:SubcontractingEstimateShapeAnd1 ) ;\n    sh:property shape:HasEstimatedPercentagePropertyShape,\n        shape:HasSubcontractingEstimatedValuePropertyShape,\n        shape:IsSubcontractingPercentageKnownPropertyShape,\n        shape:IsSubcontractingValueKnownPropertyShape ;\n    sh:targetClass epo:SubcontractingEstimate .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:3b97be4b2b04c769c24cba2b"
+      ],
+      "comment": "The shape does not enforce \"currency\", linked to <http://data.europa.eu/m8g/currency> (\"currency\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3b97be4b2b04c769c24cba2b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3b97be4b2b04c769c24cba2b",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:SubcontractingEstimateShape",
+          "text": "shape:SubcontractingEstimateShape a sh:NodeShape ;\n    sh:and ( shape:SubcontractingEstimateShapeAnd1 ) ;\n    sh:property shape:HasEstimatedPercentagePropertyShape,\n        shape:HasSubcontractingEstimatedValuePropertyShape,\n        shape:IsSubcontractingPercentageKnownPropertyShape,\n        shape:IsSubcontractingValueKnownPropertyShape ;\n    sh:targetClass epo:SubcontractingEstimate .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:3b97be4b2b04c769c24cba2b"
+      ],
+      "comment": "The shape does not enforce \"identifier URL\", linked to epo:hasURL, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3b97be4b2b04c769c24cba2b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3b97be4b2b04c769c24cba2b",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:SubcontractingEstimateShape",
+          "text": "shape:SubcontractingEstimateShape a sh:NodeShape ;\n    sh:and ( shape:SubcontractingEstimateShapeAnd1 ) ;\n    sh:property shape:HasEstimatedPercentagePropertyShape,\n        shape:HasSubcontractingEstimatedValuePropertyShape,\n        shape:IsSubcontractingPercentageKnownPropertyShape,\n        shape:IsSubcontractingValueKnownPropertyShape ;\n    sh:targetClass epo:SubcontractingEstimate .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:3b97be4b2b04c769c24cba2b"
+      ],
+      "comment": "The shape includes boolean properties for “percentage known” and “value known”, but the exact term for this status was not settled; confirm which ontology term should be used for the known flag.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:3b97be4b2b04c769c24cba2b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:3b97be4b2b04c769c24cba2b",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:SubcontractingEstimateShape",
+          "text": "shape:SubcontractingEstimateShape a sh:NodeShape ;\n    sh:and ( shape:SubcontractingEstimateShapeAnd1 ) ;\n    sh:property shape:HasEstimatedPercentagePropertyShape,\n        shape:HasSubcontractingEstimatedValuePropertyShape,\n        shape:IsSubcontractingPercentageKnownPropertyShape,\n        shape:IsSubcontractingValueKnownPropertyShape ;\n    sh:targetClass epo:SubcontractingEstimate .",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:4",
+      "source": {
+        "artifact_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3b97be4b2b04c769c24cba2b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5f809fa8c9d6-C1 a sh:NodeShape ;\n    sh:and shape:req-5f809fa8c9d6-C1-and-0 ;\n    sh:targetClass epo:SubcontractingEstimate .\nshape:req-5f809fa8c9d6-C1-and-0 rdf:first shape:req-5f809fa8c9d6-C1-o0 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-1 .\nshape:req-5f809fa8c9d6-C1-and-1 rdf:first shape:req-5f809fa8c9d6-C1-o1 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-2 .\nshape:req-5f809fa8c9d6-C1-and-2 rdf:first shape:req-5f809fa8c9d6-C1-o2 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-3 .\nshape:req-5f809fa8c9d6-C1-and-3 rdf:first shape:req-5f809fa8c9d6-C1-o3 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-4 .\nshape:req-5f809fa8c9d6-C1-and-4 rdf:first shape:req-5f809fa8c9d6-C1-o4 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-5 .\nshape:req-5f809fa8c9d6-C1-and-5 rdf:first shape:req-5f809fa8c9d6-C1-o5 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-6 .\nshape:req-5f809fa8c9d6-C1-and-6 rdf:first shape:req-5f809fa8c9d6-C1-o6 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-7 .\nshape:req-5f809fa8c9d6-C1-and-7 rdf:first shape:req-5f809fa8c9d6-C1-o7 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-8 .\nshape:req-5f809fa8c9d6-C1-and-8 rdf:first shape:req-5f809fa8c9d6-C1-o8 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5f809fa8c9d6-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:5"
+      ],
+      "comment": "The shape does not enforce \"amount\", linked to epo:hasAmount, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "0b670514b3ade47c3682020061f4f00a463de5be0f71b27673969630bdc8baaa",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#hasAmount",
+          "label": null
+        },
+        "mention": {
+          "mention_id": "C1.M10",
+          "text": "amount"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:5",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M10"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3b97be4b2b04c769c24cba2b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5f809fa8c9d6-C1 a sh:NodeShape ;\n    sh:and shape:req-5f809fa8c9d6-C1-and-0 ;\n    sh:targetClass epo:SubcontractingEstimate .\nshape:req-5f809fa8c9d6-C1-and-0 rdf:first shape:req-5f809fa8c9d6-C1-o0 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-1 .\nshape:req-5f809fa8c9d6-C1-and-1 rdf:first shape:req-5f809fa8c9d6-C1-o1 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-2 .\nshape:req-5f809fa8c9d6-C1-and-2 rdf:first shape:req-5f809fa8c9d6-C1-o2 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-3 .\nshape:req-5f809fa8c9d6-C1-and-3 rdf:first shape:req-5f809fa8c9d6-C1-o3 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-4 .\nshape:req-5f809fa8c9d6-C1-and-4 rdf:first shape:req-5f809fa8c9d6-C1-o4 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-5 .\nshape:req-5f809fa8c9d6-C1-and-5 rdf:first shape:req-5f809fa8c9d6-C1-o5 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-6 .\nshape:req-5f809fa8c9d6-C1-and-6 rdf:first shape:req-5f809fa8c9d6-C1-o6 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-7 .\nshape:req-5f809fa8c9d6-C1-and-7 rdf:first shape:req-5f809fa8c9d6-C1-o7 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-8 .\nshape:req-5f809fa8c9d6-C1-and-8 rdf:first shape:req-5f809fa8c9d6-C1-o8 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5f809fa8c9d6-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:6"
+      ],
+      "comment": "The shape does not enforce \"currency\", linked to <http://data.europa.eu/m8g/currency> (\"currency\"), from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "384065b49f55c346e4036a5d77da1d253c9e05a943744b3578cd278078a7c669",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://data.europa.eu/m8g/currency",
+          "label": "currency"
+        },
+        "mention": {
+          "mention_id": "C1.M11",
+          "text": "currency"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:6",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M11"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3b97be4b2b04c769c24cba2b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5f809fa8c9d6-C1 a sh:NodeShape ;\n    sh:and shape:req-5f809fa8c9d6-C1-and-0 ;\n    sh:targetClass epo:SubcontractingEstimate .\nshape:req-5f809fa8c9d6-C1-and-0 rdf:first shape:req-5f809fa8c9d6-C1-o0 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-1 .\nshape:req-5f809fa8c9d6-C1-and-1 rdf:first shape:req-5f809fa8c9d6-C1-o1 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-2 .\nshape:req-5f809fa8c9d6-C1-and-2 rdf:first shape:req-5f809fa8c9d6-C1-o2 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-3 .\nshape:req-5f809fa8c9d6-C1-and-3 rdf:first shape:req-5f809fa8c9d6-C1-o3 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-4 .\nshape:req-5f809fa8c9d6-C1-and-4 rdf:first shape:req-5f809fa8c9d6-C1-o4 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-5 .\nshape:req-5f809fa8c9d6-C1-and-5 rdf:first shape:req-5f809fa8c9d6-C1-o5 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-6 .\nshape:req-5f809fa8c9d6-C1-and-6 rdf:first shape:req-5f809fa8c9d6-C1-o6 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-7 .\nshape:req-5f809fa8c9d6-C1-and-7 rdf:first shape:req-5f809fa8c9d6-C1-o7 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-8 .\nshape:req-5f809fa8c9d6-C1-and-8 rdf:first shape:req-5f809fa8c9d6-C1-o8 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5f809fa8c9d6-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:4"
+      ],
+      "comment": "The shape does not enforce \"identifier URL\", linked to epo:hasURL, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "cc14f3d2339506628764415adaf31f958a703e0b3eb0417b68216f5ca3bd56e6",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "http://data.europa.eu/a4g/ontology#hasURL",
+          "label": null
+        },
+        "mention": {
+          "mention_id": "C1.M8",
+          "text": "identifier URL"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:4",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M8"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:3b97be4b2b04c769c24cba2b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-5f809fa8c9d6-C1 a sh:NodeShape ;\n    sh:and shape:req-5f809fa8c9d6-C1-and-0 ;\n    sh:targetClass epo:SubcontractingEstimate .\nshape:req-5f809fa8c9d6-C1-and-0 rdf:first shape:req-5f809fa8c9d6-C1-o0 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-1 .\nshape:req-5f809fa8c9d6-C1-and-1 rdf:first shape:req-5f809fa8c9d6-C1-o1 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-2 .\nshape:req-5f809fa8c9d6-C1-and-2 rdf:first shape:req-5f809fa8c9d6-C1-o2 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-3 .\nshape:req-5f809fa8c9d6-C1-and-3 rdf:first shape:req-5f809fa8c9d6-C1-o3 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-4 .\nshape:req-5f809fa8c9d6-C1-and-4 rdf:first shape:req-5f809fa8c9d6-C1-o4 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-5 .\nshape:req-5f809fa8c9d6-C1-and-5 rdf:first shape:req-5f809fa8c9d6-C1-o5 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-6 .\nshape:req-5f809fa8c9d6-C1-and-6 rdf:first shape:req-5f809fa8c9d6-C1-o6 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-7 .\nshape:req-5f809fa8c9d6-C1-and-7 rdf:first shape:req-5f809fa8c9d6-C1-o7 ;\n    rdf:rest shape:req-5f809fa8c9d6-C1-and-8 .\nshape:req-5f809fa8c9d6-C1-and-8 rdf:first shape:req-5f809fa8c9d6-C1-o8 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-5f809fa8c9d6-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The shape includes boolean properties for “percentage known” and “value known”, but the exact term for this status was not settled; confirm which ontology term should be used for the known flag.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ca79c8f5f5e11747017725107c8f5d5c171268416b83d4a7d96ca8357fb60f88",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "81ca417841fd63aad5d3b92e083d1761dfa336f0e7aa1d0b494b9a559333f511",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "gap_kind": "MISSING_TERM",
+        "reason": "UNSETTLED_GAP",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "UNSETTLED_GAP",
+      "review_id": "RV:C1:4",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "UNSETTLED_GAP",
+        null,
+        null,
+        "MISSING_TERM",
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--epo-41",
+  "scope": "single",
+  "shape": {
+    "bytes": 2730,
+    "path": "shapes.ttl",
+    "sha256": "a49a38abae7f0ee6d4dcb54cb96df2ca8699df45b731d74351690d079cfd376d"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "epo",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,57 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:sparql shape:ItemSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <https://purl.org/edifact/ontology#hasTotalAmount> ?amt . FILTER ( datatype(?amt) = <http://www.w3.org/2001/XMLSchema#float> ) } }" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ItemShape2 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:or shape:ItemOrShapeList ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemAllowanceAmountMaxCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 2 ;
+    sh:path <https://purl.org/edifact/ontology#hasAllowanceAmount> .
+
+shape:ItemAllowanceAmountMaxLengthPropertyShape a sh:PropertyShape ;
+    sh:maxLength 13 ;
+    sh:path <https://purl.org/edifact/ontology#hasAllowanceAmount> .
+
+shape:ItemAllowanceAmountShape a sh:NodeShape ;
+    sh:property shape:ItemAllowanceAmountMaxCountPropertyShape,
+        shape:ItemAllowanceAmountMaxLengthPropertyShape .
+
+shape:ItemDiscountAmountMaxCountPropertyShape a sh:PropertyShape ;
+    sh:maxCount 2 ;
+    sh:path <https://purl.org/edifact/ontology#hasDiscountAmount> .
+
+shape:ItemDiscountAmountMaxLengthPropertyShape a sh:PropertyShape ;
+    sh:maxLength 13 ;
+    sh:path <https://purl.org/edifact/ontology#hasDiscountAmount> .
+
+shape:ItemDiscountAmountShape a sh:NodeShape ;
+    sh:property shape:ItemDiscountAmountMaxCountPropertyShape,
+        shape:ItemDiscountAmountMaxLengthPropertyShape .
+
+shape:ItemOrListCell rdf:first shape:ItemDiscountAmountShape ;
+    rdf:rest () .
+
+shape:ItemOrShapeList rdf:first shape:ItemAllowanceAmountShape ;
+    rdf:rest shape:ItemOrListCell .
+

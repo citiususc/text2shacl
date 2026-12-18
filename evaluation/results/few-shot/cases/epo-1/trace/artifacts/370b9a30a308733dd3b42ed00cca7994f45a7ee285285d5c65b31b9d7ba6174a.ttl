@@ -1,0 +1,10 @@
+SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <http://purl.org/dc/terms/relation> ?rel . }
+  }
+  UNION
+  {
+    $this <http://purl.org/dc/terms/relation> ?rel .
+    FILTER ( !( isLiteral(?rel) && datatype(?rel) = <http://www.w3.org/2001/XMLSchema#anyURI> ) )
+  }
+}

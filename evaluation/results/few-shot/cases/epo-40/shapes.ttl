@@ -1,0 +1,98 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:BatchShape_Review a sh:NodeShape ;
+    rdfs:label "Batch"@en ;
+    rdfs:comment "A production lot in which the Item instances were produced."@en ;
+    sh:property shape:BatchBestBeforeDatePropertyShape,
+        shape:BatchLinkedToPropertyShape ;
+    sh:targetClass epo:Batch .
+
+shape:BatchBestBeforeDatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:description "The day until which the quality of the item will remain optimal. (epo-cat:Batch)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Best Before Date"@en ;
+    sh:path epo:hasBestBeforeDate .
+
+shape:BatchLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:AbstractItem ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:BatchShape_Draft a sh:NodeShape ;
+    rdfs:label "Batch"@en ;
+    rdfs:comment "A production lot in which the Item instances were produced."@en ;
+    sh:sparql shape:BatchShape_DraftSparql ;
+    sh:targetClass epo:Batch .
+
+shape:BatchShape_DraftSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?id .
+  FILTER NOT EXISTS {
+    ?id <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> && ?url = STR(?id) )
+  }
+}""" .
+
+
+shape:BatchShape a sh:NodeShape ;
+    rdfs:label "Batch"@en ;
+    rdfs:comment "A production lot in which the Item instances were produced."@en ;
+    sh:property shape:BatchBestBeforeDatePropertyShape_Standard,
+        shape:BatchExpiryDatePropertyShape,
+        shape:BatchIDPropertyShape,
+        shape:BatchLinkedToPropertyShape_Standard,
+        shape:BatchManufactureDatePropertyShape ;
+    sh:targetClass epo:Batch .
+
+shape:BatchBestBeforeDatePropertyShape_Standard a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:description "The day until which the quality of the item will remain optimal. (epo-cat:Batch)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Best Before Date"@en ;
+    sh:path epo:hasBestBeforeDate .
+
+shape:BatchExpiryDatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:description "The last day until which the item can be used. (epo-cat:Batch)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Expiry Date"@en ;
+    sh:path epo:hasExpiryDate .
+
+shape:BatchIDPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier assigned to a specific batch of the produced Item."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Batch ID"@en ;
+    sh:path epo:hasBatchID .
+
+shape:BatchLinkedToPropertyShape_Standard a sh:PropertyShape ;
+    sh:class epo:AbstractItem ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+shape:BatchManufactureDatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:description "The day of production. (epo-cat:Batch)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Manufacture Date"@en ;
+    sh:path epo:hasManufactureDate .
+

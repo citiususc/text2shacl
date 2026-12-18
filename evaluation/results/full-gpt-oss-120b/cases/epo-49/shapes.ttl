@@ -1,0 +1,68 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AwardCriterionShape a sh:NodeShape ;
+    rdfs:label "Award Criterion"@en ;
+    rdfs:comment "Criterion that describes a Requirement that the Tender needs to resolve and on which the Tender is evaluated and ranked."@en ;
+    sh:property shape:AwardCriterion_hasAwardCriteriaStatedInProcurementDocumentsShape,
+        shape:AwardCriterion_hasAwardCriterionTypeShape ;
+    sh:targetClass epo:AwardCriterion .
+
+shape:AwardCriterion_hasAwardCriteriaStatedInProcurementDocumentsShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "The Award Criteria are provided in the Procurement Documents. (epo:AwardCriterion)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Award Criteria Stated In Procurement Documents"@en ;
+    sh:path epo:hasAwardCriteriaStatedInProcurementDocuments .
+
+shape:AwardCriterion_hasAwardCriterionTypeShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "Category of award criterion."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Award Criterion Type"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasAwardCriterionType .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:AwardCriterionReviewShape a sh:NodeShape ;
+    rdfs:label "Award Criterion"@en ;
+    rdfs:comment "Criterion that describes a Requirement that the Tender needs to resolve and on which the Tender is evaluated and ranked."@en ;
+    sh:property shape:AwardCriterionReview_hasFixedValueShape,
+        shape:AwardCriterionReview_hasFixedValueTypeShape ;
+    sh:targetClass epo:AwardCriterion .
+
+shape:AwardCriterionReview_hasFixedValueShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "Constant number. (epo:AwardCriterion)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Fixed Value"@en ;
+    sh:path epo:hasFixedValue .
+
+shape:AwardCriterionReview_hasFixedValueTypeShape a sh:PropertyShape ;
+    sh:description "The method to interpret the fixed value as pertaining to a total or unit."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Fixed Value Type"@en ;
+    sh:node shape:AwardCriterionReview_hasFixedValueTypeShapeNode ;
+    sh:path epo:hasFixedValueType .
+
+shape:AwardCriterionReview_hasFixedValueTypeShapeNode a sh:NodeShape ;
+    sh:and ( shape:AwardCriterionReview_hasFixedValueTypeShapeNodeAnd1 shape:AwardCriterionReview_hasFixedValueTypeShapeNodeAnd2 shape:AwardCriterionReview_hasFixedValueTypeShapeNodeAnd3 ) .
+
+shape:AwardCriterionReview_hasFixedValueTypeShapeNodeAnd1 a sh:NodeShape ;
+    sh:class adms:Identifier .
+
+shape:AwardCriterionReview_hasFixedValueTypeShapeNodeAnd2 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:AwardCriterionReview_hasFixedValueTypeShapeNodeAnd3 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+

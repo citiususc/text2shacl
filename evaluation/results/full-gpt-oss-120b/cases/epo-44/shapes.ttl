@@ -1,0 +1,48 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:GoodsItemShape a sh:NodeShape ;
+    rdfs:label "Goods Item"@en ;
+    rdfs:comment "An Item including its initial packaging during transportation. Additional information: For example, the Item being bought is the computer. The weight of the computer is X. The weight of the Goods Item is the weight of the computer plus the weight of the initial packaging. During transportation you have for example trace ID which is applied to the GoodsItem, rather than on the Item itself. The declared statistical value can only apply once you have a GoodsItem."@en ;
+    sh:sparql shape:GoodsItemTraceIDConstraint,
+        shape:GoodsItemTrackingConstraint ;
+    sh:targetClass epo:GoodsItem .
+
+shape:GoodsItemTraceIDConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasTraceID> ?trace . } GROUP BY $this HAVING (COUNT(DISTINCT ?trace) > 1)" .
+
+shape:GoodsItemTrackingConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER ( NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasTrackingID> ?tid } || NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#specifiesDeliveryInformation> ?di } ) }" .
+
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "A product, work, service or any combination of them. Additional Information: An Item can be an atomic Thing or a composition of things that together are seen as a unit, e.g. a tetrabrik of milk or an indivisible package of six tetrabriks. No distinction is provided between services, goods and works to leave room for innovation. An Item is used to fulfill a need which is described in an Item Request."@en ;
+    sh:property shape:ItemLinkedToPropertyShape ;
+    sh:targetClass epo:Item .
+
+shape:ItemLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:DespatchLine ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en,
+        "Relación arbitraria entre dos organizaciones. Las especializaciones de esta relación se pueden utilizar para denotar relaciones de financiación o suministro, entre otras."@es,
+        "Indique une relation arbitraire entre deux Organisations. Des spécialisations peuvent être utilisées pour, par exemple, qualifier une relation de fournisseur ou de financeur."@fr,
+        "Indica una relazione arbitraria tra due organizzazioni. Ad esempio, specializzazioni di questa proprietà possono essere usate per denotare relazioni particolari tipo il finanziamento o la fornitura."@it,
+        "2つの組織の任意の関係を示します。"@ja ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en,
+        "está relacionada con"@es,
+        "está relacionado con"@es,
+        "relié à"@fr,
+        "collegato a"@it ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+

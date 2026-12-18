@@ -1,0 +1,30 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SecurityClearanceTermShape a sh:NodeShape ;
+    rdfs:label "Security Clearance Term"@en ;
+    rdfs:comment "Conditions and stipulations about the status requested of individuals allowing them access to classified information (state or organisational secrets) or to restricted areas, after completion of a thorough background check."@en ;
+    sh:property shape:SecurityClearanceTermHasDeadlinePropertyShape,
+        shape:SecurityClearanceTermIsSecurityClearanceRequiredPropertyShape ;
+    sh:targetClass epo:SecurityClearanceTerm .
+
+shape:SecurityClearanceTermHasDeadlinePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:description "The time limit by which the security clearance must be submitted to the buyer. (epo:SecurityClearanceTerm)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Deadline"@en ;
+    sh:path epo:hasDeadline .
+
+shape:SecurityClearanceTermIsSecurityClearanceRequiredPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Security Clearance is needed. (epo:SecurityClearanceTerm)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Security Clearance Required"@en ;
+    sh:path epo:isSecurityClearanceRequired .
+

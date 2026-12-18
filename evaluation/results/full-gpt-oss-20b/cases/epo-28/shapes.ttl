@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C5
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:MonetaryValueShape a sh:NodeShape ;
+    rdfs:label "Monetary Value"@en ;
+    rdfs:comment "A number of monetary units specified using a given unit of currency. Additional information: In the pre-award phase of the procurement, all monetary values are considered to exclude VAT based on the Directive 2014/24/EU."@en ;
+    sh:or ( shape:MonetaryValueShapeOr1 shape:MonetaryValueShapeOr2 ) ;
+    sh:property shape:MonetaryValueCurrencyPropertyShape,
+        shape:MonetaryValueHasAmountValuePropertyShape ;
+    sh:targetClass epo:MonetaryValue .
+
+shape:MonetaryValueCurrencyPropertyShape a sh:PropertyShape ;
+    sh:class skos:Concept ;
+    sh:description "The currency in which the Cost needs to be paid and the value of the Cost is expressed."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "currency"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path <http://data.europa.eu/m8g/currency> .
+
+shape:MonetaryValueHasAmountValuePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:decimal ;
+    sh:description "The numeric value of the amount, including decimals. (epo:MonetaryValue)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has Amount Value"@en ;
+    sh:path epo:hasAmountValue .
+
+shape:MonetaryValueShapeOr1 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path epo:hasCurrencyCodeListAgencyName .
+
+shape:MonetaryValueShapeOr2 a sh:PropertyShape ;
+    sh:datatype rdf:langString ;
+    sh:path epo:hasCurrencyCodeListAgencyName .
+

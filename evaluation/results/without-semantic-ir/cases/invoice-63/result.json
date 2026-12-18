@@ -1,0 +1,130 @@
+{
+  "artifact_valid": false,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C3:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C3",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C3:VACUOUS_TARGET:exactly-one-total-line-item-amount-must-be-specified-c54352700bdd",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": false,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement that duplicate total line item amount statements (even with identical literal values) must be considered a violation cannot be expressed using SHACL Core with the allowed vocabulary. SHACL counts distinct value nodes, not the number of triples, so duplicates of the same literal are…",
+          "stage": "CORRECTOR"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "For curating details for an Invoice record, the data model requires exactly one total line item amount to be specified."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "correction_exhausted",
+          "detail": null,
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The indication of the total position amount, traditionally represented by the MOA+79 segment, must never be missing from the transaction data."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C3",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement \"Exactly one total line item amount must be specified\" must treat duplicate identical literals as a violation (case-4). SHACL Core cannot distinguish duplicate triples with the same literal value because RDF graphs are sets of triples and SHACL counts distinct value nodes. Therefore…",
+          "stage": "CORRECTOR"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Exactly one total line item amount must be specified."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C2",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "correction_exhausted",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    }
+  ],
+  "id": "invoice-63",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": false,
+  "run_id": "without-semantic-ir--invoice-63",
+  "scope": "single",
+  "shape": null,
+  "status": "FAILED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,6 @@
+SELECT $this (COUNT(?city) AS ?cityCount) (SAMPLE(?city) AS ?citySample) WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  OPTIONAL { $this <https://purl.org/edifact/ontology#hasCity> ?city . }
+}
+GROUP BY $this
+HAVING ( ?cityCount != 1 || ( ?cityCount = 1 && ( DATATYPE(?citySample) != <http://www.w3.org/2001/XMLSchema#string> || STRLEN(?citySample) > 35 ) ) )

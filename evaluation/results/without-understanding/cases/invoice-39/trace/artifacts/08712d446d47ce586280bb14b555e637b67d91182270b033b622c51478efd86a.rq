@@ -1,0 +1,12 @@
+SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  $this a <https://purl.org/edifact/ontology#RecipientRole> .
+  FILTER NOT EXISTS {
+    $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc .
+    FILTER ( datatype(?pc) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(str(?pc)) <= 9 )
+    FILTER NOT EXISTS {
+      $this <http://www.w3.org/2006/vcard/ns#postalCode> ?pc2 .
+      FILTER ( ?pc2 != ?pc )
+    }
+  }
+}

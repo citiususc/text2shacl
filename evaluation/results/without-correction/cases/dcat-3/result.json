@@ -1,0 +1,247 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C5:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C5",
+      "decision": {
+        "target": {
+          "iri": "http://spdx.org/rdf/terms#Checksum",
+          "kind": "CLASS",
+          "strategy": "T2"
+        }
+      },
+      "gap_id": "G:C5:VACUOUS_TARGET:the-checksum-value-must-be-recorded-as-a-literal-text-value-f07dd5b46852",
+      "kind": "TARGET",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"used to produce\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M3",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a Checksum, you must specify exactly one algorithm used to produce the checksum, and this must be provided as a specific identifier URL."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C2",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[2]: the pattern's characters (digit) are not the ones 'lower case hexadecimal encoded digest' describes (lower)",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The checksum value must represent the actual lower case hexadecimal encoded digest produced by that algorithm."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You must provide exactly one checksum value."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: the pattern's characters (digit) are not the ones 'lower case hexadecimal encoded digest' describes (lower)",
+          "stage": "GROUNDING"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The checksum value must be a lower case hexadecimal encoded digest."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C5",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The checksum value must be recorded as a literal text value."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C2",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "dcat-3",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:508c3082637427cb821a4119"
+      ],
+      "comment": "The shape does not enforce \"used to produce\", linked to schema:produces, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:508c3082637427cb821a4119"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:508c3082637427cb821a4119",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:ChecksumShape2",
+          "text": "shape:ChecksumShape2 a sh:NodeShape ;\n    sh:or ( shape:ChecksumShape2Or1 shape:ChecksumShape2Or2 ) ;\n    sh:targetClass <http://spdx.org/rdf/terms#Checksum> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "3d91281b25f99335de49c22085cf857e201899704a8f83050e19a0d630e83369",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "3d91281b25f99335de49c22085cf857e201899704a8f83050e19a0d630e83369"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "NOT_SHACL_EXPRESSIBLE",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:508c3082637427cb821a4119",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-2f2980942fb8-C1 a sh:NodeShape ;\n    sh:or shape:req-2f2980942fb8-C1-or-0 ;\n    sh:targetClass <http://spdx.org/rdf/terms#Checksum> .\nshape:req-2f2980942fb8-C1-or-0 rdf:first shape:req-2f2980942fb8-C1-o0 ;\n    rdf:rest shape:req-2f2980942fb8-C1-or-1 .\nshape:req-2f2980942fb8-C1-or-1 rdf:first shape:req-2f2980942fb8-C1-o1 ;\n    rdf:rest () ."
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-2f2980942fb8-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "The shape does not enforce \"used to produce\", linked to schema:produces, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "338158b965762f20546bde9c756fd669d85e23efda3a5a5e592c9900742ffe03",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "3d91281b25f99335de49c22085cf857e201899704a8f83050e19a0d630e83369",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://schema.org/produces",
+          "label": "produces"
+        },
+        "mention": {
+          "mention_id": "C1.M3",
+          "text": "used to produce"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M3"
+      ]
+    }
+  ],
+  "run_id": "without-correction--dcat-3",
+  "scope": "single",
+  "shape": {
+    "bytes": 2357,
+    "path": "shapes.ttl",
+    "sha256": "063f14f6693aaa1873242a921d697fa0a859b7a8f79a03117e2d014efb505059"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dcat",
+  "valid": false,
+  "warnings": []
+}

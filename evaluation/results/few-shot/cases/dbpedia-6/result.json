@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.AND[2].condition.AND[2]: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A film's rating must be an integer between 1 and 5."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "dbpedia-6",
+  "review_presentations": [
+    {
+      "attempts": 2,
+      "candidate_ids": [
+        "A:e75a6f532c9cf5eef83ebced"
+      ],
+      "comment": "The SPARQL query is a best‑effort draft generated because no approved shape was found; please confirm it correctly enforces that a film’s rating is an integer between 1 and 5.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:e75a6f532c9cf5eef83ebced"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:e75a6f532c9cf5eef83ebced",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:FilmShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE {\n  $this <http://dbpedia.org/ontology/rating> ?rating .\n  FILTER ( !BOUND(?rating) || !( DATATYPE(?rating) = <http://www.w3.org/2001/XMLSchema#integer> && ?rating >= 1 && ?rating <= 5 ) )\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": "invalid_comment",
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "03ce926d3bb4c2992b37cae2ceb770371ebd4cdb07cb9f26826cc1487dfd7cae",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "03ce926d3bb4c2992b37cae2ceb770371ebd4cdb07cb9f26826cc1487dfd7cae"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e75a6f532c9cf5eef83ebced",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  $this <http://dbpedia.org/ontology/rating> ?rating .\n  FILTER ( !BOUND(?rating) || !( DATATYPE(?rating) = <http://www.w3.org/2001/XMLSchema#integer> && ?rating >= 1 && ?rating <= 5 ) )\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-24420ce35597-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The SPARQL query is a best‑effort draft generated because no approved shape was found; please confirm it correctly enforces that a film’s rating is an integer between 1 and 5.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "03ce926d3bb4c2992b37cae2ceb770371ebd4cdb07cb9f26826cc1487dfd7cae",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "few-shot--dbpedia-6",
+  "scope": "single",
+  "shape": {
+    "bytes": 883,
+    "path": "shapes.ttl",
+    "sha256": "23e421845b9ec8f5e1f3e852dc3f8e513ca981d005f8f877a68a5b1e73092732"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "dbpedia",
+  "valid": false,
+  "warnings": []
+}

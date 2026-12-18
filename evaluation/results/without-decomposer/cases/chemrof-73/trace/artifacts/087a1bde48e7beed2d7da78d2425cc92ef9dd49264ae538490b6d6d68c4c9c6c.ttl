@@ -1,0 +1,35 @@
+SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?anyId }
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/id> ?id1 .
+    $this <https://w3id.org/chemrof/id> ?id2 .
+    FILTER(?id1 != ?id2)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/name> ?n1 .
+    $this <https://w3id.org/chemrof/name> ?n2 .
+    FILTER(?n1 != ?n2)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/IUPAC_name> ?i1 .
+    $this <https://w3id.org/chemrof/IUPAC_name> ?i2 .
+    FILTER(?i1 != ?i2)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/empirical_formula> ?e1 .
+    $this <https://w3id.org/chemrof/empirical_formula> ?e2 .
+    FILTER(?e1 != ?e2)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/type> ?t1 .
+    $this <https://w3id.org/chemrof/type> ?t2 .
+    FILTER(?t1 != ?t2)
+  }
+}

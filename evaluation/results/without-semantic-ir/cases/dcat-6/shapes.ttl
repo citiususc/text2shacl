@@ -1,0 +1,41 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:CatalogRecordShape a sh:NodeShape ;
+    rdfs:label "سجل"@ar,
+        "Katalogizační záznam"@cs,
+        "Katalogpost"@da,
+        "Καταγραφή καταλόγου"@el,
+        "Catalog Record"@en,
+        "Registro del catálogo"@es,
+        "Registre du catalogue"@fr,
+        "Record di catalogo"@it ;
+    rdfs:comment "Záznam v datovém katalogu popisující jednu datovou sadu či datovou službu."@cs,
+        "En post i et datakatalog der beskriver registreringen af et enkelt datasæt eller en datatjeneste."@da,
+        "Μία καταγραφή ενός καταλόγου, η οποία περιγράφει ένα συγκεκριμένο σύνολο δεδομένων."@el,
+        "A record in a data catalog, describing the registration of a single dataset or data service."@en,
+        "Un registro en un catálogo de datos que describe un solo conjunto de datos o un servicio de datos."@es,
+        "Un registre du catalogue ou une entrée du catalogue, décrivant un seul jeu de données."@fr,
+        "Un record in un catalogo di dati che descrive un singolo dataset o servizio di dati."@it,
+        "1つのデータセットを記述したデータ・カタログ内のレコード。"@ja ;
+    sh:sparql shape:CatalogRecordSparqlConstraint ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT $this WHERE {
+  $this a <http://www.w3.org/ns/dcat#CatalogRecord> .
+  FILTER NOT EXISTS {
+    { $this a <http://purl.org/dc/terms/Agent> }
+    UNION
+    { $this ?p ?obj . ?obj a <http://purl.org/dc/terms/Agent> }
+    UNION
+    { ?obj ?p $this . ?obj a <http://purl.org/dc/terms/Agent> }
+  }
+}""" .
+

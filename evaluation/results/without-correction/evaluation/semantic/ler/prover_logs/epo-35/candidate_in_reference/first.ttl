@@ -1,0 +1,57 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:05703d153c2c7ede> a sh:NodeShape ;
+    rdfs:label "Seller"@en ;
+    rdfs:comment "A Role of an Agent who transfers the ownership of the Procurement results (goods, services or works) to the Buyer. Additional information: A Role of an Agent that sells a Procurement Result (goods, services or work) to a Buyer. The Seller is bound by a Contract i.e. it has legal responsibility. The Seller may or may not be the same as the Supplier. The Seller may or may not issue the Invoice. The Seller may or may not be the owner of the credit owed by the Buyer."@en ;
+    sh:and ( <urn:text2shacl:ler:candidate:7ce4a2140c19559e> ) ;
+    sh:property <urn:text2shacl:ler:candidate:190ca8bf87166b2a> ;
+    sh:targetClass epo:Seller .
+
+<urn:text2shacl:ler:candidate:380eba8b4b63fd82> a sh:NodeShape ;
+    rdfs:label "Order Change Confirmation"@en ;
+    rdfs:comment "A Document providing information on the acknowledgment of the Order Change."@en ;
+    sh:property <urn:text2shacl:ler:candidate:23532cdb4674e91b>,
+        <urn:text2shacl:ler:candidate:6719d6ecd0b38aae>,
+        <urn:text2shacl:ler:candidate:b639498ef35bb202> ;
+    sh:targetClass epo:OrderChangeConfirmation .
+
+<urn:text2shacl:ler:candidate:190ca8bf87166b2a> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath org:linkedTo ] .
+
+<urn:text2shacl:ler:candidate:23532cdb4674e91b> a sh:PropertyShape ;
+    sh:class epo:OrderChange ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:6719d6ecd0b38aae> a sh:PropertyShape ;
+    sh:class epo:OrderChange ;
+    sh:description "Takes action in reaction to an Order Change."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "responds To Order Change"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:respondsToOrderChange .
+
+<urn:text2shacl:ler:candidate:7ce4a2140c19559e> a sh:NodeShape ;
+    sh:class <http://data.europa.eu/eli/ontology#Agent> .
+
+<urn:text2shacl:ler:candidate:b639498ef35bb202> a sh:PropertyShape ;
+    sh:class epo:Seller ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+

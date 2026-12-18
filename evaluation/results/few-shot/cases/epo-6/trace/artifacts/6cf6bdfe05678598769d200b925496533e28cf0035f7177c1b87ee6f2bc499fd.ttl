@@ -1,0 +1,12 @@
+SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . }
+  } UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url1 .
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url2 .
+    FILTER(?url1 != ?url2)
+  } UNION {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER NOT EXISTS { ?url <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> . }
+  }
+}

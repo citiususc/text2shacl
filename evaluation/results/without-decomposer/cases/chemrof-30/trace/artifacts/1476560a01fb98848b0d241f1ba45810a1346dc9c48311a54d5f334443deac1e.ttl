@@ -1,0 +1,11 @@
+SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/has_atoms> ?atom1 .
+  $this <https://w3id.org/chemrof/has_atoms> ?atom2 .
+  FILTER(?atom1 != ?atom2)
+  # The model does not define an object property that directly relates two Atom instances via a covalent bond (NormalBond).
+  # Consequently the transitive connectivity test cannot be expressed concretely here.
+  FILTER NOT EXISTS {
+    # placeholder for a transitive path of covalent bonds between ?atom1 and ?atom2
+    # e.g., ?atom1 (<bondProperty>)+ ?atom2 .
+  }
+}

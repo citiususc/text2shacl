@@ -1,0 +1,78 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:BatchShape a sh:NodeShape ;
+    rdfs:label "Batch" ;
+    rdfs:comment "A production lot in which the Item instances were produced." ;
+    sh:property shape:hasBestBeforeDatePropertyShape,
+        shape:hasExpiryDatePropertyShape,
+        shape:isRelatedToItemPropertyShape ;
+    sh:targetClass epo:Batch .
+
+shape:hasBestBeforeDatePropertyShape a sh:PropertyShape ;
+    sh:description "The day until which the quality of the item will remain optimal. (epo-cat:Batch)" ;
+    sh:maxCount 1 ;
+    sh:name "has Best Before Date" ;
+    sh:path epo:hasBestBeforeDate .
+
+shape:hasExpiryDatePropertyShape a sh:PropertyShape ;
+    sh:description "The last day until which the item can be used. (epo-cat:Batch)" ;
+    sh:maxCount 1 ;
+    sh:name "has Expiry Date" ;
+    sh:path epo:hasExpiryDate .
+
+shape:isRelatedToItemPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the association with an Item." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "is Related To Item" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:isRelatedToItem .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_unauthorized_term, HITL_DRAFT_FALLBACK/hitl_draft
+shape:BatchShape2 a sh:NodeShape ;
+    rdfs:label "Batch" ;
+    rdfs:comment "A production lot in which the Item instances were produced." ;
+    sh:sparql shape:BatchSPARQLConstraint ;
+    sh:targetClass epo:Batch .
+
+shape:BatchSPARQLConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?id) AS ?cnt) WHERE { $this <http://data.europa.eu/a4g/ontology#hasBatchID> ?id } GROUP BY $this HAVING (?cnt > 1) } }" .
+
+
+shape:BatchShape3 a sh:NodeShape ;
+    rdfs:label "Batch" ;
+    rdfs:comment "A production lot in which the Item instances were produced." ;
+    sh:property shape:hasBestBeforeDatePropertyShape2,
+        shape:hasExpiryDatePropertyShape2,
+        shape:hasManufactureDatePropertyShape ;
+    sh:targetClass epo:Batch .
+
+shape:hasBestBeforeDatePropertyShape2 a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:description "The day until which the quality of the item will remain optimal. (epo-cat:Batch)" ;
+    sh:name "has Best Before Date" ;
+    sh:path epo:hasBestBeforeDate .
+
+shape:hasExpiryDatePropertyShape2 a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:description "The last day until which the item can be used. (epo-cat:Batch)" ;
+    sh:name "has Expiry Date" ;
+    sh:path epo:hasExpiryDate .
+
+shape:hasManufactureDatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:description "The day of production. (epo-cat:Batch)" ;
+    sh:maxCount 1 ;
+    sh:name "has Manufacture Date" ;
+    sh:path epo:hasManufactureDate .
+

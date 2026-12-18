@@ -1,0 +1,85 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# WARNING: No usable SHACL proposal could be produced for:
+# - Constraint_C4
+# - Constraint_C6
+# See result.json for diagnostics.
+# Document review: COMPLETION / semantic_assumption
+# ============================================================
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-6cc9bbe72c10-C1 a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties shape:req-6cc9bbe72c10-C1-b6fa67bf7171d ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTableGroup .
+
+shape:req-6cc9bbe72c10-C1-b6fa67bf7171d rdf:first rdf:type ;
+    rdf:rest () .
+
+
+# ============================================================
+# Constraint C2
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-6cc9bbe72c10-C2 a sh:NodeShape ;
+    sh:property shape:req-6cc9bbe72c10-C2-idShape ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTableGroup .
+
+shape:req-6cc9bbe72c10-C2-idShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path chemrof:id .
+
+
+# ============================================================
+# Constraint C3
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-6cc9bbe72c10-C3 a sh:NodeShape ;
+    sh:property shape:req-6cc9bbe72c10-C3-nameShape ;
+    sh:targetClass chemrof:DomainEntity .
+
+shape:req-6cc9bbe72c10-C3-nameShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:path chemrof:name .
+
+
+# ============================================================
+# Constraint C5
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-6cc9bbe72c10-C5 a sh:NodeShape ;
+    sh:property shape:req-6cc9bbe72c10-C5-ps1 ;
+    sh:targetClass chemrof:GroupingClass .
+
+shape:req-6cc9bbe72c10-C5-nested a sh:NodeShape ;
+    sh:property shape:req-6cc9bbe72c10-C5-ps2 .
+
+shape:req-6cc9bbe72c10-C5-ps1 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:node shape:req-6cc9bbe72c10-C5-nested ;
+    sh:path chemrof:has_part .
+
+shape:req-6cc9bbe72c10-C5-ps2 a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path chemrof:owl_subclass_of .
+

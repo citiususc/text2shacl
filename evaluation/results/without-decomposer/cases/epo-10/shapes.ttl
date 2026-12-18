@@ -1,0 +1,33 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SecurityClearanceTermShape a sh:NodeShape ;
+    rdfs:label "Security Clearance Term"@en ;
+    rdfs:comment "Conditions and stipulations about the status requested of individuals allowing them access to classified information (state or organisational secrets) or to restricted areas, after completion of a thorough background check."@en ;
+    sh:sparql shape:SecurityClearanceTermSparqlConstraint ;
+    sh:targetClass epo:SecurityClearanceTerm .
+
+shape:SecurityClearanceTermSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?d) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#hasDeadline> ?d .
+    } GROUP BY $this
+    HAVING(?cnt > 1)
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?b) AS ?cntB) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#indicatesPerformingStaffInformationRequirement> ?b .
+      FILTER(datatype(?b) = <http://www.w3.org/2001/XMLSchema#boolean>)
+    } GROUP BY $this
+    HAVING(?cntB > 1)
+  }
+}""" .
+

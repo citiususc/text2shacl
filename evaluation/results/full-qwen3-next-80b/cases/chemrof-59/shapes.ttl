@@ -1,0 +1,96 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C10, Constraint_C12
+# Constraint C7: NO_CONSTRAINT (nothing to enforce)
+# Constraint C8: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PreciseChemicalMixtureShape_Review a sh:NodeShape ;
+    rdfs:label "PreciseChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, and of known stoichiometry" ;
+    sh:property shape:PreciseChemicalMixtureEmpiricalFormulaPropertyShape,
+        shape:PreciseChemicalMixtureHasChemicalRolePropertyShape,
+        shape:PreciseChemicalMixtureIdPropertyShape,
+        shape:PreciseChemicalMixtureTypePropertyShape ;
+    sh:targetClass chemrof:PreciseChemicalMixture .
+
+shape:PreciseChemicalMixtureEmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:description "empirical_formula" ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:PreciseChemicalMixtureHasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:description "has_chemical_role" ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:PreciseChemicalMixtureIdPropertyShape a sh:PropertyShape ;
+    sh:description "id" ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:PreciseChemicalMixtureTypePropertyShape a sh:PropertyShape ;
+    sh:description "type" ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:PreciseChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "PreciseChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, and of known stoichiometry" ;
+    sh:property shape:PreciseChemicalMixtureIUPACNamePropertyShape,
+        shape:PreciseChemicalMixtureStandardAtomicWeightPropertyShape ;
+    sh:targetClass chemrof:PreciseChemicalMixture .
+
+shape:PreciseChemicalMixtureIUPACNamePropertyShape a sh:PropertyShape ;
+    sh:description "IUPAC_name" ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:PreciseChemicalMixtureStandardAtomicWeightPropertyShape a sh:PropertyShape ;
+    sh:description "standard_atomic_weight" ;
+    sh:maxCount 1 ;
+    sh:name "standard_atomic_weight" ;
+    sh:path chemrof:standard_atomic_weight .
+
+
+shape:PreciseChemicalMixtureOrConstraintShape a sh:NodeShape ;
+    rdfs:label "PreciseChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, and of known stoichiometry" ;
+    sh:or ( shape:PreciseChemicalMixtureNotInchiChemicalSublayerShape shape:PreciseChemicalMixtureInchiChemicalSublayerPatternShape ) ;
+    sh:targetClass chemrof:PreciseChemicalMixture .
+
+shape:PreciseChemicalMixtureInchiChemicalSublayerMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_chemical_sublayer .
+
+shape:PreciseChemicalMixtureInchiChemicalSublayerPatternShape a sh:PropertyShape ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:PreciseChemicalMixtureNotInchiChemicalSublayerShape a sh:NodeShape ;
+    sh:not shape:PreciseChemicalMixtureInchiChemicalSublayerMinCountShape .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:PreciseChemicalMixtureSparqlConstraintShape a sh:NodeShape ;
+    rdfs:label "PreciseChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, and of known stoichiometry" ;
+    sh:sparql shape:PreciseChemicalMixtureSparqlConstraintShapeSparql ;
+    sh:targetClass chemrof:PreciseChemicalMixture .
+
+shape:PreciseChemicalMixtureSparqlConstraintShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { ?this <https://w3id.org/chemrof/smiles_string> ?value . FILTER(!isLiteral(?value) || !langMatches(lang(?value), \"\")) }" .
+

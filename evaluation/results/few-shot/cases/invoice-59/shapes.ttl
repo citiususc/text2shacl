@@ -1,0 +1,41 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EInvoiceShape a sh:NodeShape ;
+    rdfs:label "E-Invoice"@en ;
+    rdfs:comment "The root class of each invoice. Contains all the linked classes with information about the invoice" ;
+    sh:property shape:EInvoiceAmountPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#E-Invoice> .
+
+shape:EInvoiceAmountPropertyShape a sh:PropertyShape ;
+    sh:description "Total sum charged in respect of a single Invoice in accordance with the terms of delivery." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "hasInvoiceAmount" ;
+    sh:path <https://purl.org/edifact/ontology#hasInvoiceAmount> .
+
+
+shape:InvoiceDetailsShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:property shape:InvoiceDetailsInvoiceAmountPropertyShape,
+        shape:InvoiceDetailsRequiredDeliveryDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetailsInvoiceAmountPropertyShape a sh:PropertyShape ;
+    sh:description "Total sum charged in respect of a single Invoice in accordance with the terms of delivery." ;
+    sh:maxLength 14 ;
+    sh:name "hasInvoiceAmount" ;
+    sh:path <https://purl.org/edifact/ontology#hasInvoiceAmount> .
+
+shape:InvoiceDetailsRequiredDeliveryDatePropertyShape a sh:PropertyShape ;
+    sh:maxLength 14 ;
+    sh:minCount 1 ;
+    sh:name "hasRequiredDeliveryDate" ;
+    sh:path <https://purl.org/edifact/ontology#hasRequiredDeliveryDate> .
+

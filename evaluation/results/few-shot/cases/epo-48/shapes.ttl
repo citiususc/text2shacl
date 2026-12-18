@@ -1,0 +1,82 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:PersonShape a sh:NodeShape ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "An individual person who may be dead or alive, but not imaginary. It is that restriction that makes person:Person a sub class of both foaf:Person and schema:Person which both cover imaginary characters as well as real people."@en ;
+    sh:sparql shape:PersonShapeSparql ;
+    sh:targetClass <http://www.w3.org/ns/person#Person> .
+
+shape:PersonShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url }
+  }
+  UNION
+  {
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( datatype(?url) != <http://www.w3.org/2001/XMLSchema#anyURI> )
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:OrganizationShape a sh:NodeShape ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "Institutions or groups of people that have obtained a legal recognition as a group and can act collectively as agents."@en ;
+    sh:property shape:OrganizationHasBusinessSizePropertyShape ;
+    sh:targetClass <http://data.europa.eu/eli/ontology#Organization> .
+
+shape:OrganizationHasBusinessSizePropertyShape a sh:PropertyShape ;
+    sh:description "The category of the business depending on number of employees and turnover. Additional information: See Commission Recommendation of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Business Size"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasBusinessSize .
+
+
+shape:BusinessShape a sh:NodeShape ;
+    rdfs:label "Business"@en ;
+    rdfs:comment "A private law company registered in a national registry."@en ;
+    sh:property shape:BusinessHasBusinessSizePropertyShape,
+        shape:BusinessIsListedCompanyPropertyShape ;
+    sh:targetClass epo:Business .
+
+shape:BusinessHasBusinessSizePropertyShape a sh:PropertyShape ;
+    sh:description "The category of the business depending on number of employees and turnover. Additional information: See Commission Recommendation of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Business Size"@en ;
+    sh:path epo:hasBusinessSize .
+
+shape:BusinessIsListedCompanyPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Public companies listed on a stock exchange and subject to disclosure requirements (either by stock exchange rules or through law or enforceable means), which impose requirements to ensure adequate transparency of beneficial ownership. <u>Additional Information:</u> In eForms this indicator is used when the nationality of beneficial owner is not provided because the Economic Operator is registered in a regulated market that is subject to disclosure requirements consistent with Union law or subject to equivalent international standards which ensure adequate transparency of ownership information. (epo:Business)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Listed Company"@en ;
+    sh:path epo:isListedCompany .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:BusinessShape2 a sh:NodeShape ;
+    rdfs:label "Business"@en ;
+    rdfs:comment "A private law company registered in a national registry."@en ;
+    sh:property shape:BusinessHasBusinessSizeNodePropertyShape ;
+    sh:targetClass epo:Business .
+
+shape:BusinessHasBusinessSizeNodePropertyShape a sh:PropertyShape ;
+    sh:description "The category of the business depending on number of employees and turnover. Additional information: See Commission Recommendation of 6 May 2003 concerning the definition of micro, small and medium-sized enterprises."@en ;
+    sh:name "has Business Size"@en ;
+    sh:node shape:BusinessHasBusinessSizeNodePropertyShapeNode ;
+    sh:path epo:hasBusinessSize .
+
+shape:BusinessHasBusinessSizeNodePropertyShapeNode a sh:NodeShape ;
+    sh:class skos:Concept .
+

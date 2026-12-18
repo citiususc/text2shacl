@@ -1,0 +1,41 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:not shape:ResourceShapeNot ;
+    sh:targetClass dcat:Resource .
+
+shape:ResourceShapeNot a sh:PropertyShape ;
+    sh:node shape:ResourceShapeNotNode ;
+    sh:path skos:inScheme .
+
+shape:ResourceShapeNotNode a sh:NodeShape ;
+    sh:not shape:ResourceShapeNotNodeNot .
+
+shape:ResourceShapeNotNodeNot a sh:NodeShape ;
+    sh:and ( shape:ResourceShapeNotNodeNotAnd1 ) ;
+    sh:property shape:ResourceShapeNotNodeNotUrl,
+        shape:ResourceShapeNotNodeNotUrl_2 .
+
+shape:ResourceShapeNotNodeNotAnd1 a sh:NodeShape ;
+    sh:class skos:ConceptScheme .
+
+shape:ResourceShapeNotNodeNotUrl a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path schema:url .
+
+shape:ResourceShapeNotNodeNotUrl_2 a sh:PropertyShape ;
+    sh:hasValue "http://sws.geonames.org" ;
+    sh:path schema:url .
+

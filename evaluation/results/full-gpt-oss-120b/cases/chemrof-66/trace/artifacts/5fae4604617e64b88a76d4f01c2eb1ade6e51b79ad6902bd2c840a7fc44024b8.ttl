@@ -1,0 +1,13 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?cat) AS ?cnt) WHERE {
+      $this <https://w3id.org/chemrof/owl_subclass_of> ?cat .
+    } GROUP BY $this
+    HAVING (?cnt > 1)
+  }
+  UNION
+  {
+    $this <https://w3id.org/chemrof/owl_subclass_of> ?cat .
+    FILTER ( !isBlank(?cat) || NOT EXISTS { ?cat <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/gc/Single> } )
+  }
+}

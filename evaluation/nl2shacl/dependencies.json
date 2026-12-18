@@ -1,0 +1,93 @@
+{
+  "schema": "text2shacl-external-dependencies/1",
+  "note": "External dependencies of the NL2SHACL-Bench evaluation (not of the translation runtime). Pins are the ones evaluation/nl2shacl/environment.py enforces; `python -m evaluation.nl2shacl.setup --check` verifies them and `--install` obtains what is missing. Nothing here is our modification: our adapters live in evaluation/nl2shacl/. Downloaded/checked-out content under external/ is not distributed (see .gitignore).",
+  "repositories": [
+    {
+      "name": "dataset",
+      "path": "external/nl2shacl/dataset",
+      "remote": "https://github.com/DE-TUM/NL2SHACL-Dataset.git",
+      "commit": "1115fea06a9d2a148a89571fedb9858ec3e01b41",
+      "ref": null,
+      "license": "CC BY-SA 4.0 (badge in the repository README; no LICENSE file)",
+      "role": "NL2SHACL-Bench dataset, gold SHACL, ontology snippets (read-only)"
+    },
+    {
+      "name": "framework",
+      "path": "external/nl2shacl/framework",
+      "remote": "https://github.com/DE-TUM/NL2SHACL-Framework.git",
+      "commit": "328bc5071c9c6ca00c707db99e416762f1e2eb90",
+      "ref": null,
+      "license": "MIT (LICENSE, Copyright (c) 2026 DE-TUM)",
+      "role": "official NL2SHACL framework and evaluators (read-only)"
+    },
+    {
+      "name": "llm-eval",
+      "path": "external/nl2shacl/llm-eval",
+      "remote": "https://github.com/DE-TUM/NL2SHACL-LLM-Eval.git",
+      "commit": "50caee211f66ae672a34810db5252aa84e7f7f94",
+      "ref": null,
+      "license": "CC BY-SA 4.0 (badge in the repository README; no LICENSE file)",
+      "role": "published LLM evaluation artifact (prompts, outputs, per-record evaluations; comparison only)"
+    },
+    {
+      "name": "shacl2fol",
+      "path": "external/shacl2fol",
+      "remote": "https://github.com/paolo7/SHACL2FOL.git",
+      "commit": "ab2c7e801cd0df07d753cb6a5685bceffeb1e8fc",
+      "ref": "paper_v2",
+      "license": "Apache-2.0 (LICENSE)",
+      "role": "SHACL2FOL (logical containment for LER) with its bundled Vampire 4.9"
+    }
+  ],
+  "binaries": [
+    {
+      "name": "SHACL2FOL.jar",
+      "path": "external/shacl2fol/runnable/SHACL2FOL.jar",
+      "sha256": "2fcb6f01dcf96a2db7fe000c2aaf523ee3fb5800c5daf119faa3ac70627f218f",
+      "source": "the shacl2fol repository at the pinned commit (runnable/)",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "vampire",
+      "path": "external/shacl2fol/runnable/vampire",
+      "sha256": "ce3b39047565a3980e3d490315ff129f0eca5f8fbd40eeb0d6850122eb295b54",
+      "version": "Vampire 4.9 (commit 5ad494e78)",
+      "source": "the shacl2fol repository at the pinned commit (runnable/vampire); SHACL2FOL's README: tested on Vampire 4.9",
+      "license": "not verified in this audit: the binary ships inside the pinned shacl2fol repository (runnable/), which states no separate Vampire license"
+    },
+    {
+      "name": "Temurin JRE",
+      "release": "jdk-21.0.9+10",
+      "path": "external/tools/jdk-21.0.9+10-jre",
+      "archive": "OpenJDK21U-jre_x64_linux_hotspot_21.0.9_10.tar.gz",
+      "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.9%2B10/OpenJDK21U-jre_x64_linux_hotspot_21.0.9_10.tar.gz",
+      "sha256_archive": "aeab55d064a1a27a3744b0880b9b414077b4ed2b1790817eea3df60aec946431",
+      "minimum_java": 21,
+      "license": "GPL-2.0 with the Classpath Exception (legal/java.base/LICENSE of the installed JRE)"
+    }
+  ],
+  "python": {
+    "venv": "external/tools/nl2shacl-venv",
+    "made_with": "--system-site-packages from the Text2SHACL interpreter (rdflib/pySHACL shared)",
+    "lock": "evaluation/nl2shacl/requirements.lock",
+    "lock_sha256": "da38dd034323e98f46af945f6bdf4fb51aaf4c4882862e4a020f02490b53d382",
+    "packages": {
+      "rdf-graph-gen": "1.2.0"
+    }
+  },
+  "not_pinned_unused": [
+    {
+      "path": "external/nl2shacl/bench",
+      "remote": "https://github.com/DE-TUM/NL2SHACL-Bench.git",
+      "head_at_audit": "bbc4f482af36a7bca9af60b10c74b0c251548059",
+      "note": "the benchmark's documentation site (mkdocs); no Text2SHACL code reads it"
+    }
+  ],
+  "ontologies": {
+    "canonical": "external/ontologies/<subset>/ontology.ttl (not distributed: downloaded and built by python -m evaluation.nl2shacl.prepare_ontologies)",
+    "sources": "evaluation/nl2shacl/ontologies/sources.json (pinned public sources) and evaluation/nl2shacl/ontologies/bundles.json (build recipes)",
+    "indexes": "not distributed: built with the configured embedding provider, or installed from an existing index with --import-index",
+    "benchmark_pins": "evaluation/nl2shacl/ontologies/manifest.json"
+  },
+  "verified": "2026-12-09: python -m evaluation.nl2shacl.setup --check reported BENCHMARK READY"
+}

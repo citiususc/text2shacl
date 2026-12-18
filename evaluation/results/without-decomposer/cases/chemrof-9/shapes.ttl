@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PeriodicTablePlacementShape a sh:NodeShape ;
+    rdfs:label "PeriodicTablePlacement" ;
+    sh:property shape:PeriodicTablePlacementIdPropertyShape,
+        shape:PeriodicTablePlacementNamePropertyShape,
+        shape:PeriodicTablePlacementOwlSubclassOfPropertyShape,
+        shape:PeriodicTablePlacementSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:PeriodicTablePlacement .
+
+shape:PeriodicTablePlacementIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:PeriodicTablePlacementNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:PeriodicTablePlacementOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:PeriodicTablePlacementSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:MoleculeGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+

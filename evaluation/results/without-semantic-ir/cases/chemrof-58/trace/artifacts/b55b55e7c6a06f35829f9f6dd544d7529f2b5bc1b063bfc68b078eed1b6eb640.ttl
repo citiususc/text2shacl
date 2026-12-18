@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-7cac49467a1e-C8 a sh:NodeShape ;
+    sh:sparql shape:req-7cac49467a1e-C8-sparql ;
+    sh:targetClass <https://w3id.org/chemrof/RacemicMixture> .
+
+shape:req-7cac49467a1e-C8-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?obj) AS ?count) WHERE {
+  $this ?p ?obj .
+  ?obj a <https://w3id.org/chemrof/StandardInchiObject> .
+}
+GROUP BY $this
+HAVING (COUNT(?obj) > 1)""" .
+

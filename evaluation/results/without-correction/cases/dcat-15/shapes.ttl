@@ -1,0 +1,160 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C6, Constraint_C9
+
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention, COMPLETION/semantic_assumption
+shape:CatalogShapeReview a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    sh:or ( shape:CatalogShapeReviewOr1 shape:CatalogShapeReviewOr2 ) ;
+    sh:property shape:CatalogDatasetPropertyShape,
+        shape:CatalogPublisherPropertyShape,
+        shape:CatalogTitlePropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogDatasetPropertyShape a sh:PropertyShape ;
+    sh:description "A dataset that is listed in the catalog."@en ;
+    sh:minCount 1 ;
+    sh:name "dataset"@en ;
+    sh:path dcat:dataset .
+
+shape:CatalogPublisherPropertyShape a sh:PropertyShape ;
+    sh:class adms:Identifier ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:path dcterms:publisher .
+
+shape:CatalogShapeReviewOr1 a sh:NodeShape ;
+    sh:not shape:CatalogShapeReviewOr1Not .
+
+shape:CatalogShapeReviewOr1Not a sh:NodeShape ;
+    sh:or ( shape:CatalogShapeReviewOr1NotOr1 shape:CatalogShapeReviewOr1NotOr2 ) .
+
+shape:CatalogShapeReviewOr1NotOr1 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:issued .
+
+shape:CatalogShapeReviewOr1NotOr2 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:modified .
+
+shape:CatalogShapeReviewOr2 a sh:NodeShape ;
+    sh:property shape:CatalogShapeReviewOr2Issued,
+        shape:CatalogShapeReviewOr2Issued_2,
+        shape:CatalogShapeReviewOr2Modified,
+        shape:CatalogShapeReviewOr2Modified_2 .
+
+shape:CatalogShapeReviewOr2Issued a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:issued .
+
+shape:CatalogShapeReviewOr2IssuedNode a sh:NodeShape ;
+    sh:or ( shape:CatalogShapeReviewOr2IssuedNodeOr1 shape:CatalogShapeReviewOr2IssuedNodeOr2 ) .
+
+shape:CatalogShapeReviewOr2IssuedNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:CatalogShapeReviewOr2IssuedNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:CatalogShapeReviewOr2Issued_2 a sh:PropertyShape ;
+    sh:node shape:CatalogShapeReviewOr2IssuedNode ;
+    sh:path dcterms:issued .
+
+shape:CatalogShapeReviewOr2Modified a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:modified .
+
+shape:CatalogShapeReviewOr2ModifiedNode a sh:NodeShape ;
+    sh:or ( shape:CatalogShapeReviewOr2ModifiedNodeOr1 shape:CatalogShapeReviewOr2ModifiedNodeOr2 ) .
+
+shape:CatalogShapeReviewOr2ModifiedNodeOr1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:CatalogShapeReviewOr2ModifiedNodeOr2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:CatalogShapeReviewOr2Modified_2 a sh:PropertyShape ;
+    sh:node shape:CatalogShapeReviewOr2ModifiedNode ;
+    sh:path dcterms:modified .
+
+shape:CatalogTitlePropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:node shape:TitleStringShape ;
+    sh:path dc:title .
+
+shape:TitleStringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+
+shape:CatalogShape a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    sh:property shape:CatalogDescriptionPropertyShape,
+        shape:CatalogHasPartPropertyShape,
+        shape:CatalogRelatedLinkLicensePropertyShape,
+        shape:CatalogRelatedLinkWebPagePropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "A description of the item." ;
+    sh:minCount 1 ;
+    sh:node shape:DescriptionStringShape ;
+    sh:path schema:description .
+
+shape:CatalogHasPartPropertyShape a sh:PropertyShape ;
+    sh:description "A related resource that is included either physically or logically in the described resource."@en ;
+    sh:name "Has Part"@en ;
+    sh:node shape:HasPartCatalogShape ;
+    sh:path dcterms:hasPart .
+
+shape:CatalogRelatedLinkLicensePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:node shape:RelatedLinkLicenseDocumentShape ;
+    sh:path schema:relatedLink .
+
+shape:CatalogRelatedLinkWebPagePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:node shape:RelatedLinkWebPageShape ;
+    sh:path schema:relatedLink .
+
+shape:DescriptionStringShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:HasPartCatalogShape a sh:NodeShape ;
+    sh:class dcat:Catalog .
+
+shape:RelatedLinkLicenseDocumentShape a sh:NodeShape ;
+    sh:class dcterms:LicenseDocument .
+
+shape:RelatedLinkWebPageShape a sh:NodeShape ;
+    sh:class schema:WebPage .
+
+
+shape:LanguageShape a sh:NodeShape ;
+    sh:class schema:URL ;
+    sh:targetClass schema:Language .
+
+
+shape:LocationShape a sh:NodeShape ;
+    rdfs:label "Location"@en ;
+    sh:class schema:URL ;
+    sh:targetClass dcterms:Location .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass skos:ConceptScheme .
+

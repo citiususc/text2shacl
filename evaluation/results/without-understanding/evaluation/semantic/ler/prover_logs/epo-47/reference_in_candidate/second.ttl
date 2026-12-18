@@ -1,0 +1,36 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:fe26df66b068e883> a sh:NodeShape ;
+    rdfs:label "ESPD"@en ;
+    rdfs:comment "A self-declaration of an economic operator, stating that it does not fall under the Exclusion Grounds and that it meets the Selection Criteria for a specific procurement."@en ;
+    sh:property <urn:text2shacl:ler:candidate:14b5af22e9c775ca>,
+        <urn:text2shacl:ler:candidate:4e77b28f6e019c6b>,
+        <urn:text2shacl:ler:candidate:b89c9dfc48739612>,
+        <urn:text2shacl:ler:candidate:f7cfd5476a5cd9dc> ;
+    sh:targetClass epo:ESPD .
+
+<urn:text2shacl:ler:candidate:14b5af22e9c775ca> a sh:PropertyShape ;
+    sh:description "Is about an European Single Procurement Document (ESPD) Request."@en ;
+    sh:maxCount 1 ;
+    sh:name "relates To ESPD Request"@en ;
+    sh:path epo:relatesToESPDRequest .
+
+<urn:text2shacl:ler:candidate:4e77b28f6e019c6b> a sh:PropertyShape ;
+    sh:description "Relation indicating that an ESPD Response contains a Response."@en ;
+    sh:minCount 1 ;
+    sh:name "specifies Response"@en ;
+    sh:path epo:specifiesResponse .
+
+<urn:text2shacl:ler:candidate:b89c9dfc48739612> a sh:PropertyShape ;
+    sh:description "Relation indicating that the instance of the concept is part of a Tender."@en ;
+    sh:name "is Contained In Tender"@en ;
+    sh:path epo:isContainedInTender .
+
+<urn:text2shacl:ler:candidate:f7cfd5476a5cd9dc> a sh:PropertyShape ;
+    sh:description "Offers information about an instance of a concept."@en ;
+    sh:name "provides Information On"@en ;
+    sh:path epo:providesInformationOn .
+

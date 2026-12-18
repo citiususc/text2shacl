@@ -1,0 +1,119 @@
+# Text2SHACL on NL2SHACL-Bench: the canonical benchmark profile.
+# Two sections, hashed together (each run's manifest records this file's path, bytes and SHA-256; a run never
+# resumes under another configuration):
+#   text2shacl: a run configuration WITHOUT input and output (each case supplies its description and its dataset's
+#               whole ontology, evaluation/nl2shacl/ontologies/manifest.json; the runner owns the run directories).
+#               Every scientifically relevant setting is written out. Retired: system.implementation_preference
+#               (routing is always Core first).
+#   benchmark:  the evaluation protocol, the input protocol, the ontology source and the metric settings.
+# Models for a new campaign, workers and quotas are not selected here.
+
+text2shacl:
+  system:
+    name: full
+    interaction_mode: automatic   # never waits for a person
+    review_sensitivity: 0.0       # ADMISSIBLE admitted issues become internal Assumptions; NOT_ASSUMABLE stay Reviews
+    context_rounds:
+      grounding: 2
+      direct: 1
+      critic: 1
+    recovery:
+      max_retries: 5
+
+  target: {}                      # no configured target: the workflow identifies it from the description
+
+  generation:
+    shape_namespace: null         # Text2SHACL's own default urn:text2shacl:generated-shapes:, never derived
+    shape_prefix: null            # default: shape
+    prefixes: {}                  # none added; the ontology's own prefixes are used for its vocabulary
+
+  inference:
+    backend: databricks
+    model: gpt-oss-120b
+    temperature: 0.0
+    max_new_tokens: 3000          # every role without its own value
+    timeouts:
+      connect_seconds: 60
+      read_seconds: 1800
+      model_seconds: 1800
+    retries:                      # provider (technical) retries only; semantic recovery is system.recovery
+      max_retries: 6
+      initial_delay_seconds: 10.0
+      backoff_multiplier: 2.0
+      max_delay_seconds: 60.0     # after HTTP 429 as well
+      respect_retry_after: true
+      jitter_fraction: 0.0
+      coordinate_cooldown: false
+    # rate_limit: not set on purpose: the preventive limiter is off (its default; the profile sets no limiter).
+    # A multi-worker campaign enables it explicitly, which changes this file's identity.
+    agents:                       # the 13 roles: every one inherits the settings above unless given here
+      decomposer: {}
+      ontology_mention_extractor: {}
+      ontology_linker: {}
+      ontology_target_selector: {}
+      grounder: {}
+      direct_synthesizer: {}
+      critic_cases:
+        max_new_tokens: 5000      # several cases of triples in one reply
+      critic_review: {}
+      corrector: {}
+      review_agent: {}            # on demand
+      guidance_resolver: {}       # on demand (no user guidance in the benchmark: not called)
+      planner: {}                 # on demand (no planning guidance in the benchmark: not called)
+      document_composer:          # on demand; large documents need 3.6k-4.7k tokens for their plan
+        max_new_tokens: 5000
+
+  ontology_linker:                # production retrieval: hybrid Linker on the Qwen3 Embedding 0.6B vector index
+    semantic:                     # (TEXT2SHACL_ONTOLOGY_EMBEDDINGS must be unset)
+      enabled: true
+      source: vector_index
+    hybrid:
+      candidate_limit: 10
+      depth: 50
+      rrf_k: 0
+      vector_fusion: flat
+    non_hybrid_lexical:
+      limit: 5
+      min_score: 0.0
+    ontology_context:
+      enabled: true
+      record_evidence: true
+
+  ontology_context:
+    enabled: true
+    record_evidence: true
+
+  budgets:
+    run:
+      model_calls: 5000           # per-requirement emergency safeguard
+      context_calls: null
+    constraint:
+      model_calls: null
+      context_calls: null
+
+  validation:
+    generic_shacl_for_shacl: true
+    custom_shacl_for_shacl: []
+
+  tracing:
+    mode: FULL                    # persistence level full: per-attempt role, status, usage
+    capture_model_io: true        # prompt/reply bodies kept (model_io)
+
+benchmark:
+  name: nl2shacl
+  protocol: paper                 # 234 evaluated (primary) cases; each subset's last record is the published one-shot
+                                  # hold-out (6), never primary: diagnostic only, reported separately
+  input_protocol: text2shacl-native    # the paper protocol describes snippet inputs; full mode has none
+  ontology_source: full           # each request carries its dataset's whole ontology (zero-shot)
+  ontology_manifest: evaluation/nl2shacl/ontologies/manifest.json
+  system_label: text2shacl-full-ontology     # the "model" name in the official evaluation files
+  structural:
+    normalize_rdf_lists: true     # run_evaluation.py --normalize: every structural result of the published
+                                  # evaluation (882 of 882, NL2SHACL-LLM-Eval) has list_normalization true
+  aser:
+    scale: 10                     # rdf-graph-gen samples (the official run_evaluation.py default)
+    batch_size: 100               # the official default
+    seed: 20261016                # random.seed per record, PYTHONHASHSEED=0, one fresh process per record
+  ler:
+    prover_time_limit_seconds: 60 # Vampire's own time limit (-t); the paper states a budget without a value
+    process_timeout_seconds: 300  # wall clock per containment direction (Java + prover)

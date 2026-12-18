@@ -1,0 +1,6 @@
+SELECT DISTINCT $this WHERE {
+  OPTIONAL { $this <https://schema.org/publisher> ?pub . }
+  OPTIONAL { ?pub <https://schema.org/url> ?url . FILTER(datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI>) }
+}
+GROUP BY $this
+HAVING ( (COUNT(DISTINCT ?pub) != 1) || (COUNT(DISTINCT ?url) != 1) )

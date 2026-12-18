@@ -1,0 +1,252 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/id",
+          "kind": "SUBJECTS_OF",
+          "strategy": "T3"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:each-mineral-record-must-specify-exactly-one-string-to-serve-as-its-unique-ident-25000f7ff24d",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": false,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": "insufficient_verified_evidence",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a mineral, the data model is strictly closed, meaning no outside properties are allowed except for standard system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "Each mineral record must specify exactly one string to serve as its unique identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may optionally provide a single string for the name of the chemical entity, such as nickel or carbon-16."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record can include at most one direct link to a specific chemical entity that represents its repeat unit."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement \"at most one optional designation for the mineral's type\" must discriminate identical values (i.e., two identical datatype literals should be considered a violation). SHACL Core cannot enforce discriminating equality for datatype property values; sh:maxCount counts distinct value no…",
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "You are permitted to provide at most one optional designation for the mineral's type."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": "INSUFFICIENT_EVIDENCE",
+      "reason_code": "insufficient_evidence",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    }
+  ],
+  "id": "chemrof-40",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:5aa79e2833a3a66b6b940056"
+      ],
+      "comment": "The shape applies to subjects of chemrof:id (the subjects of a linked property). Confirm that this target matches the intended scope.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:5aa79e2833a3a66b6b940056"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:5aa79e2833a3a66b6b940056",
+          "kind": "TRIPLE",
+          "localization": "EXACT",
+          "predicate": "sh:targetSubjectsOf",
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:IdSubjectShape",
+          "text": "shape:IdSubjectShape sh:targetSubjectsOf chemrof:id .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "094f997917135af15c7f9f34841f1f02b1eccbb15de7f2954308dd602afef6b0",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "graph_digest": "094f997917135af15c7f9f34841f1f02b1eccbb15de7f2954308dd602afef6b0"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:5aa79e2833a3a66b6b940056",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-e0242778ddb1-C2 a sh:NodeShape ;\n    sh:property shape:req-e0242778ddb1-C2-prop1 ;\n    sh:targetSubjectsOf chemrof:id ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#targetSubjectsOf",
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-e0242778ddb1-C2",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/id"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "The shape applies to subjects of chemrof:id (the subjects of a linked property). Confirm that this target matches the intended scope.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "90d5daaa02caf4a134f054d5431d32f323d3331353770f7c79143070000db7cb",
+      "kind": "TARGET_SELECTION",
+      "materiality": {
+        "artifact_digest": "094f997917135af15c7f9f34841f1f02b1eccbb15de7f2954308dd602afef6b0",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "GENERATED_WITHOUT_IR",
+        "grounding_status": null
+      },
+      "params": {
+        "source": "AUTOMATIC_FALLBACK",
+        "strategy": "T3",
+        "target": {
+          "iri": "https://w3id.org/chemrof/id",
+          "kind": "SUBJECTS_OF",
+          "label": "id"
+        }
+      },
+      "reason_code": "T3",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "SUBJECTS_OF",
+        "https://w3id.org/chemrof/id"
+      ]
+    }
+  ],
+  "run_id": "without-semantic-ir--chemrof-40",
+  "scope": "single",
+  "shape": {
+    "bytes": 1323,
+    "path": "shapes.ttl",
+    "sha256": "df440274da3850d90954b77c17ad8ccbd6f92762785eed373af1e5857909a89e"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

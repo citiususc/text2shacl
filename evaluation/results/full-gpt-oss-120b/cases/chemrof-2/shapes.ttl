@@ -1,0 +1,115 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AtomGroupingByPeriodicTableBlockShape a sh:NodeShape ;
+    rdfs:label "AtomGroupingByPeriodicTableBlock" ;
+    rdfs:comment "Example: group 13 atom" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AtomGroupingByPeriodicTableBlockIdPropertyShape,
+        shape:AtomGroupingByPeriodicTableBlockInPeriodicTableBlockPropertyShape,
+        shape:AtomGroupingByPeriodicTableBlockNamePropertyShape,
+        shape:AtomGroupingByPeriodicTableBlockOwlSubclassOfPropertyShape,
+        shape:AtomGroupingByPeriodicTableBlockSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTableBlock .
+
+shape:AtomGroupingByPeriodicTableBlockIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AtomGroupingByPeriodicTableBlockInPeriodicTableBlockPropertyShape a sh:PropertyShape ;
+    sh:description "A block of the periodic table is a set of elements unified by the orbitals their valence electrons or vacancies lie in" ;
+    sh:name "in_periodic_table_block" ;
+    sh:path chemrof:in_periodic_table_block .
+
+shape:AtomGroupingByPeriodicTableBlockNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:AtomGroupingByPeriodicTableBlockOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:AtomGroupingByPeriodicTableBlockSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AtomGroupingByPeriodicTableBlockShape2 a sh:NodeShape ;
+    rdfs:label "AtomGroupingByPeriodicTableBlock" ;
+    rdfs:comment "Example: group 13 atom" ;
+    sh:property shape:AtomGroupingByPeriodicTableBlockShape2IdPropertyShape,
+        shape:AtomGroupingByPeriodicTableBlockShape2NamePropertyShape,
+        shape:AtomGroupingByPeriodicTableBlockShape2OwlSubclassOfPropertyShape,
+        shape:AtomGroupingByPeriodicTableBlockShape2SubtypeOfPropertyShape ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTableBlock .
+
+shape:AtomGroupingByPeriodicTableBlockShape2IdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AtomGroupingByPeriodicTableBlockShape2NamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:AtomGroupingByPeriodicTableBlockShape2OwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:AtomGroupingByPeriodicTableBlockShape2SubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:MoleculeGroupingClass ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:nodeKind sh:IRI ;
+    sh:path chemrof:subtype_of .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChemicalGroupingClassShape a sh:NodeShape ;
+    rdfs:label "ChemicalGroupingClass" ;
+    rdfs:comment "Instances of this class represent generic chemical concepts that can be used to group more specific concepts, or to classify entities. For example \"amino acid\" is a grouping for \"serine\", \"leucine\" etc; ester is a grouping for nitroglycerin; alkane is a grouping for pentane, butane, methane, etc" ;
+    sh:sparql shape:ChemicalGroupingClassSparqlConstraint ;
+    sh:targetClass chemrof:ChemicalGroupingClass .
+
+shape:ChemicalGroupingClassSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/in_periodic_table_block> ?block .
+}
+GROUP BY $this
+HAVING (COUNT(DISTINCT ?block) > 1)""" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:AtomGroupingByPeriodicTableBlockShape3 a sh:NodeShape ;
+    rdfs:label "AtomGroupingByPeriodicTableBlock" ;
+    rdfs:comment "Example: group 13 atom" ;
+    sh:sparql shape:AtomGroupingByPeriodicTableBlockSparqlConstraint ;
+    sh:targetClass chemrof:AtomGroupingByPeriodicTableBlock .
+
+shape:AtomGroupingByPeriodicTableBlockSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/in_periodic_table_block> ?val .
+  FILTER ( ?val != "g-block"^^<http://www.w3.org/2001/XMLSchema#string> )
+}""" .
+

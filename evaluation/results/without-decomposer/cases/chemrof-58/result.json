@@ -1,0 +1,710 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://w3id.org/chemrof/smiles_string",
+          "mention_id": "C1.M22",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M22",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"Thalidomide\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M5",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:3",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"standard system types\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M6",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:4",
+      "basis": {
+        "origin": "DISMISSED_UNRESOLVED_MENTION"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading leaves out the unresolved mention \"SMILES strings\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M16",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    },
+    {
+      "assumption_id": "SA:C1:5",
+      "basis": {
+        "origin": "UNUSED_LINKED_PROPERTY"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "detail": "The reading does not use the linked mention \"molecular structure\"."
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M15",
+      "kind": "INTERPRETATION",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        },
+        {
+          "code": "unrepresented_mention",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a racemic mixture—a chemical compound containing equal amounts of left- and right-handed enantiomers of a chiral molecule, such as Thalidomide—the data model is strictly closed, meaning no outside properties are permitted other than standard system types. Each record must specify exactly one string identifier. Beyond this required identifier, the record may optionally include up to one string name for the chemical entity, a single type designation, and up to one string IUPAC name, which must strictly begin with the prefix \"rac-\". The molecular structure can be detailed using any number of SMILES strings to encode the molecular graph without chiral or isotopic information, up to one empirical formula denoting the relative proportion of atoms, and up to one standard InChI string. For more granular InChI data, the record allows up to one main chemical formula sublayer, which must consist entirely of uppercase letters, numbers, and periods, as well as up to one atom connections sublayer detailing non-hydrogen bonds, which must start with a lowercase \"c\". Finally, the mixture may include up to one boolean flag indicating if it is a radical, up to one chemical role, and up to one hierarchical categorization to group or classify the entity, with both the chemical role and the subclass categorization formatted as internal nested records."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "chemrof-58",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "comment": "The shape does not enforce \"Thalidomide\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:RacemicMixtureShape",
+          "text": "shape:RacemicMixtureShape a sh:NodeShape ;\n    sh:and ( shape:RacemicMixtureShapeAnd1 ) ;\n    sh:property shape:RacemicMixtureClassified_byPropertyShape,\n        shape:RacemicMixtureEmpirical_formulaPropertyShape,\n        shape:RacemicMixtureHas_chemical_rolePropertyShape,\n        shape:RacemicMixtureIUPAC_namePropertyShape,\n        shape:RacemicMixtureIdPropertyShape,\n        shape:RacemicMixtureInchi_atom_connections_sublayerPropertyShape,\n        shape:RacemicMixtureInchi_chemical_sublayerPropertyShape,\n        shape:RacemicMixtureInchi_stringPropertyShape,\n        shape:RacemicMixtureIs_radicalPropertyShape,\n        shape:RacemicMixtureNamePropertyShape,\n        shape:RacemicMixtureOwl_subclass_ofPropertyShape,\n        shape:RacemicMixtureSmiles_stringPropertyShape,\n        shape:RacemicMixtureTypePropertyShape ;\n    sh:targetClass chemrof:RacemicMixture .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "comment": "The shape does not enforce \"molecular structure\", linked to chemrof:molecular_structure, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:RacemicMixtureShape",
+          "text": "shape:RacemicMixtureShape a sh:NodeShape ;\n    sh:and ( shape:RacemicMixtureShapeAnd1 ) ;\n    sh:property shape:RacemicMixtureClassified_byPropertyShape,\n        shape:RacemicMixtureEmpirical_formulaPropertyShape,\n        shape:RacemicMixtureHas_chemical_rolePropertyShape,\n        shape:RacemicMixtureIUPAC_namePropertyShape,\n        shape:RacemicMixtureIdPropertyShape,\n        shape:RacemicMixtureInchi_atom_connections_sublayerPropertyShape,\n        shape:RacemicMixtureInchi_chemical_sublayerPropertyShape,\n        shape:RacemicMixtureInchi_stringPropertyShape,\n        shape:RacemicMixtureIs_radicalPropertyShape,\n        shape:RacemicMixtureNamePropertyShape,\n        shape:RacemicMixtureOwl_subclass_ofPropertyShape,\n        shape:RacemicMixtureSmiles_stringPropertyShape,\n        shape:RacemicMixtureTypePropertyShape ;\n    sh:targetClass chemrof:RacemicMixture .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:2",
+      "source": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "comment": "The shape does not enforce \"standard system types\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:RacemicMixtureShape",
+          "text": "shape:RacemicMixtureShape a sh:NodeShape ;\n    sh:and ( shape:RacemicMixtureShapeAnd1 ) ;\n    sh:property shape:RacemicMixtureClassified_byPropertyShape,\n        shape:RacemicMixtureEmpirical_formulaPropertyShape,\n        shape:RacemicMixtureHas_chemical_rolePropertyShape,\n        shape:RacemicMixtureIUPAC_namePropertyShape,\n        shape:RacemicMixtureIdPropertyShape,\n        shape:RacemicMixtureInchi_atom_connections_sublayerPropertyShape,\n        shape:RacemicMixtureInchi_chemical_sublayerPropertyShape,\n        shape:RacemicMixtureInchi_stringPropertyShape,\n        shape:RacemicMixtureIs_radicalPropertyShape,\n        shape:RacemicMixtureNamePropertyShape,\n        shape:RacemicMixtureOwl_subclass_ofPropertyShape,\n        shape:RacemicMixtureSmiles_stringPropertyShape,\n        shape:RacemicMixtureTypePropertyShape ;\n    sh:targetClass chemrof:RacemicMixture .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:3",
+      "source": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "comment": "The shape does not enforce \"SMILES strings\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ddf9b1a63de67b1fb71f62a2"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "kind": "SHAPE",
+          "localization": "SHAPE",
+          "predicate": null,
+          "role": "ROOT",
+          "shape_iri": "urn:text2shacl:generated-shapes:RacemicMixtureShape",
+          "text": "shape:RacemicMixtureShape a sh:NodeShape ;\n    sh:and ( shape:RacemicMixtureShapeAnd1 ) ;\n    sh:property shape:RacemicMixtureClassified_byPropertyShape,\n        shape:RacemicMixtureEmpirical_formulaPropertyShape,\n        shape:RacemicMixtureHas_chemical_rolePropertyShape,\n        shape:RacemicMixtureIUPAC_namePropertyShape,\n        shape:RacemicMixtureIdPropertyShape,\n        shape:RacemicMixtureInchi_atom_connections_sublayerPropertyShape,\n        shape:RacemicMixtureInchi_chemical_sublayerPropertyShape,\n        shape:RacemicMixtureInchi_stringPropertyShape,\n        shape:RacemicMixtureIs_radicalPropertyShape,\n        shape:RacemicMixtureNamePropertyShape,\n        shape:RacemicMixtureOwl_subclass_ofPropertyShape,\n        shape:RacemicMixtureSmiles_stringPropertyShape,\n        shape:RacemicMixtureTypePropertyShape ;\n    sh:targetClass chemrof:RacemicMixture .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:4",
+      "source": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:ecb0b172f5e0d498e58ee5a1"
+      ],
+      "comment": "chemrof:smiles_string was selected for \"boolean flag\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:ecb0b172f5e0d498e58ee5a1"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:ecb0b172f5e0d498e58ee5a1",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:RacemicMixtureSmiles_stringPropertyShape",
+          "text": "shape:RacemicMixtureShape sh:property shape:RacemicMixtureSmiles_stringPropertyShape .\nshape:RacemicMixtureSmiles_stringPropertyShape a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:path chemrof:smiles_string .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:5",
+      "source": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unrepresented_mention",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1430,
+              "omitted_lines": 26,
+              "original_chars": 2901,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-7cac49467a1e-C1 a sh:NodeShape ;\n    sh:and shape:req-7cac49467a1e-C1-and-0 ;\n    sh:targetClass chemrof:RacemicMixture .\nshape:req-7cac49467a1e-C1-and-0 rdf:first shape:req-7cac49467a1e-C1-o0 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-1 .\nshape:req-7cac49467a1e-C1-and-1 rdf:first shape:req-7cac49467a1e-C1-o1 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-2 .\nshape:req-7cac49467a1e-C1-and-10 rdf:first shape:req-7cac49467a1e-C1-o10 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-11 .\nshape:req-7cac49467a1e-C1-and-11 rdf:first shape:req-7cac49467a1e-C1-o11 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-12 .\nshape:req-7cac49467a1e-C1-and-12 rdf:first shape:req-7cac49467a1e-C1-o12 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-13 .\nshape:req-7cac49467a1e-C1-and-13 rdf:first shape:req-7cac49467a1e-C1-o13 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-14 .\nshape:req-7cac49467a1e-C1-and-14 rdf:first shape:req-7cac49467a1e-C1-o14 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-15 .\nshape:req-7cac49467a1e-C1-and-15 rdf:first shape:req-7cac49467a1e-C1-o15 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-16 .\nshape:req-7cac49467a1e-C1-and-16 rdf:first shape:req-7cac49467a1e-C1-o16 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-17 .\nshape:req-7cac49467a1e-C1-and-17 rdf:first shape:req-7cac49467a1e-C1-o17 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-18 .\n# [fragment truncated: 26 more line(s) of a 2901-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-7cac49467a1e-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "The shape does not enforce \"Thalidomide\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "0a8bc2de37fd47790696a9b07641cf387a7ecc27b545f13cb3d4d221b34a604d",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M5",
+          "text": "Thalidomide"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M5"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1430,
+              "omitted_lines": 26,
+              "original_chars": 2901,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-7cac49467a1e-C1 a sh:NodeShape ;\n    sh:and shape:req-7cac49467a1e-C1-and-0 ;\n    sh:targetClass chemrof:RacemicMixture .\nshape:req-7cac49467a1e-C1-and-0 rdf:first shape:req-7cac49467a1e-C1-o0 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-1 .\nshape:req-7cac49467a1e-C1-and-1 rdf:first shape:req-7cac49467a1e-C1-o1 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-2 .\nshape:req-7cac49467a1e-C1-and-10 rdf:first shape:req-7cac49467a1e-C1-o10 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-11 .\nshape:req-7cac49467a1e-C1-and-11 rdf:first shape:req-7cac49467a1e-C1-o11 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-12 .\nshape:req-7cac49467a1e-C1-and-12 rdf:first shape:req-7cac49467a1e-C1-o12 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-13 .\nshape:req-7cac49467a1e-C1-and-13 rdf:first shape:req-7cac49467a1e-C1-o13 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-14 .\nshape:req-7cac49467a1e-C1-and-14 rdf:first shape:req-7cac49467a1e-C1-o14 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-15 .\nshape:req-7cac49467a1e-C1-and-15 rdf:first shape:req-7cac49467a1e-C1-o15 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-16 .\nshape:req-7cac49467a1e-C1-and-16 rdf:first shape:req-7cac49467a1e-C1-o16 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-17 .\nshape:req-7cac49467a1e-C1-and-17 rdf:first shape:req-7cac49467a1e-C1-o17 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-18 .\n# [fragment truncated: 26 more line(s) of a 2901-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-7cac49467a1e-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:5"
+      ],
+      "comment": "The shape does not enforce \"molecular structure\", linked to chemrof:molecular_structure, from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "138d38aad6278c4af271973f34acf892e18b92a3f79781676dd897bd819d5146",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "linked_term": {
+          "iri": "https://w3id.org/chemrof/molecular_structure",
+          "label": "molecular_structure"
+        },
+        "mention": {
+          "mention_id": "C1.M15",
+          "text": "molecular structure"
+        },
+        "reason": "LINKED_PROPERTY_UNUSED"
+      },
+      "reason_code": "LINKED_PROPERTY_UNUSED",
+      "review_id": "RV:C1:2",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:5",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M15"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1430,
+              "omitted_lines": 26,
+              "original_chars": 2901,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-7cac49467a1e-C1 a sh:NodeShape ;\n    sh:and shape:req-7cac49467a1e-C1-and-0 ;\n    sh:targetClass chemrof:RacemicMixture .\nshape:req-7cac49467a1e-C1-and-0 rdf:first shape:req-7cac49467a1e-C1-o0 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-1 .\nshape:req-7cac49467a1e-C1-and-1 rdf:first shape:req-7cac49467a1e-C1-o1 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-2 .\nshape:req-7cac49467a1e-C1-and-10 rdf:first shape:req-7cac49467a1e-C1-o10 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-11 .\nshape:req-7cac49467a1e-C1-and-11 rdf:first shape:req-7cac49467a1e-C1-o11 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-12 .\nshape:req-7cac49467a1e-C1-and-12 rdf:first shape:req-7cac49467a1e-C1-o12 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-13 .\nshape:req-7cac49467a1e-C1-and-13 rdf:first shape:req-7cac49467a1e-C1-o13 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-14 .\nshape:req-7cac49467a1e-C1-and-14 rdf:first shape:req-7cac49467a1e-C1-o14 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-15 .\nshape:req-7cac49467a1e-C1-and-15 rdf:first shape:req-7cac49467a1e-C1-o15 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-16 .\nshape:req-7cac49467a1e-C1-and-16 rdf:first shape:req-7cac49467a1e-C1-o16 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-17 .\nshape:req-7cac49467a1e-C1-and-17 rdf:first shape:req-7cac49467a1e-C1-o17 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-18 .\n# [fragment truncated: 26 more line(s) of a 2901-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-7cac49467a1e-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:3"
+      ],
+      "comment": "The shape does not enforce \"standard system types\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "2326e2139cbfc206c82ae301ca1af5df066fadef0e7d7051394bcbbb24fa0c33",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M6",
+          "text": "standard system types"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:3",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:3",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M6"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:ddf9b1a63de67b1fb71f62a2",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": true,
+            "truncation": {
+              "boundary": "STATEMENT",
+              "displayed_chars": 1430,
+              "omitted_lines": 26,
+              "original_chars": 2901,
+              "reason": "PRESENTATION_TRUNCATED"
+            },
+            "turtle": "shape:req-7cac49467a1e-C1 a sh:NodeShape ;\n    sh:and shape:req-7cac49467a1e-C1-and-0 ;\n    sh:targetClass chemrof:RacemicMixture .\nshape:req-7cac49467a1e-C1-and-0 rdf:first shape:req-7cac49467a1e-C1-o0 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-1 .\nshape:req-7cac49467a1e-C1-and-1 rdf:first shape:req-7cac49467a1e-C1-o1 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-2 .\nshape:req-7cac49467a1e-C1-and-10 rdf:first shape:req-7cac49467a1e-C1-o10 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-11 .\nshape:req-7cac49467a1e-C1-and-11 rdf:first shape:req-7cac49467a1e-C1-o11 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-12 .\nshape:req-7cac49467a1e-C1-and-12 rdf:first shape:req-7cac49467a1e-C1-o12 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-13 .\nshape:req-7cac49467a1e-C1-and-13 rdf:first shape:req-7cac49467a1e-C1-o13 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-14 .\nshape:req-7cac49467a1e-C1-and-14 rdf:first shape:req-7cac49467a1e-C1-o14 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-15 .\nshape:req-7cac49467a1e-C1-and-15 rdf:first shape:req-7cac49467a1e-C1-o15 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-16 .\nshape:req-7cac49467a1e-C1-and-16 rdf:first shape:req-7cac49467a1e-C1-o16 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-17 .\nshape:req-7cac49467a1e-C1-and-17 rdf:first shape:req-7cac49467a1e-C1-o17 ;\n    rdf:rest shape:req-7cac49467a1e-C1-and-18 .\n# [fragment truncated: 26 more line(s) of a 2901-character view not shown]"
+          },
+          "kind": "SHAPE",
+          "path_step": null,
+          "predicate": null,
+          "shape": {
+            "expression_path": "$",
+            "iri": "urn:text2shacl:generated-shapes:req-7cac49467a1e-C1",
+            "path": null,
+            "role": "ROOT"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [
+        "SA:C1:4"
+      ],
+      "comment": "The shape does not enforce \"SMILES strings\" from the constraint text. Check whether this part of the requirement must be enforced.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "3903da4fb7ad87a60d9fe08066efbf00b59c5bd00311338ab5cd2629c9c73673",
+      "kind": "UNREPRESENTED_MENTION",
+      "materiality": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M16",
+          "text": "SMILES strings"
+        },
+        "reason": "UNRESOLVED_MENTION_DISMISSED"
+      },
+      "reason_code": "UNRESOLVED_MENTION_DISMISSED",
+      "review_id": "RV:C1:4",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:4",
+          "type": "assumption"
+        },
+        {
+          "ref": "COMPLETION/unrepresented_mention",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "C1.M16"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:e02e584b3384dd9f2ae6fa58",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-7cac49467a1e-C1-o0-c0-declared-4 a sh:PropertyShape ;\n    sh:path chemrof:smiles_string ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[0]",
+            "iri": "urn:text2shacl:generated-shapes:req-7cac49467a1e-C1-o0-c0-declared-4",
+            "path": "<https://w3id.org/chemrof/smiles_string>",
+            "role": "DECLARED_PROPERTY"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/smiles_string"
+          },
+          "token": null
+        },
+        {
+          "anchor_id": "A:ecb0b172f5e0d498e58ee5a1",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-7cac49467a1e-C1-o9 a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:path chemrof:smiles_string ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[9]",
+            "iri": "urn:text2shacl:generated-shapes:req-7cac49467a1e-C1-o9",
+            "path": "<https://w3id.org/chemrof/smiles_string>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://w3id.org/chemrof/smiles_string"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C1:1"
+      ],
+      "comment": "chemrof:smiles_string was selected for \"boolean flag\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "3bf4cf4388e1e1ca247f80dc855904cfed67257738545b0a42ecfdc9b309e43d",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "c04000d7e24279e72fda850047909bcc520fec7cb53235745380c14cbb1fc1f9",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C1.M22",
+          "text": "boolean flag"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://w3id.org/chemrof/smiles_string",
+          "label": "smiles_string"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:5",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://w3id.org/chemrof/smiles_string",
+        "property",
+        "C1.M22"
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--chemrof-58",
+  "scope": "single",
+  "shape": {
+    "bytes": 7804,
+    "path": "shapes.ttl",
+    "sha256": "ee66ea538d136fc973d1b9f2189a078c67b12d298771b980e67c657ac0308a7e"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

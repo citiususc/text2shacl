@@ -1,0 +1,476 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole",
+          "mention_id": "C2.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C2:MISSING_TERM:C2.M2",
+      "kind": "TERM",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression.condition: a path is a non-empty list of steps",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When curating an electronic invoice, the data model mandates the inclusion of exactly one buyer."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "An electronic invoice must include exactly one buyer."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "min_count 1: this constraint's own text ('A single buyer entity must be explicitly specified for the record to be valid.') does not state it; add a CARDINALITY min_count only when the constraint requires a value; a type, format or range requires none",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "A single buyer entity must be explicitly specified for the record to be valid."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C3",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "invoice-13",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:449ec2c23ac809c8f182ac1b"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft because no approved artifact was found; it checks for missing or multiple buyers. Please confirm it correctly enforces exactly one buyer for an electronic invoice.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:449ec2c23ac809c8f182ac1b"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:449ec2c23ac809c8f182ac1b",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EInvoiceShapeSparql",
+          "text": "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b . } } UNION { $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b1 . $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b2 . FILTER(?b1 != ?b2) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "adc68a6b629b57e171560cf5f16e9f68c3768b0bb076f4248ba82d4fc9c00141",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "adc68a6b629b57e171560cf5f16e9f68c3768b0bb076f4248ba82d4fc9c00141"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:7ec0cb4d3caa63acf6eaf2a2",
+        "A:1325b7da3383a6ed8c7a7709"
+      ],
+      "comment": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole> (\"providesAgentRole\") was selected for \"include\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C2",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:7ec0cb4d3caa63acf6eaf2a2",
+        "A:1325b7da3383a6ed8c7a7709"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:7ec0cb4d3caa63acf6eaf2a2",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:EInvoiceProvidesAgentRolePropertyShape",
+          "text": "shape:EInvoiceShape2 sh:property shape:EInvoiceProvidesAgentRolePropertyShape .\nshape:EInvoiceProvidesAgentRolePropertyShape a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:node shape:BuyerRoleShape ;\n    sh:path <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole> .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:1325b7da3383a6ed8c7a7709",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:EInvoiceProvidesAgentRolePropertyShape",
+          "text": "shape:EInvoiceShape2 sh:property shape:EInvoiceProvidesAgentRolePropertyShape .\nshape:EInvoiceProvidesAgentRolePropertyShape a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:node shape:BuyerRoleShape ;\n    sh:path <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C2:1",
+      "source": {
+        "artifact_digest": "1c1003962c674f017dadd58c4bb06cad2efbe4443b6d1b76f45b673558b2001b",
+        "constraint_id": "C2",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "1c1003962c674f017dadd58c4bb06cad2efbe4443b6d1b76f45b673558b2001b"
+      },
+      "status": "PRESENTED"
+    },
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:9432af759b72745a16069142"
+      ],
+      "comment": "The generated SPARQL shape is a best‑effort draft because no standard SHACL pattern was found; it flags records with no buyer or with more than one buyer. Please confirm that this logic matches the requirement that exactly one buyer must be specified.",
+      "constraint_id": "C3",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:9432af759b72745a16069142"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:9432af759b72745a16069142",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:EInvoiceShapeSparql_2",
+          "text": "SELECT DISTINCT $this WHERE {\n  { FILTER NOT EXISTS { $this <https://purl.org/p2p-o/invoice#hasBuyer> ?any } }\n  UNION\n  {\n    $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b1 .\n    $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b2 .\n    FILTER(?b1 != ?b2)\n  }\n}",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C3:1",
+      "source": {
+        "artifact_digest": "62575834ec1fff1c3166c607343bf85732afb43a8566d960c77a276eb5257fa4",
+        "constraint_id": "C3",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "62575834ec1fff1c3166c607343bf85732afb43a8566d960c77a276eb5257fa4"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "NOT_SHACL_EXPRESSIBLE",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:449ec2c23ac809c8f182ac1b",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b . } } UNION { $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b1 . $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b2 . FILTER(?b1 != ?b2) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-0835d556902d-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft because no approved artifact was found; it checks for missing or multiple buyers. Please confirm it correctly enforces exactly one buyer for an electronic invoice.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "adc68a6b629b57e171560cf5f16e9f68c3768b0bb076f4248ba82d4fc9c00141",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:7ec0cb4d3caa63acf6eaf2a2",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-0835d556902d-C2-o0 a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[0]",
+            "iri": "urn:text2shacl:generated-shapes:req-0835d556902d-C2-o0",
+            "path": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole"
+          },
+          "token": null
+        },
+        {
+          "anchor_id": "A:1325b7da3383a6ed8c7a7709",
+          "blank_shape": null,
+          "constraint_id": "C2",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-0835d556902d-C2-o1 a sh:PropertyShape ;\n    sh:node shape:req-0835d556902d-C2-o1-c0 ;\n    sh:path <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[1]",
+            "iri": "urn:text2shacl:generated-shapes:req-0835d556902d-C2-o1",
+            "path": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C2:1"
+      ],
+      "comment": "<https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole> (\"providesAgentRole\") was selected for \"include\" (the closest available term, chosen automatically). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C2",
+      "fallback_reason": null,
+      "issue_key": "a53210f5c5e6e352f349ccf44265df6d2c47aba5cb9eec79f2ae2805b58d2711",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "1c1003962c674f017dadd58c4bb06cad2efbe4443b6d1b76f45b673558b2001b",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "mention": {
+          "mention_id": "C2.M2",
+          "text": "include"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole",
+          "label": "providesAgentRole"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "AUTOMATIC_FALLBACK"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C2:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C2:1",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:2",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#providesAgentRole",
+        "property",
+        "C2.M2"
+      ]
+    },
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:9432af759b72745a16069142",
+          "blank_shape": null,
+          "constraint_id": "C3",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {\n  { FILTER NOT EXISTS { $this <https://purl.org/p2p-o/invoice#hasBuyer> ?any } }\n  UNION\n  {\n    $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b1 .\n    $this <https://purl.org/p2p-o/invoice#hasBuyer> ?b2 .\n    FILTER(?b1 != ?b2)\n  }\n}"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-0835d556902d-C3-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "The generated SPARQL shape is a best‑effort draft because no standard SHACL pattern was found; it flags records with no buyer or with more than one buyer. Please confirm that this logic matches the requirement that exactly one buyer must be specified.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C3",
+      "fallback_reason": null,
+      "issue_key": "bf334b606c49c70ddb129e53bc78a092b286219383d620ef171d8bf6d577f933",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "62575834ec1fff1c3166c607343bf85732afb43a8566d960c77a276eb5257fa4",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C3:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C3",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "few-shot--invoice-13",
+  "scope": "single",
+  "shape": {
+    "bytes": 2332,
+    "path": "shapes.ttl",
+    "sha256": "c39561548c9bbbd139e2452960690bced5c59e77fd042248360fe7b0086a8a83"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

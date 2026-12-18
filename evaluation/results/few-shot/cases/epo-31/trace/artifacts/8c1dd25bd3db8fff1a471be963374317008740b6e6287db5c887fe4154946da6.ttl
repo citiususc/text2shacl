@@ -1,0 +1,15 @@
+SELECT DISTINCT $this WHERE {
+  { ?role a <http://www.w3.org/ns/org#Role> .
+    ?role <http://data.europa.eu/a4g/ontology#playedBy> $this .
+    FILTER NOT EXISTS { $this a <http://data.europa.eu/eli/ontology#Person> }
+  } UNION {
+    ?role a <http://www.w3.org/ns/org#Role> .
+    ?role <http://data.europa.eu/a4g/ontology#playedBy> $this .
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url }
+  } UNION {
+    ?role a <http://www.w3.org/ns/org#Role> .
+    ?role <http://data.europa.eu/a4g/ontology#playedBy> $this .
+    $this <http://data.europa.eu/a4g/ontology#hasURL> ?url .
+    FILTER ( datatype(?url) != <http://www.w3.org/2001/XMLSchema#anyURI> )
+  }
+}

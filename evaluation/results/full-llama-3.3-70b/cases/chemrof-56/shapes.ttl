@@ -1,0 +1,116 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C5, Constraint_C6, Constraint_C7, Constraint_C8, Constraint_C10, Constraint_C16
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term, COMPLETION/unrepresented_mention
+shape:RNASequenceIntervalShapeReview a sh:NodeShape ;
+    rdfs:label "RNASequenceInterval" ;
+    sh:property shape:hasChemicalRolePropertyShape,
+        shape:hasSequenceRepresentationPropertyShape,
+        shape:idPropertyShape,
+        shape:namePropertyShape ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:hasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:hasSequenceRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:idPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:namePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:RNASequenceIntervalShapeReady a sh:NodeShape ;
+    rdfs:label "RNASequenceInterval" ;
+    sh:property shape:IUPACNamePropertyShape,
+        shape:inchiAtomConnectionsSublayerPropertyShape,
+        shape:typePropertyShape ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:IUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:inchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:typePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: LINKING/linker_degraded_no_term
+shape:ClosedRNASequenceIntervalShapeReview a sh:NodeShape ;
+    rdfs:label "RNASequenceInterval" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:IUPACNamePropertyShape2,
+        shape:hasChemicalRolePropertyShape2,
+        shape:hasSequenceRepresentationPropertyShape2,
+        shape:idPropertyShape2,
+        shape:inchiAtomConnectionsSublayerPropertyShape2,
+        shape:namePropertyShape2,
+        shape:typePropertyShape2 ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:IUPACNamePropertyShape2 a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:hasChemicalRolePropertyShape2 a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:hasSequenceRepresentationPropertyShape2 a sh:PropertyShape ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:idPropertyShape2 a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:inchiAtomConnectionsSublayerPropertyShape2 a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:namePropertyShape2 a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:typePropertyShape2 a sh:PropertyShape ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, LINKING/linker_degraded_no_term
+shape:ClosedShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetSubjectsOf rdf:type .
+

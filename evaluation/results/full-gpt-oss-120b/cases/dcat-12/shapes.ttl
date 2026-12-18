@@ -1,0 +1,51 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:sparql shape:ConceptSchemeSparqlConstraint ;
+    sh:targetClass skos:ConceptScheme .
+
+shape:ConceptSchemeSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://purl.org/dc/terms/title> ?title . } }" .
+
+
+shape:ConceptSchemeShape2 a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:property shape:ConceptSchemeTitlePropertyShape ;
+    sh:targetClass skos:ConceptScheme .
+
+shape:ConceptSchemeTitleDatatypeShape a sh:NodeShape ;
+    sh:datatype xsd:string .
+
+shape:ConceptSchemeTitlePropertyShape a sh:PropertyShape ;
+    sh:description "To specify the position or job of the object"@en ;
+    sh:name "title"@en ;
+    sh:node shape:ConceptSchemeTitleDatatypeShape ;
+    sh:path vcard:title .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:InvalidationShape a sh:NodeShape ;
+    rdfs:label "Invalidation" ;
+    rdfs:comment "An instance of prov:Invalidation provides additional descriptions about the binary prov:wasInvalidatedBy relation from an invalidated prov:Entity to the prov:Activity that invalidated it. For example, :uncracked_egg prov:wasInvalidatedBy :baking; prov:qualifiedInvalidation [ a prov:Invalidation; prov:activity :baking; :foo :bar ]."@en ;
+    sh:sparql shape:InvalidationSparqlConstraint ;
+    sh:targetClass prov:Invalidation .
+
+shape:InvalidationSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/ns/prov#constraints> ?c .
+  FILTER NOT EXISTS { ?c a <https://schema.org/LegalValueLevel> . }
+}""" .
+

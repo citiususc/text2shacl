@@ -1,0 +1,69 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GeneralizedMolecularStructureClassShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:and ( shape:GeneralizedMolecularStructureClassClosedShape ) ;
+    sh:property shape:GeneralizedMolecularStructureClassIdPropertyShape,
+        shape:GeneralizedMolecularStructureClassNamePropertyShape,
+        shape:GeneralizedMolecularStructureClassOwlSubclassOfPropertyShape,
+        shape:GeneralizedMolecularStructureClassSubtypeOfPropertyShape ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:GeneralizedMolecularStructureClassClosedIdPropertyShape a sh:PropertyShape ;
+    sh:path chemrof:id .
+
+shape:GeneralizedMolecularStructureClassClosedNamePropertyShape a sh:PropertyShape ;
+    sh:path chemrof:name .
+
+shape:GeneralizedMolecularStructureClassClosedOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:GeneralizedMolecularStructureClassClosedShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:GeneralizedMolecularStructureClassClosedIdPropertyShape,
+        shape:GeneralizedMolecularStructureClassClosedNamePropertyShape,
+        shape:GeneralizedMolecularStructureClassClosedOwlSubclassOfPropertyShape,
+        shape:GeneralizedMolecularStructureClassClosedSubtypeOfPropertyShape .
+
+shape:GeneralizedMolecularStructureClassClosedSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:path chemrof:subtype_of .
+
+shape:GeneralizedMolecularStructureClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:GeneralizedMolecularStructureClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:GeneralizedMolecularStructureClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:OwlClass ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:GeneralizedMolecularStructureClassSubtypeOfPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:node shape:MoleculeGroupingClassShape ;
+    sh:path chemrof:subtype_of .
+
+shape:MoleculeGroupingClassShape a sh:NodeShape ;
+    sh:class chemrof:MoleculeGroupingClass .
+

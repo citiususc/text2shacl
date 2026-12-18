@@ -1,0 +1,95 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C3, Constraint_C6, Constraint_C7, Constraint_C8, Constraint_C15
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChemicalMixtureShape a sh:NodeShape ;
+    rdfs:label "ChemicalMixture" ;
+    rdfs:comment "A polyatomic entity that consists of two or more parts that are weakly bound, may be of known or unknown stoichiometry" ;
+    sh:property shape:ChemicalMixtureClassifiedByPropertyShape,
+        shape:ChemicalMixtureClassifiedByQualifiedPropertyShape,
+        shape:ChemicalMixtureIdPropertyShape,
+        shape:ChemicalMixtureInchiAtomConnectionsSublayerPropertyShape,
+        shape:ChemicalMixtureInchiChemicalSublayerPropertyShape,
+        shape:ChemicalMixtureInchiStringPropertyShape,
+        shape:ChemicalMixtureIsRadicalPropertyShape,
+        shape:ChemicalMixtureIupacNamePropertyShape ;
+    sh:targetClass chemrof:ChemicalMixture .
+
+shape:ChemicalMixtureClassifiedByPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:maxCount 1 ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by .
+
+shape:ChemicalMixtureClassifiedByQualifiedPropertyShape a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between I and C if I is a specific entity of type C. Here I and C denotes instances of OWL classes, where I is a specific class and C is a grouping class" ;
+    sh:name "classified_by" ;
+    sh:path chemrof:classified_by ;
+    sh:qualifiedMaxCount 1 ;
+    sh:qualifiedValueShape shape:ChemicalMixtureClassifiedByQualifiedValueShape .
+
+shape:ChemicalMixtureClassifiedByQualifiedValueShape a sh:NodeShape ;
+    sh:class <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+shape:ChemicalMixtureIdLangStringShape a sh:PropertyShape ;
+    sh:datatype rdf:langString ;
+    sh:path chemrof:id .
+
+shape:ChemicalMixtureIdOrList rdf:first shape:ChemicalMixtureIdStringShape ;
+    rdf:rest shape:ChemicalMixtureIdOrListCell .
+
+shape:ChemicalMixtureIdOrListCell rdf:first shape:ChemicalMixtureIdLangStringShape ;
+    rdf:rest () .
+
+shape:ChemicalMixtureIdPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:or shape:ChemicalMixtureIdOrList ;
+    sh:path chemrof:id .
+
+shape:ChemicalMixtureIdStringShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:id .
+
+shape:ChemicalMixtureInchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:ChemicalMixtureInchiChemicalSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The part of an InChI string that represents the chemical formula, occurring after the version string. E.g. C6H12O6 for glucose" ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+shape:ChemicalMixtureInchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:ChemicalMixtureIsRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:minCount 0 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:ChemicalMixtureIupacNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+

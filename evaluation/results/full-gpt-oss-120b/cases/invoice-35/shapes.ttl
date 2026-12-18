@@ -1,0 +1,86 @@
+# ============================================================
+# Text2SHACL DOCUMENT STATUS: REVIEW_REQUIRED
+# All top-level constraints have a usable SHACL proposal.
+# One or more constraints require human review.
+# Document review: COMPLETION / semantic_assumption
+# ============================================================
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Constraint C1
+# Text2SHACL STATUS: REVIEW_REQUIRED
+# Review stage: GROUNDING
+# Review code: grounding_output_invalid
+# Review stage: HITL_DRAFT_FALLBACK
+# Review code: hitl_draft
+# Generation mode: HITL_DRAFT_FALLBACK (a best-effort draft, not automatically checked)
+# Human review recommended.
+# ============================================================
+shape:req-62a957b3283d-C1 a sh:NodeShape ;
+    sh:sparql shape:req-62a957b3283d-C1-sparql ;
+    sh:targetClass <https://purl.org/edifact/ontology#FormalOrganization> .
+
+shape:req-62a957b3283d-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://archive.org/services/purl/domain/modular_ontology_design_library/agentrole#performsAgentRole> ?role .
+  {
+    SELECT $this (COUNT(DISTINCT ?gl) AS ?cnt) WHERE {
+      $this <https://purl.org/p2p-o/organization#globalLocationNumber> ?gl .
+    } GROUP BY $this
+    HAVING ( ?cnt != 1 )
+  }
+}""" .
+
+
+# ============================================================
+# Constraint C2
+# Text2SHACL STATUS: READY
+# No unresolved issue was detected by Text2SHACL's automatic checks.
+# ============================================================
+shape:req-62a957b3283d-C2 a sh:NodeShape ;
+    sh:or shape:req-62a957b3283d-C2-or-0 ;
+    sh:targetClass <http://www.w3.org/ns/org#FormalOrganization> .
+
+shape:req-62a957b3283d-C2-o0 a sh:NodeShape ;
+    sh:not shape:req-62a957b3283d-C2-o0-o0 .
+
+shape:req-62a957b3283d-C2-o0-o0 a sh:NodeShape ;
+    sh:class <https://purl.org/edifact/ontology#RecipientOfInvoiceRegulationRole> .
+
+shape:req-62a957b3283d-C2-o1 a sh:NodeShape ;
+    sh:and shape:req-62a957b3283d-C2-o1-and-0 .
+
+shape:req-62a957b3283d-C2-o1-and-0 rdf:first shape:req-62a957b3283d-C2-o1-o0 ;
+    rdf:rest shape:req-62a957b3283d-C2-o1-and-1 .
+
+shape:req-62a957b3283d-C2-o1-and-1 rdf:first shape:req-62a957b3283d-C2-o1-o1 ;
+    rdf:rest shape:req-62a957b3283d-C2-o1-and-2 .
+
+shape:req-62a957b3283d-C2-o1-and-2 rdf:first shape:req-62a957b3283d-C2-o1-o2 ;
+    rdf:rest () .
+
+shape:req-62a957b3283d-C2-o1-o0 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> .
+
+shape:req-62a957b3283d-C2-o1-o1 a sh:PropertyShape ;
+    sh:datatype xsd:integer ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> .
+
+shape:req-62a957b3283d-C2-o1-o2 a sh:PropertyShape ;
+    sh:maxLength 13 ;
+    sh:minLength 13 ;
+    sh:path <https://purl.org/p2p-o/organization#globalLocationNumber> ;
+    sh:pattern "\\d{13}" .
+
+shape:req-62a957b3283d-C2-or-0 rdf:first shape:req-62a957b3283d-C2-o0 ;
+    rdf:rest shape:req-62a957b3283d-C2-or-1 .
+
+shape:req-62a957b3283d-C2-or-1 rdf:first shape:req-62a957b3283d-C2-o1 ;
+    rdf:rest () .
+

@@ -1,0 +1,155 @@
+{
+  "artifact_valid": true,
+  "assumptions": [],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "grounding_output_invalid",
+          "detail": "expression: the condition is stated in at most 2000 characters",
+          "stage": "GROUNDING"
+        },
+        {
+          "code": "hitl_draft",
+          "detail": "the normal path reached no accepted result: a best-effort proposal for human review",
+          "stage": "HITL_DRAFT_FALLBACK"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining a physicochemical entity, which represents a discrete chemical structure, material structure, or subatomic particle type, the data model is flexible and allows for additional properties beyond the core requirements. Every record must specify exactly one unique identifier formatted as a text string. Curators may also optionally provide a single text string to serve as the name of the chemical entity, such as nickel or carbon-16. Additionally, the record can include at most one specific type classification to further categorize the entity."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": null,
+      "reason_code": "grounding_output_invalid",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-52",
+  "review_presentations": [
+    {
+      "attempts": 1,
+      "candidate_ids": [
+        "A:f0d1159b02756928aa6276e7"
+      ],
+      "comment": "This SPARQL shape was produced as a best‑effort draft because the normal generation path yielded no approved artifact; you should confirm that it correctly enforces exactly one string identifier, at most one string name, and at most one classification as described.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:f0d1159b02756928aa6276e7"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "SPARQL",
+          "fragment_id": "A:f0d1159b02756928aa6276e7",
+          "kind": "SPARQL_CONSTRAINT",
+          "localization": "EXACT",
+          "predicate": "sh:select",
+          "role": "SPARQL",
+          "shape_iri": "urn:text2shacl:generated-shapes:PhysicochemicalEntitySparqlConstraint",
+          "text": "SELECT DISTINCT $this WHERE {   { SELECT $this (COUNT(DISTINCT ?id) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/id> ?id .   } GROUP BY $this HAVING (?cnt != 1) }   UNION   { $this <https://w3id.org/chemrof/id> ?badId . FILTER ( datatype(?badId) != <http://www.w3.org/2001/XMLSchema#string> ) }   UNION   { FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?any . } }   UNION   { SELECT $this (COUNT(DISTINCT ?name) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/name> ?name .   } GROUP BY $this HAVING (?cnt > 1) }   UNION   { $this <https://w3id.org/chemrof/name> ?badName . FILTER ( datatype(?badName) != <http://www.w3.org/2001/XMLSchema#string> ) }   UNION   { SELECT $this (COUNT(DISTINCT ?cls) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/classification_relationship> ?cls .   } GROUP BY $this HAVING (?cnt > 1) } }",
+          "truncated": false
+        }
+      ],
+      "presenter": "REVIEW_AGENT",
+      "prompt_version": "review-agent-prompt/3",
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "5c58a782d5444e8091084103ae5a97d2202196cacdf9946e730787b2adddfb30",
+        "constraint_id": "C1",
+        "contribution": "HITL_DRAFT",
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "graph_digest": "5c58a782d5444e8091084103ae5a97d2202196cacdf9946e730787b2adddfb30"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:f0d1159b02756928aa6276e7",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "SELECT DISTINCT $this WHERE {   { SELECT $this (COUNT(DISTINCT ?id) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/id> ?id .   } GROUP BY $this HAVING (?cnt != 1) }   UNION   { $this <https://w3id.org/chemrof/id> ?badId . FILTER ( datatype(?badId) != <http://www.w3.org/2001/XMLSchema#string> ) }   UNION   { FILTER NOT EXISTS { $this <https://w3id.org/chemrof/id> ?any . } }   UNION   { SELECT $this (COUNT(DISTINCT ?name) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/name> ?name .   } GROUP BY $this HAVING (?cnt > 1) }   UNION   { $this <https://w3id.org/chemrof/name> ?badName . FILTER ( datatype(?badName) != <http://www.w3.org/2001/XMLSchema#string> ) }   UNION   { SELECT $this (COUNT(DISTINCT ?cls) AS ?cnt) WHERE {     $this <https://w3id.org/chemrof/classification_relationship> ?cls .   } GROUP BY $this HAVING (?cnt > 1) } }"
+          },
+          "kind": "SPARQL_CONSTRAINT",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#select",
+          "shape": {
+            "expression_path": null,
+            "iri": "urn:text2shacl:generated-shapes:req-88820e95fb88-C1-sparql",
+            "path": null,
+            "role": "SPARQL"
+          },
+          "term": null,
+          "token": null
+        }
+      ],
+      "anchors_total": 1,
+      "assumption_ids": [],
+      "comment": "This SPARQL shape was produced as a best‑effort draft because the normal generation path yielded no approved artifact; you should confirm that it correctly enforces exactly one string identifier, at most one string name, and at most one classification as described.",
+      "comment_source": "REVIEW_AGENT",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "ce6615f3ea7a45d9b2db061c2049f972ed016b757203661090e5399fef8bdde7",
+      "kind": "INTERPRETATION",
+      "materiality": {
+        "artifact_digest": "5c58a782d5444e8091084103ae5a97d2202196cacdf9946e730787b2adddfb30",
+        "contribution": "HITL_DRAFT",
+        "gap_kinds": [],
+        "generation_mode": "HITL_DRAFT_FALLBACK",
+        "grounding_status": null
+      },
+      "params": {
+        "reason": "BEST_EFFORT_DRAFT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT_DRAFT",
+      "review_id": "RV:C1:1",
+      "source_kind": "DRAFT",
+      "sources": [
+        {
+          "ref": "C1",
+          "type": "draft"
+        },
+        {
+          "ref": "HITL_DRAFT_FALLBACK/hitl_draft",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "BEST_EFFORT_DRAFT",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "run_id": "without-decomposer--chemrof-52",
+  "scope": "single",
+  "shape": {
+    "bytes": 1726,
+    "path": "shapes.ttl",
+    "sha256": "da2b12d8e42e3882dadaeba01002c28d1be901bffe8741adbba124e1ba8f4e63"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

@@ -1,0 +1,27 @@
+SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#Item> .
+  {
+    SELECT $this (COUNT(?v) AS ?cnt) WHERE {
+      OPTIONAL { $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v . }
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+  UNION
+  {
+    SELECT $this (COUNT(?n) AS ?cntN) WHERE {
+      OPTIONAL { $this <https://purl.org/edifact/ontology#hasNetPriceOfItem> ?n . }
+    } GROUP BY $this
+    HAVING (?cntN != 1)
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v .
+    $this <https://purl.org/edifact/ontology#hasNetPriceOfItem> ?n .
+    FILTER ( ?v != ?n )
+  }
+  UNION
+  {
+    $this <https://purl.org/edifact/ontology#hasLineItemAmount> ?v .
+    FILTER ( DATATYPE(?v) != <http://www.w3.org/2001/XMLSchema#decimal> || STRLEN(STR(?v)) > 14 )
+  }
+}

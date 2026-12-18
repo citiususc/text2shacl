@@ -1,0 +1,34 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:sparql shape:ItemHasChargePercentageSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasChargePercentageSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://purl.org/edifact/ontology#hasChargePercentage> ?v . FILTER NOT EXISTS { FILTER(?v = 5245.0 || ?v = 5482.0) } }" .
+
+
+shape:ItemShape2 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemHasChargePercentagePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasChargePercentagePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "Charge expressed as a percentage." ;
+    sh:maxLength 5 ;
+    sh:minLength 1 ;
+    sh:name "hasChargePercentage"@en ;
+    sh:path <https://purl.org/edifact/ontology#hasChargePercentage> .
+

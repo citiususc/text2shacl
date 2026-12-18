@@ -1,0 +1,20 @@
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:reference:1f66495fa190d485> a sh:NodeShape ;
+    sh:closed false ;
+    sh:description "A reified relationship" ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:name "chemical relationship" ;
+    sh:property [ sh:class owl:Class ;
+            sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+            sh:maxCount 1 ;
+            sh:name "owl subclass of" ;
+            sh:nodeKind sh:BlankNode ;
+            sh:order 0 ;
+            sh:path chemrof:owl_subclass_of ] ;
+    sh:targetClass chemrof:ChemicalRelationship .
+

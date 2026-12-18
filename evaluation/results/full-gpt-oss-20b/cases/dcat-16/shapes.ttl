@@ -1,0 +1,191 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C4, Constraint_C9, Constraint_C14
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Ready Shapes
+shape:CatalogRecordShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:CatalogRecordIssuedPropertyShapeProp,
+        shape:CatalogRecordPrimaryTopicPropertyShapeProp ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordIssuedPropertyShapeProp a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:issued .
+
+shape:CatalogRecordPrimaryTopicPropertyShapeProp a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path foaf:primaryTopic .
+
+
+shape:ResourceTitlePropertyShape a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:property shape:ResourceTitlePropertyShapeProp ;
+    sh:targetClass dcat:Resource .
+
+shape:ResourceTitleNodeShape a sh:NodeShape ;
+    sh:nodeKind sh:Literal .
+
+shape:ResourceTitlePropertyShapeProp a sh:PropertyShape ;
+    sh:node shape:ResourceTitleNodeShape ;
+    sh:path dcterms:title .
+
+
+# Review Shapes
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordModifiedPropertyReviewShape1 a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:and shape:CatalogRecordModifiedAndShapeList ;
+    sh:property shape:CatalogRecordModifiedPropertyReviewShape1Prop ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordModifiedAndOperand a sh:NodeShape ;
+    sh:or shape:CatalogRecordModifiedAndOperandList .
+
+shape:CatalogRecordModifiedAndOperand1 a sh:PropertyShape ;
+    sh:datatype xsd:date ;
+    sh:path dcterms:modified .
+
+shape:CatalogRecordModifiedAndOperand2 a sh:PropertyShape ;
+    sh:datatype xsd:dateTime ;
+    sh:path dcterms:modified .
+
+shape:CatalogRecordModifiedAndOperandList rdf:first shape:CatalogRecordModifiedAndOperand1 ;
+    rdf:rest shape:CatalogRecordModifiedAndOperandListCell .
+
+shape:CatalogRecordModifiedAndOperandListCell rdf:first shape:CatalogRecordModifiedAndOperand2 ;
+    rdf:rest () .
+
+shape:CatalogRecordModifiedAndShapeList rdf:first shape:CatalogRecordModifiedAndOperand ;
+    rdf:rest () .
+
+shape:CatalogRecordModifiedPropertyReviewShape1Prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path dcterms:modified .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordModifiedPropertyReviewShape2 a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:CatalogRecordModifiedPropertyReviewShape2Prop ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordModifiedPropertyReviewShape2Prop a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path dcterms:modified .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordSourcePropertyReviewShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:or shape:CatalogRecordSourceOrShapeList ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordSourceOrOperand1 a sh:NodeShape ;
+    sh:not shape:CatalogRecordSourceOrOperand2 .
+
+shape:CatalogRecordSourceOrOperand2 a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path dcterms:source .
+
+shape:CatalogRecordSourceOrOperand3 a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path dcterms:source .
+
+shape:CatalogRecordSourceOrOperandList rdf:first shape:CatalogRecordSourceOrOperand3 ;
+    rdf:rest () .
+
+shape:CatalogRecordSourceOrShapeList rdf:first shape:CatalogRecordSourceOrOperand1 ;
+    rdf:rest shape:CatalogRecordSourceOrOperandList .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordConformsToPropertyReviewShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:property shape:CatalogRecordConformsToPropertyReviewShapeProp ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordConformsToPropertyReviewShapeProp a sh:PropertyShape ;
+    sh:class dcterms:Standard ;
+    sh:maxCount 1 ;
+    sh:path dcterms:conformsTo .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogRecordDateOrDateTimeReviewShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:or shape:CatalogRecordDateOrDateTimeOrShapeList ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordDateOrDateTimeOrOperand1 a sh:NodeShape ;
+    sh:datatype xsd:date .
+
+shape:CatalogRecordDateOrDateTimeOrOperand2 a sh:NodeShape ;
+    sh:datatype xsd:dateTime .
+
+shape:CatalogRecordDateOrDateTimeOrOperandList rdf:first shape:CatalogRecordDateOrDateTimeOrOperand2 ;
+    rdf:rest () .
+
+shape:CatalogRecordDateOrDateTimeOrShapeList rdf:first shape:CatalogRecordDateOrDateTimeOrOperand1 ;
+    rdf:rest shape:CatalogRecordDateOrDateTimeOrOperandList .
+
+
+# Draft Shapes
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CatalogRecordSparqlDraftShape a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:sparql shape:CatalogRecordSparqlConstraint ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this ?p ?o1 .
+  ?o1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+  $this ?p ?o2 .
+  ?o2 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
+  FILTER(?o1 != ?o2)
+}""" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CatalogRecordSparqlDraftShape2 a sh:NodeShape ;
+    rdfs:label "Catalog Record"@en ;
+    rdfs:comment "A record in a data catalog, describing the registration of a single dataset or data service."@en ;
+    sh:sparql shape:CatalogRecordSparqlConstraint2 ;
+    sh:targetClass dcat:CatalogRecord .
+
+shape:CatalogRecordSparqlConstraint2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://purl.org/dc/terms/issued> ?value .
+  FILTER (datatype(?value) != <http://www.w3.org/2001/XMLSchema#date> && datatype(?value) != <http://www.w3.org/2001/XMLSchema#dateTime>)
+}""" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:LanguageSparqlDraftShape a sh:NodeShape ;
+    sh:sparql shape:LanguageSparqlConstraint ;
+    sh:targetClass schema:Language .
+
+shape:LanguageSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this <http://www.w3.org/2006/vcard/ns#hasCategory> <http://purl.org/dc/terms/LinguisticSystem> . } }" .
+

@@ -1,0 +1,27 @@
+# Text2SHACL run configuration v1: independent batch.
+# Each JSONL line is its own requirement with its own result. An item may override the shared
+# ontology, target, domain context, generation guidance, supplementary values and clarifications;
+# operational settings (models, retries, recovery, tracing, output) are shared by the batch.
+# Paths here are relative to this file; paths inside the JSONL are relative to the JSONL.
+# Every key not written takes its default (see ../single/advanced.yaml).
+#   text2shacl generate --config examples/batch/independent.yaml
+
+system:
+  interaction_mode: automatic   # hitl is allowed here (not in combined): an item may suspend (exit 3)
+
+input:
+  batch: true
+  batch_mode: independent
+  constraints_file: independent.jsonl
+  ontology_file: ../data/library.ttl   # shared default; item i002 gives its own
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+  # No global max_new_tokens: critic_cases and document_composer keep their 5000-token default.
+
+tracing:
+  mode: SUMMARY
+
+output:
+  run_id: null                  # a new id per run; one directory with a subdirectory per item

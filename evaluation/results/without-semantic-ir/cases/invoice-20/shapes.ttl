@@ -1,0 +1,43 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:InvoiceDetailsShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:or ( shape:InvoiceDetailsShapeOr1 shape:InvoiceDetailsShapeOr2 ) ;
+    sh:property shape:DeliveryNoteNumberPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:DeliveryNoteNumberPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Reference number assigned by the issuer to a delivery note." ;
+    sh:minCount 1 ;
+    sh:name "deliveryNoteNumber"@en ;
+    sh:path <https://purl.org/edifact/ontology#deliveryNoteNumber> .
+
+shape:InvoiceDetailsShapeOr1 a sh:NodeShape ;
+    sh:property shape:InvoiceDetailsShapeOr1DeliveryNoteNumber .
+
+shape:InvoiceDetailsShapeOr1DeliveryNoteNumber a sh:PropertyShape ;
+    sh:maxCount 0 ;
+    sh:path <https://purl.org/edifact/ontology#deliveryNoteNumber> .
+
+shape:InvoiceDetailsShapeOr2 a sh:NodeShape ;
+    sh:property shape:InvoiceDetailsShapeOr2Date,
+        shape:InvoiceDetailsShapeOr2DeliveryNoteNumber .
+
+shape:InvoiceDetailsShapeOr2Date a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxLength 8 ;
+    sh:path <http://purl.org/dc/elements/1.1/date> .
+
+shape:InvoiceDetailsShapeOr2DeliveryNoteNumber a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#deliveryNoteNumber> .
+

@@ -1,0 +1,48 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BuyerShape a sh:NodeShape ;
+    rdfs:label "Buyer"@en ;
+    rdfs:comment "A Role of an Agent that awards a Contract and/or purchases items. Additional information: In Public Procurement the Role of Buyer is carried out by the following types of Organisation: Contracting Authority, Contracting Entity, a defense Contractor, an international Organisation, or an organisation awarding a Contract subsidized by a Contracting Authority. In Pre-Award, the Buyer generally awards the Contract, however future purchasers may be foreseen. In Post-Award the buyer generally refers to the purchaser of items."@en ;
+    sh:property shape:BuyerDelegatesAncillaryActivitiesToPropertyShape,
+        shape:BuyerHasActivityDescriptionPropertyShape,
+        shape:BuyerHasBuyerProfilePropertyShape,
+        shape:BuyerIsContractingEntityPropertyShape ;
+    sh:targetClass epo:Buyer .
+
+shape:BuyerDelegatesAncillaryActivitiesToPropertyShape a sh:PropertyShape ;
+    sh:class epo:ProcurementServiceProvider ;
+    sh:description "Entrusts ancillary purchasing activities to ProcurementServiceProvider."@en ;
+    sh:name "delegates Ancillary Activities To"@en ;
+    sh:path epo:delegatesAncillaryActivitiesTo .
+
+shape:BuyerHasActivityDescriptionPropertyShape a sh:PropertyShape ;
+    sh:description "In the ePO ontology a taxonomy with all activities, based on different classifications (COFOG, UTILITIES, NACE), will be provided. In ePO this field is to be used exclusively to complement the definition attached to the MainActivityCode. However, in eForms there is the code \"other\" to cover undefined activities. For mapping to this eForms feature one could also use this property. (epo:Buyer)"@en ;
+    sh:name "has Activity Description"@en ;
+    sh:or ( shape:BuyerHasActivityDescriptionPropertyShapeOr1 shape:BuyerHasActivityDescriptionPropertyShapeOr2 ) ;
+    sh:path epo:hasActivityDescription .
+
+shape:BuyerHasActivityDescriptionPropertyShapeOr1 sh:datatype xsd:string .
+
+shape:BuyerHasActivityDescriptionPropertyShapeOr2 sh:datatype rdf:langString .
+
+shape:BuyerHasBuyerProfilePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:description "Website address where the buyer publishes information on its procurement procedures and general information. (epo:Buyer)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Buyer Profile"@en ;
+    sh:path epo:hasBuyerProfile .
+
+shape:BuyerIsContractingEntityPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:description "Role of entities, which: (a) are contracting authorities or public undertakings and which pursue one of the activities referred to in Articles 8 to 14 of the Directive 2014/25/EU. (b) when they are not contracting authorities or public undertakings, have as one of their activities any of the activities referred to in Articles 8 to 14, or any combination thereof and operate on the basis of special or exclusive rights granted by a competent authority of a Member State. Additional Information: The indicator is needed in order to discriminate between those contracts where the Contracting Entity acts as a Contracting Authority undergoing the limits and the rules of Directive 24 and those where it acts as a Contracting Entity, with certain relaxed constraints. For example, the Contracting Entities have different thresholds for the application of Directive 24 if compared with Contracting Authorities. (epo:Buyer)"@en ;
+    sh:maxCount 1 ;
+    sh:name "is Contracting Entity"@en ;
+    sh:path epo:isContractingEntity .
+

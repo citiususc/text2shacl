@@ -1,0 +1,31 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4
+# Constraint C1: NO_CONSTRAINT (nothing to enforce)
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:BuyerShape a sh:NodeShape ;
+    rdfs:label "Buyer"@en ;
+    rdfs:comment "A Role of an Agent that awards a Contract and/or purchases items. Additional information: In Public Procurement the Role of Buyer is carried out by the following types of Organisation: Contracting Authority, Contracting Entity, a defense Contractor, an international Organisation, or an organisation awarding a Contract subsidized by a Contracting Authority. In Pre-Award, the Buyer generally awards the Contract, however future purchasers may be foreseen. In Post-Award the buyer generally refers to the purchaser of items."@en ;
+    sh:property shape:BuyerHasActivityDescriptionPropertyShape,
+        shape:BuyerHasBuyerProfilePropertyShape ;
+    sh:targetClass epo:Buyer .
+
+shape:BuyerHasActivityDescriptionPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "In the ePO ontology a taxonomy with all activities, based on different classifications (COFOG, UTILITIES, NACE), will be provided. In ePO this field is to be used exclusively to complement the definition attached to the MainActivityCode. However, in eForms there is the code \"other\" to cover undefined activities. For mapping to this eForms feature one could also use this property. (epo:Buyer)"@en ;
+    sh:name "has Activity Description"@en ;
+    sh:path epo:hasActivityDescription .
+
+shape:BuyerHasBuyerProfilePropertyShape a sh:PropertyShape ;
+    sh:description "Website address where the buyer publishes information on its procurement procedures and general information. (epo:Buyer)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Buyer Profile"@en ;
+    sh:path epo:hasBuyerProfile .
+

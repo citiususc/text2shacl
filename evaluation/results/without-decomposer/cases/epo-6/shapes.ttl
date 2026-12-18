@@ -1,0 +1,58 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:EnvironmentalEmissionInformationShape a sh:NodeShape ;
+    rdfs:label "Environmental Emission Information"@en ;
+    sh:and ( shape:EnvironmentalEmissionInformationShapeAnd1 ) ;
+    sh:property shape:EnvironmentalEmissionInformationDescriptionPropertyShape,
+        shape:EnvironmentalEmissionInformationHasPartPropertyShape,
+        shape:EnvironmentalEmissionInformationHasURLPropertyShape,
+        shape:EnvironmentalEmissionInformationLinkedToPropertyShape ;
+    sh:targetClass epo:EnvironmentalEmissionInformation .
+
+shape:EnvironmentalEmissionInformationDescriptionPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "description"@en ;
+    sh:path <http://data.europa.eu/eli/ontology#description> .
+
+shape:EnvironmentalEmissionInformationHasPartPropertyShape a sh:PropertyShape ;
+    sh:class epo:AbstractItem ;
+    sh:maxCount 1 ;
+    sh:name "Has Part"@en ;
+    sh:path dcterms:hasPart .
+
+shape:EnvironmentalEmissionInformationHasURLPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:anyURI ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+shape:EnvironmentalEmissionInformationLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity,
+        epo:TransportMeans ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:path org:linkedTo .
+
+shape:EnvironmentalEmissionInformationShapeAnd1 a sh:NodeShape ;
+    sh:or ( shape:EnvironmentalEmissionInformationShapeAnd1Or1 shape:EnvironmentalEmissionInformationShapeAnd1Or2 ) .
+
+shape:EnvironmentalEmissionInformationShapeAnd1Or1 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path <http://data.europa.eu/eli/ontology#description> .
+
+shape:EnvironmentalEmissionInformationShapeAnd1Or2 a sh:PropertyShape ;
+    sh:datatype rdf:langString ;
+    sh:path <http://data.europa.eu/eli/ontology#description> .
+

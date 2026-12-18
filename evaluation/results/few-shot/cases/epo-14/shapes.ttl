@@ -1,0 +1,58 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ShipmentAgreementShape a sh:NodeShape ;
+    rdfs:label "Shipment Agreement"@en ;
+    rdfs:comment "The commercial agreement between the Buyer and the Seller. Additional Information: The Shipment Agreement describes the items being shipped."@en ;
+    sh:property shape:ShipmentAgreementAgreedByBuyerPropertyShape ;
+    sh:targetClass epo:ShipmentAgreement .
+
+shape:ShipmentAgreementAgreedByBuyerPropertyShape a sh:PropertyShape ;
+    sh:description "Accepted by Buyer."@en ;
+    sh:minCount 1 ;
+    sh:name "agreed By Buyer"@en ;
+    sh:path epo:agreedByBuyer .
+
+
+shape:BuyerShape a sh:NodeShape ;
+    rdfs:label "Buyer"@en ;
+    rdfs:comment "A Role of an Agent that awards a Contract and/or purchases items. Additional information: In Public Procurement the Role of Buyer is carried out by the following types of Organisation: Contracting Authority, Contracting Entity, a defense Contractor, an international Organisation, or an organisation awarding a Contract subsidized by a Contracting Authority. In Pre-Award, the Buyer generally awards the Contract, however future purchasers may be foreseen. In Post-Award the buyer generally refers to the purchaser of items."@en ;
+    sh:property shape:BuyerHasURLPropertyShape ;
+    sh:targetClass epo:Buyer .
+
+shape:BuyerHasURLPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "A structured collection of records, reports, or supporting materials that provide context or explanation regarding a process, requirement, or decision within a procurement activity."@en ;
+    sh:property shape:DocumentationHasPartAgreedBySellerPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationHasPartAgreedBySellerPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path ( dcterms:hasPart epo:agreedBySeller ) .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SellerShape a sh:NodeShape ;
+    rdfs:label "Seller"@en ;
+    rdfs:comment "A Role of an Agent who transfers the ownership of the Procurement results (goods, services or works) to the Buyer. Additional information: A Role of an Agent that sells a Procurement Result (goods, services or work) to a Buyer. The Seller is bound by a Contract i.e. it has legal responsibility. The Seller may or may not be the same as the Supplier. The Seller may or may not issue the Invoice. The Seller may or may not be the owner of the credit owed by the Buyer."@en ;
+    sh:sparql shape:SellerShapeSparql ;
+    sh:targetClass epo:Seller .
+
+shape:SellerShapeSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#hasURL> ?url . FILTER ( datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI> ) } } UNION { $this <http://data.europa.eu/a4g/ontology#hasURL> ?badUrl . FILTER ( datatype(?badUrl) != <http://www.w3.org/2001/XMLSchema#anyURI> ) } }" .
+

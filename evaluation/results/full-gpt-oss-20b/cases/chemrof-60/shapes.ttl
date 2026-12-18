@@ -1,0 +1,171 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C8, Constraint_C9, Constraint_C10, Constraint_C12, Constraint_C14
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SequenceIntervalReadyShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:EmpiricalFormulaPropertyShape,
+        shape:HasSequenceRepresentationPropertyShape,
+        shape:IUPACNamePropertyShape,
+        shape:IdPropertyShape,
+        shape:InchiAtomConnectionsSublayerPropertyShape,
+        shape:OwlSubclassOfPropertyShape,
+        shape:TypePropertyShape ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:EmpiricalFormulaPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+shape:HasSequenceRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:IUPACNamePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:IdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:InchiAtomConnectionsSublayerPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:OwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:TypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SequenceIntervalReviewShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:HasChemicalRolePropertyShape,
+        shape:HasSequenceRepresentationPropertyShapeReview,
+        shape:InchiStringPropertyShape,
+        shape:IsRadicalPropertyShape,
+        shape:OwlSubclassOfPropertyShapeReview ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:HasChemicalRolePropertyShape a sh:PropertyShape ;
+    sh:class chemrof:ChemicalRole ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:HasSequenceRepresentationPropertyShapeReview a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+shape:InchiStringPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_string" ;
+    sh:path chemrof:inchi_string .
+
+shape:IsRadicalPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:boolean ;
+    sh:maxCount 1 ;
+    sh:name "is_radical" ;
+    sh:path chemrof:is_radical .
+
+shape:OwlSubclassOfPropertyShapeReview a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:GeneralizedMolecularStructureClassReviewShape a sh:NodeShape ;
+    rdfs:label "GeneralizedMolecularStructureClass" ;
+    rdfs:comment "A molecule grouping class that can be written using a chemical formula using variables (e.g. n), or arithmetic expressions uing variables (e.g. 2n+2), plus optionally constraints on those variables (e.g. n>3). An example is alkane; CnH2n+2, which groups specific molecules such as methane" ;
+    sh:property shape:EmpiricalFormulaPropertyShapeGeneralized ;
+    sh:targetClass chemrof:GeneralizedMolecularStructureClass .
+
+shape:EmpiricalFormulaPropertyShapeGeneralized a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "empirical_formula" ;
+    sh:path chemrof:empirical_formula .
+
+
+shape:SequenceIntervalOrShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:or shape:SequenceIntervalOrShapeList ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalOrDatatypePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:SequenceIntervalOrMinCountPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:SequenceIntervalOrOperand1 a sh:NodeShape ;
+    sh:not shape:SequenceIntervalOrMinCountPropertyShape .
+
+shape:SequenceIntervalOrOperand2 a sh:NodeShape ;
+    sh:property shape:SequenceIntervalOrDatatypePropertyShape,
+        shape:SequenceIntervalOrPatternPropertyShape .
+
+shape:SequenceIntervalOrOperand2ListCell rdf:first shape:SequenceIntervalOrOperand2 ;
+    rdf:rest () .
+
+shape:SequenceIntervalOrPatternPropertyShape a sh:PropertyShape ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:SequenceIntervalOrShapeList rdf:first shape:SequenceIntervalOrOperand1 ;
+    rdf:rest shape:SequenceIntervalOrOperand2ListCell .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SequenceIntervalSPARQLShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:sparql shape:SequenceIntervalSPARQLConstraint ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalSPARQLConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <https://w3id.org/chemrof/inchi_string> ?s1 . $this <https://w3id.org/chemrof/inchi_string> ?s2 . FILTER(?s1 != ?s2) }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ChemicalEntitySPARQLShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:sparql shape:ChemicalEntitySPARQLConstraint ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntitySPARQLConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { $this <https://w3id.org/chemrof/IUPAC_name> ?name . { SELECT $this (COUNT(DISTINCT ?name) AS ?cnt) WHERE { $this <https://w3id.org/chemrof/IUPAC_name> ?name . } GROUP BY $this HAVING (?cnt > 1) } } UNION { $this <https://w3id.org/chemrof/IUPAC_name> ?name . FILTER (datatype(?name) != <http://www.w3.org/2001/XMLSchema#string>) } }" .
+

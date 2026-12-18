@@ -1,0 +1,56 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C7
+# Constraint C6: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ClassificationLevelEnumClassShape a sh:NodeShape ;
+    rdfs:label "Class" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass <https://w3id.org/chemrof/ClassificationLevelEnum#Class> .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AcidBaseConflationClassShape a sh:NodeShape ;
+    rdfs:label "AcidBaseConflationClass" ;
+    rdfs:comment "A molecule grouping class that can groups an acid together with all its conjugate bases. physiological" ;
+    sh:property shape:AcidBaseConflationClassNamePropertyShape ;
+    sh:targetClass chemrof:AcidBaseConflationClass .
+
+shape:AcidBaseConflationClassNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+
+shape:AcidBaseConflationClassShape2 a sh:NodeShape ;
+    rdfs:label "AcidBaseConflationClass" ;
+    rdfs:comment "A molecule grouping class that can groups an acid together with all its conjugate bases. physiological" ;
+    sh:property shape:AcidBaseConflationClassChemicalToChemicalRelationshipPropertyShape ;
+    sh:targetClass chemrof:AcidBaseConflationClass .
+
+shape:AcidBaseConflationClassChemicalToChemicalRelationshipPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "chemical_to_chemical_relationship" ;
+    sh:path chemrof:chemical_to_chemical_relationship .
+
+
+shape:ChemicalEntityShape a sh:NodeShape ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A discrete structure that is one or more atoms that can be described by a chemical formula." ;
+    sh:property shape:ChemicalEntityChemicalToChemicalRelationshipPropertyShape ;
+    sh:targetClass chemrof:ChemicalEntity .
+
+shape:ChemicalEntityChemicalToChemicalRelationshipPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "chemical_to_chemical_relationship" ;
+    sh:path chemrof:chemical_to_chemical_relationship .
+

@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:EntityWithAtomsEnumeratedShape a sh:NodeShape ;
+    rdfs:label "EntityWithAtomsEnumerated" ;
+    rdfs:comment "A mixin for an entity that consists of one or more atoms where the atoms and the number of occurrences is counted (corresponding to the chemical layer in InChI)" ;
+    sh:sparql shape:EntityWithAtomsEnumeratedShapeSparql ;
+    sh:targetClass chemrof:EntityWithAtomsEnumerated .
+
+shape:EntityWithAtomsEnumeratedShapeSparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/inchi_chemical_sublayer> ?val1 .
+  $this <https://w3id.org/chemrof/inchi_chemical_sublayer> ?val2 .
+  FILTER(?val1 != ?val2)
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:EntityWithAtomsEnumeratedShape2 a sh:NodeShape ;
+    rdfs:label "EntityWithAtomsEnumerated" ;
+    rdfs:comment "A mixin for an entity that consists of one or more atoms where the atoms and the number of occurrences is counted (corresponding to the chemical layer in InChI)" ;
+    sh:or ( shape:EntityWithAtomsEnumeratedShape2Or1 shape:EntityWithAtomsEnumeratedShape2Or2 ) ;
+    sh:targetClass chemrof:EntityWithAtomsEnumerated .
+
+shape:EntityWithAtomsEnumeratedNameDatatypeShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:name .
+
+shape:EntityWithAtomsEnumeratedNameMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:name .
+
+shape:EntityWithAtomsEnumeratedNamePatternShape a sh:PropertyShape ;
+    sh:path chemrof:name ;
+    sh:pattern "^[A-Z0-9\\.]+$" .
+
+shape:EntityWithAtomsEnumeratedShape2Or1 a sh:NodeShape ;
+    sh:not shape:EntityWithAtomsEnumeratedNameMinCountShape .
+
+shape:EntityWithAtomsEnumeratedShape2Or2 a sh:NodeShape ;
+    sh:property shape:EntityWithAtomsEnumeratedNameDatatypeShape,
+        shape:EntityWithAtomsEnumeratedNamePatternShape .
+

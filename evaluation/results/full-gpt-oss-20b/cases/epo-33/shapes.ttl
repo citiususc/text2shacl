@@ -1,0 +1,59 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:LotGroupAwardInformationShape a sh:NodeShape ;
+    rdfs:label "Lot Group Award Information"@en ;
+    rdfs:comment "Award information related to a given Group of Lots."@en ;
+    sh:property shape:LotGroupAwardInformationHasApproximateGroupFrameworkAgreementValuePropertyShape,
+        shape:LotGroupAwardInformationHasGroupFrameworkAgreementMaximumValueMaxCountPropertyShape,
+        shape:LotGroupAwardInformationHasGroupFrameworkAgreementMaximumValueNodeKindPropertyShape ;
+    sh:targetClass epo:LotGroupAwardInformation .
+
+shape:LotGroupAwardInformationHasApproximateGroupFrameworkAgreementValuePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the estimated Monetary Value of the Lot Group within the Framework Agreement."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Approximate Group Framework Agreement Value"@en ;
+    sh:path epo:hasApproximateGroupFrameworkAgreementValue .
+
+shape:LotGroupAwardInformationHasGroupFrameworkAgreementMaximumValueMaxCountPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the maximum Monetary Value of the Lot Group within the Framework Agreement."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Group Framework Agreement Maximum Value"@en ;
+    sh:path epo:hasGroupFrameworkAgreementMaximumValue .
+
+shape:LotGroupAwardInformationHasGroupFrameworkAgreementMaximumValueNodeKindPropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the maximum Monetary Value of the Lot Group within the Framework Agreement."@en ;
+    sh:name "has Group Framework Agreement Maximum Value"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:hasGroupFrameworkAgreementMaximumValue .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:MonetaryValueShape a sh:NodeShape ;
+    rdfs:label "Monetary Value"@en ;
+    rdfs:comment "A number of monetary units specified using a given unit of currency. Additional information: In the pre-award phase of the procurement, all monetary values are considered to exclude VAT based on the Directive 2014/24/EU."@en ;
+    sh:sparql shape:MonetaryValueHasApproximateGroupFrameworkAgreementValueSparqlConstraint ;
+    sh:targetClass epo:MonetaryValue .
+
+shape:MonetaryValueHasApproximateGroupFrameworkAgreementValueSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasApproximateGroupFrameworkAgreementValue> $mv . FILTER NOT EXISTS { $mv <http://data.europa.eu/a4g/ontology#hasURL> ?url . FILTER (datatype(?url) = <http://www.w3.org/2001/XMLSchema#anyURI>) } }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_unauthorized_term, HITL_DRAFT_FALLBACK/hitl_draft
+shape:LotGroupAwardInformationShape1 a sh:NodeShape ;
+    rdfs:label "Lot Group Award Information"@en ;
+    rdfs:comment "Award information related to a given Group of Lots."@en ;
+    sh:sparql shape:LotGroupAwardInformationHasGroupFrameworkAgreementMaximumValueSparqlConstraint ;
+    sh:targetClass epo:LotGroupAwardInformation .
+
+shape:LotGroupAwardInformationHasGroupFrameworkAgreementMaximumValueSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasGroupFrameworkAgreementMaximumValue> ?gv . FILTER isIRI(?gv) . FILTER NOT EXISTS { ?gv <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#MonetaryValue> } . }" .
+

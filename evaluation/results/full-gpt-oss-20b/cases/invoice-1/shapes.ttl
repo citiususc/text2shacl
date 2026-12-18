@@ -1,0 +1,22 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:InvoiceDetailsShape a sh:NodeShape ;
+    rdfs:label "InvoiceDetails"@en ;
+    rdfs:comment "Contains all the general information about an invoice" ;
+    sh:property shape:InvoiceDetails_actualDeliveryDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceDetails> .
+
+shape:InvoiceDetails_actualDeliveryDatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "Date/time on which goods or consignment are delivered at their destination." ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "actualDeliveryDate"@en ;
+    sh:path <https://purl.org/p2p-o/invoice#actualDeliveryDate> .
+

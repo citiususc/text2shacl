@@ -1,0 +1,82 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "target": {
+          "iri": "https://purl.org/edifact/ontology#InvoiceDetails",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C1:VACUOUS_TARGET:when-curating-data-for-invoice-details-or-individual-items-you-are-permitted-to--5828e5b0b32d",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": false,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "semantic_mismatch",
+          "detail": "mismatching_axes",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement mandates the constraint apply to both InvoiceDetails and Item instances. The target is fixed to only InvoiceDetails and the implementation must keep that single target declaration, so the required coverage cannot be expressed in SHACL Core without violating the fixed target rule.",
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When curating data for Invoice Details or individual Items, you are permitted to record a tax amount, but it is strictly limited to a maximum of one entry per record."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Any provided tax amount value must not exceed thirteen characters in length."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": "SEMANTIC_MISMATCH",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    }
+  ],
+  "id": "invoice-75",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "without-semantic-ir--invoice-75",
+  "scope": "single",
+  "shape": {
+    "bytes": 980,
+    "path": "shapes.ttl",
+    "sha256": "4ca573c156b4f8a26572bb469e7bb7b44cefcb1f5517575bd4cdfc1e02641792"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

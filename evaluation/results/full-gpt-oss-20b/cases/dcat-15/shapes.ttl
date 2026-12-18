@@ -1,0 +1,80 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3, Constraint_C5, Constraint_C8, Constraint_C10, Constraint_C13, Constraint_C15
+# Constraint C7: NO_CONSTRAINT (nothing to enforce)
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CatalogShapeReview a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogDatasetPropertyShape,
+        shape:CatalogDescriptionPropertyShape,
+        shape:CatalogTitlePropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogDatasetPropertyShape a sh:PropertyShape ;
+    sh:description "A dataset that is listed in the catalog."@en ;
+    sh:minCount 1 ;
+    sh:name "dataset"@en ;
+    sh:path dcat:dataset .
+
+shape:CatalogDescriptionPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "An account of the resource."@en ;
+    sh:minCount 1 ;
+    sh:path dcterms:description .
+
+shape:CatalogTitlePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:path schema:title .
+
+
+shape:CatalogShapeReady a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:property shape:CatalogIncludedInDataCatalogPropertyShape,
+        shape:CatalogIsPartOfPropertyShape ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogIncludedInDataCatalogPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path schema:includedInDataCatalog .
+
+shape:CatalogIsPartOfPropertyShape a sh:PropertyShape ;
+    sh:class dcat:Catalog ;
+    sh:maxCount 1 ;
+    sh:path schema:isPartOf .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:CatalogShapeDraft a sh:NodeShape ;
+    rdfs:label "Catalog"@en ;
+    rdfs:comment "A curated collection of metadata about resources (e.g., datasets and data services in the context of a data catalog)."@en ;
+    sh:sparql shape:CatalogLinkRelationshipSparqlConstraint ;
+    sh:targetClass dcat:Catalog .
+
+shape:CatalogLinkRelationshipSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { { SELECT $this (COUNT(DISTINCT ?obj) AS ?cnt) WHERE { $this <https://schema.org/linkRelationship> ?obj . ?obj <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/dc/terms/RightsStatement> . } GROUP BY $this HAVING (?cnt > 1) } }" .
+
+
+shape:LanguageShape a sh:NodeShape ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass schema:Language .
+
+
+shape:ConceptSchemeShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A set of concepts, optionally including statements about semantic relationships between those concepts."@en ;
+    sh:nodeKind sh:IRI ;
+    sh:targetClass skos:ConceptScheme .
+

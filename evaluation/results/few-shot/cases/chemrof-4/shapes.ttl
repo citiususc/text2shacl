@@ -1,0 +1,127 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+# Constraint C4: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AcidAnionGroupingClassShape a sh:NodeShape ;
+    rdfs:label "AcidAnionGroupingClass" ;
+    rdfs:comment "A molecule grouping class that groups the different ion forms of the base of an acid" ;
+    sh:property shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape,
+        shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape2,
+        shape:AcidAnionGroupingClassDirectConjugatatedFormOfPropertyShape,
+        shape:AcidAnionGroupingClassIdPropertyShape ;
+    sh:targetClass chemrof:AcidAnionGroupingClass .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape a sh:PropertyShape ;
+    sh:name "direct_conjugatated_form_of" ;
+    sh:node shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShapeNode ;
+    sh:path chemrof:direct_conjugatated_form_of .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape2 a sh:PropertyShape ;
+    sh:name "direct_conjugatated_form_of" ;
+    sh:node shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape2Node ;
+    sh:path chemrof:direct_conjugatated_form_of .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape2Node a sh:NodeShape ;
+    sh:and ( shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape2NodeAnd1 ) ;
+    sh:property shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape2NodeHasChemicalRole .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape2NodeAnd1 a sh:NodeShape ;
+    sh:class chemrof:ChemicalEntity .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShape2NodeHasChemicalRole a sh:PropertyShape ;
+    sh:hasValue <https://w3id.org/chemrof/BronstedAcidBaseRoleEnum#base> ;
+    sh:path chemrof:has_chemical_role .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShapeNodeAnd1 shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShapeNodeAnd2 ) .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class <https://w3id.org/chemrof/BronstedAcidBaseRoleEnum#acid> .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfNodePropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "direct_conjugatated_form_of" ;
+    sh:path chemrof:direct_conjugatated_form_of .
+
+shape:AcidAnionGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AcidAnionGroupingClassShape2 a sh:NodeShape ;
+    rdfs:label "AcidAnionGroupingClass" ;
+    rdfs:comment "A molecule grouping class that groups the different ion forms of the base of an acid" ;
+    sh:property shape:AcidAnionGroupingClassNamePropertyShape,
+        shape:AcidAnionGroupingClassOwlSubclassOfPropertyShape ;
+    sh:targetClass chemrof:AcidAnionGroupingClass .
+
+shape:AcidAnionGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name ;
+    sh:pattern "ate$" .
+
+shape:AcidAnionGroupingClassOwlSubclassOfPropertyShape a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:maxCount 1 ;
+    sh:name "owl_subclass_of" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:AcidAnionGroupingClassShape3 a sh:NodeShape ;
+    rdfs:label "AcidAnionGroupingClass" ;
+    rdfs:comment "A molecule grouping class that groups the different ion forms of the base of an acid" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:AcidAnionGroupingClassDirectConjugatatedFormOfPropertyShapeClosed,
+        shape:AcidAnionGroupingClassHasChemicalRolePropertyShapeClosed,
+        shape:AcidAnionGroupingClassIdPropertyShapeClosed,
+        shape:AcidAnionGroupingClassNamePropertyShapeClosed,
+        shape:AcidAnionGroupingClassOwlSubclassOfPropertyShapeClosed,
+        shape:AcidAnionGroupingClassSubtypeOfPropertyShapeClosed ;
+    sh:targetClass chemrof:AcidAnionGroupingClass .
+
+shape:AcidAnionGroupingClassDirectConjugatatedFormOfPropertyShapeClosed a sh:PropertyShape ;
+    sh:name "direct_conjugatated_form_of" ;
+    sh:path chemrof:direct_conjugatated_form_of .
+
+shape:AcidAnionGroupingClassHasChemicalRolePropertyShapeClosed a sh:PropertyShape ;
+    sh:name "has_chemical_role" ;
+    sh:path chemrof:has_chemical_role .
+
+shape:AcidAnionGroupingClassIdPropertyShapeClosed a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:AcidAnionGroupingClassNamePropertyShapeClosed a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:AcidAnionGroupingClassOwlSubclassOfPropertyShapeClosed a sh:PropertyShape ;
+    sh:description "Holds between C and P if C owl:subClassOf P. Note that in this model, most classes are metaclasses (see 'owl class'), where these metaclasses may represent *groupings* or specific countable elements or species. We provide two different sub-properties of subclass of for two cases: (1) subtype_of, which connects grouping classes (e.g. alkane is_a hydrocarbon; alpha-amino-acid is_a amino-acid), (2) classified_by, which connects a specific element to a grouping class (e.g. methane is_a hydrocarbon; iron is_a metal; serine is_a amino-acid)" ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+shape:AcidAnionGroupingClassSubtypeOfPropertyShapeClosed a sh:PropertyShape ;
+    sh:description "A subtype_of relationship holds between C and P if C is a more specialized form of P. Here C and P denotes instances of OWL classes, where C and P both function as grouping class" ;
+    sh:name "subtype_of" ;
+    sh:path chemrof:subtype_of .
+

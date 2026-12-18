@@ -1,0 +1,44 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ContractInformationShape a sh:NodeShape ;
+    rdfs:label "Contract Information"@en ;
+    rdfs:comment "Information about the Contract."@en ;
+    sh:property shape:ContractInformationConcernsContractPropertyShape ;
+    sh:targetClass epo:ContractInformation .
+
+shape:ContractInformationConcernsContractPropertyShape a sh:PropertyShape ;
+    sh:description "Relates to Contractor."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "concerns Contract"@en ;
+    sh:path epo:concernsContract .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ContractInformationShape2 a sh:NodeShape ;
+    rdfs:label "Contract Information"@en ;
+    rdfs:comment "Information about the Contract."@en ;
+    sh:sparql shape:ContractInformationSparqlConstraint ;
+    sh:targetClass epo:ContractInformation .
+
+shape:ContractInformationSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { ?this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?x . FILTER NOT EXISTS { ?this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?y . ?y <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://data.europa.eu/a4g/ontology#OrderLine> . } }" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:OrderLineShape a sh:NodeShape ;
+    rdfs:label "Order Line"@en ;
+    rdfs:comment "Details concerning a given unit of goods, services or works requested in the Order. Additional information: In general, an Order Line contains the Quantity and Price of the goods, services and goods requested in the Order. However, in certain cases, the Price may not be known, as the Price may fluctuate from one day to the other."@en ;
+    sh:sparql shape:OrderLineSparqlConstraint ;
+    sh:targetClass epo:OrderLine .
+
+shape:OrderLineSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { $this ?p ?o . ?o a <http://www.w3.org/ns/adms#Identifier> } }" .
+

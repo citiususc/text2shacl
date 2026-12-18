@@ -1,0 +1,30 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DatasetShape a sh:NodeShape ;
+    rdfs:label "Dataset"@en ;
+    sh:property shape:DatasetInverseIncludesObjectPropertyShape ;
+    sh:targetClass dcat:Dataset .
+
+shape:DatasetInverseIncludesObjectPropertyShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path [ sh:inversePath schema:includesObject ] .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:DatasetShape2 a sh:NodeShape ;
+    rdfs:label "Dataset"@en ;
+    sh:sparql shape:DatasetSparqlConstraintShape ;
+    sh:targetClass dcat:Dataset .
+
+shape:DatasetSparqlConstraintShape a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { FILTER NOT EXISTS { ?any <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/dcat#Dataset> . } }" .
+

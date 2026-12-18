@@ -1,0 +1,13 @@
+SELECT $this WHERE {
+  FILTER (
+    NOT EXISTS { $this <http://data.europa.eu/m8g/currency> ?curr . }
+    ||
+    EXISTS {
+      $this <http://data.europa.eu/m8g/currency> ?curr .
+      FILTER ( !isIRI(?curr)
+               || NOT EXISTS { ?curr a <http://www.w3.org/2004/02/skos/core#Concept> }
+               || NOT EXISTS { ?curr a <http://purl.org/dc/terms/Standard> }
+               || NOT EXISTS { ?curr a <http://www.w3.org/ns/adms#Identifier> } )
+    }
+  )
+}

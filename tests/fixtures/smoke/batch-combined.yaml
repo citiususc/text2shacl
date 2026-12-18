@@ -1,0 +1,25 @@
+# Text2SHACL real-model smoke scenario — combined batch
+# PREPARED, NOT RUN. Purpose and checkpoints: tests/fixtures/smoke/README.md (batch-combined).
+# Credentials: DATABRICKS_BASE_URL / DATABRICKS_TOKEN in .env, never here.
+#   text2shacl generate --config tests/fixtures/smoke/batch-combined.yaml
+
+input:
+  batch: true
+  batch_mode: combined
+  constraints_file: inputs/batch-combined.jsonl
+  ontology_file: inputs/library.ttl
+
+generation:
+validation:
+  generic_shacl_for_shacl: true
+
+inference:
+  backend: databricks
+  model: gpt-oss-120b
+
+tracing:
+  mode: FULL
+  capture_model_io: true
+
+output:
+  run_id: smoke-batch-combined

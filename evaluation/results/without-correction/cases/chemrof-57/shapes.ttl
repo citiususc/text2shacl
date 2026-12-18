@@ -1,0 +1,80 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ReactionShape a sh:NodeShape ;
+    rdfs:label "Reaction" ;
+    rdfs:comment "Reaction" ;
+    sh:property shape:ReactionIdPropertyShape ;
+    sh:targetClass chemrof:Reaction .
+
+shape:ReactionIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionShape2 a sh:NodeShape ;
+    rdfs:label "Reaction" ;
+    rdfs:comment "Reaction" ;
+    sh:property shape:ReactionHasReactionSmilesRepresentationPropertyShape,
+        shape:ReactionHasRinchiRepresentationPropertyShape,
+        shape:ReactionNamePropertyShape,
+        shape:ReactionRatePropertyShape,
+        shape:ReactionTypePropertyShape ;
+    sh:targetClass chemrof:Reaction .
+
+shape:ReactionHasReactionSmilesRepresentationPropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_reaction_smiles_representation" ;
+    sh:path chemrof:has_reaction_smiles_representation .
+
+shape:ReactionHasRinchiRepresentationPropertyShape a sh:PropertyShape ;
+    sh:description "Proposed Reactions InChI" ;
+    sh:maxCount 1 ;
+    sh:name "has_rinchi_representation" ;
+    sh:path chemrof:has_rinchi_representation .
+
+shape:ReactionNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ReactionRatePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "the overall speed of a reaction, typically measured in concentration change per unit time" ;
+    sh:maxCount 1 ;
+    sh:name "reaction_rate" ;
+    sh:path chemrof:reaction_rate .
+
+shape:ReactionTypePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:PhysicochemicalEntityShape a sh:NodeShape ;
+    rdfs:label "PhysicochemicalEntity" ;
+    rdfs:comment "A discrete chemical structure, material structure, or subatomic particle type" ;
+    sh:property shape:PhysicochemicalEntityReactionRateCoefficientPropertyShape ;
+    sh:targetClass chemrof:PhysicochemicalEntity .
+
+shape:PhysicochemicalEntityReactionRateCoefficientPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "a proportionality constant that relates the reaction rate to reactant concentrations." ;
+    sh:maxCount 1 ;
+    sh:name "reaction_rate_coefficient" ;
+    sh:path chemrof:reaction_rate_coefficient .
+

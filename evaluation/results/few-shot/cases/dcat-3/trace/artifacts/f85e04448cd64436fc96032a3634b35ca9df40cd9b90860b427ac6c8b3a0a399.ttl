@@ -1,0 +1,12 @@
+SELECT DISTINCT $this WHERE {
+  {
+    FILTER NOT EXISTS { $this <http://spdx.org/rdf/terms#checksumValue> ?any . }
+  }
+  UNION
+  {
+    SELECT $this (COUNT(DISTINCT ?val) AS ?cnt) WHERE {
+      $this <http://spdx.org/rdf/terms#checksumValue> ?val .
+    } GROUP BY $this
+    HAVING (?cnt != 1)
+  }
+}

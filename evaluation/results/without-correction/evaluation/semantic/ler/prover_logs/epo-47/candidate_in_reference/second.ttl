@@ -1,0 +1,51 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epo-shape: <http://data.europa.eu/a4g/data-shape#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:reference:cc4bae6d319dfd4f> a sh:NodeShape ;
+    rdfs:label "ESPD" ;
+    rdfs:comment "A self-declaration of an economic operator, stating that it does not fall under the Exclusion Grounds and that it meets the Selection Criteria for a specific procurement." ;
+    rdfs:isDefinedBy epo-shape:sub-shape ;
+    sh:property <urn:text2shacl:ler:reference:3fa3ea8c050a6060>,
+        <urn:text2shacl:ler:reference:5e34e0195891d53f>,
+        <urn:text2shacl:ler:reference:904460d30eb095a1>,
+        <urn:text2shacl:ler:reference:a81e25397876157b> ;
+    sh:targetClass epo:ESPD .
+
+<urn:text2shacl:ler:reference:3fa3ea8c050a6060> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:sub-shape ;
+    sh:class epo:ESPDRequest ;
+    sh:description "Is about an European Single Procurement Document (ESPD) Request." ;
+    sh:maxCount 1 ;
+    sh:name "Relates to ESPD request" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:relatesToESPDRequest .
+
+<urn:text2shacl:ler:reference:5e34e0195891d53f> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:sub-shape ;
+    sh:class org:Organization ;
+    sh:description "Offers information about an instance of a concept." ;
+    sh:name "Provides information on" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:providesInformationOn .
+
+<urn:text2shacl:ler:reference:904460d30eb095a1> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:sub-shape ;
+    sh:class epo:Tender ;
+    sh:description "Relation indicating that the instance of the concept is part of a Tender." ;
+    sh:name "Is contained in tender" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:isContainedInTender .
+
+<urn:text2shacl:ler:reference:a81e25397876157b> a sh:PropertyShape ;
+    rdfs:isDefinedBy epo-shape:sub-shape ;
+    sh:class epo:Response ;
+    sh:description "Relation indicating that an ESPD Response contains a Response." ;
+    sh:minCount 1 ;
+    sh:name "Specifies response" ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:specifiesResponse .
+

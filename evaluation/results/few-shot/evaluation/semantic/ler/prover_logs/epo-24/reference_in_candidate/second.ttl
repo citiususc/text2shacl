@@ -1,0 +1,23 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:0089a8e11703a74c> a sh:NodeShape ;
+    rdfs:label "Concession Contract"@en ;
+    rdfs:comment "A Contract between one or more Buyers and one or more Economic Operators giving the right to the Economic Operators to exploit the rights foreseen in the Contract which may include the receipt of Payments."@en ;
+    sh:or ( <urn:text2shacl:ler:candidate:2038e1034d73a06f> <urn:text2shacl:ler:candidate:e945e939527d3a25> ) ;
+    sh:targetClass epo:ConcessionContract .
+
+<urn:text2shacl:ler:candidate:2038e1034d73a06f> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:54497811f29b1416> .
+
+<urn:text2shacl:ler:candidate:54497811f29b1416> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:resultsFromLotAwardOutcome .
+
+<urn:text2shacl:ler:candidate:e945e939527d3a25> a sh:PropertyShape ;
+    sh:class epo:LotAwardOutcome ;
+    sh:path epo:resultsFromLotAwardOutcome .
+

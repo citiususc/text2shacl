@@ -1,0 +1,74 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation"@en ;
+    sh:property shape:DocumentationHasReferenceURIPropertyShape ;
+    sh:targetClass epo:Documentation .
+
+shape:DocumentationHasReferenceURIPropertyShape a sh:PropertyShape ;
+    sh:description "A reference to where the label specification (norms, expectations, standards and policies) can be found. (epo:CertificationLabel)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Reference URI"@en ;
+    sh:path epo:hasReferenceURI .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Proof of conformance of the instance of the concept to a defined set of criteria. Additional Information: Certificates provide assurance of credibility, trust, and transparency in the procurement process."@en ;
+    sh:property shape:CertificateHasLabelTypePropertyShape ;
+    sh:targetClass epo:Certificate .
+
+shape:CertificateHasLabelTypePropertyShape a sh:PropertyShape ;
+    sh:description "The label type such environmental, quality, social etc."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Label Type"@en ;
+    sh:path epo:hasLabelType .
+
+
+shape:CertificationLabelShape a sh:NodeShape ;
+    rdfs:label "Certification Label"@en ;
+    rdfs:comment "Concept that stands for a set of norms, expectations, standards and policies. Additional Information: Such standards may relate to social, ethical and quality etc."@en ;
+    sh:property shape:CertificationLabelHasLabelTypePropertyShape ;
+    sh:targetClass epo:CertificationLabel .
+
+shape:CertificationLabelHasLabelTypePropertyShape a sh:PropertyShape ;
+    sh:description "The label type such environmental, quality, social etc."@en ;
+    sh:minCount 1 ;
+    sh:name "has Label Type"@en ;
+    sh:node shape:CertificationLabelHasLabelTypePropertyShapeNode ;
+    sh:path epo:hasLabelType .
+
+shape:CertificationLabelHasLabelTypePropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:CertificationLabelHasLabelTypePropertyShapeNodeAnd1 shape:CertificationLabelHasLabelTypePropertyShapeNodeAnd2 ) .
+
+shape:CertificationLabelHasLabelTypePropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class skos:Concept .
+
+shape:CertificationLabelHasLabelTypePropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+
+shape:BibliographicResourceShape a sh:NodeShape ;
+    rdfs:label "Bibliographic Resource"@en ;
+    rdfs:comment "A book, article, or other documentary resource."@en ;
+    sh:property shape:BibliographicResourceHasReferenceURIPropertyShape ;
+    sh:targetClass dcterms:BibliographicResource .
+
+shape:BibliographicResourceHasReferenceURIPropertyShape a sh:PropertyShape ;
+    sh:description "A reference to where the label specification (norms, expectations, standards and policies) can be found. (epo:CertificationLabel)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Reference URI"@en ;
+    sh:path epo:hasReferenceURI .
+

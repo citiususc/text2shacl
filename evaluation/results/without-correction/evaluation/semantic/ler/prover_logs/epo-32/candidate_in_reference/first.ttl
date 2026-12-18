@@ -1,0 +1,80 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:40d091658542828c> a sh:NodeShape ;
+    rdfs:label "Receipt Advice Line"@en ;
+    rdfs:comment "Details concerning the Fulfilment of a Despatch Line."@en ;
+    sh:property <urn:text2shacl:ler:candidate:639fd6e308afddca>,
+        <urn:text2shacl:ler:candidate:95748276ce5e3d3c>,
+        <urn:text2shacl:ler:candidate:bd2bdfa8aad78782> ;
+    sh:targetClass epo:ReceiptAdviceLine .
+
+<urn:text2shacl:ler:candidate:eb1582087cdecc99> a sh:NodeShape ;
+    rdfs:label "Receipt Advice Line"@en ;
+    rdfs:comment "Details concerning the Fulfilment of a Despatch Line."@en ;
+    sh:property <urn:text2shacl:ler:candidate:162cf4c386ac06e8>,
+        <urn:text2shacl:ler:candidate:34d6535f51d9085a>,
+        <urn:text2shacl:ler:candidate:4b7332161fbbaf00>,
+        <urn:text2shacl:ler:candidate:8a371ba452faf673>,
+        <urn:text2shacl:ler:candidate:de832f0ed0bd7a22>,
+        <urn:text2shacl:ler:candidate:f366d73211d604f9> ;
+    sh:targetClass epo:ReceiptAdviceLine .
+
+<urn:text2shacl:ler:candidate:162cf4c386ac06e8> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:hasShortQuantity epo:hasURL ) .
+
+<urn:text2shacl:ler:candidate:306e721e65838134> a sh:NodeShape ;
+    sh:class epo:Quantity .
+
+<urn:text2shacl:ler:candidate:34d6535f51d9085a> a sh:PropertyShape ;
+    sh:class epo:DespatchLine ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+<urn:text2shacl:ler:candidate:4b7332161fbbaf00> a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the Quantity deficit."@en ;
+    sh:name "has Short Quantity"@en ;
+    sh:path epo:hasShortQuantity .
+
+<urn:text2shacl:ler:candidate:639fd6e308afddca> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:hasOversupplyQuantity epo:hasURL ) .
+
+<urn:text2shacl:ler:candidate:8a371ba452faf673> a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the delivered Quantity."@en ;
+    sh:name "has Received Quantity"@en ;
+    sh:path epo:hasReceivedQuantity .
+
+<urn:text2shacl:ler:candidate:95748276ce5e3d3c> a sh:PropertyShape ;
+    sh:description "Relation indicating the Quantity surplus."@en ;
+    sh:name "has Oversupply Quantity"@en ;
+    sh:node <urn:text2shacl:ler:candidate:306e721e65838134> ;
+    sh:path epo:hasOversupplyQuantity .
+
+<urn:text2shacl:ler:candidate:bd2bdfa8aad78782> a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the Quantity surplus."@en ;
+    sh:name "has Oversupply Quantity"@en ;
+    sh:path epo:hasOversupplyQuantity .
+
+<urn:text2shacl:ler:candidate:de832f0ed0bd7a22> a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Relation indicating the non-accepted Quantity."@en ;
+    sh:name "has Rejected Quantity"@en ;
+    sh:path epo:hasRejectedQuantity .
+
+<urn:text2shacl:ler:candidate:f366d73211d604f9> a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path ( epo:hasRejectedQuantity epo:hasURL ) .
+

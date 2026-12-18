@@ -1,0 +1,70 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# Constraint C4: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionGroupingClassClosedShape a sh:NodeShape ;
+    rdfs:label "ReactionGroupingClass" ;
+    rdfs:comment "A grouping class for reactions, for example, dehalogenase; breaking of covalent bond" ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:ReactionGroupingClassClosedHas_partPropertyShape,
+        shape:ReactionGroupingClassClosedIdPropertyShape,
+        shape:ReactionGroupingClassClosedNamePropertyShape,
+        shape:ReactionGroupingClassClosedOwl_subclass_ofPropertyShape ;
+    sh:targetClass chemrof:ReactionGroupingClass .
+
+shape:ReactionGroupingClassClosedHas_partPropertyShape a sh:PropertyShape ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+shape:ReactionGroupingClassClosedIdPropertyShape a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ReactionGroupingClassClosedNamePropertyShape a sh:PropertyShape ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:ReactionGroupingClassClosedOwl_subclass_ofPropertyShape a sh:PropertyShape ;
+    sh:name "owl_subclass_of" ;
+    sh:path chemrof:owl_subclass_of .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReactionGroupingClassShape a sh:NodeShape ;
+    rdfs:label "ReactionGroupingClass" ;
+    rdfs:comment "A grouping class for reactions, for example, dehalogenase; breaking of covalent bond" ;
+    sh:property shape:ReactionGroupingClassHas_partPropertyShape,
+        shape:ReactionGroupingClassIdPropertyShape,
+        shape:ReactionGroupingClassNamePropertyShape ;
+    sh:targetClass chemrof:ReactionGroupingClass .
+
+shape:ReactionGroupingClassHas_partPropertyShape a sh:PropertyShape ;
+    sh:class chemrof:GroupingClass ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_part .
+
+shape:ReactionGroupingClassIdPropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:ReactionGroupingClassNamePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+

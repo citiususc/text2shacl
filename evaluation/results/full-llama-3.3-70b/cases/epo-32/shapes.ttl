@@ -1,0 +1,48 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C4, Constraint_C5, Constraint_C6, Constraint_C7
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ReceiptAdviceLineShape a sh:NodeShape ;
+    rdfs:label "Receipt Advice Line"@en ;
+    rdfs:comment "Details concerning the Fulfilment of a Despatch Line."@en ;
+    sh:property shape:hasURLPropertyShape,
+        shape:refersToDespatchLinePropertyShape ;
+    sh:targetClass epo:ReceiptAdviceLine .
+
+shape:hasURLPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+shape:refersToDespatchLinePropertyShape a sh:PropertyShape ;
+    sh:description "Reference to a Despatch Line."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "refers To Despatch Line"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:refersToDespatchLine .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReceiptAdviceLineReviewShape a sh:NodeShape ;
+    rdfs:label "Receipt Advice Line"@en ;
+    rdfs:comment "Details concerning the Fulfilment of a Despatch Line."@en ;
+    sh:property shape:hasURLReviewPropertyShape ;
+    sh:targetClass epo:ReceiptAdviceLine .
+
+shape:QuantityShape a sh:NodeShape ;
+    sh:class epo:Quantity .
+
+shape:hasURLReviewPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:name "has URL"@en ;
+    sh:node shape:QuantityShape ;
+    sh:path epo:hasURL .
+

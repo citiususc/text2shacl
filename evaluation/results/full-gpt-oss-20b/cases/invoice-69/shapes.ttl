@@ -1,0 +1,45 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:sparql shape:ItemHasDiscountPercentageSparqlConstraint ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasDiscountPercentageSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?dp) AS ?cnt)
+    WHERE {
+      $this <https://purl.org/edifact/ontology#hasDiscountPercentage> ?dp .
+    }
+    GROUP BY $this
+  }
+  FILTER(?cnt > 15)
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:InvoiceContentShape a sh:NodeShape ;
+    rdfs:label "Invoice Content"@en ;
+    rdfs:comment "Defined as the union of the classes Item and InvoiceDetails",
+        "Defined as the union of the classes Item and InvoiceDetails"@en ;
+    sh:property shape:InvoiceContentHasDiscountPercentagePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#InvoiceContent> .
+
+shape:InvoiceContentHasDiscountPercentagePropertyShape a sh:PropertyShape ;
+    sh:datatype xsd:float ;
+    sh:description "Discount expressed as a percentage." ;
+    sh:maxLength 5 ;
+    sh:minLength 1 ;
+    sh:name "hasDiscountPercentage"@en ;
+    sh:path <https://purl.org/edifact/ontology#hasDiscountPercentage> .
+

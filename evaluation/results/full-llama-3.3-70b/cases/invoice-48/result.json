@@ -1,0 +1,249 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C1:1",
+      "basis": {
+        "detail": "the Linker failed (runner_failure): an exact label match",
+        "origin": "LINKER_DEGRADED_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#Item",
+          "mention_id": "C1.M1",
+          "role": "class"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:C1.M1",
+      "kind": "TERM",
+      "source": "ONTOLOGY_SUPPORTED"
+    },
+    {
+      "assumption_id": "SA:C1:2",
+      "basis": {
+        "alternatives": [
+          "https://purl.org/edifact/ontology#orderNumber"
+        ],
+        "origin": "BEST_EFFORT_TERM"
+      },
+      "constraint_id": "C1",
+      "decision": {
+        "term": {
+          "iri": "https://purl.org/edifact/ontology#orderNumberSupplier",
+          "mention_id": "C1.M2",
+          "role": "property"
+        }
+      },
+      "gap_id": "G:C1:MISSING_TERM:supplier-order-number-b531ed81cbda",
+      "kind": "TERM",
+      "source": "MODEL_INFERENCE"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": true,
+      "constraint_id": "C1",
+      "included": true,
+      "review_reasons": [
+        {
+          "code": "semantic_assumption",
+          "detail": null,
+          "stage": "COMPLETION"
+        }
+      ],
+      "status": "REVIEW_REQUIRED",
+      "text": "When defining an Item record, the data model strictly requires the inclusion of exactly one supplier order number formatted as a text string."
+    }
+  ],
+  "document_complete": true,
+  "document_diagnostics": {
+    "contradictions": [],
+    "limitation": "no formal satisfiability check: only demonstrable sh:minCount / sh:maxCount conflicts are detected",
+    "policy": "diagnostic only: reported in the result (document_diagnostics.contradictions); the document, its validation, the approval of its constraints and the run status (READY / REVIEW_REQUIRED / FAILED) are unchanged; a person reviews it"
+  },
+  "error": null,
+  "failures": [],
+  "id": "invoice-48",
+  "review_presentations": [
+    {
+      "attempts": 0,
+      "candidate_ids": [
+        "A:33831ef275b9950f2b803a2a",
+        "A:6d83ad9cf55ef2cd1f324cd4"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#orderNumberSupplier> (\"orderNumberSupplier\") was selected for \"supplier order number\" (the closest available term, chosen automatically). Other candidates considered: <https://purl.org/edifact/ontology#orderNumber> (\"orderNumber\"). Review this mapping if a more specific term is intended.",
+      "constraint_id": "C1",
+      "failure_reason": null,
+      "fragment_ids": [
+        "A:33831ef275b9950f2b803a2a",
+        "A:6d83ad9cf55ef2cd1f324cd4"
+      ],
+      "fragments": [
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:33831ef275b9950f2b803a2a",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:orderNumberSupplierPropertyShape",
+          "text": "shape:ItemShape sh:property shape:orderNumberSupplierPropertyShape .\nshape:orderNumberSupplierPropertyShape a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path <https://purl.org/edifact/ontology#orderNumberSupplier> .",
+          "truncated": false
+        },
+        {
+          "artifact": "DELIVERED",
+          "format": "TURTLE",
+          "fragment_id": "A:6d83ad9cf55ef2cd1f324cd4",
+          "kind": "TRIPLE",
+          "localization": "SHAPE",
+          "predicate": "sh:path",
+          "role": "PROPERTY",
+          "shape_iri": "urn:text2shacl:generated-shapes:orderNumberSupplierPropertyShape",
+          "text": "shape:ItemShape sh:property shape:orderNumberSupplierPropertyShape .\nshape:orderNumberSupplierPropertyShape a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path <https://purl.org/edifact/ontology#orderNumberSupplier> .",
+          "truncated": false
+        }
+      ],
+      "presenter": "TEMPLATE",
+      "prompt_version": null,
+      "retry_reason": null,
+      "review_id": "RV:C1:1",
+      "source": {
+        "artifact_digest": "c9a3e6a0eab7c89268e72dafe4e90a216ad06451dbbc3f60674851190d0479a4",
+        "constraint_id": "C1",
+        "contribution": "APPROVED_ARTIFACT",
+        "generation_mode": "COMPILED_CORE",
+        "graph_digest": "c9a3e6a0eab7c89268e72dafe4e90a216ad06451dbbc3f60674851190d0479a4"
+      },
+      "status": "PRESENTED"
+    }
+  ],
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "reviews": [
+    {
+      "anchors": [
+        {
+          "anchor_id": "A:33831ef275b9950f2b803a2a",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-34c0b27a197d-C1-o0 a sh:PropertyShape ;\n    sh:maxCount 1 ;\n    sh:minCount 1 ;\n    sh:path <https://purl.org/edifact/ontology#orderNumberSupplier> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[0]",
+            "iri": "urn:text2shacl:generated-shapes:req-34c0b27a197d-C1-o0",
+            "path": "<https://purl.org/edifact/ontology#orderNumberSupplier>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#orderNumberSupplier"
+          },
+          "token": null
+        },
+        {
+          "anchor_id": "A:6d83ad9cf55ef2cd1f324cd4",
+          "blank_shape": null,
+          "constraint_id": "C1",
+          "fragment": {
+            "truncated": false,
+            "turtle": "shape:req-34c0b27a197d-C1-o1 a sh:PropertyShape ;\n    sh:datatype xsd:string ;\n    sh:path <https://purl.org/edifact/ontology#orderNumberSupplier> ."
+          },
+          "kind": "TRIPLE",
+          "path_step": null,
+          "predicate": "http://www.w3.org/ns/shacl#path",
+          "shape": {
+            "expression_path": "$.operands[1]",
+            "iri": "urn:text2shacl:generated-shapes:req-34c0b27a197d-C1-o1",
+            "path": "<https://purl.org/edifact/ontology#orderNumberSupplier>",
+            "role": "PROPERTY"
+          },
+          "term": {
+            "iri": "https://purl.org/edifact/ontology#orderNumberSupplier"
+          },
+          "token": null
+        }
+      ],
+      "anchors_total": 2,
+      "assumption_ids": [
+        "SA:C1:2"
+      ],
+      "comment": "<https://purl.org/edifact/ontology#orderNumberSupplier> (\"orderNumberSupplier\") was selected for \"supplier order number\" (the closest available term, chosen automatically). Other candidates considered: <https://purl.org/edifact/ontology#orderNumber> (\"orderNumber\"). Review this mapping if a more specific term is intended.",
+      "comment_source": "TEMPLATE",
+      "constraint_id": "C1",
+      "fallback_reason": null,
+      "issue_key": "48f50442dacebeceda50ca782afe622e07353878bdc52973b99249a03acc2fda",
+      "kind": "TERM_MAPPING",
+      "materiality": {
+        "artifact_digest": "c9a3e6a0eab7c89268e72dafe4e90a216ad06451dbbc3f60674851190d0479a4",
+        "contribution": "APPROVED_ARTIFACT",
+        "gap_kinds": [],
+        "generation_mode": "COMPILED_CORE",
+        "grounding_status": "GROUNDED"
+      },
+      "params": {
+        "alternatives": [
+          {
+            "iri": "https://purl.org/edifact/ontology#orderNumber",
+            "label": "orderNumber"
+          }
+        ],
+        "mention": {
+          "mention_id": "C1.M2",
+          "text": "supplier order number"
+        },
+        "role": "property",
+        "selected_term": {
+          "iri": "https://purl.org/edifact/ontology#orderNumberSupplier",
+          "label": "orderNumberSupplier"
+        },
+        "selection_basis": "BEST_EFFORT",
+        "source": "MODEL_INFERENCE"
+      },
+      "reason_code": "BEST_EFFORT",
+      "review_id": "RV:C1:1",
+      "source_kind": "ASSUMPTION",
+      "sources": [
+        {
+          "ref": "SA:C1:2",
+          "type": "assumption"
+        },
+        {
+          "ref": "LR:1",
+          "type": "link_revision"
+        },
+        {
+          "ref": "COMPLETION/semantic_assumption",
+          "type": "review_reason"
+        }
+      ],
+      "subject": [
+        "https://purl.org/edifact/ontology#orderNumberSupplier",
+        "property",
+        "C1.M2"
+      ]
+    }
+  ],
+  "run_id": "full-llama-3.3-70b--invoice-48",
+  "scope": "single",
+  "shape": {
+    "bytes": 987,
+    "path": "shapes.ttl",
+    "sha256": "8854228e3d5e1fc3a7c87739d86c01b380be7bf20ef9c94d81449b2562136734"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "invoice",
+  "valid": false,
+  "warnings": []
+}

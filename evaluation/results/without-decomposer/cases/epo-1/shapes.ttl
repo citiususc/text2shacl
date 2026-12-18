@@ -1,0 +1,50 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:ESPDRequestShape a sh:NodeShape ;
+    rdfs:label "ESPD Request"@en ;
+    rdfs:comment "A document issued by a Buyer defining how the Exclusion Grounds and the Selection Criteria should be addressed in an European Single Procurement Document for a specific procurement."@en ;
+    sh:sparql shape:ESPDRequestSparqlConstraint ;
+    sh:targetClass epo:ESPDRequest .
+
+shape:ESPDRequestSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  # exactly one Procedure and it must have a URL
+  {
+    $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?proc .
+    ?proc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Procedure> .
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?otherProc . FILTER(?otherProc != ?proc) }
+    FILTER NOT EXISTS { ?proc <http://data.europa.eu/a4g/ontology#hasURL> ?procUrl . FILTER(datatype(?procUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }
+  }
+  UNION
+  # missing Procedure (no concernsProcedure to a Procedure)
+  {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?proc . ?proc <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Procedure> }
+  }
+  UNION
+  # at least one ProcurementCriterion must be specified and each must have a URL
+  {
+    $this <http://data.europa.eu/a4g/ontology#specifiesProcurementCriterion> ?crit .
+    ?crit <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#ProcurementCriterion> .
+    FILTER NOT EXISTS { ?crit <http://data.europa.eu/a4g/ontology#hasURL> ?critUrl . FILTER(datatype(?critUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }
+  }
+  UNION
+  # missing any ProcurementCriterion
+  {
+    FILTER NOT EXISTS { $this <http://data.europa.eu/a4g/ontology#specifiesProcurementCriterion> ?crit }
+  }
+  UNION
+  # any referenced Notice must have a URL
+  {
+    $this <http://data.europa.eu/a4g/ontology#concernsProcedure> ?notice .
+    ?notice <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://data.europa.eu/a4g/ontology#Notice> .
+    FILTER NOT EXISTS { ?notice <http://data.europa.eu/a4g/ontology#hasURL> ?nUrl . FILTER(datatype(?nUrl) = <http://www.w3.org/2001/XMLSchema#anyURI>) }
+  }
+}""" .
+

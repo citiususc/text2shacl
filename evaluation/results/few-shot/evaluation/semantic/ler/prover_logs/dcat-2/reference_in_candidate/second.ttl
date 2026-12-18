@@ -1,0 +1,32 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:text2shacl:ler:candidate:ba4c6fb79b9bcced> a sh:NodeShape ;
+    rdfs:label "Catalogued resource"@en ;
+    rdfs:comment "Resource published or curated by a single agent."@en ;
+    sh:or ( <urn:text2shacl:ler:candidate:ba0e3d2a0bfd3e4a> <urn:text2shacl:ler:candidate:661d69e9ed25e8e2> ) ;
+    sh:targetClass dcat:Resource .
+
+<urn:text2shacl:ler:candidate:3cc48c77faa111ff> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path schema:regionsAllowed .
+
+<urn:text2shacl:ler:candidate:65530e2efe0067e8> a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path skos:inScheme .
+
+<urn:text2shacl:ler:candidate:661d69e9ed25e8e2> a sh:PropertyShape ;
+    sh:node <urn:text2shacl:ler:candidate:802779ff4a62a4bd> ;
+    sh:path schema:regionsAllowed .
+
+<urn:text2shacl:ler:candidate:802779ff4a62a4bd> a sh:NodeShape ;
+    sh:property <urn:text2shacl:ler:candidate:65530e2efe0067e8> .
+
+<urn:text2shacl:ler:candidate:ba0e3d2a0bfd3e4a> a sh:NodeShape ;
+    sh:not <urn:text2shacl:ler:candidate:3cc48c77faa111ff> .
+

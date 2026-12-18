@@ -1,0 +1,44 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:ReviewInformationShape a sh:NodeShape ;
+    rdfs:label "Review Information"@en ;
+    rdfs:comment "Information about the Review Decision or the Review Request."@en ;
+    sh:property shape:ConcernsReviewDecisionPropertyShape,
+        shape:IdentifierPropertyShape ;
+    sh:targetClass epo:ReviewInformation .
+
+shape:ConcernsReviewDecisionPropertyShape a sh:PropertyShape ;
+    sh:description "Relates to Review Decision."@en ;
+    sh:maxCount 1 ;
+    sh:name "concerns Review Decision"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path epo:concernsReviewDecision .
+
+shape:IdentifierPropertyShape a sh:PropertyShape ;
+    sh:description "Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN).  Persistent identifiers should be provided as HTTP URIs."@en ;
+    sh:maxCount 1 ;
+    sh:name "Identifier"@en ;
+    sh:path dcterms:identifier .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:ReviewRequestShape a sh:NodeShape ;
+    rdfs:label "Review Request"@en ;
+    rdfs:comment "Information about requests to review procedures."@en ;
+    sh:property shape:RefersToReviewRequestInversePropertyShape ;
+    sh:targetClass epo:ReviewRequest .
+
+shape:RefersToReviewRequestInversePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:path [ sh:inversePath epo:refersToReviewRequest ] .
+

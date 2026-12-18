@@ -1,0 +1,9 @@
+SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?obj) AS ?cnt) WHERE {
+      $this <http://data.europa.eu/a4g/ontology#providesInformationOn> ?obj .
+      ?obj a <http://data.europa.eu/a4g/ontology#Seller> .
+    } GROUP BY $this
+  }
+  FILTER(?cnt != 1)
+}

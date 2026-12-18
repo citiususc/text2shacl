@@ -1,0 +1,345 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C2:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C2",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/FunctionalGroup",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C2:VACUOUS_TARGET:every-record-must-specify-exactly-one-string-identifier-0ee7081e34ac",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    },
+    {
+      "assumption_id": "SA:C16:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C16",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/FunctionalGroup",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C16:VACUOUS_TARGET:smiles-strings-must-not-contain-chiral-or-isotopic-information-e04cb7828c45",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": false,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": "insufficient_verified_evidence",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When defining a functional group, the data model is strictly closed, meaning no outside properties are permitted other than standard system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Every record must specify exactly one string identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may optionally provide a single string for the general name of the chemical entity."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C4",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may optionally provide a single string for its formal IUPAC name."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement that duplicate identical values (even though RDF graphs cannot contain duplicate triples) must be detected as a violation cannot be expressed using SHACL Core alone with the allowed vocabulary. Enforcing detection of duplicate values beyond the at-most-one cardinality requires SHACL…",
+          "stage": "CORRECTOR"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "You may optionally provide at most one general type designation."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "A single boolean value can be used to indicate whether the entity is a radical."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C7",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Its function can be detailed using at most one internal nested record that defines its specific chemical role."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C8",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "this string must always begin with a lowercase 'c'."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C9",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record allows for SMILES strings to encode the molecular graph without chiral or isotopic information."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C10",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement demands that no two FunctionalGroup individuals share the same empirical formula value (global uniqueness). This cannot be expressed using SHACL Core constructs, which only allow constraints on a single focus node. Implementing the needed uniqueness check would require SHACL-SPARQL,…",
+          "stage": "CORRECTOR"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record allows at most one empirical formula to denote the relative proportion of atoms."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C11",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The functional group may be categorized under a broader hierarchical class or grouping using at most one internal nested record."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C12",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "critic_output_invalid",
+          "detail": "invalid_context_request",
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Structural information can be captured using at most one standard InChI string."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C13",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "If present, the InChI chemical sublayer must be formatted strictly using only uppercase letters, numbers, and periods."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C14",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "You may also include a single InChI atom connections sublayer."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C15",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The InChI atom connections sublayer string must always begin with a lowercase 'c'."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C16",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": null,
+          "stage": "CRITIC"
+        }
+      ],
+      "status": "FAILED",
+      "text": "SMILES strings must not contain chiral or isotopic information."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C17",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "correction_exhausted",
+          "detail": null,
+          "stage": "CORRECTOR"
+        }
+      ],
+      "status": "FAILED",
+      "text": "At most one empirical formula may be included."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": "INSUFFICIENT_EVIDENCE",
+      "reason_code": "insufficient_evidence",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C8",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C9",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C10",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C11",
+      "failure_category": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C12",
+      "failure_category": "CRITIC_OUTPUT_INVALID",
+      "reason_code": "critic_output_invalid",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C16",
+      "failure_category": null,
+      "reason_code": "insufficient_evidence",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C17",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "correction_exhausted",
+      "status": "NOT_APPROVED"
+    }
+  ],
+  "id": "chemrof-33",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    },
+    {
+      "code": "unresolved_validation_candidate",
+      "detail": null,
+      "stage": "DECOMPOSITION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "without-semantic-ir--chemrof-33",
+  "scope": "single",
+  "shape": {
+    "bytes": 3171,
+    "path": "shapes.ttl",
+    "sha256": "a0aabb14b7a36fdcbbf7dfd5eefbf9cbf2733ee3f14a16ec8ac2c022f5f6b940"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

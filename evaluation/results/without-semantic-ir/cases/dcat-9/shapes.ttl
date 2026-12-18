@@ -1,0 +1,28 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C2, Constraint_C4
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CountryShape a sh:NodeShape ;
+    rdfs:label "Country" ;
+    rdfs:comment "A country." ;
+    sh:property shape:CountryRelationshipPropertyShape,
+        shape:CountryTypePropertyShape ;
+    sh:targetClass schema:Country .
+
+shape:CountryRelationshipPropertyShape a sh:PropertyShape ;
+    rdfs:comment "Defines a relationship between two SPDX elements. The SPDX element may be a Package, File, or SpdxDocument."@en ;
+    sh:class skos:ConceptScheme ;
+    sh:minCount 1 ;
+    sh:path <http://spdx.org/rdf/terms#relationship> .
+
+shape:CountryTypePropertyShape a sh:PropertyShape ;
+    sh:hasValue schema:DefinedTermSet ;
+    sh:path rdf:type .
+

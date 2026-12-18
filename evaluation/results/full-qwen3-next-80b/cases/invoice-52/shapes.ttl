@@ -1,0 +1,33 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemOrderNumberSupplierDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemOrderNumberSupplierDatePropertyShape a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:path ( <https://purl.org/edifact/ontology#orderNumberSupplier> <http://purl.org/dc/elements/1.1/date> ) .
+
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption
+shape:ItemShape2 a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:property shape:ItemEffectiveDatePropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemEffectiveDatePropertyShape a sh:PropertyShape ;
+    rdfs:label "effectiveDate"@en ;
+    rdfs:comment "Date and/or time at which specified event or document becomes effective." ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#effectiveDate> .
+

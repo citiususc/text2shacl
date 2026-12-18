@@ -1,0 +1,201 @@
+{
+  "artifact_valid": true,
+  "assumptions": [
+    {
+      "assumption_id": "SA:C4:1",
+      "basis": {
+        "origin": "TARGET_BEST_EFFORT"
+      },
+      "constraint_id": "C4",
+      "decision": {
+        "target": {
+          "iri": "https://w3id.org/chemrof/ChemicalEntity",
+          "kind": "CLASS",
+          "strategy": "T1"
+        }
+      },
+      "gap_id": "G:C4:VACUOUS_TARGET:the-record-can-include-at-most-one-direct-link-to-the-specific-chemical-entity-i-30d6c85e8c2b",
+      "kind": "TARGET",
+      "source": "AUTOMATIC_FALLBACK"
+    }
+  ],
+  "constraints": [
+    {
+      "artifact_valid": false,
+      "constraint_id": "C1",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "insufficient_evidence",
+          "detail": "insufficient_verified_evidence",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "When curating a molecular derivative grouping class, no outside properties are permitted aside from basic system types."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C2",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Every entry must specify exactly one string-based identifier."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C3",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "An entry may optionally provide a single string to denote the name of the chemical entity."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C4",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The record can include at most one direct link to the specific chemical entity it is a derivative of."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C5",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "critic_output_invalid",
+          "detail": "unauthorized_iri",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "You can establish what this class is a subtype of by providing direct links to parent molecule grouping classes."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C6",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "Finally, the entry may feature at most one internal nested record detailing its overarching ontological subclass relationship, a structural mechanism used to clarify whether the metaclass functions as a broad grouping or represents specific countable chemical species."
+    },
+    {
+      "artifact_valid": false,
+      "constraint_id": "C7",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "implementation_defect",
+          "detail": "failing_cases",
+          "stage": "CRITIC"
+        },
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": "The requirement \"Hierarchies may be arbitrarily deep\" implies that cycles in the subclass hierarchy must be prohibited while allowing any acyclic depth. Detecting the existence of a non‑trivial rdfs:subClassOf path from a class back to itself (i.e., a cycle) cannot be expressed with SHACL Core cons…",
+          "stage": "CORRECTOR"
+        },
+        {
+          "code": "no_structurally_usable_artifact",
+          "detail": null,
+          "stage": "STRUCTURE"
+        }
+      ],
+      "status": "FAILED",
+      "text": "Hierarchies may be arbitrarily deep."
+    },
+    {
+      "artifact_valid": null,
+      "constraint_id": "C8",
+      "included": false,
+      "review_reasons": [
+        {
+          "code": "not_expressible_in_shacl",
+          "detail": null,
+          "stage": "AUTOMATIC_CHECKS"
+        }
+      ],
+      "status": "FAILED",
+      "text": "The direct links to parent molecule grouping classes must exclusively connect grouping classes."
+    },
+    {
+      "artifact_valid": true,
+      "constraint_id": "C9",
+      "included": true,
+      "review_reasons": [],
+      "status": "READY",
+      "text": "The entry may feature at most one internal nested record detailing its overarching ontological subclass relationship."
+    }
+  ],
+  "document_complete": false,
+  "document_diagnostics": null,
+  "error": null,
+  "failures": [
+    {
+      "constraint_id": "C1",
+      "failure_category": "INSUFFICIENT_EVIDENCE",
+      "reason_code": "insufficient_evidence",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C4",
+      "failure_category": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED"
+    },
+    {
+      "constraint_id": "C5",
+      "failure_category": "CRITIC_OUTPUT_INVALID",
+      "reason_code": "critic_output_invalid",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C7",
+      "failure_category": "IMPLEMENTATION_DEFECT",
+      "reason_code": "not_expressible_in_shacl",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "constraint_id": "C8",
+      "failure_category": null,
+      "reason_code": "not_expressible_in_shacl",
+      "status": "FAILED"
+    }
+  ],
+  "id": "chemrof-41",
+  "review_reasons": [
+    {
+      "code": "semantic_assumption",
+      "detail": null,
+      "stage": "COMPLETION"
+    }
+  ],
+  "review_required": true,
+  "run_id": "without-semantic-ir--chemrof-41",
+  "scope": "single",
+  "shape": {
+    "bytes": 2191,
+    "path": "shapes.ttl",
+    "sha256": "5c2b2ca41c81184212346e7b28962cfeab8538e6e8421659699db524fcb371e3"
+  },
+  "status": "REVIEW_REQUIRED",
+  "subset": "chemrof",
+  "valid": false,
+  "warnings": []
+}

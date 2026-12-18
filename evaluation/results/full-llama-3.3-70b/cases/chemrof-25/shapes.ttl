@@ -1,0 +1,20 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C3
+# Constraint C1: NO_CONSTRAINT (nothing to enforce)
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GENERATION/no_artifact, HITL_DRAFT_FALLBACK/hitl_draft
+shape:EntityWithAtomsEnumeratedShape a sh:NodeShape ;
+    rdfs:label "EntityWithAtomsEnumerated" ;
+    rdfs:comment "A mixin for an entity that consists of one or more atoms where the atoms and the number of occurrences is counted (corresponding to the chemical layer in InChI)" ;
+    sh:sparql shape:EntityWithAtomsEnumeratedSparql ;
+    sh:targetClass chemrof:EntityWithAtomsEnumerated .
+
+shape:EntityWithAtomsEnumeratedSparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/gc/Single> . FILTER (NOT EXISTS { $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ?type . FILTER (?type = <http://purl.org/gc/Single>) }) }" .
+

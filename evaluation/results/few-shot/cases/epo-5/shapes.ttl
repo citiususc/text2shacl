@@ -1,0 +1,51 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+# REVIEW_REQUIRED: COMPLETION/semantic_assumption, COMPLETION/unrepresented_mention
+shape:SelectedCandidateListShape a sh:NodeShape ;
+    rdfs:label "Selected Candidate List"@en ;
+    rdfs:comment "Record of Candidates admitted to take part in award phases of procurements."@en ;
+    sh:property shape:SelectedCandidateListContainsCandidatePropertyShape ;
+    sh:targetClass epo:SelectedCandidateList .
+
+shape:SelectedCandidateListContainsCandidatePropertyShape a sh:PropertyShape ;
+    sh:description "Includes Candidate."@en ;
+    sh:name "contains Candidate"@en ;
+    sh:node shape:SelectedCandidateListContainsCandidatePropertyShapeNode ;
+    sh:path epo:containsCandidate .
+
+shape:SelectedCandidateListContainsCandidatePropertyShapeNode a sh:NodeShape ;
+    sh:and ( shape:SelectedCandidateListContainsCandidatePropertyShapeNodeAnd1 shape:SelectedCandidateListContainsCandidatePropertyShapeNodeAnd2 ) .
+
+shape:SelectedCandidateListContainsCandidatePropertyShapeNodeAnd1 a sh:NodeShape ;
+    sh:class epo:Candidate .
+
+shape:SelectedCandidateListContainsCandidatePropertyShapeNodeAnd2 a sh:NodeShape ;
+    sh:nodeKind sh:IRI .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:SelectedCandidateListShape2 a sh:NodeShape ;
+    rdfs:label "Selected Candidate List"@en ;
+    rdfs:comment "Record of Candidates admitted to take part in award phases of procurements."@en ;
+    sh:sparql shape:SelectedCandidateListShape2Sparql,
+        shape:SelectedCandidateListShape2Sparql_2 ;
+    sh:targetClass epo:SelectedCandidateList .
+
+shape:SelectedCandidateListShape2Sparql a sh:SPARQLConstraint ;
+    sh:select "SELECT DISTINCT $this WHERE { $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date . } GROUP BY $this HAVING (COUNT(DISTINCT ?date) > 1)" .
+
+shape:SelectedCandidateListShape2Sparql_2 a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <http://data.europa.eu/a4g/ontology#hasStartDate> ?date .
+  FILTER ( !isIRI(?date) || (
+    NOT EXISTS { ?date <http://purl.org/dc/terms/extent> ?ext } &&
+    NOT EXISTS { ?date <http://www.w3.org/2006/time#hasDuration> ?dur }
+  ) )
+}""" .
+

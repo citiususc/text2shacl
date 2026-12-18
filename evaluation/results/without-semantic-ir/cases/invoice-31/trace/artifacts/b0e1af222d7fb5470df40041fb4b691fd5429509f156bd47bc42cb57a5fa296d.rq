@@ -1,0 +1,16 @@
+SELECT $this WHERE {
+  $this a <https://purl.org/edifact/ontology#FormalOrganization> .
+  {
+    FILTER NOT EXISTS {
+      $this <https://purl.org/edifact/ontology#hasCity> ?city .
+      FILTER ( DATATYPE(?city) = <http://www.w3.org/2001/XMLSchema#string> && STRLEN(?city) <= 35 )
+    }
+  } UNION {
+    {
+      SELECT $this (COUNT(?city) AS ?cnt) WHERE {
+        $this <https://purl.org/edifact/ontology#hasCity> ?city .
+      } GROUP BY $this
+      HAVING ( ?cnt > 1 )
+    }
+  }
+}

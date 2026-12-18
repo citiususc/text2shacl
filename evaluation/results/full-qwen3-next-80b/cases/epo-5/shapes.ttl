@@ -1,0 +1,42 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SelectedCandidateListShape a sh:NodeShape ;
+    rdfs:label "Selected Candidate List"@en ;
+    rdfs:comment "Record of Candidates admitted to take part in award phases of procurements."@en ;
+    sh:property shape:SelectedCandidateListHasStartDatePropertyShape ;
+    sh:targetClass epo:SelectedCandidateList .
+
+shape:SelectedCandidateListHasStartDatePropertyShape a sh:PropertyShape ;
+    sh:description "Relation indicating the beginning date."@en ;
+    sh:maxCount 1 ;
+    sh:name "has Start Date"@en ;
+    sh:path epo:hasStartDate .
+
+
+shape:TemporalEntityShape a sh:NodeShape ;
+    rdfs:label "Temporal entity"@en ;
+    rdfs:comment "A temporal interval or instant."@en ;
+    sh:or ( shape:TemporalEntityHasStartDateNotShape shape:TemporalEntityHasStartDateClassShape ) ;
+    sh:targetClass time:TemporalEntity .
+
+shape:TemporalEntityHasStartDateClassShape a sh:PropertyShape ;
+    sh:class time:Interval ;
+    sh:path epo:hasStartDate .
+
+shape:TemporalEntityHasStartDateMinCountShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path epo:hasStartDate .
+
+shape:TemporalEntityHasStartDateNotShape a sh:NodeShape ;
+    sh:not shape:TemporalEntityHasStartDateMinCountShape .
+

@@ -1,0 +1,47 @@
+
+% Negated Target Axioms: 
+tff(axiom_A,axiom,   ~ ( 
+  
+  ( ![X] : ( p_isA(X,c_Country) => s_urntextshacllercandidatefccd(X) ) )
+   )
+  ).
+% Constraints of shape urn:text2shacl:ler:reference:14d8db326fee7486
+tff(axiom_B,axiom,
+  ! [X] : ( s_urntextshacllerreferenceddbfee(X) <=> ( ( s_bacbbfcfbceadfe(X) )
+  ) ) ).
+% Constraints of shape https://github.com/paolo7/SHACL2FOL/bnodeToIRI/b4838a0c-bbfc-453f-9b30-5cead23568fe
+tff(axiom_C,axiom,
+  ! [X] : ( s_bacbbfcfbceadfe(X) <=> ( ( ( ? [Y] : ( p_coreinScheme(X, Y) & Y = c_country ) ) )
+   & ( ( ! [Y] : ( (p_coreinScheme(X, Y)) => ( p_isA(Y, c_coreConceptScheme)) ) ) )
+   & ( ( ! [Y] : ( (p_coreinScheme(X, Y)) => ( f_isIRI(Y)) ) ) )
+   & ( ? [ X_C_A ] : ((p_coreinScheme(X, X_C_A))) )
+  ) ) ).
+% Constraints of shape urn:text2shacl:ler:candidate:3632fc5525c74d71
+tff(axiom_D,axiom,
+  ! [X] : ( s_urntextshacllercandidatefccd(X) <=> ( ( s_urntextshacllercandidateeeac(X) )
+  ) ) ).
+% Constraints of shape urn:text2shacl:ler:candidate:ee330a5249348c15
+tff(axiom_E,axiom,
+  ! [X] : ( s_urntextshacllercandidateeeac(X) <=> ( ( ? [ X_C_A ] : ((p_linkRelationship(X, X_C_A))) )
+  ) ) ).
+% Filter Axiomatisation of Constants: 
+tff(axiom_F,axiom,f_isIRI(c_linkRelationship) & ~(f_isIRI(c_IndicatestherelationshiptypeofaWeblink)) & f_isIRI(c_Country) & f_isIRI(c_shaclNodeShape) & ~(f_isIRI(c_Countryrestriction)) & f_isIRI(c_coreConceptScheme) & f_isIRI(c_coreinScheme) & ~(f_isIRI(c_Acountry)) & ~(f_isIRI(c_)) & ~(f_isIRI(c__i)) & f_isIRI(c_shaclIRI) & f_isIRI(c_urntextshacllercandidateeeac) & f_isIRI(c_urntextshacllerreferenceddbfee) & ~(f_isIRI(c_Country_i)) & f_isIRI(c_country) & ~(f_isIRI(c_linkRelationship_i)) & f_isIRI(c_shaclPropertyShape) & f_isIRI(c_bacbbfcfbceadfe) & f_isIRI(c_rdfschemaResource) & f_isIRI(c_urntextshacllercandidatefccd)
+  
+  ).
+% Filter Axiomatisation NodeKind: 
+tff(axiom_G,axiom,
+  ! [X] : ( ( (f_isIRI(X)) & ~(f_isLiteral(X)) & ~(f_isBlank(X)) ) 
+  | ( ~(f_isIRI(X)) & (f_isLiteral(X)) & ~(f_isBlank(X)) ) 
+  | ( ~(f_isIRI(X)) & ~(f_isLiteral(X)) & (f_isBlank(X)) ) )
+  ).
+% Filter Axiomatisation NodeKind Part Two: 
+tff(axiom_H,axiom,
+  ! [X] : ( 
+  ( f_isBlankNodeOrIRI(X) => (f_isBlank(X)) | (f_isIRI(X)) ) 
+  & ( f_isBlankNodeOrLiteral(X) => (f_isBlank(X)) | (f_isLiteral(X)) ) 
+  & ( f_isIRIOrLiteral(X) => (f_isIRI(X)) | (f_isLiteral(X)) ) 
+  ) ).
+% Unique Name Assumption Axiom. Total number of constants: 20
+tff(axiom_I,axiom,
+  $distinct(c_linkRelationship, c_IndicatestherelationshiptypeofaWeblink, c_Country, c_shaclNodeShape, c_Countryrestriction, c_coreConceptScheme, c_coreinScheme, c_Acountry, c_, c__i, c_shaclIRI, c_urntextshacllercandidateeeac, c_urntextshacllerreferenceddbfee, c_Country_i, c_country, c_linkRelationship_i, c_shaclPropertyShape, c_bacbbfcfbceadfe, c_rdfschemaResource)
+  ).

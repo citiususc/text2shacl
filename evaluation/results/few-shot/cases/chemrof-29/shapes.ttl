@@ -1,0 +1,56 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C1
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:EntityWithStereochemistrySpecifiedShape a sh:NodeShape ;
+    rdfs:label "EntityWithStereochemistrySpecified" ;
+    rdfs:comment "A mixin for an entity where the stereochemistry is explicitly specified (corresponding to the /t, m/, and /s layers in InChI)" ;
+    sh:or ( shape:EntityWithStereochemistrySpecifiedShapeOr1 shape:EntityWithStereochemistrySpecifiedShapeOr2 ) ;
+    sh:property shape:EntityWithStereochemistrySpecified_InchiStereochemicalTypeSublayerShape ;
+    sh:targetClass chemrof:EntityWithStereochemistrySpecified .
+
+shape:EntityWithStereochemistrySpecifiedShapeOr1 a sh:NodeShape ;
+    sh:not shape:EntityWithStereochemistrySpecifiedShapeOr1Not .
+
+shape:EntityWithStereochemistrySpecifiedShapeOr1Not a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path chemrof:inchi_stereochemical_double_bond_sublayer .
+
+shape:EntityWithStereochemistrySpecifiedShapeOr2 a sh:NodeShape ;
+    sh:property shape:EntityWithStereochemistrySpecifiedShapeOr2InchiStereochemicalDoubleBondSublayer,
+        shape:EntityWithStereochemistrySpecifiedShapeOr2InchiStereochemicalDoubleBondSublayer_2 .
+
+shape:EntityWithStereochemistrySpecifiedShapeOr2InchiStereochemicalDoubleBondSublayer a sh:PropertyShape ;
+    sh:path chemrof:inchi_stereochemical_double_bond_sublayer ;
+    sh:pattern "^b" .
+
+shape:EntityWithStereochemistrySpecifiedShapeOr2InchiStereochemicalDoubleBondSublayer_2 a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:path chemrof:inchi_stereochemical_double_bond_sublayer .
+
+shape:EntityWithStereochemistrySpecified_InchiStereochemicalTypeSublayerShape a sh:PropertyShape ;
+    sh:datatype xsd:string ;
+    sh:name "inchi_stereochemical_type_sublayer" ;
+    sh:path chemrof:inchi_stereochemical_type_sublayer ;
+    sh:pattern "^s" .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:EntityWithStereochemistrySpecifiedShape2 a sh:NodeShape ;
+    rdfs:label "EntityWithStereochemistrySpecified" ;
+    rdfs:comment "A mixin for an entity where the stereochemistry is explicitly specified (corresponding to the /t, m/, and /s layers in InChI)" ;
+    sh:sparql shape:EntityWithStereochemistrySpecifiedShape2Sparql ;
+    sh:targetClass chemrof:EntityWithStereochemistrySpecified .
+
+shape:EntityWithStereochemistrySpecifiedShape2Sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  $this <https://w3id.org/chemrof/inchi_tetrahedral_stereochemical_sublayer> ?val .
+  FILTER ( ! ( STRSTARTS(STR(?val), "t") || STRSTARTS(STR(?val), "m") ) )
+}""" .
+

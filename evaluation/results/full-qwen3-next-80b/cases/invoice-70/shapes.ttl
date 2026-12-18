@@ -1,0 +1,32 @@
+# Text2SHACL status: READY (all applicable automatic Text2SHACL checks passed)
+
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ItemShape a sh:NodeShape ;
+    rdfs:label "Item"@en ;
+    rdfs:comment "Contains all the information about a item" ;
+    sh:or ( shape:ItemHasChargeReasonNotZeroShape shape:ItemHasChargeReasonMinLengthOneShape ) ;
+    sh:property shape:ItemHasChargeReasonPropertyShape ;
+    sh:targetClass <https://purl.org/edifact/ontology#Item> .
+
+shape:ItemHasChargeReasonMinCountOneShape a sh:PropertyShape ;
+    sh:minCount 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasChargeReason> .
+
+shape:ItemHasChargeReasonMinLengthOneShape a sh:PropertyShape ;
+    sh:minLength 1 ;
+    sh:path <https://purl.org/edifact/ontology#hasChargeReason> .
+
+shape:ItemHasChargeReasonNotZeroShape a sh:NodeShape ;
+    sh:not shape:ItemHasChargeReasonMinCountOneShape .
+
+shape:ItemHasChargeReasonPropertyShape a sh:PropertyShape ;
+    sh:description "The reason for the charge" ;
+    sh:maxCount 15 ;
+    sh:name "hasChargeReason"@en ;
+    sh:path <https://purl.org/edifact/ontology#hasChargeReason> .
+

@@ -1,0 +1,91 @@
+site_name: Text2SHACL
+site_description: Ontology-guided translation of natural-language data requirements into SHACL shapes
+site_author: Adrián Martínez Balea, David Chaves Fraga
+# Read the Docs sets the canonical address of each version; a local build has none.
+site_url: !ENV READTHEDOCS_CANONICAL_URL
+repo_url: https://github.com/citiususc/text2shacl
+repo_name: citiususc/text2shacl
+edit_uri: ""
+# Paths are relative to this file (docs/). The pages and their stylesheet are in docs/content/; the hook, the theme
+# override and the requirements stay outside it, so they are never published. The site is written to site/ at the root.
+docs_dir: content
+site_dir: ../site
+theme:
+  name: material
+  custom_dir: theme
+  language: en
+  logo: assets/logos/text2shacl_logo_positive.png
+  font: false            # system fonts: no request to an external font service
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  # Light and dark schemes: the first visit follows the system preference; the toggle's choice is kept.
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+extra_css:
+  - stylesheets/extra.css
+# The logos and the architecture figures are not copied into docs/: this hook adds them to the site from logos/ and
+# figures/architecture/ at build time (see docs/content/development.md, Documentation).
+hooks:
+  - hooks/assets.py
+plugins:
+  - search
+markdown_extensions:
+  - toc:
+      permalink: false
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: warn
+nav:
+  - GETTING STARTED:
+      - Introduction: index.md
+      - Installation: installation.md
+      - Quickstart: quickstart.md
+  - USER GUIDE:
+      - Configuration: configuration.md
+      - Ontologies: ontologies.md
+      - Generating SHACL: generating.md
+      - Output and tracing: output.md
+      - Human-in-the-loop: hitl.md
+  - INTEGRATION:
+      - Python library: python.md
+      - HTTP API: http-api.md
+  - RESEARCH:
+      - Architecture: architecture.md
+      - Workflow variants: workflows.md
+      - Evaluation: evaluation.md
+  - PROJECT:
+      - Development: development.md
+      - Citation: citation.md

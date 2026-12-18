@@ -1,0 +1,56 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:DespatchLineShape a sh:NodeShape ;
+    rdfs:label "Despatch Line"@en ;
+    rdfs:comment "Details concerning the fulfilment of an Order Line."@en ;
+    sh:property shape:DespatchLineHasOutstandingQuantityReasonPropertyShape,
+        shape:DespatchLineHasURLPropertyShape,
+        shape:DespatchLineLinkedToPropertyShape ;
+    sh:targetClass epo:DespatchLine .
+
+shape:DespatchLineHasOutstandingQuantityReasonPropertyShape a sh:PropertyShape ;
+    sh:description "Explanation of the outstanding quantity still to be despatched. (epo-ful:DespatchLine)"@en ;
+    sh:maxCount 1 ;
+    sh:name "has Outstanding Quantity Reason"@en ;
+    sh:path epo:hasOutstandingQuantityReason .
+
+shape:DespatchLineHasURLPropertyShape a sh:PropertyShape ;
+    sh:description "The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (cccev:Evidence) The identifier of a resource. Additional Information For example: 1. The URL of the system from where to access the procurement documents; 2. The URL of the system for the submission of tender documents; 3. The URL of the system from where to download a tool to communicate with the Buyer; 4. The URL of the system used by a Technique to allow Economic Operators to exchange information with the Buyer (e.g. eAuction and DPS Systems) 5. The URL of the system used to exchange information between Buyer and EO for questions and clarifications; (epo:Fund)"@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "has URL"@en ;
+    sh:path epo:hasURL .
+
+shape:DespatchLineLinkedToPropertyShape a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:minCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+
+
+shape:DespatchLineShape2 a sh:NodeShape ;
+    rdfs:label "Despatch Line"@en ;
+    rdfs:comment "Details concerning the fulfilment of an Order Line."@en ;
+    sh:property shape:DespatchLineLinkedToPropertyShape2 ;
+    sh:targetClass epo:DespatchLine .
+
+shape:DespatchLineLinkedToPropertyShape2 a sh:PropertyShape ;
+    sh:class epo:Quantity ;
+    sh:description "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships."@en ;
+    sh:maxCount 1 ;
+    sh:name "linked to"@en ;
+    sh:nodeKind sh:IRI ;
+    sh:path org:linkedTo .
+

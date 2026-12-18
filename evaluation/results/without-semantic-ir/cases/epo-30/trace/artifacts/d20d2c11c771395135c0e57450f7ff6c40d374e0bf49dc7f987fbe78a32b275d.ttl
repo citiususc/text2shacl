@@ -1,0 +1,15 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+
+shape:req-ddce1a7e2796-C1 a sh:NodeShape ;
+    sh:sparql shape:req-ddce1a7e2796-C1-sparql ;
+    sh:targetClass <http://data.europa.eu/a4g/ontology#QualityTargetInformation> .
+
+shape:req-ddce1a7e2796-C1-sparql a sh:SPARQLConstraint ;
+    sh:select """SELECT $this (COUNT(?ct) AS ?count) WHERE {
+  $this ?p ?ct .
+  ?ct a <http://data.europa.eu/a4g/ontology#ContractTerm> .
+}
+GROUP BY $this
+HAVING (?count != 1)""" .
+

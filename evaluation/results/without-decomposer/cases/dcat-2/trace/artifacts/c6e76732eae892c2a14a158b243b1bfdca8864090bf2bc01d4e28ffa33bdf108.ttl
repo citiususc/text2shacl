@@ -1,0 +1,8 @@
+SELECT DISTINCT $this WHERE {
+  FILTER ( !EXISTS {
+    $this <https://schema.org/relatedLink> ?link .
+    FILTER ( ?link = "http://publications.europa.eu/resource/authority/continent"^^<http://www.w3.org/2001/XMLSchema#anyURI> )
+  } || !EXISTS {
+    $this a <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
+  } )
+}

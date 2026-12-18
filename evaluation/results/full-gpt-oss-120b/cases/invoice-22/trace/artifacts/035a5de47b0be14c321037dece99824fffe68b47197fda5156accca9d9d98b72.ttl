@@ -1,0 +1,6 @@
+SELECT DISTINCT $this WHERE {
+  $this <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://purl.org/edifact/ontology#BuyerRole> .
+  OPTIONAL { $this <https://purl.org/p2p-o/organization#VATIdentifier> ?vat . }
+}
+GROUP BY $this
+HAVING ( (COUNT(DISTINCT ?vat) != 1) || (MAX(STRLEN(STR(?vat))) > 14) )

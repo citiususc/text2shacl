@@ -1,0 +1,173 @@
+# Text2SHACL status: REVIEW_REQUIRED: human review recommended; reasons and Reviews in result.json
+# No usable SHACL proposal for: Constraint_C5, Constraint_C7
+
+@prefix chemrof: <https://w3id.org/chemrof/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <urn:text2shacl:generated-shapes:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RNASequenceIntervalClosedShape a sh:NodeShape ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property shape:RNASequenceIntervalComposedOfProperty,
+        shape:RNASequenceIntervalHasProportionalPartsProperty,
+        shape:RNASequenceIntervalIUPACNameProperty,
+        shape:RNASequenceIntervalIdProperty,
+        shape:RNASequenceIntervalInchiAtomConnectionsSublayerProperty,
+        shape:RNASequenceIntervalSmilesStringProperty ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:RNASequenceIntervalComposedOfProperty a sh:PropertyShape ;
+    sh:name "composed_of" ;
+    sh:path chemrof:composed_of .
+
+shape:RNASequenceIntervalHasProportionalPartsProperty a sh:PropertyShape ;
+    sh:description "Relationship between a complex mixture and its parts" ;
+    sh:name "has_proportional_parts" ;
+    sh:path chemrof:has_proportional_parts .
+
+shape:RNASequenceIntervalIUPACNameProperty a sh:PropertyShape ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:RNASequenceIntervalIdProperty a sh:PropertyShape ;
+    sh:name "id" ;
+    sh:path chemrof:id .
+
+shape:RNASequenceIntervalInchiAtomConnectionsSublayerProperty a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer .
+
+shape:RNASequenceIntervalSmilesStringProperty a sh:PropertyShape ;
+    sh:description "A string encoding of a molecular graph, no chiral or isotopic information. There are usually a large number of valid SMILES which represent a given structure. For example, CCO, OCC and C(O)C all specify the structure of ethanol." ;
+    sh:name "smiles_string" ;
+    sh:path chemrof:smiles_string .
+
+
+# REVIEW_REQUIRED: HITL draft, not automatically checked; GROUNDING/grounding_output_invalid, HITL_DRAFT_FALLBACK/hitl_draft
+shape:RNASequenceIntervalDraftShape a sh:NodeShape ;
+    sh:sparql shape:RNASequenceIntervalSparqlConstraint ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:RNASequenceIntervalSparqlConstraint a sh:SPARQLConstraint ;
+    sh:select """SELECT DISTINCT $this WHERE {
+  {
+    SELECT $this (COUNT(DISTINCT ?id) AS ?c) WHERE {
+      OPTIONAL { $this <https://w3id.org/chemrof/id> ?id . }
+    } GROUP BY $this
+    HAVING ( ?c != 1 )
+  }
+  UNION
+  {
+    SELECT $this WHERE {
+      $this <https://w3id.org/chemrof/id> ?id .
+      FILTER ( !isLiteral(?id) || datatype(?id) != <http://www.w3.org/2001/XMLSchema#string> )
+    }
+  }
+}""" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:RNASequenceIntervalReviewShape a sh:NodeShape ;
+    sh:property shape:RNASequenceIntervalHasProportionalPartsReviewProperty,
+        shape:RNASequenceIntervalIUPACNameReviewProperty,
+        shape:RNASequenceIntervalInchiAtomConnectionsSublayerReviewProperty,
+        shape:RNASequenceIntervalInchiChemicalSublayerProperty ;
+    sh:targetClass chemrof:RNASequenceInterval .
+
+shape:RNASequenceIntervalHasProportionalPartsReviewProperty a sh:PropertyShape ;
+    sh:description "Relationship between a complex mixture and its parts" ;
+    sh:maxCount 1 ;
+    sh:name "has_proportional_parts" ;
+    sh:path chemrof:has_proportional_parts .
+
+shape:RNASequenceIntervalIUPACNameReviewProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "IUPAC_name" ;
+    sh:path chemrof:IUPAC_name .
+
+shape:RNASequenceIntervalInchiAtomConnectionsSublayerReviewProperty a sh:PropertyShape ;
+    sh:description "The atoms in the chemical formula (except for hydrogens) are numbered in sequence; this sublayer describes which atoms are connected by bonds to which other ones." ;
+    sh:maxCount 1 ;
+    sh:name "inchi_atom_connections_sublayer" ;
+    sh:path chemrof:inchi_atom_connections_sublayer ;
+    sh:pattern "^c" .
+
+shape:RNASequenceIntervalInchiChemicalSublayerProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "inchi_chemical_sublayer" ;
+    sh:path chemrof:inchi_chemical_sublayer ;
+    sh:pattern "^[A-Z0-9.]+$" .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:CollectionReviewShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionHasSequenceRepresentationProperty ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionHasSequenceRepresentationProperty a sh:PropertyShape ;
+    sh:class chemrof:DNASequenceInterval ;
+    sh:maxCount 1 ;
+    sh:name "has_sequence_representation" ;
+    sh:path chemrof:has_sequence_representation .
+
+
+shape:CollectionShape a sh:NodeShape ;
+    rdfs:label "Collection" ;
+    rdfs:comment "This utility class serves to collect a set of domain entities, and to be the top level object in tree-based representations such as JSON." ;
+    sh:property shape:CollectionNameProperty,
+        shape:CollectionTypeProperty ;
+    sh:targetClass chemrof:Collection .
+
+shape:CollectionNameProperty a sh:PropertyShape ;
+    sh:description "name of chemical entity. E.g. nickel, carbon-16" ;
+    sh:maxCount 1 ;
+    sh:name "name" ;
+    sh:path chemrof:name .
+
+shape:CollectionTypeProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "type" ;
+    sh:path chemrof:type .
+
+
+shape:SequenceIntervalShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalHasChemicalRoleProperty,
+        shape:SequenceIntervalHasPartProperty ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalHasChemicalRoleProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "has_chemical_role" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:has_chemical_role .
+
+shape:SequenceIntervalHasPartProperty a sh:PropertyShape ;
+    sh:class chemrof:StandardInchiObject ;
+    sh:description "basic parthood relations" ;
+    sh:maxCount 1 ;
+    sh:name "has_part" ;
+    sh:path chemrof:has_part .
+
+
+# REVIEW_REQUIRED: COMPLETION/unrepresented_mention
+shape:SequenceIntervalReviewShape a sh:NodeShape ;
+    rdfs:label "SequenceInterval" ;
+    rdfs:comment "a chain of connected monomers in a linear polymer - for example, a sub-region of an amino acid or nucleotide sequence." ;
+    sh:property shape:SequenceIntervalClassificationRelationshipProperty ;
+    sh:targetClass chemrof:SequenceInterval .
+
+shape:SequenceIntervalClassificationRelationshipProperty a sh:PropertyShape ;
+    sh:maxCount 1 ;
+    sh:name "classification_relationship" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:path chemrof:classification_relationship .
+
